@@ -1,0 +1,765 @@
+% Shaibat-Modular-Measures-v1.0
+% Standalone source. Run pdflatex main.tex three times, or tectonic main.tex.
+% The bibliography is included at the end of this file.
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[width=153mm,top=28mm,bottom=28mm,headheight=15pt,headsep=7.5mm,footskip=12mm,centering]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage{amsmath,amssymb,needspace,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={Positive modular measures at the Virasoro threshold},pdfauthor={Bodi Shaibat},
+ pdfsubject={Mathematical physics. Proposed proof. Revision 1.0},
+ pdfkeywords={modular invariance, positive measures, conformal field theory, automorphic forms}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\itshape Bodi Shaibat}
+\fancyhead[CO]{\small\itshape Positive modular measures at the Virasoro threshold}
+\linespread{1.025}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\jot}{4pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pub}[2]{\href{https://doi.org/#1}{#2}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-3ex plus -.7ex minus -.2ex}{1.35ex plus .25ex}{\normalfont\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-2.7ex plus -.7ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\l@section}[2]{\@dottedtocline{1}{0pt}{1.75em}{#1}{#2}}
+\renewcommand{\tableofcontents}{\par\medskip\centerline{\normalsize\bfseries Contents}\smallskip\begingroup\small\@starttoc{toc}\endgroup}
+\def\@begintheorem#1#2{\trivlist\item[\hskip\labelsep\bfseries #1\ #2.]\normalfont\ignorespaces}
+\def\@opargbegintheorem#1#2#3{\trivlist\item[\hskip\labelsep\bfseries #1\ #2\ \normalfont(#3).]\normalfont\ignorespaces}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\head}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\textit{#1}\enspace\ignorespaces}
+\newcommand{\qedsymbol}{\ensuremath{\square}}
+\newcommand{\qed}{\unskip\nobreak\hfill\penalty50\hskip.4em\hbox{\qedsymbol}}
+\newenvironment{proof}[1][Proof]{\par\addvspace{.48\baselineskip}\Needspace{2.9\baselineskip}\noindent\textit{#1.}\enspace\ignorespaces}{\ifhmode\qed\else\nobreak\noindent\hfill\qedsymbol\fi\par\addvspace{.55\baselineskip}}
+\renewenvironment{abstract}{\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}\setlength{\parsep}{0pt}}\item\relax\small\textbf{Abstract.}\enspace\ignorespaces}{\end{list}}
+
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{Positive modular measures at the Virasoro threshold}{opening}
+\begin{center}
+{\LARGE\bfseries Positive modular measures\\[3pt]at the Virasoro threshold\par}
+\vspace{12pt}
+{\large Bodi Shaibat\par}
+\vspace{5pt}
+{\small\itshape Preprint, revision 1.0\quad $\cdot$\quad 17 December 2026\par}
+\end{center}
+
+\begin{abstract}
+We study separately modular invariant additions to a Virasoro spectrum with
+nonnegative total shifted energy. We propose that every positive addition with
+finite partition sum at all positive temperatures has a unique decomposition into a
+diagonal continuum and a positive mixture of circle spectra. The scalar atom at
+threshold fixes the mass of the mixture. The spin-one measure determines all nonzero
+spins. In particular, a spectrum without a threshold atom is diagonal. The proof
+tests the Eisenstein contribution at products of distinct primes and the Maass cusp
+forms at prime spins. A subtraction at the cusp accommodates arbitrarily slow decay
+of the remaining scalar Laplace transform.
+\end{abstract}
+\tableofcontents
+
+\Needspace{7\baselineskip}\section{The spectral question}\label{sec:question}
+
+Suppose a modular invariant spectrum has been specified below an energy threshold.
+How much can one add above it while preserving modular invariance and positivity? We
+consider an addition that itself has positive spectral measures and is separately
+invariant. Two spectra with the same data below threshold can also differ by a
+signed redistribution, which the argument leaves open.
+
+Write $\tau=x+iy$ with $y>0$. For integer spin $n$ let $\mu_n$ be a nonnegative
+Borel measure on $[0,\infty)$. Define
+\begin{equation}\label{eq:partition}
+ F(\tau)=\sqrt y\sum_{n\in\mathbb Z}e^{2\pi i nx}
+       \int_{[0,\infty)} e^{-2\pi y E}\,d\mu_n(E).
+\end{equation}
+Assume that $F(iy)<\infty$ at every $y>0$ and $F(-1/\tau)=F(\tau)$. Comparison at a
+smaller height gives absolute convergence locally uniformly. Thus $F$ is continuous,
+and integrality of the spins gives the other generator of modular invariance. We
+allow arbitrary multiplicities, including nonintegral weights and singular
+continuous measures. In particular we do not impose $E\ge |n|$ or symmetry under $n\mapsto-n$.
+
+\vfill
+\noindent\begin{minipage}{\linewidth}
+\footnotesize
+\emph{2020 Mathematics Subject Classification.} Primary 11F72. Secondary 11F37, 81T40.\par
+\smallskip
+\emph{Preparation and status.} Bodi Shaibat directed the research. OpenAI Codex
+developed the arguments and drafted the manuscript. ChatGPT assisted with review,
+editing and typesetting. The proof awaits independent specialist review.
+\end{minipage}
+\clearpage
+
+\noindent For $R>0$ define the circle sum
+\begin{equation}\label{eq:circle}
+ \Theta_R(\tau)=\sqrt y\sum_{a,b\in\mathbb Z}
+ \exp\!\left[-\pi y\left(\frac{a^2}{R^2}+b^2R^2\right)+2\pi i xab\right].
+\end{equation}
+Interchanging $a$ and $b$ gives $\Theta_R=\Theta_{1/R}$, so we restrict the radius to $R\ge1$.
+
+\Needspace{5\baselineskip}
+\begin{theorem}[Positive modular measures]\label{thm:classification}
+Under the hypotheses of \eqref{eq:partition} there is a unique representation
+\begin{equation}\label{eq:mixture}
+ F(\tau)=C+\int_{[1,\infty)}\Theta_R(\tau)\,d\nu(R),
+ \qquad C\ge0,\quad \nu\ge0,\quad \int_{[1,\infty)} R\,d\nu(R)<\infty .
+\end{equation}
+Every such representation gives a spectrum of the stated kind. The mass of the radius measure is
+\begin{equation}\label{eq:atom}
+ \nu([1,\infty))=\mu_0(\{0\})=:M .
+\end{equation}
+For all $n$ one has $\mu_n=\mu_{-n}$ and $\operatorname{supp}\mu_n\subseteq[|n|,\infty)$.
+\end{theorem}
+
+The mass at a single point on the scalar line thus determines whether spin can occur
+at all. The distribution of the mass among radii determines which energies occur at
+each spin. A useful way to see the distinction is to invert the first nonzero spin.
+
+\Needspace{5\baselineskip}
+\begin{corollary}[Reconstruction from spin one]\label{cor:rows}
+For $e\ge1$ put $z(e)=e+\sqrt{e^2-1}$. Then $\nu$ is the image of $\mu_1/2$ under
+$e\mapsto\sqrt{z(e)}$. For each $n\ge1$,
+\begin{equation}\label{eq:rows}
+ \mu_{\pm n}=\sum_{d\mid n}(g_{n,d})_*\mu_1,\qquad
+ g_{n,d}(e)=\frac12\left(\frac{d^2}{z(e)}
+                   +\frac{n^2z(e)}{d^2}\right),
+\end{equation}
+where $*$ in the subscript denotes pushforward and divisors are positive. In
+particular $\mu_{\pm n}([0,\infty))=2M\,d(n)$, with $d(n)$ the divisor count.
+\end{corollary}
+
+\begin{proof}
+On the circle, $ab=1$ has two solutions, both of energy $(R^2+R^{-2})/2$. This map
+inverts to $R^2=z(e)$ on the chosen half-line, including the endpoint. For $ab=\pm
+n$ use $d=|a|$. There are again two sign choices per divisor, already counted by
+$\mu_1$. The constant in \eqref{eq:mixture} contributes only to spin zero.
+Identification of the measures from their Laplace transforms is justified in
+Section~\ref{sec:reconstruct}.
+\end{proof}
+
+\subsection{Virasoro normalization and prior work}
+
+Let $c>1$, $A=(c-1)/24$, $q=e^{2\pi i\tau}$ and use nondegenerate Virasoro
+characters $\chi_h=q^{h-A}/\eta(\tau)$, with $\eta$ the Dedekind eta function. For a
+modular invariant addition $Z$ made up of these character pairs, set
+\[
+  F=\sqrt y\,|\eta(\tau)|^2 Z,\qquad
+  E=h+\bar h-2A,\qquad n=h-\bar h .
+\]
+The prefactor is modular invariant. A bound on the \emph{sum} of the two weights,
+$h+\bar h\ge 2A$, suffices in Theorem~\ref{thm:classification}. Its support
+conclusion then gives $h,\bar h\ge A$ separately.
+
+When there is no atom at $(A,A)$, \eqref{eq:atom} forces $F=C$. In the character
+normalization the entire addition is the diagonal continuum
+\begin{equation}\label{eq:diagonal}
+ h=\bar h=A+r^2,\qquad 4C\,dr\quad(r\ge0).
+\end{equation}
+Indeed $4\sqrt y\int_0^\infty e^{-4\pi y r^2}\,dr=1$. No nonzero addition in this
+class can have a strictly positive gap in $E$.
+
+Kaidi and Perlmutter \cite[Sec.~7.1]{KP} discuss the possibility of continuous
+positive cuspidal additions in three-dimensional gravity. The order-one shift in the
+threshold matters here. Taking the two lower limits $c/24$ in their equation (7.1)
+literally imposes $E\ge1/12$ and hence gives zero for a separately invariant
+addition of the above kind. At $A$ the answer changes. Even the constant solution
+for $F$ gives a decaying function $|\eta|^2 Z=C/\sqrt y$. The result concerns this
+precise character problem. A full partition function with a polar vacuum lies
+outside \eqref{eq:partition}, and agreement of the polar parts does not order the
+remaining spectra.
+
+Collier, Kravchuk, Lin and Yin \cite[Sec.~3.2]{CKLY} derive the Liouville spectrum
+under a bounded-spin hypothesis. Here a vanishing threshold atom plays the decisive
+role, with no upper bound on spin. Benjamin et al.\ \cite[Secs.~2--3 and
+App.~A]{Harm} develop the relevant harmonic analysis and treat the circle example.
+Our question is the converse, namely whether the circle family and
+\eqref{eq:diagonal} exhaust the positive measures in \eqref{eq:partition}.
+
+Two related classification problems use different input. At $c=1$, Eberhardt and
+Levine \cite[Thms.~1.1 and 3.1]{EL} treat discrete unitary theories. Their lattice
+reduction uses atomicity, integrality and an upper density condition on the Fourier
+side. Positivity in irreducible Virasoro characters can also involve subtractions in
+the oscillator basis used here. Yu \cite[Prop.~5.4 and Cor.~5.5]{Yu} obtains a
+bounded pairing from a positive measure with both weighted vacuum marginals. We
+impose neither those marginals nor boundedness on a continuous label Hilbert space.
+For example, a circle has atoms in the interior of the label space. Such an atom
+survives a marginal weighted by a strictly positive vacuum density, whereas the
+prescribed marginal is absolutely continuous. Finally, the shifted circle measures
+in our $c>1$ application specify genus-one character data alone. Existence of a
+local theory realizing such data is a separate question.
+
+\Needspace{7\baselineskip}\section{Sparse positivity hypotheses}\label{sec:sparse}
+
+For a continuous invariant $G$ on the upper half-plane let
+\[
+ G_m(y)=\int_0^1G(x+iy)e^{-2\pi i mx}\,dx .
+\]
+We isolate the analytic assertion behind the proof. Its nonzero-mode hypothesis uses
+only a sparse set of positive integers. This separation identifies the two places
+where scalar information is essential, at the cusp and at large radius.
+
+\Needspace{5\baselineskip}
+\begin{proposition}[Sparse positivity]\label{prop:sparse}
+Let $F$ be continuous and invariant under $\Gamma=\mathrm{PSL}_2(\mathbb Z)$. Assume
+the following conditions.
+\begin{enumerate}
+\item In the cusp $|F(x+iy)|=O(\sqrt y)$ uniformly in $x$. The function $s\mapsto
+e^{-s/2}F_0(e^s)$ has bounded variation for $s\ge\log 2$ and limit $M\ge0$.
+\item For all sufficiently large $y$, the scalar coefficient is real and $F_0(y)\ge M\sqrt y$.
+\item At every height, $F_p(y)$ and $F_{pq}(y)$ are real and nonnegative for all
+sufficiently large distinct primes $p,q$, with one lower bound on the primes valid
+at all heights.
+\end{enumerate}
+Then $F$ has the representation \eqref{eq:mixture} with radius mass $M$.
+\end{proposition}
+
+For \eqref{eq:partition}, the first bound follows from $|F(x+iy)|\le F(iy)$ and the
+monotonicity of $F(iy)/\sqrt y$. The scalar function in the first condition is a
+decreasing Laplace transform evaluated at $2\pi e^s$, with limit $\mu_0(\{0\})$. The
+other two conditions are immediate. Thus the proposition supplies the existence part
+of Theorem~\ref{thm:classification}.
+
+In the square-integrable case the sign hypothesis alone suffices. Let
+$X=\Gamma\backslash\mathbb H$ with measure $d\omega=dx\,dy/y^2$.
+
+\Needspace{5\baselineskip}
+\begin{corollary}[A sign criterion in $L^2$]\label{cor:sign}
+A continuous modular invariant in $L^2(X,d\omega)$ satisfying the third condition of
+Proposition~\ref{prop:sparse} is constant.
+\end{corollary}
+
+The argument uses Hecke operators to read spin $n$ through the first harmonic at a
+rescaled height. On the Eisenstein spectrum the Hecke multipliers are divisor sums.
+Products $pq$ sample a function at $\pm\log(p/q)$ and $\pm\log(pq)$. The last two
+arguments escape to infinity. Varying the ratio of the primes tests the sign of the
+function everywhere. A separate calculation at primes removes the discrete cuspidal
+component. It requires control of large Hecke eigenvalues even when they occur on
+sets of small prime density.
+
+\Needspace{7\baselineskip}\section{Hecke tests and the circle kernel}\label{sec:hecke}
+
+Use the inner product $(G,H)=\int_X G\overline H\,d\omega$, linear in the first
+entry. Write $\Gamma_\infty$ for the translation subgroup. Fix a real nonnegative
+$w\in C_c^\infty(0,\infty)$ and a sign $\sigma=\pm1$. For $n\ge1$ define
+\begin{align}
+ A_{\sigma,n}(G;w)
+   &=\sqrt n\int_0^\infty G_{\sigma n}(y/n) w(y)\,\frac{dy}{y^2},
+      \label{eq:probe}\\
+ \Psi_{\sigma,w}(\tau)
+   &=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}
+        w(\operatorname{Im}\gamma\tau)
+        e^{2\pi i\sigma\operatorname{Re}\gamma\tau} . \label{eq:seed}
+\end{align}
+The seed in \eqref{eq:seed} has compact support modulo translations, so the
+periodization is smooth and compactly supported on $X$. Its integral vanishes by
+unfolding. With the normalization
+\[
+ T_nG(\tau)=\frac{1}{\sqrt n}\sum_{\substack{ad=n\\a,d>0}}
+                 \sum_{b=0}^{d-1}G\left(\frac{a\tau+b}{d}\right)
+\]
+we have
+\begin{equation}\label{eq:unfold}
+ A_{\sigma,n}(G;w)=(T_nG,\Psi_{\sigma,w}).
+\end{equation}
+In fact the sum over $b$ retains the input frequencies $dk$ and sends them to $ak$.
+The output frequency $\sigma$ forces $a=1$, $d=n$, $k=\sigma$. The multiplier is
+then $n/\sqrt n$, and unfolding proves the formula. This coefficient calculation is
+valid by integration over a period, without pointwise Fourier inversion.
+
+For fixed $n$ the finitely many branch images of the compact seed strip project to a
+compact part of $X$. Consequently the right side of \eqref{eq:unfold} stabilizes
+under any sufficiently high truncation of $G$ in the standard fundamental domain.
+All spectral limits involving this identity will first be taken at fixed $n$.
+
+For a circle, use $d=|b|$ in \eqref{eq:circle}. The two simultaneous sign choices give
+\begin{align}
+ A_{\sigma,n}(\Theta_R;w)
+   &=\sum_{d\mid n}k_w\big(\log(n/d^2)-2\log R\big),\label{eq:circleprobe}\\
+ k_w(u)&=2\int_0^\infty w(y)y^{-3/2}e^{-2\pi y\cosh u}\,dy .
+       \label{eq:kernel}
+\end{align}
+The kernel is even and rapidly decreasing. Replacing $d$ by $n/d$ shows that the
+divisor sum is unchanged by reversing the sign of $2\log R$.
+
+\subsection{Spectral conventions}
+
+We use the Roelcke--Selberg resolution of the positive Laplacian
+$\Delta=-y^2(\partial_x^2+\partial_y^2)$ on $X$ and its simultaneous diagonalization
+with the self-adjoint operators $T_n$ \cite{Iwa,Harm}. Besides the constant, the
+discrete terms are an orthonormal basis of Hecke--Maass cusp forms $\phi_j$ with
+eigenvalues $1/4+t_j^2$. Choose the basis to diagonalize reflection $x\mapsto-x$ as
+well. Both parities enter. Denote the real Hecke eigenvalues by $\lambda_j(n)$.
+
+For the continuous part use $E_t(\tau)=E(\tau,1/2+it)$ with constant term
+$y^{1/2+it}+\varphi(t)y^{1/2-it}$, $|\varphi(t)|=1$, and measure $dt/(4\pi)$ on
+$\mathbb R$. We work on the image of the Plancherel transform, where $t$ and $-t$
+obey the scattering relation. The Hecke multipliers are
+\begin{equation}\label{eq:eismult}
+ \lambda_t^{\rm Eis}(n)=\sum_{d\mid n}e^{it\log(n/d^2)} .
+\end{equation}
+Write $\Lambda(s)=\pi^{-s}\Gamma(s)\zeta(2s)$ and
+$\widehat k(t)=\int_{\mathbb R} k(u)e^{-itu}\,du$. The first Fourier coefficient of
+$E_t$ yields, for $s=1/2+it$,
+\begin{equation}\label{eq:eis}
+ B_w(t):=(E_t,\Psi_{\sigma,w})
+ =\frac{2}{\Lambda(s)}\int_0^\infty w(y)y^{-3/2}K_{it}(2\pi y)\,dy
+ =\frac{\widehat k_w(t)}{2\Lambda(s)} .
+\end{equation}
+Here $\int_{\mathbb R}e^{-z\cosh u-itu}\,du=2K_{it}(z)$ for $z>0$. In particular
+$B_w$ is independent of the sign. Since the residue of $\Lambda$ at $1/2$ is $1/2$,
+we have $B_w(t)=O_w(|t|)$ near zero, with a simple zero for nonzero nonnegative $w$.
+This zero permits a scalar tail outside $L^2$.
+
+\Needspace{7\baselineskip}\section{The scalar tail at the cusp}\label{sec:cusp}
+
+A bound of order $\sqrt y$ at the cusp is borderline for the $L^2$ norm. Subtracting
+the leading scalar atom need not suffice for a direct spectral expansion. For
+instance, the finite measure obtained from $\alpha u^{-1-\alpha}du$ on $[1,\infty)$
+by $E=e^{-u}$ has no atom at zero. For $s\ge1$ its Laplace transform at $2\pi e^s$
+is at least $e^{-2\pi}s^{-\alpha}$ by restricting to $u\ge s$. For $0<\alpha\le1/2$
+this fails to be square integrable in $s$. The example concerns the allowed scalar
+decay in isolation. We do not assume this measure admits a modular completion.
+
+\Needspace{5\baselineskip}
+\begin{lemma}[Expansion of the spin tests]\label{lem:exp}
+Assume the first condition of Proposition~\ref{prop:sparse}. There are complex
+coefficients $b_{j,\sigma}(w)$ and an even continuous function $H_w$ vanishing at
+infinity, independent of $\sigma$, such that
+\begin{equation}\label{eq:spinexp}
+ A_{\sigma,n}(F;w)=\sum_j b_{j,\sigma}(w)\lambda_j(n)
+                 +\sum_{d\mid n} H_w\big(\log(n/d^2)\big).
+\end{equation}
+For every $B\ge0$ we have $\sum_j |b_{j,\sigma}(w)|(1+|t_j|)^B<\infty$. With $*$
+denoting ordinary convolution on $\mathbb R$,
+\begin{align}
+ H_w*k_v &= H_v*k_w
+        \quad\text{for any two such tests},\label{eq:commcon}\\
+ \lim_{T\to\infty}\int_{\mathbb R}e^{-u^2/(2T^2)}
+         \big(H_w(u)-M k_w(u)\big)\,du&=0 .\label{eq:massH}
+\end{align}
+These assertions also hold for a continuous $F\in L^2(X)$ without a cusp hypothesis, taking $M=0$.
+\end{lemma}
+
+\begin{proof}
+Put $U=F-M\Theta_1$. Modularity of $\Theta_1$ follows from Poisson summation, given
+explicitly in \eqref{eq:poisson} below. In the standard fundamental domain define
+\[
+ U^{(0)}(x+iy)=\mathbf1_{\{y\ge2\}}U_0(y),\qquad
+ U^{(1)}=U-U^{(0)}
+\]
+and extend the two terms by invariance. For the separate $L^2$ assertion take
+$U^{(1)}=F$ and $U^{(0)}=0$. The next two truncation estimates are then unnecessary.
+
+\head{Nonconstant modes in the cusp.}
+Under the cusp hypothesis the compact part of $U^{(1)}$ lies in $L^2$. Above height
+$Y\ge2$ this function has horizontal mean zero and magnitude $O(\sqrt y)$. For a
+smooth compactly supported test $\psi$ the periodic Poincar\'e inequality gives
+\begin{align*}
+ \left|\int_{y>Y}U^{(1)}\overline\psi\,d\omega\right|
+ &\le\left(\int_{y>Y}|U^{(1)}/y|^2\,d\omega\right)^{1/2}
+       \left(\int_{y>Y}|\psi-\psi_0|^2\,dx\,dy\right)^{1/2}\\
+ &\le C Y^{-1}\|\partial_x\psi\|_{L^2(\{y>Y\},dx\,dy)}
+ \le C Y^{-1}\|(1+\Delta)^{1/2}\psi\|_2 .
+\end{align*}
+The first squared integral is $O(\int_Y^\infty y^{-3}\,dy)$. The flat derivative
+norm occurs because the hyperbolic Dirichlet integral in dimension two has flat
+density. It follows that ordinary truncations of $U^{(1)}$ converge in $H^{-1}(X)$,
+the dual of the form domain of $1+\Delta$.
+
+For these truncations apply the $L^2$ resolution to \eqref{eq:unfold}. By the
+spectral theorem the dual norm gives squared spectral weights $(1+\lambda)^{-1}$ at
+Laplace eigenvalue $\lambda$. Denote the limiting cuspidal and continuous
+coefficients by $a_j$ and $a(t)$. The test $\Psi_{\sigma,w}$ has squared spectral
+weights of every positive polynomial order, by applying powers of $\Delta$.
+Cauchy--Schwarz therefore gives the asserted summability for
+\[
+ b_{j,\sigma}(w)=a_j(\phi_j,\Psi_{\sigma,w}),
+\]
+as well as integrability of $a(t)B_w(t)$ with every polynomial weight. For fixed
+$n$, $T_n$ is bounded on $L^2$ and its spectral multipliers thus remain bounded for
+this passage to the limit. The constant projection vanishes against the test. This
+proves the required expansion for $U^{(1)}$, with continuous contribution
+$\int_{\mathbb R} \lambda_t^{\rm Eis}(n)a(t)B_w(t)\,dt/(4\pi)$.
+
+\head{The scalar truncation.}
+Set $s_0=\log 2$ and $L(s)=e^{-s/2}U_0(e^s)$ for $s\ge s_0$. This is of bounded
+variation and tends to zero, since the corresponding scalar function for $\Theta_1$
+decreases to one. Truncate $U^{(0)}$ at height $e^B$. Its cuspidal projections
+vanish, and its continuous coefficient equals
+\[
+ a_B^{(0)}(t)=\int_{s_0}^B L(s)
+       \left(e^{-its}+\overline{\varphi(t)}e^{its}\right)\,ds .
+\]
+For $S\ge s_0$ define $V_S=2\sup_{s\ge S}|L(s)|+
+\operatorname{Var}_{[S,\infty)}L$. Integration by parts on the tail gives, uniformly in $B$ for $t\ne0$,
+\begin{equation}\label{eq:bv}
+ |a_B^{(0)}(t)|\le 2\int_{s_0}^S|L(s)|\,ds+\frac{2V_S}{|t|}.
+\end{equation}
+In particular the coefficients are $O(1/|t|)$ on taking $S=s_0$. Since $V_S\to0$,
+the tail estimate proves convergence at each $t\ne0$ to a limit $a^{(0)}(t)$ with
+$|t|\,|a^{(0)}(t)|\to0$ as $t\to0$.
+
+The product with $B_w$ is uniformly bounded near zero by \eqref{eq:eis}. On
+$|t|\ge1$ a common integrable bound follows from $B_w\in L^2$ and $|t|^{-1}\in L^2$
+there. Since $|\lambda_t^{\rm Eis}(n)|\le d(n)$, dominated convergence is valid for
+every fixed $n$. The tested pairing has already stabilized by the compactness
+observation after \eqref{eq:unfold}. This procedure defines only the product needed
+by the probe. It assigns no $L^2$ spectral transform to the untruncated scalar tail.
+
+\head{The even kernel and its mass.}
+Let $\operatorname{ev}f(u)=(f(u)+f(-u))/2$. Combining \eqref{eq:circleprobe} at
+$R=1$ with \eqref{eq:eismult}, set
+\begin{equation}\label{eq:hexpl}
+ H_w(u)=M k_w(u)+\operatorname{ev}
+     \int_{\mathbb R} e^{itu}\big(a(t)+a^{(0)}(t)\big)B_w(t)\,
+                          \frac{dt}{4\pi}.
+\end{equation}
+Evenization leaves the divisor sum unchanged. The integrability just established and
+the Riemann--Lebesgue lemma give continuity and decay. Equation \eqref{eq:commcon}
+follows from $B_w(t)\widehat k_v(t)=B_v(t)\widehat k_w(t)$, the evenness of the
+kernels and Fubini's theorem.
+
+Testing the integral in \eqref{eq:hexpl} against $e^{-u^2/(2T^2)}$ inserts the
+multiplier $\sqrt{2\pi}\,T e^{-T^2t^2/2}$. Outside $[-1,1]$ the integral tends to
+zero by the $L^1$ bounds. Inside this interval the $a(t)$ term costs $O_w(T^{-1/2})$
+by local $L^2$ and the norm of $Tt e^{-T^2t^2/2}$ in $L^2$. For the scalar term,
+\eqref{eq:bv} and the zero of $B_w$ give an upper bound
+\[
+ C_w\left(T^{-1}\int_{s_0}^S|L(s)|\,ds+V_S\right)
+\]
+even before the upper cutoff is removed. First let $T\to\infty$ at fixed $S$, then
+$S\to\infty$. This proves \eqref{eq:massH} without assuming integrability of $H_w$.
+\end{proof}
+
+\Needspace{7\baselineskip}\section{Prime averages}\label{sec:arith}
+
+For a fixed interval $I=[a,b]\subset(0,\infty)$ with $a<b$, let
+\[
+ \mathbb E_{I,P} f(p)=
+ \frac{\displaystyle\sum_{aP\le p\le bP} f(p)\log p}
+      {\displaystyle\sum_{aP\le p\le bP}\log p},
+\]
+where both sums run over primes. The denominator is asymptotic to $(b-a)P$. Write
+$\|f\|_{r,I,P}$ for the corresponding probability $L^r$ norm. We distinguish
+estimates for fixed forms from the bound that permits summation over the full spectrum.
+
+\Needspace{5\baselineskip}
+\begin{lemma}[Prime moments]\label{lem:prime}
+For fixed $j,k$, as $P\to\infty$,
+\begin{align}
+ \mathbb E_{I,P}\lambda_j(p)&\longrightarrow0,\qquad
+ \mathbb E_{I,P}\lambda_j(p)\lambda_k(p)\longrightarrow\delta_{jk},
+      \label{eq:primeavg}\\
+ \mathbb E_{I,P}|\lambda_j(p)|^4&=O_{j,I}(1).\label{eq:fourth}
+\end{align}
+There is an absolute exponent $B_0$ such that for every $j$ and all sufficiently
+large $P$ depending only on $I$,
+\begin{equation}\label{eq:uniform}
+ \|\lambda_j\|_{2,I,P}\le C_I(1+|t_j|)^{B_0}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We spell out the reduction to the prime number theorems of Kaneko and Thorner
+\cite[arXiv v2, Thms.~2.4--2.6]{KT}, whose logarithmic derivative sums include prime
+powers. Use the level-one unitary cuspidal $\mathrm{GL}_2$ representations $\pi_j$
+attached to the chosen weight-zero forms. Their central characters are trivial, so
+the representations are self-dual. The unramified parameters satisfy
+$\alpha_p\beta_p=1$ and $\lambda_j(p)=\alpha_p+\beta_p$ (suppressing $j$ on the
+parameters). A single logarithmic derivative has coefficient
+$\alpha_p^\ell+\beta_p^\ell$ at $p^\ell$ after removal of $\log p$. A pair has the
+product of the two power sums.
+
+For the self-pair the prime powers are nonnegative since these coefficients are
+absolute squares. Theorem 2.5 of \cite{KT} bounds the sum through $x$ by $O(x)$
+beyond a fixed power of the analytic conductor product, uniformly at fixed degrees.
+A possible exceptional zero term is subtracted and does not spoil this upper bound.
+The conductor at level one is bounded by a fixed polynomial in $1+|t_j|$. To control
+smaller $x$ and to remove prime powers, we record the needed local and fourth-moment bounds.
+
+No $\pi_j$ admits a nontrivial character self-twist. Comparing central characters
+would force the twist to be quadratic. A character ramified at a finite place
+destroys sphericity there, and there is no nontrivial quadratic character of
+$\mathbb Q$ unramified at all finite places. Theorem 9.3 of Gelbart and Jacquet
+\cite{GJ} therefore gives the cuspidal adjoint lift and the bound
+$|\alpha_p|,|\beta_p|\le p^{1/4}$. Below the conductor threshold, the elementary
+estimate $|\lambda_j(p)|^2\le4p^{1/2}$ costs at most a fixed power of the conductor.
+Above it, drop the nonnegative higher powers in the self-pair sum. Taking $x=bP$ and
+dividing by the interval weight proves \eqref{eq:uniform}.
+
+The lift is self-dual with first prime coefficient $\lambda_j(p)^2-1$. Apply the
+same self-pair theorem to the lift at fixed $j$ and drop prime powers to get
+\[
+ \sum_{p\le x}|\lambda_j(p)^2-1|^2\log p\ll_j x.
+\]
+This proves \eqref{eq:fourth}. The coefficient of the original logarithmic
+derivative at $p^2$ is $\lambda_j(p)^2-2$. The fourth moment and Cauchy--Schwarz
+bound the mixed-pair square contribution through $x$ by $O_{j,k}(\sqrt x)$. For
+$\ell\ge3$ the local pair coefficient is at most $4(p^\ell)^{1/2}$ in modulus. There
+are $O(x^{1/3}\log x)$ candidate powers, giving $O(x^{5/6}(\log x)^2)$ after
+weighting. The single-form higher powers satisfy the same required $o(x)$ bound.
+
+For the first moment use Theorem 2.4 of \cite{KT}, for the diagonal pair Theorem
+2.5, and for distinct fixed pairs Theorem 2.6. The pole occurs precisely for $j=k$
+by multiplicity one and the one-dimensional spherical line at level one with fixed
+archimedean parity. In particular the mixed-pair theorem is used only for fixed
+$j,k$. Its conductor range need not be polynomial. No simplicity assumption on
+Laplace eigenvalues enters. For each fixed representation an exceptional real zero
+below one contributes $o(x)$. After the preceding removal of prime powers,
+differencing at fixed interval endpoints proves \eqref{eq:primeavg}.
+\end{proof}
+
+\Needspace{7\baselineskip}\section{Eliminating the cuspidal spectrum}\label{sec:elim}
+
+Fix $w\ge0$ as above and assume the sparse sign condition. We combine
+Lemma~\ref{lem:prime} with Lemma~\ref{lem:exp}, either under the first cusp
+hypothesis of Proposition~\ref{prop:sparse} or in its $L^2$ version with $M=0$.
+Write $b_j=b_{j,+}(w)$ and $D_{j,I}=C_I(1+|t_j|)^{B_0}$ as in \eqref{eq:uniform}.
+
+\subsection{Products of two distinct primes}
+
+Fix $u>0$ and $0<\epsilon<e^u-1$. Take independent weighted prime averages over
+\[
+ p\in [e^uP,(1+\epsilon)e^uP],\qquad
+ q\in [P,(1+\epsilon)P].
+\]
+Call the two fixed relative intervals $I$ and $I'$. They are disjoint, so
+$\lambda_j(pq)=\lambda_j(p)\lambda_j(q)$. For each fixed $j$ the average tends to
+zero by \eqref{eq:primeavg}. The mean absolute contribution from a tail of the
+cuspidal sum is bounded by
+\[
+ \sum_{j\notin J}|b_j|D_{j,I}D_{j,I'}
+\]
+for any finite set $J$. This tends to zero as $J$ exhausts the basis by
+Lemma~\ref{lem:exp}, uniformly for large $P$ at the chosen $\epsilon$.
+
+At $n=pq$ the divisor sum in \eqref{eq:spinexp} equals
+\[
+ 2H_w(\log(pq))+2H_w(\log(p/q)).
+\]
+The first term tends uniformly to zero by Lemma~\ref{lem:exp}. The second differs
+from $2H_w(u)$ by at most twice the oscillation about $u$ on a neighborhood of
+radius $\log(1+\epsilon)$. Every average of $A_{+,pq}(F;w)$ for sufficiently large
+$P$ is real and nonnegative. Thus the distance from $2H_w(u)$ to $[0,\infty)$ is
+bounded by twice that oscillation after taking $P\to\infty$. Now let
+$\epsilon\downarrow0$. Continuity and evenness give $H_w(u)\ge0$ on all of $\mathbb
+R$. In particular no uniform prime estimate for shrinking relative widths is required.
+
+Positivity now allows us to pass from Gaussian averages to the integral over the
+whole line. Monotone convergence gives
+\begin{equation}\label{eq:mass}
+ H_w\in L^1(\mathbb R),\qquad
+ \int_{\mathbb R}H_w(u)\,du=M\int_{\mathbb R}k_w(u)\,du .
+\end{equation}
+If $M=0$ this already forces $H_w=0$.
+
+\subsection{Single primes}
+
+On $I=[1,2]$ let $\mathbb E$ and $\|\cdot\|_r$ denote the preceding prime average
+and norm at scale $P$. By \eqref{eq:spinexp},
+\[
+ s_p:=\sum_j b_j\lambda_j(p)
+      =A_{+,p}(F;w)-2H_w(\log p).
+\]
+For large $P$ this is real and bounded below by $-o(1)$ uniformly on the interval.
+Its mean tends to zero by \eqref{eq:primeavg}, and its second moment is bounded.
+Indeed the tail in the $L^2$ norm is at most $\sum_{j\notin J}|b_j|D_{j,I}$. The
+same bound times $D_{k,I}$ controls the mean pairing of the tail with any fixed
+$\lambda_k$. Thus
+\[
+ \mathbb E|s_p|\longrightarrow0,\qquad
+ \mathbb E\big[s_p\lambda_k(p)\big]\longrightarrow b_k .
+\]
+For the first limit, use $|s_p|=s_p+2\max(0,-s_p)$. For the second, use
+\eqref{eq:primeavg} on each finite sum before removing the tail.
+
+A vanishing first absolute moment alone does not control the pairing with an
+unbounded sequence. For $L_0>0$ split according to whether $|\lambda_k(p)|\le L_0$.
+Cauchy--Schwarz gives
+\[
+ |\mathbb E[s_p\lambda_k(p)]|
+ \le L_0\,\mathbb E|s_p|+
+       \frac{\|s\|_2\|\lambda_k\|_4^2}{L_0}.
+\]
+By \eqref{eq:fourth}, sending $P\to\infty$ and then $L_0\to\infty$ gives $b_k=0$.
+Only the fixed partner needs a fourth moment.
+
+This holds for every nonnegative test $w$. Since $b_k=a_k(\phi_k,\Psi_{+,w})$, it
+follows that $a_k=0$. Otherwise the first positive Fourier coefficient of $\phi_k$
+would vanish identically by unfolding. Applying \eqref{eq:unfold} to
+$T_n\phi_k=\lambda_k(n)\phi_k$ would then kill every positive coefficient.
+Reflection parity would kill the negative ones and cuspidality the constant
+coefficient, contrary to normalization. This removes the cuspidal part for both
+signs using only positive-index tests.
+
+\begin{proof}[Proof of Corollary~\ref{cor:sign}]
+In the $L^2$ case \eqref{eq:mass} gives zero for every $H_w$. The last argument and
+\eqref{eq:spinexp} give zero for every test of every nonzero mode. Continuity
+implies that $F$ depends only on $y$. Under inversion the image height at fixed $y$
+spans $(0,1/y]$ as $x$ varies. This forces constancy.
+\end{proof}
+
+\Needspace{7\baselineskip}\section{Reconstructing the measure}\label{sec:reconstruct}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sparse}]
+Choose smooth nonnegative tests $w_\ell$ supported on $(\ell,\ell+1)$, normalized by
+$\int_{\mathbb R}k_{w_\ell}=1$. These kernels form an approximate identity. Indeed
+\[
+ e^{-2\pi(\ell+1)(\cosh u-1)}
+ \le\frac{k_{w_\ell}(u)}{k_{w_\ell}(0)}
+ \le e^{-2\pi\ell(\cosh u-1)} .
+\]
+Integration over $|u|\le \ell^{-1/2}$ bounds $k_{w_\ell}(0)$ by $O(\sqrt\ell)$, and
+the upper bound makes the mass outside any fixed neighborhood of zero tend to zero.
+
+By \eqref{eq:mass}, $H_{w_\ell}(u)\,du$ are positive even measures of mass $M$.
+Extract a subsequence converging weakly against $C_0(\mathbb R)$ to an even positive
+measure $\rho$ of mass at most $M$. This follows from weak-star compactness and
+separability of $C_0(\mathbb R)$. For each fixed $w$ and $u$ pass to the limit in
+\[
+ (H_w*k_{w_\ell})(u)=(k_w*H_{w_\ell})(u).
+\]
+The left side tends to $H_w(u)$ by approximation. The right side tests the measures
+against $k_w(u-\cdot)\in C_0(\mathbb R)$. Hence
+\begin{equation}\label{eq:rho}
+ H_w=k_w*\rho,\qquad \rho(\mathbb R)=M .
+\end{equation}
+The mass equality follows on integrating the convolution for any nonzero nonnegative
+$w$ and using \eqref{eq:mass}. In particular no mass is lost at infinity.
+
+Push $\rho$ forward under $u\mapsto e^{|u|/2}$ to obtain $\nu$ on $[1,\infty)$.
+Reversal of the divisor list in \eqref{eq:circleprobe} and \eqref{eq:rho} now give
+\[
+ A_{\sigma,n}(F;w)=
+ \int_{[1,\infty)} A_{\sigma,n}(\Theta_R;w)\,d\nu(R),\qquad n\ge1 .
+\]
+Each divisor sum is finite and uniformly bounded in $R$ for fixed $n,w$. At this
+stage we know the total mass of $\nu$, but we have no first-moment estimate. The
+integral of the full circle sums could therefore still diverge.
+
+\head{Subtracting before integrating.}
+Poisson summation in $a$ gives
+\begin{equation}\label{eq:poisson}
+ \Theta_R(\tau)-R=R\sum_{(k,b)\ne(0,0)}
+       \exp\!\left(-\pi R^2\frac{|k-b\tau|^2}{y}\right).
+\end{equation}
+The right side is modular invariant by relabeling. On compact sets the quadratic
+form in the exponent is bounded below by a fixed positive multiple of $k^2+b^2$.
+Thus the sum including the prefactor is locally $O(Re^{-c_*R^2})$ for $R\ge1$. We
+can form the continuous invariant
+\[
+ F(\tau)-\int_{[1,\infty)}(\Theta_R(\tau)-R)\,d\nu(R).
+\]
+Its tests at all nonzero frequencies vanish. The compact height support at fixed $n$
+justifies the interchange with the radius integral by \eqref{eq:poisson}. As in
+Corollary~\ref{cor:sign}, the difference is constant, say $C_*$. Taking the scalar
+coefficient at a large height shows that $C_*$ is real.
+
+\head{Restoring the subtracted term.}
+Use the two axes $ab=0$ in \eqref{eq:circle}, counting the origin once. Put
+\[
+ D_R(y)=R-2\sqrt y\sum_{a\ge1}e^{-\pi y a^2/R^2}.
+\]
+The decreasing Gaussian gives $0\le D_R(y)\le 2\sqrt y$ by comparison with its
+integral on $[0,\infty)$. Grouping the terms before integration therefore yields the
+finite identity
+\[
+ F_0(y)-M\sqrt y=C_*-\int D_R(y)\,d\nu(R)
+     +2\sqrt y\int\sum_{b\ge1}e^{-\pi y b^2R^2}\,d\nu(R).
+\]
+For sufficiently large $y$ the second condition of the proposition gives
+\[
+ \int D_R(y)\,d\nu(R)\le C_*+2M\sqrt y\sum_{b\ge1}e^{-\pi y b^2}.
+\]
+At every fixed radius $D_R(y)\to R$ as $y\to\infty$. Fatou's lemma yields $\int
+R\,d\nu(R)\le C_*$. Undoing the subtraction gives \eqref{eq:mixture} with
+$C=C_*-\int R\,d\nu(R)\ge0$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:classification}]
+The proposition gives existence and \eqref{eq:atom}. Conversely, any pair $C,\nu$ in
+\eqref{eq:mixture} gives a finite value at $iy$ by \eqref{eq:poisson} and the first
+moment. Each circle is modular invariant, and its energies satisfy
+\[
+ \frac12(a^2/R^2+b^2R^2)\ge |ab|.
+\]
+The two spins $\pm n$ have equal measures by reflection of one lattice coordinate.
+The constant contributes the scalar measure given by \eqref{eq:diagonal}, with
+$E=2r^2$. Tonelli's theorem at $x=0$ and absolute convergence on the horizontal line
+justify adding all these measures.
+
+Equality of functions determines the Fourier coefficients at each height. For each
+spin this gives equality of the Laplace transforms for all positive arguments.
+Multiplication by $e^{-2\pi y_0 E}$ at any fixed $y_0>0$ gives finite measures to
+which uniqueness of the Laplace transform applies. Removing the tilt recovers the
+original measures, proving support and parity. The two spin-one lattice points on
+each circle recover $\nu$ by the inverse map in Corollary~\ref{cor:rows}, after
+which the constant is fixed by subtraction.
+\end{proof}
+
+\Needspace{7\baselineskip}\section{Sharpness and scope}
+
+At the self-dual radius $R=1$ with unit weight, the two roots of the spin-one
+inversion coincide but the two sign choices remain distinct. Spin $49$ has mass six,
+with energy $49$ of multiplicity two from $d=7$ and energy $1201$ of multiplicity
+four from $d=1,49$. These multiplicities illustrate why the divisor sum in
+\eqref{eq:rows} uses the spin-one measure without an additional factor of two.
+
+For $R\ne S$ in $[1,\infty)$, $\Theta_R-\Theta_S$ is invariant and has vanishing
+threshold atom. Its spin-one measure is the difference of two distinct atoms of
+equal weight. Hence the absence of a threshold atom permits spin in a signed change
+of spectrum. In another direction, $\Theta_1-1$ retains every nonzero Fourier
+coefficient of $\Theta_1$ and has the same normalized scalar limit, yet its scalar
+coefficient is less than $\sqrt y$ at large $y$. This is why the second condition of
+Proposition~\ref{prop:sparse} is needed even after the spinning sector has been determined.
+
+\Needspace{11\baselineskip}\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\small\raggedright
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\bibitem{KP} J. Kaidi and E. Perlmutter,
+\emph{Discreteness and Integrality in Conformal Field Theory},
+\pub{10.1007/JHEP02(2021)064}{J. High Energy Phys. \textbf{02} (2021), 064}. \arxiv{2008.02190}.
+\bibitem{CKLY} S. Collier, P. Kravchuk, Y.-H. Lin and X. Yin,
+\emph{Bootstrapping the Spectral Function: On the Uniqueness of Liouville and the Universality of BTZ},
+\pub{10.1007/JHEP09(2018)150}{J. High Energy Phys. \textbf{09} (2018), 150}. \arxiv{1702.00423}.
+\bibitem{Harm} N. Benjamin, S. Collier, A. L. Fitzpatrick, A. Maloney and E. Perlmutter,
+\emph{Harmonic analysis of 2d CFT partition functions},
+\pub{10.1007/JHEP09(2021)174}{J. High Energy Phys. \textbf{09} (2021), 174}. \arxiv{2107.10744}.
+\bibitem{EL} L. Eberhardt and N. Levine,
+\emph{Classification of $c=1$ CFTs},
+preprint (2026). \arxiv{2609.16111}.
+\bibitem{Yu} X. Yu,
+\emph{Genus-One Rigidity of Bounded Virasoro Pairings for 3D Gravity},
+preprint (2026). \arxiv{2608.03459v3}.
+\bibitem{Iwa} H. Iwaniec,
+\emph{Spectral Methods of Automorphic Forms}, 2nd ed.,
+Graduate Studies in Mathematics \textbf{53}, American Mathematical Society, Providence, RI, 2002.
+\bibitem{KT} I. Kaneko and J. Thorner,
+\emph{Highly Uniform Prime Number Theorems},
+\pub{10.5802/aif.3698}{Ann. Inst. Fourier \textbf{75} (2025), 1901--1923}. \arxiv{2203.09515v2}.
+\bibitem{GJ} S. Gelbart and H. Jacquet,
+\emph{A relation between automorphic representations of $\mathrm{GL}(2)$ and $\mathrm{GL}(3)$},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{11} (1978), 471--542.
+\href{https://doi.org/10.24033/asens.1355}{doi:10.24033/asens.1355}.
+\end{thebibliography}
+\end{document}

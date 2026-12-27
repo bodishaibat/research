@@ -1,0 +1,712 @@
+% Shaibat-BFSS-Threshold-v1.2
+% Standalone source. Run pdflatex main.tex three times, or tectonic main.tex.
+% The bibliography is included at the end of this file.
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[width=153mm,top=28mm,bottom=28mm,headheight=15pt,headsep=7.5mm,footskip=12mm,centering]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage{amsmath,amssymb,needspace,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={The bottom of the continuous spectrum of supersymmetric matrix mechanics},pdfauthor={Bodi Shaibat},
+ pdfsubject={Mathematical physics. Proposed proof. Revision 1.2},
+ pdfkeywords={BFSS matrix model, spectral theory, limiting absorption, supersymmetry}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\itshape Bodi Shaibat}
+\fancyhead[CO]{\small\itshape The BFSS threshold spectrum}
+\linespread{1.025}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\jot}{4pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pub}[2]{\href{https://doi.org/#1}{#2}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-3ex plus -.7ex minus -.2ex}{1.35ex plus .25ex}{\normalfont\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-2.7ex plus -.7ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\l@section}[2]{\@dottedtocline{1}{0pt}{1.75em}{#1}{#2}}
+\renewcommand{\tableofcontents}{\par\medskip\centerline{\normalsize\bfseries Contents}\smallskip\begingroup\small\@starttoc{toc}\endgroup}
+\def\@begintheorem#1#2{\trivlist\item[\hskip\labelsep\bfseries #1\ #2.]\normalfont\ignorespaces}
+\def\@opargbegintheorem#1#2#3{\trivlist\item[\hskip\labelsep\bfseries #1\ #2\ \normalfont(#3).]\normalfont\ignorespaces}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\head}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\textit{#1}\enspace\ignorespaces}
+\newcommand{\qedsymbol}{\ensuremath{\square}}
+\newcommand{\qed}{\unskip\nobreak\hfill\penalty50\hskip.4em\hbox{\qedsymbol}}
+\newenvironment{proof}[1][Proof]{\par\addvspace{.48\baselineskip}\Needspace{2.9\baselineskip}\noindent\textit{#1.}\enspace\ignorespaces}{\ifhmode\qed\else\nobreak\noindent\hfill\qedsymbol\fi\par\addvspace{.55\baselineskip}}
+\renewenvironment{abstract}{\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}\setlength{\parsep}{0pt}}\item\relax\small\textbf{Abstract.}\enspace\ignorespaces}{\end{list}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\X}{\mathcal X}
+\newcommand{\vv}{^{\vee}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\E}{\mathbb E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\avg}{\mathbb M}
+\newcommand{\one}{\mathbf1}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\vp}{\vartheta}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Spin}{\operatorname{Spin}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\id}{\operatorname{Id}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\half}{\tfrac12}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\K}{\mathfrak k}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\di}{\mathrm{div}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\slow}{\mathrm{s}}
+\newcommand{\fast}{\mathrm{f}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\suppp}{\operatorname{supp}}
+\newcommand{\pp}{\mathrm{pp}}
+\newcommand{\ac}{\mathrm{ac}}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\rr}{\mathsf r}
+\newcommand{\TO}{\longrightarrow}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{The bottom of the continuous spectrum of supersymmetric matrix mechanics}{opening}
+\begin{center}
+{\LARGE\bfseries The bottom of the continuous spectrum\\[3pt]of supersymmetric matrix mechanics\par}
+\vspace{12pt}
+{\large Bodi Shaibat\par}
+\vspace{5pt}
+{\small\itshape Preprint, revision 1.2\quad $\cdot$\quad 17 December 2026\par}
+\end{center}
+
+\begin{abstract}
+For each fixed matrix size $N\ge2$, we propose that the relative massless
+BFSS Hamiltonian has purely absolutely continuous spectrum on an interval
+$(0,a_N)$. We give a limiting absorption estimate uniform as the energy
+approaches zero, with spatial weights scaled to the wavelength. We also
+propose an operator norm limit for the weighted resolvents on a direct
+sum of free cluster spaces and a separate zero state. Filtering a position
+commutator by energy difference preserves additivity on products and
+allows induction on the matrix size. The argument uses the kernel and
+profile results of the threshold preprint by OpenAI. It requires neither
+a tail normalization nor a scattering formula.
+\end{abstract}
+\tableofcontents
+
+\section{Statement}
+\head{Scope and dependencies.}
+The upper endpoint $a_N$ may depend on $N$. The interval excludes zero. We use the operator,
+kernel and annular compactness results of~\cite{T}. Appendices~\ref{app:slice}
+and~\ref{app:hardy} give the local and weighted estimates used below.
+
+\head{Relation to five-graviton scattering.}
+This revision of companion~G cited in~\cite{five} incorporates
+the estimates needed here from companion~M. At $N=3$,
+Theorem~\ref{lap} supplies the proposed uniform resolvent bound used in
+the stationary comparison. The collision estimates and the uniqueness
+of the scattering coefficient are separate questions.
+
+\vfill
+\noindent\begin{minipage}{\linewidth}
+\footnotesize
+\emph{2020 Mathematics Subject Classification.} Primary 81T32. Secondary 81Q10, 47A40.\par
+\smallskip
+\emph{Preparation and status.} Bodi Shaibat directed the research. OpenAI Codex
+developed the arguments and drafted the manuscript. ChatGPT assisted with review, editing and typesetting. The proposed proof awaits independent specialist verification.
+\end{minipage}
+\clearpage
+
+
+
+
+Use the relative massless $\SU(N)$ model, $2\le N<\infty$, with unit coupling, trace metric and twice the physical Hamiltonian of~\cite{T}. Thus $X$ is a nine-tuple of traceless Hermitian matrices. On the invariant $L^2$ space, with its finite-dimensional fermions, put
+\[
+ Q=\sqrt2\left(\sum_{i=1}^9\theta(\gamma_i v)\cdot(-\ii\partial_i)
+  -\sum_{i<j}\theta(\gamma_i\gamma_j v)\cdot[X_i,X_j]\right),\qquad
+ H=Q^2,\qquad |v|=1 .
+\]
+The bracket is the matrix commutator divided by $\ii$, and the fermions have anticommutator the real scalar product in the tensor product of color and the spinor space of dimension 16. The $\gamma_i$ are symmetric real Euclidean gamma matrices. Use any one fixed real unit spinor $v$. We use the self-adjoint charge and physical square on the invariant space as in \cite{T}. The scalar kinetic part is $-\Delta$, the bosonic potential is $\sum_{i<j}|[X_i,X_j]|^2$, and the fermion potential has size $O(|X|)$. Write
+\[
+        P=P_k=H/k^2,\qquad W=k^2|X|^2,\qquad w_s=(1+W)^{-s/2}.
+\]
+The momentum $k$ is positive and tends to zero.
+
+\begin{theorem}\label{lap}
+There exists $a_N>0$ such that the spectrum in $(0,a_N)$ is purely absolutely continuous. For $s>1/2$ and every compact interval $I\subset(0,\infty)$, for all sufficiently small $k$,
+\begin{equation}\label{bound}
+        \sup_{\Re z\in I,\ \Im z\ne0}
+              \|w_s(P-z)^{-1}w_s\|\le C_{N,s,I}.
+\end{equation}
+Both boundary values exist in norm. There is a common modulus of continuity in $z$ on each closed half strip over $I$ including its edge, separately for the two signs.
+\end{theorem}
+
+Below we specify and prove the free cluster limit in Theorem~\ref{free}. These claims are for each fixed rank. They are compatible with arbitrarily high positive eigenvalues of the relative two-body system \cite{O}. The interval excludes zero itself. As one consequence, in the finite-rank scattering theorem of Qi \cite{Qi}, if used as an additional input, only internal ground states occur at sufficiently low positive energy. Indeed the minimum of the finitely many positive lower bounds for smaller nonscalar sizes is positive, and all kinetic energies are nonnegative. The proof in this paper does not require that scattering theorem.
+
+\head{Comparison.}
+Qi \cite[Section 4 and Appendix F]{Qi} obtains estimates with a geometric conjugate off the closed exceptional sets, which allow accumulation of eigenvalues at a subsystem threshold. Zero is such a threshold. The new issue here is control down to that energy, simultaneous in all angular sectors. A fixed-energy estimate losing an additive constant against $H$ would not give \eqref{bound}. We instead prove a norm limit of scale-dependent commutators. Applying a total energy cutoff directly to dilation can spoil a second commutator even in a product problem.
+
+\section{The energy difference filter}\label{filter}
+
+The discussion in this section includes systems consisting of a finite tensor product of the matrix models and free Euclidean factors. Take the sum for both $H$ and squared position. Give the free factors the same kinetic convention. On these spaces a smooth compact energy cutoff is local in the following sense. For bounded invariant spatial sets $E,F$ with Euclidean distance $d$, and $f\in C_c^\infty(\R)$,
+\begin{equation}\label{local}
+       \|\one_E f(P)\one_F\|\le C_{f,L}(1+kd)^{-L}
+                         \qquad(L>0).
+\end{equation}
+The constants here and below for smooth functions on fixed compact supports use only finitely many seminorms for each indicated bound. For \eqref{local} use $f(t^2)$ on $Q/k$. The commutator of $Q$ with an invariant Lipschitz multiplication has norm at most its Lipschitz constant by the Clifford relation. This gives propagation speed at most one for $\exp(\ii t Q)$, by conjugation with the exponential of a positive multiple of the truncated distance to one support, then letting the multiple tend to infinity. Bounded Lipschitz multipliers can first be smoothed and averaged over the gauge group. Integration of the Fourier tail proves the estimate. For products one can use the graded sum charge, with doubled modules if necessary, or the ordinary wave equation. The same reasoning works for smooth compact tests of the scaled charge.
+
+We first do the algebra on the dense space of vectors with all polynomial position moments. Put $\rr=k|X|$ and use unit cells $j\le\rr<j+1$, $j\in\Z_{\ge0}$. Smooth compact spectral functions preserve these moments by \eqref{local}. For a smooth compact kernel $\Phi(\lambda_0,\ldots,\lambda_d)$ write
+\[
+        T_d(\Phi)=\int \Phi(\lambda_0,\ldots,\lambda_d)
+                       \dd E_0 W\dd E_1\cdots W\dd E_d,
+       \qquad \dd E_j=\dd E_P(\lambda_j).
+\]
+For a separated product $\prod f_i(\lambda_i)$ this denotes $f_0(P)Wf_1(P)\cdots Wf_d(P)$. For general kernels take a Fourier series on a larger box with compact smooth factors equal to one on the support, multiplying each term by the factors. The coefficients are rapidly decreasing. The seminorm bounds from \eqref{local} give absolute convergence in all the indicated moment norms. Equivalently first cap $W$ and then pass to the limit on these vectors. Independence of the expansion follows for bounded insertions by approximating the spectral resolution on a compact interval by finite step resolutions, and then by the same capping. Only nonnegative energies are used.
+
+Fix a real even $\rho\in C_c^\infty((-1,1))$ equal to one near zero. Write
+\[
+       a(\lambda,\nu)=\tfrac{\ii}4(\lambda-\nu)\rho(\lambda-\nu).
+\]
+For a smooth compact energy test $f$ introduce
+\begin{align}
+  B_f&=T_1\big(\ii(f(\lambda_0)-f(\lambda_1))a(\lambda_0,\lambda_1)\big),
+           \label{bf}\\
+  C_f&=T_2\big(-(f(\lambda_0)-2f(\lambda_1)+f(\lambda_2))
+                         a(\lambda_0,\lambda_1)a(\lambda_1,\lambda_2)\big).
+           \label{cf}
+\end{align}
+These are the successive commutators $\ii[f(P),A]$ and $\ii[B_f,A]$ for
+\[
+            A=T_1\big(g(\lambda_0)a(\lambda_0,\lambda_1)g(\lambda_1)\big),
+\]
+where $g$ is any real smooth compact cutoff identically one on the nonnegative energies within distance three of the support of $f$. This follows by multiplying the separated expansions. The choice of $g$ drops out because each energy shift is less than one. In every one of these three kernels, setting two neighboring energy variables equal gives zero. Hence \emph{each} occurrence of $W$ can be replaced by $W-c$ for any scalar $c$. One verifies this by contracting the neighboring spectral variables.
+
+For the block from cell $l$ to cell $j$ subtract $j^2$ in every position factor. At an intermediate cell $m$ each costs at most $C(1+j)\ang{m-j}^2$. Summation by \eqref{local} gives
+\begin{equation}\label{crude}
+  \|\one_j T_d(\Phi)\one_l\|\le C_L(1+j)^d\ang{j-l}^{-L}
+\end{equation}
+for the kernels just described. For subregions at scaled distance $h$ we can insert an additional factor $\ang h^{-L}$. Indeed at least one spectral step must cross a fixed fraction of that distance. Insert successive neighborhoods of the initial set and use \eqref{local} for that step, retaining arbitrary radial decay by taking twice the power. This also allows any finite word beginning in a cone at $\rr\asymp M$ to be restricted to a padded cone containing it at scaled distance $cM$ from the boundary, with errors decreasing faster than any power of $M$.
+
+The symmetric $A$ is essentially self-adjoint on the moment space. Indeed its product with $(1+\rr)^{-1}$ on the right is bounded uniformly by \eqref{crude}. For a real smooth radial cutoff $\eta(\rr/L)$ equal to one near zero and zero past two, the commutators with $A$ are uniformly bounded and tend strongly to zero. To see this, in each pair of cells subtract the same scalar $\eta(j/L)$ on both sides of the block, gaining $C(1+|j-l|)/L$. Only pairs with at least one cell below $2L+1$ matter. Use \eqref{crude} in both orders, then density for strong convergence. A deficiency vector after multiplication by this cutoff belongs to the initial domain. Moving the operator across the cutoff in the adjoint equation therefore puts the vector in the closure domain as $L\to\infty$, proving the claim. We use $A$ for the closure as well. If $B_f,C_f$ are bounded, the form identities on this core imply $f(P)\in C^2(A)$ by graph closure and integration along the unitary group.
+
+\begin{proposition}\label{virial}
+For every smooth compactly supported $f$, as $k\downarrow0$ at fixed rank,
+\[
+       \|B_f-2P f'(P)\|\to0,\qquad \|C_f\|=O(1).
+\]
+The bounds are uniform for $f$ on a fixed support with sufficiently many bounded derivatives. For the norm limit it suffices below to have convergence for individual $f$ and a seminorm bound on $B_f$.
+\end{proposition}
+
+\head{Product rule.}
+We prove the proposition by induction. On a free factor $i[P,W]/4$ (here $i=\ii$) is the dilation generator $(X\cdot p+p\cdot X)/2$. In the Fourier representation $W$ differentiates at most twice, so the difference cutoff equal to one near zero has no effect. Thus $B_f=2P f'(P)$ and $C_f=2P(2P f'(P))'$, with the prime in the last formula denoting the scalar derivative at the spectral variable. On the size-one internal factor both commutators vanish.
+
+On a product the shifts in $a$ see just the factor of $W$ being acted upon. More precisely, restrict all spectral variables to a box containing all nonnegative energies in \eqref{bf} and \eqref{cf}, with a buffer wider than three. For $A$ acting in the required products we may use the sum of the individual filtered $A_i$, choosing each individual cutoff equal to one throughout the box. In the term with $W_i$ all other spectral variables agree on both sides, so the difference of total energies is the difference in factor $i$. This is an identity on elementary tensors with all moments, by joint spectral resolution, and then on the moment space by radial truncation and density. A shift cannot move a variable from outside the buffer to the support of $f$ in two steps. Expand $f(\sum\lambda_i)$ with smooth individual cutoffs on this larger box into a rapidly converging series of separated products. The first commutator is the sum with $B$ on one factor. The second has the terms with $C$ on one factor and those with $B$ on two distinct factors. Cutoffs at the edge do not contribute by the buffer. The induction bounds on the individual factors therefore give the assertions on their product, including the norm limit by the chain rule. This is the reason to filter the energy difference.
+
+The next three sections prove the induction step for an interacting group.
+
+\section{Comparing filtered operators deep in a cone}\label{cone}
+
+Take a spatial annulus $|X|\asymp R$ with
+\[
+           M=kR\ge1,\qquad 0<k\le1,\qquad R\gg1 .
+\]
+Use fixed cones in $X/R$ with successively larger buffers. A neighborhood of a commuting point admits the fixed spectral chart of Appendix~\ref{app:slice}. Group the coincident entries of that point and separate the projected cluster centers in a fixed spatial direction $e$. We recall the notation and estimates, since the scaled error will matter. In flat half-density coordinates,
+\[
+      X=b+z,\qquad b=c+U,\qquad z_e=0,\qquad t=\sqrt R\,z .
+\]
+The centers $c$ have mutual distances $\gtrsim R$. The internal matrices $U$ and off-block $z$ have norm at most small fixed multiples of $R$. The windows order the blocks. All slow and normal variables carry the remaining simultaneous block equivariance. In particular the fast variables with their fermions are neutral under the central torus. The slow invariant space alone has charge $Q_b$ with square the sum of the free center kinetic energy and all internal Hamiltonians.
+
+\head{Three local estimates.}
+The exact fixed-slice formula is
+\begin{equation}\label{chart}
+      Q=\sqrt R\,A_v(b/R)+Q_b+R^{-1}L_v(b/R)
+           +R^{-3/2}\sum_l M_{v,l}(b/R)\cdot p_{b_l}.
+\end{equation}
+The linear fast oscillator charge $A_v$ has a simple zero on the neutral fast module. Use its unit section $\chi$ by positive overlap with the parallel center section. Both oscillator moments and rescaled parameter derivatives of every fixed required order are bounded. Denote insertion by $J$ and projection by $\Pi=JJ^*$. We cut the section off smoothly in a small fixed normal tube and normalize again. Throughout this section equality modulo $O(R^{-L})$ for every $L$ in these fast norms is harmless. In particular derivatives of the fast cutoff cause no difficulty. For global comparisons $J$ is also multiplied by a slow cutoff $\xi(b/R)$ equal to one throughout an intermediate chart and supported inside the largest chart. Projection $\Pi$ always means the fiber projection before this latter cutoff.
+
+With the indicated support and padding, the estimates take the form
+\begin{align}
+ \|(1-\Pi)u\|&\lesssim R^{-1/2}(\|Qu\|+R^{-1}\|u\|),
+      \label{gap}\\
+ \|(QJ-JQ_b)h\|&\lesssim R^{-1}(\|h\|+\|Q_b h\|),
+      \label{cross}\\
+ \|\Pi(QJ-JQ_b)h\|&\lesssim R^{-5/2}(\|h\|+\|Q_b h\|).
+      \label{double}
+\end{align}
+In \eqref{gap} the full vector is supported in the chart. In \eqref{cross} no support is needed and in \eqref{double} the slow vector is supported where $\xi=1$. For general $h$ in the last estimate add $CR^{-1}\|\one_{\supp\nabla\xi}h\|$, with the support taken in scaled coordinates. The first estimate follows from Lemma~\ref{lem:strong} in Appendix~\ref{app:slice}. It uses the simultaneous action on slow and fast variables in bounding the infinitesimal block conjugations. For the second, $L_v$ is at most quadratic in $t,p_t$ and fast fermions or a bounded spin term, and $M_{v,l}$ is linear in $t$ with one fast fermion. Local slow derivatives and multiplication by internal brackets cost at most
+\begin{equation}\label{cost}
+ C\big(\sqrt R\|h\|+\|Q_b h\|\big)
+\end{equation}
+by the ordinary physical slow square after a larger slow cutoff. This suffices in \eqref{chart}, including differentiation of the section.
+
+For \eqref{double} the projected $M$ term is zero by fast parity, including when the derivative hits the even section. The remaining coefficient times $R^{-1}$ comes from the connection of $\chi$ and the expectation of $L_v$. It vanishes at commuting $U$. Here are details of the cancellation for this choice of section. At such a point diagonalize inside each block. The common zero section is a product over pairs of actual entries with the bosonic slice projected from $z_e=0$ to the actual perpendicular plane. In each two-color plane the change of Gaussian variables includes the positive square root density. Its real normalized variation has zero diagonal connection. For the fermions the parallel occupied line on the sphere of actual directions has real positive overlap with the center line locally, by reversal of the tangent to a short great-circle arc by a rotation fixing its initial point, as detailed in Section~\ref{app:compression}. The product therefore agrees with the positive-overlap choice on this diagonal. Off-diagonal slow variations have zero connection coefficient there by the diagonal torus, also at repeated entries.
+
+The fast quadratic bracket has zero expectation by symmetric spatial covariance proportional to the identity on each real color plane. Odd fast fermion terms vanish. In the spin term of \eqref{chart}, the two-fast covariance has real part $\tfrac12$ times identity and imaginary part with one color complex structure times a direction gamma matrix. Only the plane component of the slow color action contributes. This is a skew multiple of the same complex structure. The gauge inverse on the missing direction also has this color factor. Consequently the imaginary part has the trace of three such skew factors and vanishes. The real contraction after multiplication by $-\ii$, the density derivative and any real-Gaussian derivative contribution are purely imaginary times individual Hermitian slow fermions. They cancel by symmetry of the compression with constant slow symbol. This last check can be made on unrestricted slow values by retaining the block frame as detailed in Section~\ref{app:compression}. In the fixed chart the frame is Haar with the slice density depending only on $b_e$, and the off-block lift of translation preserves conditional Haar on each redundant fiber. Equivalently the divergence of the slow symbol after compression is zero and the frame derivative acts by the unitary spin action. Thus no such skew term remains.
+
+The smooth commuting-locus estimate of Lemma~\ref{ideal} now bounds the coefficient by $C R^{-2}\sum |[U_i,U_j]|$ with the sum within blocks. Apply \eqref{cost}. This proves \eqref{double}. We only need the cancellation on the commuting set, and no differentiability of a simultaneous diagonalization through repeated eigenvalues.
+
+\begin{lemma}\label{comparison}
+Put $P_b=Q_b^2/k^2$ and $W_b=k^2|b|^2$. On inputs supported in a smaller slow chart separated by $cR$ from the edge of $\{\xi=1\}$, for smooth compact $f$,
+\begin{align}
+  \|(f(P)J-Jf(P_b))\one_{\rm in}\|&\lesssim M^{-3/2},\notag\\
+  \|J^*(f(P)J-Jf(P_b))\one_{\rm in}\|&\lesssim M^{-5/2},\label{cmp}\\
+  \|(WJ-JW_b)\one_{\rm in}\|&\lesssim k^2/R .\notag
+\end{align}
+For blocks between unit radial cells in the respective spaces, arbitrary rapid decay in the difference of cell indices may be included, reducing each of the first two exponents by $1/8$. The last estimate needs no loss.
+\end{lemma}
+
+\begin{proof}
+Write $D=Q/k,\ D_b=Q_b/k$, $G=(D-\zeta)^{-1}$, $G_b=(D_b-\zeta)^{-1}$ and $K=DJ-JD_b$. Take $\zeta$ nonreal in a fixed compact region. Constants in the following bounds may grow polynomially in $|\Im\zeta|^{-1}$. The identity
+\[
+        GJ-JG_b=-G K G_b
+\]
+holds by \eqref{cross} and closure. We have $\|KG_b\|\lesssim M^{-1}$ globally. On the indicated inputs $\|\Pi K G_b\one_{\rm in}\|\lesssim M^{-1}R^{-3/2}+O_L(M^{-L})$. Indeed, propagation as in \eqref{local} applied to the Laplace integral for $G_b$ makes the cutoff derivative in \eqref{double} arbitrarily small. For vectors supported in the range tube of $K$,
+\[
+             \|G(1-\Pi)\|\lesssim R^{-1/2}.
+\]
+For this use the adjoint, insert a larger cutoff on both the slow and normal coordinates equal to one on the tube, and apply \eqref{gap} to the localized adjoint resolvent. The cutoff charge costs $O(R^{-1})$ and the projection tails are negligible. This proves the first bound for resolvents. For the second, one more expansion on the left gives
+\[
+     J^*(GJ-JG_b)=-G_b J^*K G_b
+                              +G_b K^*G K G_b .
+\]
+The first term uses the projected bound, and the second uses the first estimate and the adjoint of the global $KG_b$ bound at $\bar\zeta$. Both are $O(M^{-5/2})$ since $R\ge M$. Pass to $f(t^2)$ by the scalar Cauchy--Green formula with a smooth almost analytic extension of order greater than the losses in $|\Im\zeta|^{-1}$, using the spectral theorem. Such an extension is the finite Taylor sum in the imaginary direction with a cutoff equal to one near the real line.
+
+Finally $W-W_b=k^2 |t|^2/R$ on the chart. Also $|\rr-k|b||\le k|t|/\sqrt R$ by the triangle inequality. All required radial off-diagonal estimates for $J$ and the last line follow by oscillator moments, and for the first two differences without their powers by \eqref{local}. Taking the geometric mean with suitable exponents gives the asserted loss of $1/8$ and any fixed remaining off-diagonal power.
+\end{proof}
+
+\section{Uniformity far beyond the wavelength}\label{far}
+
+Let $Y$ stand for either $B_f-2P f'(P)$ or $C_f$ and let $d=1,2$ respectively. Assume the proposition for all proper sizes. Use subscript $b$ for the product quantities. We claim
+\begin{equation}\label{localtransfer}
+     \big\|\one_{\rm in}(J^*YJ-Y_b)\one_{\rm in}\big\|
+                        \lesssim M^{d-19/8}+M^{d-2}.
+\end{equation}
+For the first commutator both powers tend to zero with $M$.
+
+Here and in what follows one can choose arbitrarily many successively nested fixed buffers before the estimates. In a finite composition with the indicated inner supports, discard excursions across such buffers at cost $O_L(M^{-L})$. For the spectral factors this is \eqref{crude} or \eqref{local}. For $J,J^*$ it follows from normal moments and the smooth coordinates on the scaled chart. In particular slow variables in an inner cone are mapped up to such errors into the next cone, and conversely for $J^*$ on a full inner cone. Buffers on the full side may be taken with slow and normal sides separately inside the fixed chart. All separations used here are in the gauge quotient metric, bounded below by $cR$ by compactness of the fixed closed, nested subregions. A path leaving a larger chart crosses one of the buffers in finitely many steps. The errors remain rapidly decreasing after multiplication by any of the finitely many position powers, by radial cell summation.
+
+To see \eqref{localtransfer}, expand the kernel in smooth separated factors, subtracting $j^2$ at each $W$ in a block with output slow cell $j$. The same subtraction is valid on the product side. Per position factor charge $M$ with polynomial weights in the cell differences as in \eqref{crude}. Move $J$ from right to left through the word. Each error at $W$ costs $O(k^2/R)\le C/M$ in place of $M$, hence gives $O(M^{d-2})$. For an error at a spectral step use the first line of \eqref{cmp} with exponent $11/8$. Move the other end $J^*$ inwards by the adjoint rule. A second spectral error yields $O(M^{d-22/8})$. An error at a position step is again harmless. If the two ends meet at the original spectral error, use the second line with exponent $19/8$. The error-free term gives the product word since $J^*J=1$ inside the buffer. The ordinary spectral term $2P f'(P)$ is covered by the same comparison with zero insertions. These estimates have any desired fixed radial decay, because the intermediate polynomial weights are summable against the off-diagonal powers. Summing the Fourier series and then the radial cells by the Schur bound proves \eqref{localtransfer}. With arbitrary bounded derivatives up to sufficiently high fixed order in $f$, all the bounds remain uniform.
+
+\head{Removing the end projections.}
+A single use of the gap at a free end of a word with two positions need not beat $M^2$. Instead choose a compact smooth $\psi$ identically one on the energy supports in the expressions for $Y$. Then
+\[
+                        Y=\psi(P)Y\psi(P).
+\]
+This identity holds on the moment space. On a pair of vectors $u,v$ supported in a smaller full cone, replace $\psi(P)u,\psi(P)v$ by their restrictions to a slightly larger cone. By the buffer estimates the error in the form is $O_L(M^{-L})\|u\|\|v\|$. Smooth restrictions may be used. Each restricted vector has complementary norm $\le C R^{-1/2}$ times the initial norm, by \eqref{gap} and the charge bound on the filter. The projected vectors are $Jh$ with $h$ supported in the next slow cone and norm bounded by a constant times the initial norm. Their normal tails beyond the next full cone have arbitrary decay.
+
+Let $y_i$ bound the norm of $Y$ between inputs and outputs in the $i$th nested full cone. On this scale the crude bound is $y_i\lesssim M^d$. From the preceding decomposition we have
+\[
+ y_i\le C\big(\|Y_b\|+M^{d-19/8}+M^{d-2}
+                        +M^{-1/2}y_{i+1}\big)+O_L(M^{-L}).
+\]
+Each term with a complement uses the next restricted norm, with the padded tails discarded as above. For a fixed number $r$ of iterations, choose all $r+1$ cones
+before taking limits. Their constants can then be absorbed in $C_r$.
+Using the crude bound only in the last cone gives, for $M\ge1$,
+\[
+ y_0\le C_r\big(\|Y_b\|+M^{d-19/8}+M^{d-2}+M^{d-r/2}\big)
+     +O_L(M^{-L}).
+\]
+For $d=2$ take $r=5$. The three powers are $M^{-3/8}$, $1$ and
+$M^{-1/2}$, and the product rule gives $\|Y_b\|=O(1)$.
+For $d=1$ take $r=3$. All three powers decay and the product rule gives
+$\|Y_b\|=o_{k\to0}(1)$. On cones disjoint from the commuting locus the restricted filter itself has norm $O(R^{-2})$ since the potential is at least $cR^4$ and the cutoff has charge cost $O(R^{-1})$. Here the same iteration has no projected term.
+
+A finite cover by the smaller cones suffices. Partition the input annulus into finitely many sets subordinate to this cover. For each set the output beyond its padded region is negligible by \eqref{crude}. The previous argument applies to a cone containing both regions. This proves the asserted annular bounds with arbitrary fixed enlargement. To pass to all $\rr\ge M_0$, decompose the input into dyadic annuli, restrict the output to enlarged annuli with bounded overlap and sum squares. The errors for outputs outside the enlargements sum to $O_L(M_0^{-L})$. Thus
+\begin{align}
+ \lim_{M_0\to\infty}\limsup_{k\downarrow0}
+   \|(B_f-2P f'(P))\one_{\rr\ge M_0}\|&=0,\label{outer}\\
+ \|C_f\one_{\rr\ge M_0}\|&\le C_f'
+\end{align}
+for sufficiently large fixed $M_0$ and small $k$. The second bound on bounded scaled radii follows at once from \eqref{crude}.
+
+\section{Compactness on the wavelength scale}\label{inner}
+
+Write $\cH_*$ for the orthogonal sum of a copy of $\C$ and one free center Hilbert space for each unordered proper partition of $N$. For parts $n_i$ the latter space uses
+\[
+    \cZ=\{(a_1,\ldots,a_l)\in(\R^9)^l:\ \sum n_i a_i=0\},
+                    \qquad |a|^2=\sum n_i|a_i|^2 .
+\]
+Use its trace-metric Lebesgue measure divided by the order of the permutation group of equal parts. Include the center Clifford module, the internal zero lines, and invariance under these permutations on both spin and argument, as in~\cite{T}. Put $D_*$ equal to the free center charge in $a$ on each of these spaces, $P_*=D_*^2=-\Delta_a$, and $W_*=|a|^2$. On the first summand all three operators are zero. The first summand represents the normalized relative zero state $b_N$.
+
+There are contractions $I_k:\cH_*\to\cH$ with $I_k^*I_k\to1$ strongly, sending the first basis vector to $b_N$ and realizing the following identifications up to norm $o(1)$. For smooth compact tests away from collisions put $a=kc$, include the unitary dilation in this center space, insert the internal zero vectors, and apply $J$ on a finite cover of the support with smooth partition of unity, using the quotient normalization. Use fixed small cone cutoffs for the internals and normals. Call this explicit test $L_k\phi$. For fixed such tests the limiting Gram matrices are the free ones by the test identification of \cite[Propositions 6.3 and 6.5]{T}. Indeed on bounded internal regions and bounded oscillator variables the section reduces to the center one, and the discarded tails have uniformly small norm. Distinct clusterings are disjoint there and the spectral changes of slice use the same parallel vacuum. The inner product with $b_N$ tends to zero by its square integrability. For example, take an orthonormal basis obtained from a countable dense family of these tests and the first basis vector. Orthonormalize the images of its first $m$ members in order, sending the rest to zero. Let $m=m(k)$ tend to infinity sufficiently slowly that the error on these first $m$ members as a finite-dimensional map tends to zero. The Gram limits and approximation by fixed finite spans prove the assertion on every fixed test. Similarly
+\begin{equation}\label{weighted}
+      \|F(W)I_k u-I_k F(W_*)u\|\to0
+\end{equation}
+for each bounded continuous $F$ and fixed $u$, first on the elementary tests by concentration at the centers $a$, and then by density.
+
+Say $u_k$ converges in profiles to $u$ if $\|u_k-I_k u\|\to0$. Say a bounded family is tight if its norm outside $\rr\le L$ tends uniformly to zero as $L\to\infty$ along the sequence considered. We will use two consequences of profile compactness.
+\begin{enumerate}
+\item Every tight family with bounded $\|u_k\|+\|D u_k\|$, $D=Q/k$, is subsequentially convergent in profiles as $k\to0$.
+\item For each continuous $f$ vanishing at infinity and each fixed $u$,
+\[
+                f(P)I_k u-I_k f(P_*)u\to0.
+\]
+\end{enumerate}
+
+For the first fact separate the $b_N$ component, taking a subsequence of its coefficient. For the complement use
+\[
+    \|(1+|X|^2)^{-1/2}u_k^\perp\|\lesssim\|Q u_k^\perp\|,
+\]
+the global inequality proved in Lemma~\ref{lem:hardy}. The complementary norm within $\rr<\delta$ is at most $C(\delta+k)$. On compact subannuli away from zero, localize by smooth radial cutoffs and apply the annular profile compactness and norm exhaustion of \cite[Propositions 6.3 and 6.5, proof of Proposition 6.1]{T} at $R=1/k$. This is the massless scaling with coupling $R^3$. The charge cutoff cost in scaled units is bounded there. Local limits agree by their pairings with the tests above. Use a diagonal subsequence. Tightness, the inner bound and norm exhaustion give convergence of the norms to that of the assembled limit. Together with the test pairings and the Gram limits this is exactly convergence in profiles.
+
+For the second fact consider $(D-\zeta)^{-1}I_k u$ for fixed nonreal $\zeta$. It has bounded charge in scaled units and is tight by the propagation estimate for the resolvent and \eqref{weighted}. Any subsequential profile $h$ satisfies $(D_*-\zeta)h=u$. For the first component test against $b_N$. On the other components, test against $L_k\phi$. In applying $D$ to this test the slow charge gives $L_k D_*\phi$ up to $o(1)$, since the internal zero vectors are killed by the internal charges. Derivatives of the internal cutoffs cost $O(1)$ on vanishing tails. Derivatives of the center partition sum to zero in the test identification. The difference from the slow charge is bounded in norm by \eqref{cross} at $R=1/k$ and tends to zero after projection by \eqref{double}. The slow cutoff in $J$ can be taken identically one on these slow tests by a preliminary smaller cutoff. The complementary part pairs to $o(1)$ by \eqref{gap} on a padded chart, since the resolvent output has charge $O(k)$. This proves the equation off collisions. Test functions avoiding the collision subspaces form a core for the free charge. Indeed, a cutoff at distance $\epsilon$ costs $O(\epsilon^{9/2-1})$ in gradient norm on a smooth compact test, by codimension nine, followed by permutation averaging. Thus the equation identifies $h$ uniquely. Convergence for resolvents of $D$ implies the second fact by the algebra of resolvents and uniform approximation applied to $f(t^2)$.
+
+\head{Completion of Proposition~\ref{virial}.}
+It remains to prove norm convergence for the first commutator on inputs supported in $\rr\le M_0$ for each fixed $M_0$. If it failed, take a violating sequence of unit inputs. Precede $Y=B_f-2P f'(P)$ by the buffer filter on its input, using $Y=Y\psi(P)$. The filtered sequence is tight with bounded scaled charge by \eqref{local}. It has all scaled radial moments bounded, with bounds depending on the moment. Extract a profile limit. Every smooth spectral factor now acts on the limit by the second fact, and each $W$ acts as $W_*$ by \eqref{weighted} and truncation, since the higher moments stay bounded after every fixed smooth spectral factor. Fourier sums can be truncated uniformly by the same moment estimates. Thus the output converges in profiles to the first-commutator difference in the direct sum, which is zero by the free calculation including the single point. This contradicts the violation. Combining with \eqref{outer} proves the individual limit and uniform bounds in finite seminorms. Uniformity of the limit on bounded sets of sufficiently many derivatives follows by precompactness in the fewer seminorms of the bound. This completes the rank induction.
+
+\section{Strict positivity and the boundary values}\label{real}
+
+Choose a real smooth compact $f$ nondecreasing on $[0,\infty)$ and affine with slope one on a neighborhood of the positive interval $I$. Take its values strictly negative there, with $f^{-1}(f(I))=I$ on $[0,\infty)$. With $T=f(P)$, $B=\ii[T,A]$ we have uniformly bounded $T,B,\ii[B,A]$ by Proposition~\ref{virial}. On a slightly enlarged interval $J$ about $f(I)$ the strict estimate
+\[
+                 \one_J(T) B \one_J(T)\ge c\one_J(T)
+\]
+holds uniformly as $k\to0$, since $2P f'(P)$ is strictly positive there. This is the strict Mourre setting, cf.\ \cite[Theorem 1.2]{GJ}. We give the uniform boundary argument to include the modulus assertion.
+
+Let $1/2<s\le1$, $b$ a smooth real cutoff supported in $J$, equal to one near $f(I)$, $0\le b\le1$, and use $b$ also for $b(T)$. Put $L=bBb\ge c b^2$, with bounded $\delta L$, $\delta U=\ii[U,A]$. Indeed $b(T)$ has bounded commutator by Fourier integration. For $\Re z\in f(I)$, $\Im z\ge0$ and $0<\epsilon\le1$ set
+\[
+         G_\epsilon=(T-z-\ii\epsilon L)^{-1}.
+\]
+For $v=(T-z-\ii\epsilon L)u$ the imaginary part gives
+$\epsilon c\|bu\|^2\le|\ip u v|$. Inverting the scalar part away from the support of the small denominator gives
+$\|(1-b)u\|\le C(\|v\|+\epsilon\|bu\|)$.
+The same argument applies to the adjoint. This proves existence and $\|G_\epsilon\|\lesssim\epsilon^{-1}$ even on the real line.
+
+Use $Z=\ang A^{-s}\ang{\epsilon A}^{s-1}$ and $F=ZG_\epsilon Z$. Then
+\[
+ \|AZ\|+\|\partial_\epsilon Z\|\lesssim\epsilon^{s-1},\qquad
+ \|G_\epsilon Z\|+\|Z G_\epsilon\|
+       \lesssim 1+\epsilon^{-1/2}\|F\|^{1/2}=:D_\epsilon
+\]
+where the final notation denotes the right hand expression. The latter estimate uses the previous two inequalities on $v=Zx$ and on the adjoint. Also $\|(1-b)G_\epsilon\|+\|G_\epsilon(1-b)\|\lesssim1$. Use
+\[
+       G_\epsilon'=\ii G_\epsilon L G_\epsilon,\qquad
+       \delta G_\epsilon=-G_\epsilon(B-\ii\epsilon\delta L)G_\epsilon .
+\]
+Between weights the term with $L-B$ costs $O(D_\epsilon)$ by factoring $1-b$ at one end. The term with $\delta G_\epsilon$ costs $O(\epsilon^{s-1}D_\epsilon)$ by moving $A$ to the ends, and the remaining term costs $O(\epsilon D_\epsilon^2)$. Including derivatives of $Z$ gives
+\[
+          \|F'\|\lesssim \epsilon^{s-3/2}(1+\|F\|).
+\]
+Integration from one first bounds $F$ uniformly and then gives a norm limit with error $O(\epsilon^{s-1/2})$. For fixed $\epsilon$ the Lipschitz constant in $z$ is $O(\epsilon^{-2})$, so this limit has a common modulus of continuity. In the open upper half-plane it equals $\ang A^{-s}(T-z)^{-1}\ang A^{-s}$. Take adjoints for the other sign.
+
+Estimate \eqref{crude} for $A$ implies $\|\ang A w_1\|\le C$. Interpolation between exponents zero and one gives $\|\ang A^s w_s\|\le C$ by the three-lines theorem, first truncating the left weight in the spectral representation. Since $f$ is affine of slope one near $I$, the two scalar resolvents $(t-z)^{-1}$ and $(f(t)-z-f(\Re z)+\Re z)^{-1}$ agree near $I$ and differ by a uniformly bounded, uniformly continuous function of $z$ elsewhere on $t\ge0$. This gives \eqref{bound} and the boundary claim, also for larger $s$ by multiplication. By the spectral theorem the localized scalar spectral measures of vectors in the dense range of $w_s$ have locally bounded densities on this interval, using the imaginary part of the resolvent as a Poisson integral. Taking for example $I=[1,2]$ and a sequence of overlapping scaled intervals proves Theorem~\ref{lap}.
+
+\section{Free limit including the zero projection}
+
+Let $w_{*,s}=(1+W_*)^{-s/2}$. There are two limits, at fixed nonreal $z$ and at the boundary. Including the point component is essential to both.
+
+\begin{theorem}\label{free}
+For $s>1/2$ one has, in operator norm,
+\[
+ w_s(P-z)^{-1}w_s
+       -I_k w_{*,s}(P_*-z)^{-1}w_{*,s} I_k^* \TO 0
+\]
+locally uniformly over the positive real axis from either closed half-plane, with the corresponding boundary values. For fixed nonreal $z$ the assertion holds for all $s>0$.
+\end{theorem}
+
+\begin{proof}
+For a smooth compact $f$ replace the resolvent by $f$ in the assertion. Given any sequence of unit vectors $u_k$, pass to a subsequence on which $I_k^*u_k$ converges weakly to $h$. By \eqref{weighted}, $w_s u_k$ has weak profile pairings with limit $w_{*,s}h$. Moreover these inputs are tight for $s>0$. Thus $f(P)w_s u_k$ is tight by \eqref{local} with bounded scaled charge. Its subsequential profile limits are all $f(P_*)w_{*,s}h$ by the second fact of Section~\ref{inner} applied on the test side. Apply \eqref{weighted} once more. On the free sum $w_{*,s}f(P_*)w_{*,s}$ is compact by cutting off at finite spatial radius and using its bounded-frequency kernel on a set of finite measure. It sends $I_k^*u_k$ to the corresponding norm limit. This proves the operator assertion by contradiction on unit vectors. Approximation in the uniform norm gives the fixed nonreal resolvent result.
+
+The direct free sum has the same continuity up to the positive axis by the free computation of Proposition~\ref{virial} and Section~\ref{real}. The point contributes just $-1/z$. Both sides thus have a common modulus on compact sets up to each edge. A finite net of nonreal points proves the result. In particular the weighted boundary spectral density converges in this sense by taking the imaginary part. The free density is nonzero at every positive energy on a proper center space, as follows by restriction of Fourier transforms of compactly supported tests, with permutation averaging if necessary. A test can for instance be concentrated near a direction with trivial stabilizer in momentum, using scaled smooth packets and their permutation images. Since $I_k^*I_k\to1$ strongly, the physical spectrum has no gaps sufficiently near zero.
+\end{proof}
+
+
+\appendix
+\Needspace{9\baselineskip}
+\section{The spectral slice and the oscillator estimate}\label{app:slice}
+
+We give the local arguments needed for \eqref{gap} and \eqref{double}.
+In this appendix $B$ denotes the rescaled block coordinate and $A_v$ is
+the oscillator charge. Neither denotes a commutator.
+
+\subsection{Coordinates and the fast line}
+
+Work on $|X|\asymp R$. Choose a fixed spatial unit vector $e$ with separated windows for the projections of the block centers. In a chart write
+\[
+    X=b+z,\qquad b=c+U,\qquad z_e=0,\qquad t=\sqrt R\,z .
+\]
+Here $b$ is block diagonal in the algebra $\K$ of the blocks with total trace zero, $c$ is scalar on each block, $U$ is traceless within each block, and $z$ is off block in $\m=\K^\perp$. Put $B=b/R$, $K=\ad(B_e)|_{\m}$ and $w_A=-K^{-1}n_A$ for an orthonormal basis $n_A$ of $\m$. Use lower-case spatial indices $l$ transverse to $e$. In the fixed spectral windows the slice measure is
+\[
+       V_{\K}|\det_{\m}\ad(b_e)|\,db\,dz,
+\]
+where $V_{\K}$ is the volume of the homogeneous space of block frames in the trace metric. The missing orbit coordinates have Jacobian $|\det_{\m}\ad(b_e)|$ by differentiation of the $e$ component. Pass to flat $db\,dt$ by the positive square root of this density times $R^{-2\dim\m}$. The remaining action is block equivariance, including neutrality for the central torus of the blocks. See \cite[Lemma 4.2]{T}.
+
+In the normalization of Section~1, the slice formulas of \cite[(4.7)--(4.10)]{T} give
+\begin{equation}\label{chartQ}
+ Q(v)=\sqrt R\, A_v(B)+Q_b(v)
+           + R^{-1} L_v(B)+R^{-3/2}\sum_l M_{v,l}(B)\cdot p_{b_l},
+          \qquad p=-\ii\partial .
+\end{equation}
+Write $a_i=\gamma_i v,\ d_{ij}=-\gamma_i\gamma_j v$. The operator $Q_b$ is the charge in Section~1 on the block variables, the sum of center and internal charges. The indices $i,j$ in the bracket sum run over all nine directions, with $t_e=0$. With $\theta_A$ indexed by $n_A$ and $\theta_\slow,\theta_\fast$ on the two color spaces, the terms are
+\begin{align*}
+ A_v/\sqrt2&=\sum_l\theta_\fast(a_l)\cdot p_{t_l}
+   -\sum_{A,l}\theta_A(a_e)\ip{[w_A,B_l]}{p_{t_l}}
+   \\
+   &\quad +\sum_{i<j}\theta_\fast(d_{ij})\cdot([B_i,t_j]+[t_i,B_j]),\\
+ L_v/\sqrt2&=\sum_{i<j}\theta(d_{ij})\cdot[t_i,t_j]
+   -\sum_{A,l}\theta_A(a_e)\ip{[w_A,t_l]}{p_{t_l}}\\
+ &\quad -\tfrac{\ii}2\sum_A\theta_A(a_e)\theta^t\ad(w_A)\theta
+       +\tfrac{\ii}2\theta_\slow(a_e)\cdot\nabla_{B_e}\log|\det K|,\\
+ M_{v,l}/\sqrt2&=-\sum_A\theta_A(a_e)\proj_{\K}[w_A,t_l].
+\end{align*}
+In the pairings with $p_{t_l}$ only the off-block component is used. These formulas follow by replacing the missing derivative in direction $n_A$ at $e$ by the infinitesimal gauge action of $w_A/R$ minus its velocities on the other entries. The final term of $L$ comes from density conjugation.
+
+At scalar blocks $B=c/R$, $A_v$ has, on the neutral fast space, a common one-dimensional kernel for all unit $v$. It is the product of the normalized transverse Gaussian and the filled fermion line for every separated pair of individual indices, after projection to the perpendicular slice. The square is an oscillator with gap at least twice the smallest distance of the rescaled centers, by \cite[(4.11)--(4.12)]{T}. In the spectral slice, the perpendicular coordinates use the linear projection along the vector of center differences, with positive unitary density. Fix a real unit spinor $v_0$. In a sufficiently small chart the symmetric linear oscillator $A_{v_0}(B)$ has a simple zero line on the neutral fast space. Indeed it is a small first-order perturbation in oscillator graph norm. A small circle isolates exactly one eigenvalue, pinned at zero by the odd parity of the charge. The corresponding normalized even vector $\chi(B)$ is chosen by positive overlap with the parallel center section, as in \cite[Lemma 4.3]{T}. It is block equivariant. All fixed finite numbers of derivatives and oscillator moments required here are uniformly bounded after shrinking the chart. For clarity, in each oscillator Sobolev norm the center reduced resolvent gains one oscillator order by the number operator formula. A linear combination of $t,p_t$ loses one order. The small-perturbation resolvent series on the circle therefore proves these bounds including parameter derivatives. We use $\Pi$ for this projection tensored with the identity on the slow module.
+
+The reflection $t\mapsto-t$ anticommutes with $A_{v_0}$ and commutes with
+its kernel projection. Its eigenvalue on the simple line is $+1$ by
+continuity from the Gaussian at the center. In the estimates we use the
+uncut line. Cutting off and renormalizing changes the projection by
+$O(R^{-L})$ for every fixed $L$, by the oscillator moments.
+
+\Needspace{7\baselineskip}
+\begin{lemma}[Control of the orthogonal component]\label{lem:strong}
+Fix the charge at $v_0$ and suppress this index. Write $f=\chi u+g$ in flat coordinates, with $g=(1-\Pi)f$. Assume $|t|\le\delta R^{3/2}$ on the support of $f$, for a sufficiently small fixed $\delta$, by the choice of the chart. Put
+\[
+      D=Q_b,\qquad
+      Z=\|Q f\|+R^{-1}\|f\| .
+\]
+The estimate is
+\begin{equation}\label{strong}
+ \|Df\|+\sqrt R\big(\|g\|+\|p_t g\|+\||t|g\|\big)\ll Z .
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the square of $\sqrt R\,A+D$, slow Clifford multipliers anticommute with $A$. Only differentiation of its coefficients remains in the cross term. This gives $R^{-1/2}$ times a uniformly bounded linear combination of $t,p_t$ with one fast and one slow fermion. Its diagonal on $\Pi$ is zero by parity. Its expectation is bounded by
+$C R^{-1/2}(\|p_tg\|+\||t|g\|+\|g\|)\|f\|$,
+using symmetry for the mixed term. The three norms of $g$ are bounded by $C\|A f\|$ by the gap and oscillator graph norm. Absorbing proves \eqref{strong} with $\sqrt R\,A+D$ in place of $Q$.
+
+For the remainder in \eqref{chartQ}, the action of $L/R$ on $\chi u$ costs $O(R^{-1})\|f\|$. On $g$ the quadratic and $t p_t$ terms cost at most $C\delta\sqrt R(\||t|g\|+\|p_tg\|)$ in the support tube. Outside it $g=-\chi u$, and oscillator moments make this error arbitrarily small in powers of $R$. The $M$ term on $\chi u$ costs at most
+$CR^{-3/2}(\|p_b u\|+R^{-1}\|u\|)$.
+The two block derivative bounds needed are, with $G(g)=\|p_tg\|+\||t|g\|+\|g\|$,
+\begin{align*}
+     \|p_b u\|&\le C(\|Df\|+\sqrt R\|f\|),\\
+     \|p_b g\|&\le C(\|Df\|+\sqrt R\,G(g)+R^{-1}\|f\|).
+\end{align*}
+To see this, $\|Du\|$ and $\|Dg\|$ are bounded by $\|Df\|+CR^{-1}\|f\|$ since the even projection commutes with all slow fermions and its derivative costs $O(R^{-1})$. On $u$ the block action is the ordinary slow equivariance, and the slow potential is bounded below by $-CR$. On $g$ it is the simultaneous equivariance, including fast variables. Expand the square of $D$ before imposing any constraint. The derivative square is $\|p_b g\|^2$, the multiplier square is nonnegative and differentiating the multiplier costs $CR\|g\|^2$ in the form. The first-order cross term is a linear combination of infinitesimal block conjugations in the $b$ coordinates with coefficients $O(R)$. In fact the Clifford contraction is
+$(\gamma_i v_0)^t d_{jl}=-\delta_{ij}(v_0^t\gamma_l v_0)+\delta_{il}(v_0^t\gamma_j v_0)$, giving just fields $\sum_i[b_l,b_i]\cdot\partial_{b_i}$ up to constants. By equivariance an infinitesimal block conjugation can be replaced on $g$ by the spin action and the opposite derivative on $t$. For a fixed unit Lie generator the latter has coefficients $O(|t|)$. Hence the first-order form costs at most
+\[
+             CR(\|g\|^2+\||t|g\|\,\|p_tg\|).
+\]
+This proves the second bound with the fast graph norm retained. The center component alone satisfies $\|p_c f\|\le\|Df\|$ even on simultaneous sections, since its charge anticommutes with the internal charge and both are symmetric before restriction.
+
+For $M$ on $g$, use $\delta \|p_b g\|$ with a fixed constant in the tube and arbitrarily high moment decay on its exterior, differentiating $\chi u$ there. Choose $\delta$ small and $R$ large to absorb the indicated errors. This proves \eqref{strong}. All estimates can first be applied to compact smooth sections. The exact slice formulas allow unrestricted $t$ before the support cutoff, and the negligible tails of the projected sections are treated in that extension.
+
+In particular, the bound on $\sqrt R\|g\|$ gives \eqref{gap}. For the
+cutoff projection the additional error in $\sqrt R\|g\|$ is bounded by
+$C_LR^{1/2-L}\|f\|$, which is absorbed by the second term in $Z$.
+\end{proof}
+
+\subsection{Compression on the commuting set}\label{app:compression}
+
+Here we justify the phase and symmetry arguments used in Section~\ref{cone}.
+Fix a diagonal tuple inside each block. For each off-block color plane, projecting
+the slice onto the plane perpendicular to the actual separation is invertible
+because the $e$-component is bounded away from zero in scaled units.
+Transport the product vacuum with the positive square root of the Jacobian.
+Its normalized bosonic factor is real and has zero diagonal connection.
+
+To check the positive-overlap phase, for a single pair the vacuum overlap after transporting a unit direction a small angle $\tau$ by a great-circle rotation is real. A rotation fixing the initial direction and reversing the tangent changes $\tau$ to $-\tau$ and fixes the initial vacuum. The two overlaps are therefore equal and conjugate. The overlap is positive near coincidence. The real change of bosonic slice does not change this conclusion. The same argument works for every pair, so the positive-overlap prescription agrees on the commuting diagonal with the parallel sections. Off-diagonal directions within a block have zero Berry coefficient by invariance under the diagonal color torus. This argument applies also at repeated internal diagonal entries.
+
+The fast-color terms with odd fermion parity vanish. The expectation of $[t_i,t_j]$ vanishes by the symmetric spatial covariance times the identity on each real two-color plane. For the orbit spin term only the mixed slow-fast part can contribute. At $z=0$ its two fast fermions have covariance $\tfrac12 I$ plus a purely imaginary part with color factor the plane complex structure and spin factor the direction gamma matrix. This follows by diagonalizing the direction gamma matrix and filling the negative modes. In a plane between individual entries, a missing direction uses the inverse of the projected actual pair gap times the inverse of the plane complex structure. The component on this plane of the action of any slow color is skew and hence a multiple of the same complex structure. The imaginary contraction has zero trace in this plane since the product of these three skew factors is skew. Terms between different planes have zero covariance. This is the pairwise version of \cite[(4.17)]{T}, allowing distinct actual and slice directions.
+
+For the remaining terms it matters that the compressed expression is
+symmetric even when tested on arbitrary slow values. The following
+argument works before restriction to invariant slow functions.
+
+Keep the full frame group as a redundant coordinate $g$. The map $(g,b,z)\mapsto g(b+z)g^{-1}$ has fibers given locally by the compact block group, with the finite sheet issue removed by local labeling. Haar measure times the slice density disintegrates as ambient volume times normalized fiber Haar measure up to a constant. Lift a constant ambient vector field by the fixed-slice rule following \eqref{chartQ}, taking the frame velocity in the off-block complement. This rule is equivariant under the right action of the block group. Its flow covers translation and is equivariant between fibers, hence preserves their Haar measures. Thus each lifted derivative is divergence free in the product density. Use the constant ambient Clifford coefficients on this product. Acting on functions of the form $D(g)f(b,z)$, with $D$ the fermion frame action and $f$ arbitrary, the lifted charge yields exactly $D(g)$ times the slice expression on $f$, by ordinary covariance. This gives the asserted formal symmetry without a constraint on $f$. The argument is local in the base and may use compactly supported tests throughout. In particular it applies to the coefficient check at a commuting point, where residual block isotropy could otherwise make a test on invariant values alone inconclusive.
+
+Compression by an isometric insertion preserves this symmetry on smooth
+compactly supported slow tests. Its first-order symbol is the constant
+one of $Q_b$, since the coefficient of $p_b$ in the last term of
+\eqref{chartQ} is odd in $t$. Thus the remaining difference from $Q_b$
+is a Hermitian multiplication operator. At a commuting tuple the
+unaccounted terms are purely imaginary multiples of individual Hermitian
+slow Clifford generators, so their sum vanishes. This argument is local in
+the rescaled chart and applies at multiple internal eigenvalues as well.
+
+\subsection{Control away from commuting tuples}
+\begin{lemma}[Vanishing on commuting tuples]\label{ideal}
+Let $U$ be a fixed finite list of tuples of Hermitian matrices, with arbitrary fixed sizes, and let $\mathfrak b(U)$ be the sum of the norms of the commutators within the tuples. If a smooth function $f$ vanishes on the simultaneously commuting locus within each tuple, then on compact sets
+\[
+                       |f(U)|\le C\,\mathfrak b(U).
+\]
+This holds also in traceless variables and with extra smooth parameters. For a homogeneous polynomial of degree $l\ge2$ the bound is $C |U|^{l-2}\mathfrak b(U)$. Constant and linear homogeneous parts vanish. The assertion applies to finite-dimensional vector coefficients.
+\end{lemma}
+
+\begin{proof}
+We give the details because a general estimate by distance to commuting matrices would lose a power. It suffices to treat scalar functions. Subtract the trace separately in every matrix, keeping the scalar variables as parameters. Conversely a function on traceless tuples extends by trace subtraction. We work locally, with constants uniform for functions with bounded derivatives through a sufficiently high fixed order on a slightly larger neighborhood, provided they vanish on its commuting locus.
+
+Induct on the sum of the squares of the sizes, the scalar case being immediate. First consider centered tuples of combined norm one. Off the commuting set the claim follows by continuity. At any commuting point here at least one matrix is nonscalar. Choose disjoint spectral windows with a fixed gap dividing it into two nonempty parts. In a small neighborhood diagonalize this splitting by a unitary. Every other matrix in its tuple has off-block part at most $C\mathfrak b(U)$ by the commutator with that matrix, entrywise in its eigenbasis. Dropping the off-block parts thus costs $O(\mathfrak b(U))$ in the function, and the smaller blocks have commutators $O(\mathfrak b(U))$. The restriction to the block diagonal vanishes when the resulting smaller tuples commute separately. Apply induction, treating the change of frame as a compact parameter. A finite cover gives the bound on the sphere. No differentiation of eigenvectors is used.
+
+To pass through the centered origin, both the value and the first differential there vanish, since variations of one matrix at a time are commuting and span. Thus $\rho^{-2} f(\rho U)$ has bounded derivatives of every required order on a fixed neighborhood of the unit sphere, uniformly for small $\rho>0$, by Taylor's formula. The sphere argument applies uniformly to this family. This proves the induction through scalar points, including the asserted local uniformity, since rescaling uses only finitely many additional derivatives. Homogeneity gives the polynomial estimate.
+\end{proof}
+
+Apply Lemma~\ref{ideal} to the internal variables $U/R$ with the scaled
+centers held as parameters. Its right side scales as $R^{-2}$ times
+the unscaled sum of bracket norms. The compressed term has the extra
+factor $R^{-1}$ in \eqref{chartQ}. By \eqref{cost}, on the inner support
+this gives
+\[
+ C R^{-3}\big(\sqrt R\|h\|+\|Q_bh\|\big)
+ \le C R^{-5/2}\big(\|h\|+\|Q_bh\|\big),
+\]
+as required in \eqref{double}.
+
+\Needspace{8\baselineskip}
+\section{A weighted estimate off the zero state}\label{app:hardy}
+
+This appendix gives the single-group estimate used in Section~\ref{inner}.
+Only a weight of order one on the kernel vector is needed. Write
+$s=(1+|X|^2)^{1/2}$ and fix the normalized zero state $b_N$.
+
+\begin{lemma}\label{lem:hardy}
+For $u\in\Dom Q$ with $\ip{b_N}u=0$,
+\begin{equation}\label{app:global}
+ \|s^{-1}u\|\le C_N\|Qu\|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\head{Exterior inequality.}
+We use the following input from \cite[Propositions 6.3 and 6.5 and the proof
+of Proposition 6.1]{T}. Under unitary dilation of an annulus of radius $R$
+to fixed size, $RQ/\sqrt2$ is the massless charge at coupling $R^3$ in
+the convention of that work. For a sequence on this annulus with bounded
+norm and bounded $\|RQu\|$, the limiting squared norms, also with bounded
+continuous radial weights, are exhausted by proper cluster profiles.
+The sum of the squared Euclidean gradient norms of these profiles is
+bounded by the lower limit of $\|RQu\|^2$. Here the factor of two in the
+Hamiltonian gives the kinetic term $-\Delta$.
+
+On a fixed annulus in scaled coordinates every proper center space has
+dimension $m=9(l-1)\ge9$ for $l$ clusters. The Euclidean Hardy inequality
+gives the constant $(m-2)^2/4\ge49/4$ in the squared gradient estimate,
+by expanding the nonnegative square of
+$\nabla+(m-2)a/(2|a|^2)$. It applies componentwise on the entire center
+space and is unchanged by the constant quotient factor.
+On any annulus of fixed logarithmic width we therefore have, for $R$
+sufficiently large and any fixed $0<d'<7/2$,
+$\|Qu\|\ge d'\|s^{-1}u\|$. Otherwise a violating sequence normalized in
+$L^2$ has bounded rescaled charge, and the profile inequality applied with
+radial weight $R/s$ contradicts the violation. The limiting weighted norm
+is nonzero since the rescaled annulus is fixed away from zero and infinity.
+
+Take $2<d<d'<7/2$. Use a smooth square partition of unity $\sum_j\eta_j^2=1$
+in $\log s$, with bounded overlap, intervals of length $O(L)$ and
+$\sum_j|\nabla\eta_j|^2\le C/(Ls)^2$. The charge product rule gives
+\[
+ \sum_j\|Q(\eta_j u)\|^2
+ =\|Qu\|^2+\sum_j\|[Q,\eta_j]u\|^2 .
+\]
+Take $L$ large enough to absorb the error into $(d')^2-d^2$, then fix the
+exterior radius $S$ large enough for the annular estimates. This gives
+\begin{equation}\label{app:ext}
+ d\|s^{-1}u\|\le\|Qu\|\qquad(\supp u\subset\{s>S\}).
+\end{equation}
+
+\head{A moment of a zero mode.}
+Let $u$ be a locally square-integrable invariant distributional solution
+of $Qu=0$ with $s^{-1}u\in L^2$. It is locally in $H^1$ by the ellipticity
+of the charge on compact sets. Fix a smooth radial $\eta$ vanishing up to
+$2S$ and equal to one past $3S$. For $A>3S$ put $m_A=\min(s,A)^2$.
+Then $|\nabla m_A|\le 2m_A/s$ almost everywhere. Apply \eqref{app:ext} to
+$\eta m_Au$, initially with a further smooth cutoff equal to one up to $T$
+and zero past $2T$. At fixed $A$, the bound $m_A\le A^2$ gives
+$s^{-1}\eta m_Au\in L^2$. The last cutoff error is bounded by
+$C A^2\|\mathbf1_{\{s>T\}}s^{-1}u\|$, tending to zero as $T\to\infty$.
+After this limit the remaining
+product rule terms give
+\[
+ (d-2)\|s^{-1}\eta m_Au\|\le
+ \|m_A|\nabla\eta|u\|\le C_S\|\mathbf1_{\{s\le3S\}}u\|.
+\]
+Lipschitz weights are allowed by local approximation. The right side is independent of $A$ because $m_A=s^2$ on the support of $\nabla\eta$. Monotone convergence as $A\to\infty$
+gives $su\in L^2$. In particular the solution belongs to the kernel of
+the self-adjoint charge by cutoff approximation, and $\|s b_N\|<\infty$.
+
+\head{Removal of the kernel.}
+If \eqref{app:global} failed, take $u_j\perp b_N$ with
+$\|s^{-1}u_j\|=1$ and $\|Qu_j\|\to0$. Localizing the square $Q^2$ to a
+fixed ball bounds the local $H^1$ norms, since the potential is bounded
+below there. A diagonal subsequence converges in local $L^2$ to a
+solution $u$ as above, and $s^{-1}u_j$ converges weakly to $s^{-1}u$.
+Testing this convergence against $s b_N$ gives $u\perp b_N$.
+The one-dimensional kernel from \cite[Theorem 1.1]{T} thus forces $u=0$.
+Apply \eqref{app:ext} to $\eta u_j$. Both $\eta Q u_j$ and the commutator
+term tend to zero, the latter by local convergence. The interior weighted
+norm also tends to zero, contradicting the normalization.
+\end{proof}
+
+\Needspace{12\baselineskip}\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\small\raggedright
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\bibitem{T} OpenAI, \emph{The unique threshold bound state of the SU($N$) BFSS model}, 24 September 2026, \href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-unique-threshold-bound-state-of-the-SU-N-BFSS-model-September-24-2026}{preprint and sources}.
+\bibitem{O} OpenAI, \emph{Positive eigenvalues of the relative SU(2) BFSS Hamiltonian}, 5 October 2026, \href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/Positive-eigenvalues-of-the-relative-SU-2-BFSS-Hamiltonian-October-5-2026}{preprint and sources}.
+\bibitem{Qi} M. Qi, \emph{The Matrix in Pieces: Complete BFSS Scattering at Finite Rank}, \href{https://arxiv.org/abs/2611.31649}{arXiv:2611.31649}.
+\bibitem{GJ} S. Gol\'enia and T. Jecko, \emph{A new look at Mourre's commutator theory}, \href{https://arxiv.org/abs/math/0607275}{math/0607275}.
+\bibitem{five} B. Shaibat, \emph{Five-graviton scattering from the rank-three BFSS Hamiltonian}, \href{https://hexagonmath.org/2612.02982v1}{hexagon:2612.02982v1} (2026).
+\end{thebibliography}
+\end{document}

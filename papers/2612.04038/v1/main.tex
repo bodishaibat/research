@@ -1,0 +1,674 @@
+% Standalone pdfLaTeX source. Run pdflatex main.tex three times.
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[width=153mm,top=28mm,bottom=28mm,headheight=15pt,headsep=7.5mm,footskip=12mm,centering]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage{amsmath,amssymb,needspace,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={Global real solutions of the Painlev\'e II hierarchy},pdfauthor={Bodi Shaibat},
+ pdfsubject={Mathematical physics. Proposed classification. Preprint, version 1.2},
+ pdfkeywords={Painlev\'e II hierarchy, global real solutions, inverse scattering, Hankel operators}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\itshape Bodi Shaibat}
+\fancyhead[CO]{\small\itshape Global real solutions of the Painlev\'e II hierarchy}
+\linespread{1.025}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\jot}{4pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pub}[2]{\href{https://doi.org/#1}{#2}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-3ex plus -.7ex minus -.2ex}{1.35ex plus .25ex}{\normalfont\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-2.7ex plus -.7ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\l@section}[2]{\@dottedtocline{1}{0pt}{1.75em}{#1}{#2}}
+\renewcommand{\tableofcontents}{\par\medskip\centerline{\normalsize\bfseries Contents}\smallskip\begingroup\small\@starttoc{toc}\endgroup}
+\def\@begintheorem#1#2{\trivlist\item[\hskip\labelsep\bfseries #1\ #2.]\normalfont\ignorespaces}
+\def\@opargbegintheorem#1#2#3{\trivlist\item[\hskip\labelsep\bfseries #1\ #2\ \normalfont(#3).]\normalfont\ignorespaces}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\head}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\textit{#1}\enspace\ignorespaces}
+\newcommand{\qedsymbol}{\ensuremath{\square}}
+\newcommand{\qed}{\unskip\nobreak\hfill\penalty50\hskip.4em\hbox{\qedsymbol}}
+\newenvironment{proof}[1][Proof]{\par\addvspace{.48\baselineskip}\Needspace{2.9\baselineskip}\noindent\textit{#1.}\enspace\ignorespaces}{\ifhmode\qed\else\nobreak\noindent\hfill\qedsymbol\fi\par\addvspace{.55\baselineskip}}
+\renewenvironment{abstract}{\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}\setlength{\parsep}{0pt}}\item\relax\small\textbf{Abstract.}\enspace\ignorespaces}{\end{list}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\hd}[1]{\Needspace{6\baselineskip}\section{#1}}
+\newcommand{\step}[1]{\head{#1.}}
+
+\numberwithin{equation}{section}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{Global real solutions of the Painlev\'e II hierarchy}{opening}
+\begin{center}
+{\LARGE\bfseries Global real solutions of the Painlev\'e II hierarchy\par}
+\vspace{12pt}
+{\large Bodi Shaibat\par}
+\vspace{5pt}
+{\small \href{https://orcid.org/0009-0007-8783-7960}{ORCID 0009-0007-8783-7960}\par}
+\vspace{4pt}
+{\small\itshape Preprint, version 1.2\quad $\cdot$\quad 19 December 2026\par}
+\end{center}
+
+\begin{abstract}
+Which real solutions of the Painlev\'e II hierarchy remain regular on the entire real axis? We propose a classification at every finite order for arbitrary real lower times, without prescribing asymptotic data. In the normalization in which the first equation is $q''-2q^3=xq-\alpha$, we obtain a unique global real solution for $|\alpha|\ge 1/2$. For $|\alpha|<1/2$, the solutions form a closed interval parametrized by a complex reflection parameter $a$ with $\Re a=\sin(\pi\alpha)$ and $|a|\le1$. The main step is to recover the spectral data from an arbitrary global solution. A rescaling argument gives the growth estimates needed to construct two Weyl solutions. We then use a Hankel integral equation to realize every admissible parameter, including the endpoints, and treat the logarithmic case at $\alpha=1/2$ separately.
+\end{abstract}
+
+\tableofcontents
+
+\medskip
+\head{From an arbitrary solution to spectral data.}
+The factorization in Lemma~\ref{miura} gives a form bound, even where the potential takes negative values. Sections~\ref{stationary} and~\ref{growth} use it to control the limits of rescaled solutions. The key issue in Proposition~\ref{rigid} is that an average can miss a localized change in the potential. We give an explicit example after its proof. With the resulting growth estimates, Sections~\ref{horizontal} and~\ref{exhaust} identify the two Weyl solutions and recover a single reflection parameter. The flux bounds its modulus. The local equation at zero fixes its real part.
+
+\head{From spectral data to global solutions.}
+Section~\ref{exist} constructs the inverse. The Hankel operator has a noncompact contribution at the origin, and the case $\alpha=1/2$ requires a separate argument. Section~\ref{ends} distinguishes the two endpoints when $|\alpha|<1/2$, checks which parameter shifts preserve regularity and proves continuity of the inverse.
+
+\vfill
+\noindent\begin{minipage}{\linewidth}
+\footnotesize
+\emph{2020 Mathematics Subject Classification.} Primary 34M55. Secondary 34L40.\par
+\smallskip
+\emph{Preparation and status.} Bodi Shaibat directed the research. OpenAI Codex developed the proposed proof and drafted the manuscript. ChatGPT helped review and revise the argument. The proof awaits independent specialist verification.
+\end{minipage}
+\clearpage
+\hd{The classification problem}\label{intro}
+
+A construction with prescribed behaviour at infinity gives a family of regular solutions. To classify the solutions on the entire real axis one must also show that every global solution belongs to that family. Here the only starting condition on the solution is real regularity on the whole line.
+
+For an integer $m\ge1$ let $\tau_1,\ldots,\tau_{m-1}$ be arbitrary real numbers and $\tau_m=1$. Write $\partial=d/dx$ and define the Lenard polynomials by
+\begin{equation}\label{len}
+ L_0=\tfrac12,\qquad
+ \partial L_{j+1}[f]=(\partial^3+4f\partial+2f')L_j[f],
+ \qquad L_j[0]=0\quad(j>0).
+\end{equation}
+For $\alpha\in\R$ we study the equation
+\begin{equation}\label{PII}
+       \sum_{j=1}^m \tau_j(\partial+2q)L_j[q'-q^2]=xq-\alpha .
+\end{equation}
+For example $q''-2q^3=xq-\alpha$ at $m=1$. We call a solution global if it is a real $C^{2m}$ function on the entire real line satisfying the equation there. This says nothing about absence of poles away from the line.
+
+\begin{theorem}\label{main}
+For each list of parameters above, the set of global solutions of \eqref{PII} is a singleton if $|\alpha|\ge1/2$. If $|\alpha|<1/2$ it is in bijection with
+\begin{equation}\label{chord}
+          \{a\in\C:\ \Re a=\sin(\pi\alpha),\quad |a|\le1\}.
+\end{equation}
+The bijection is given by \eqref{reflection} below, after the orientation convention there. Its inverse is continuous in the topology of smooth convergence on compact sets. The two endpoints are distinguished by opposite signs of divergence at the confining end. In particular for odd $m$ and $\alpha=1/2$ the requirement of global real regularity alone determines the solution.
+\end{theorem}
+
+\subsection{Earlier results and the classification problem}
+
+At $m=1$ the distinguished solutions and many of their connection formulas are classical. See, in particular, Claeys, Kuijlaars and Vanlessen \cite[Theorem~1.1]{CKV} for the generalized Hastings--McLeod solution and Dai and Hu \cite[Theorem~2]{DH} for the inhomogeneous Ablowitz--Segur family. Cafasso, Claeys and Girotti \cite[Theorem~1.1]{CCG} construct global solutions for the homogeneous higher hierarchy from Fredholm determinants. See also Xia et al.\ \cite[Theorem~2.1]{Xia} on the deformed higher Airy kernels and Krajenbrink \cite{Kraj} for the wider operator method. When $\alpha=0$ the family we obtain reduces to the real higher Airy construction with a choice of sign.
+
+For odd $m$ and $\alpha=1/2$, Claeys, Its and Krasovsky \cite[Theorem~1.8 and Remark~1.9]{CIK} construct a solution and discuss whether the two prescribed asymptotic conditions determine it uniquely. In Theorem~\ref{main} we impose neither condition. Instead, we derive the bounds needed to recover the reflection data from global regularity.
+
+The inverse scattering construction of one-parameter families has precedents in the unitary matrix model literature, including W\"atterstam~\cite{Wat} and Crnkovi\'c, Douglas and Moore~\cite{CDM}. For accounts of those constructions and the role of the boundary conditions see Johnson, Morris and W\"atterstam~\cite[discussion following (11)]{JMW} and Dalley et al.~\cite[pp.~6--7]{DJMW}. The question here is whether these spectral data account for every global real solution at arbitrary real lower times and every real parameter.
+
+\hd{Polynomials, forms and changes of variables}\label{algebra}
+
+We first introduce an auxiliary equation for the potential of a Schr\"odinger operator. Let $h>0$ and $S\in\R$. Define the differential polynomials $\beta_j[V]$ by the formal identity
+\begin{equation}\label{GD}
+ \begin{split}
+  G&=\sum_{j=0}^\infty \beta_j z^{-j},\qquad \beta_0=1,\\
+  (z-V)G^2+\tfrac{h^2}2 GG''-\tfrac{h^2}4(G')^2&=z .
+ \end{split}
+\end{equation}
+Primes mean spatial derivatives unless indicated. At each order the new unknown occurs with coefficient two. Thus the definition is algebraic. In particular $\beta_1=V/2,\ \beta_2=(3V^2-h^2 V'')/8$. Let $a_0,\ldots,a_{m-1}$ be real, $a_{m-1}>0$. Subscripts on $a$ distinguish these coefficients from \eqref{chord}. Put
+\begin{equation}\label{RF}
+ R=x+\sum_{j=1}^m a_{j-1}\beta_j[V],\qquad
+ F(s)=\sum_{j=1}^m a_{j-1}c_j s^j,\qquad
+ c_j=4^{-j}\binom{2j}{j}.
+\end{equation}
+Thus $R=x+F(V)$ at constant $V$. For $g\ge0$ consider
+\begin{equation}\label{charged}
+ (V-S)R^2-\tfrac{h^2}2 RR''+\tfrac{h^2}4(R')^2=h^2 g^2 .
+\end{equation}
+We call this the wall equation. A solution here is a real smooth function $V$ on $\R$. We say that it is semibounded if the quadratic form of $H=-h^2\partial^2+V$ on $C_c^\infty(\R)$ is bounded below by $-C$ times the squared norm for some finite $C$. This condition allows deep narrow wells. For $x<0$ put $b(x)=(|x|/(a_{m-1}c_m))^{1/m}$.
+
+Differentiating \eqref{GD} formally and dividing by $G$ gives
+\begin{equation}\label{rec}
+       \beta_{j+1}'=(V\partial+V'/2-h^2\partial^3/4)\beta_j .
+\end{equation}
+At constant $V$, $G=(1-V/z)^{-1/2}$. Each $\beta_j$ is homogeneous of weight $2j$ if $V$ has weight two and $\partial$ has weight one. The highest derivative for $j\ge1$ occurs as $\tfrac12(-h^2/4)^{j-1} V^{(2j-2)}$. These claims follow by induction in \eqref{GD} and \eqref{rec}.
+
+We can reduce \eqref{charged} to $h=1,S=0$. Set $y=(x+F(S))/h$, $U(y)=V(x)-S$. The formal identity
+\[
+            G_V(z)=\sqrt{z/(z-S)}\,G_U(z-S)
+\]
+follows by substitution in \eqref{GD}, using spatial variable $y$ and $h=1$ on the right. In $R/h$ the resulting coefficients are
+\[
+     \widetilde a_{\ell-1}
+       =\frac1h\sum_{j=\ell}^m a_{j-1} S^{j-\ell}
+                   \frac{(\ell+1/2)_{j-\ell}}{(j-\ell)!},
+\]
+where $(t)_n$ is the rising factorial. The constant term is $y$. The top coefficient remains positive. This change preserves semiboundedness. Use $x$ again in the reduced equation, and take $h=1,S=0$ from now on.
+
+\begin{lemma}\label{miura}
+Put $V_\pm=q^2\pm q'$. Then
+\begin{equation}\label{two}
+ L_j[-V]=\tfrac12(-4)^j\beta_j[V],\qquad
+   (\partial-2q)\beta_j[V_+]=-(\partial+2q)\beta_j[V_-] .
+\end{equation}
+For $a_{j-1}=-(-4)^j\tau_j$, write $R[q]$ for \eqref{RF} at $V=V_+$. With $\nu=\alpha-1/2$, equation \eqref{PII} is equivalent to
+\begin{equation}\label{qR}
+                      R[q]'=2qR[q]-2\nu .
+\end{equation}
+In particular \eqref{charged} holds with $g=|\nu|$ and $H=(\partial-q)^*(\partial-q)$ is nonnegative as a quadratic form.
+\end{lemma}
+\begin{proof}
+The first identity follows from \eqref{rec}, including the constants at zero. For the second denote its proposed common value by $W_j$. It is valid at zero index. The two recursion operators in \eqref{rec} are
+$-(\partial\pm2q)\partial(\partial\mp2q)/4$. Thus at the next index the sum of the derivatives is $-qW_j'$ and the difference of the polynomials is $-W_j'/2$ by evaluation at the zero jet. This proves induction. Substituting \eqref{two} into \eqref{PII} gives \eqref{qR}, and substitution of the latter and its derivative in the wall expression gives $\nu^2$. The form identity is integration by parts.
+\end{proof}
+
+In particular \eqref{PII} is odd under $(q,\alpha)\mapsto(-q,-\alpha)$. For even $m$ we use the orientation
+\[
+                 q(x)\mapsto-q(-x),\qquad \tau_j\mapsto-\tau_j
+                    \quad\hbox{for all }j .
+\]
+Indeed $q'-q^2$ reflects and $\partial+2q$ acquires a minus sign. This makes $a_{m-1}>0$. The proof works in this orientation for any positive $a_{m-1}$, including values arising from the wall reduction. Our statements concerning the left and right ends or the parameter $a$ use this orientation. The leading derivative in \eqref{PII} is $\tau_m q^{(2m)}$, so all global solutions are smooth.
+
+For later use let
+\begin{equation}\label{P}
+ \begin{split}
+ D_z&=\tfrac14\partial^3+(z-V)\partial-V'/2,\qquad
+ P_j=\sum_{\ell=0}^j\beta_\ell z^{j-\ell},\\
+ A(x,z)&=\sum_{j=0}^{m-1}a_j P_j(x,z),\qquad
+ A_\infty(z)=\sum_{j=0}^{m-1}a_j z^j .
+ \end{split}
+\end{equation}
+Then $D_z P_j=-\beta_{j+1}'$ and $D_z A=1-R'$. Differentiating \eqref{charged} gives $D_0R=0$, by first using the open nonzero set and then continuity and the identity on zero intervals.
+
+\subsection{Elementary operator facts used below}
+
+For a smooth real $V$ with a form lower bound we take the full-line closure of $H$ and the Dirichlet realization on either half-line. We recall the needed details so that a lower bound on $V$ itself is unnecessary. After a real shift making the form at least the squared norm, an $L^2$ vector orthogonal to the range of the shifted operator on tests solves the homogeneous equation weakly, hence is locally regular. With $\chi$ a compact real cutoff the shifted energy of $\chi u$ is $\|\chi'u\|^2$. Sending the cutoff to infinity gives $u=0$. The shifted closure has closed range by the lower bound, so is self-adjoint. The argument at one infinite end with a regular Dirichlet endpoint is identical. Half-line form bounds follow by extension by zero, using smooth approximation of compactly supported piecewise $H^1$ vectors.
+
+Off the common spectral half-line construct a half-line solution of value one at the finite endpoint by taking a smooth compact lift and subtracting the Dirichlet resolvent applied to its residual. The solution is square integrable and holomorphic in $z$, including as an $L^2$ vector. On a fixed spatial compact, the equation bounds its $H^2$ norm and thus its endpoint derivative polynomially in
+\[
+             (1+|z|)\big(1+\dist(z,[E_0,\infty))^{-1}\big),
+\]
+where $E_0$ is the form lower bound. These estimates are uniform under translation of the endpoint when $V$ is bounded. A nontrivial square-integrable solution at the given end cannot vanish at a finite point, by the Dirichlet bound. This also gives uniqueness of the line. We use $m_\pm$ for the right and left logarithmic derivatives when discussing Weyl functions.
+
+At a fixed point evaluation is bounded for the shifted form norm. To see this localize by a smooth partition of unity in squares, one member compactly supported and one near the point in the sense that the compact member equals one there. The sum of localized energies differs from the original one by a bounded multiple of the squared norm, by expansion of derivatives. Use the lower bound for the outer member and local boundedness of $V$ for the inner one, then apply the one-dimensional Sobolev inequality. Consequently the diagonal resolvent $\mathcal G(x,z)$ is bounded by
+\begin{equation}\label{evalbd}
+     C_x\big(1+(1+|z|)/\dist(z,[E_0,\infty))\big).
+\end{equation}
+Indeed apply the spectral theorem to the evaluation functional after the inverse square root of the shifted operator. In the upper half-plane $\Im\mathcal G>0$, and below the lower bound $\mathcal G>0$. Gluing the two half-line waves with derivative jump $-1$ gives $\mathcal G=1/(m_--m_+)$. We use the corresponding formula at distinct points as well.
+
+\hd{Stationary limits and a positive moment argument}\label{stationary}
+
+This section treats a potential $U$ on the entire line, bounded with all derivatives bounded, whose Schr\"odinger form is nonnegative. No pointwise sign is assumed. In $D_z$ and $\beta_j$ now use $U$. Primes in this section denote derivatives in its spatial variable $y$. Our aim is the following rigidity assertion.
+
+\begin{proposition}\label{rigid}
+Suppose $P=P_m[U]+\lambda$, $\lambda\in\R$, and
+\begin{equation}\label{Q}
+ D_z P=0,\qquad Q(z)=(z-U)P^2+\tfrac12 P P''-\tfrac14(P')^2,
+ \qquad Q(0)=0 .
+\end{equation}
+The expression $Q$ is independent of $y$. If $\lambda\ge0$, then $U=0$. If $\lambda<0$ and $P(0,y)\ge0$ for every $y$, then $U=(-\lambda/c_m)^{1/m}$.
+\end{proposition}
+
+\begin{proof}
+We first allow any real monic polynomial $P$ of degree $d$, with smoothly bounded coefficients and derivatives, satisfying $D_zP=0$, and omit $Q(0)=0$. Degree zero is allowed. Differentiating $Q$ gives $2P D_zP=0$. At $z=-t^2$ for large $t>0$, choose $D=\sqrt{-Q}$ with $D/P>0$. Then
+\begin{equation}\label{weyl}
+        m_\pm=\frac{P'}{2P}\mp\frac{D}{P},
+                     \qquad \mathcal G=\frac{P}{2D}.
+\end{equation}
+The first two expressions solve $m_\pm'=U-z-m_\pm^2$. They have strictly negative and strictly positive signs respectively, uniformly separated from zero. Integrating their logarithmic derivatives gives the decaying waves. By analytic continuation $4(-Q)\mathcal G^2=P^2$ off $[0,\infty)$. As $\mathcal G$ is holomorphic and nonzero there, every root of $Q$ off this cut has even multiplicity and occurs in every $P$ with half the multiplicity. In particular a common analytic branch of $D$ exists in the slit plane and \eqref{weyl} holds there after removal of any common factors.
+
+\step{Averaging}
+Pass to a sequence $L\to\infty$ along which the averages over $[0,L]$ of the coefficients of $P$ and all $\beta_j$ converge. Also take locally uniform limits of the averages of $m_+$ and $\mathcal G$ off the cut. These exist after subselection by the uniform bounds of \secref{algebra} and normal families. Write $M$ for the limit of the logarithmic derivatives and a bar for the other limits. Differentiating Riccati in $z$ gives
+\[
+       (P\partial_z m_+)'=-P+2D\partial_z m_+,\qquad
+                 M_z=\bar P/(2D)=\overline{\mathcal G}.
+\]
+For the second equality take averages first at large negative $z$, where the boundary terms divided by $L$ vanish, then continue. A crucial two-sided estimate on bounded parts of the slit plane is
+\begin{equation}\label{harm}
+                              -C\le\Re M(z)\le0 ,
+\end{equation}
+uniformly up to the cut. For fixed $z$ let $f$ be the right solution with $f(0)=1$. Its value tends to zero by the equation and square integrability. The real part of the integral of $m_+$ is $\log|f(L)|$. On the other hand the norm of $(f(L),f'(L))$ is at least $\exp(-CL)$ by integrating the bounded first-order equation backwards. The same norm is at most $C(z)|f(L)|$ by the uniform bound in the spatial variable at fixed $z$. Dividing by $L$ after taking logarithms removes the dependence of this last constant on distance to the cut.
+
+\step{All the averaged coefficients have a sign}
+The function $H_*(k)=-i M(k^2)$ is holomorphic with nonnegative imaginary part in the upper half-plane by \eqref{harm}. For large positive $t$,
+\[
+       \frac{d}{dt}\Im H_*(it)= t\bar P(-t^2)/D(-t^2).
+\]
+The function $tP/D$ at $z=-t^2$ has a convergent expansion at infinity and satisfies \eqref{GD} exactly, so has coefficients $\beta_j$. Formula \eqref{weyl} gives $\Im H_*(it)=t+O(1/t)$. Consequently
+\begin{equation}\label{posmom}
+ \Im H_*(it)=t+\sum_{j\ge1}\frac{(-1)^{j-1}\overline{\beta_j}}{(2j-1)t^{2j-1}},
+ \qquad
+ \frac{\overline{\beta_j}}{2j-1}=\int_\R s^{2j-2}\,d\mu(s)
+\end{equation}
+for a positive measure $\mu$. Indeed the positive harmonic representation gives
+$t+\int t/(s^2+t^2)\,d\mu(s)$ with linear coefficient fixed by the limit. After removing the preceding terms the signed rescaled remainder is
+$\int s^{2j-2}t^2/(s^2+t^2)\,d\mu(s)$. Monotone convergence gives each moment without a prior finiteness assumption. The expansion in \eqref{posmom} is used only for large $t$.
+
+There is no atom of $\mu$ at zero. At $z=-t^2$, both $m_-$ and $-m_+$ are bounded above by $\sqrt{t^2+\sup |U|}$ by minimizing the shifted half-line energy at boundary value one and testing by the matching constant-potential exponential. The minimum equals the outward derivative by integration by parts and nonnegativity on zero-boundary variations. The sum is positive by the Green formula. The two terms are therefore also bounded below as $t\downarrow0$. This proves the assertion by the positive harmonic representation.
+
+\step{A strictly positive polynomial average}
+Suppose temporarily that $\bar P(E)>0$ for every $E\ge0$. Then all nonnegative roots of $Q$ are simple. Multiplicity greater than two would violate \eqref{evalbd} for $\overline{\mathcal G}$ on a vertical approach. A double root gives a simple pole of $M_z$ with nonzero real residue. Reality follows by the sign of the imaginary part of $\overline{\mathcal G}$ at all upper approach angles. The real part of the primitive would be unbounded, contradicting \eqref{harm}.
+
+Inside any interval on the positive ray with $Q>0$ one has $\Re M(E+i0)=0$. Indeed $P$ is uniformly separated from zero on every closed subinterval, for otherwise bounded derivatives in \eqref{Q} give $Q\le0$ at a limit point of approaching zeros. The separation holds also in a small complex neighborhood by uniform coefficient bounds. The average of $P'/P$ there vanishes in the limit, using the endpoint logarithms with a single branch since $P$ has constant sign on the real subinterval for all $y$. The remaining term of \eqref{weyl} has purely imaginary upper boundary value, uniformly in $y$. At a simple root $M$ has a continuous upper trace by integrating $M_z$ with its inverse square-root singularity. On a negative-sign interval of $Q$ bounded by two positive-sign intervals the real part of $M$ would be strictly monotone, since $\bar P/(2D)$ is real with a constant nonzero sign. This contradicts its zero endpoint values. If $Q$ had two or more nonnegative roots, the largest two would bound just such an interval. The lower of them cannot be zero, since that would require $Q>0$ immediately to the left of zero, impossible by the negative sign at negative infinity and even multiplicities off the cut.
+
+The odd degree leaves exactly one nonnegative simple root $E$. Thus $Q=(z-E)D_*(z)^2$ with $D_*$ monic of degree $d$. The common factors force $P=D_*$, whence $U=E$ by \eqref{Q}.
+
+\step{A zero of the average at the threshold}
+Return to $P=P_m+\lambda$ and $Q(0)=0$. Write $b=P(0,\cdot)$. All coefficients of $\bar P$ are nonnegative by \eqref{posmom} and the hypotheses on $\lambda,b$. If $\bar b>0$, we just proved that $U$ is constant. Now $Q(0)=0$ forces $U=0$, which would violate the sign assumption for negative $\lambda$.
+
+Suppose $\bar b=0$. Positive $\lambda$ is impossible. If $\lambda=0$, \eqref{posmom} gives $\mu=0$, using the absence of an atom at zero. In particular $\overline{\beta_2}=0$, so $\overline{U^2}=0$ since the average of $U''$ vanishes. There is a translated limit with $U$ identically zero. Indeed choose intervals of growing length on which the integral of $U^2$ tends to zero by partitioning sufficiently long averaging intervals. Uniform derivative bounds give smooth compactness under translation. Evaluation in that limit gives $Q=z^{2m+1}$ for the original potential as well. For $z=-t^2$, $2t\mathcal G=P/z^m$ is $O(1/t)$ at zero by \eqref{evalbd}. A polynomial in $1/z$ with this bound is constant. Thus $\beta_1=0$ and $U=0$.
+
+Finally suppose $\lambda<0$. As $b\ge0$ has zero mean, take a smooth translated limit $U_*$ with $b_*\equiv0$ by the same argument. The limiting form is nonnegative by compact testing. Its $P$ equals $zP_{m-1}[U_*]$ and $\beta_m[U_*]=-\lambda>0$. Divide out $z$ and apply the preceding argument to $P_{m-1}[U_*]$ and $Q/z^2$. The polynomial average is strictly positive on the closed positive ray. For degree zero this is immediate. Otherwise \eqref{posmom} at this limit shows that the strictly positive moment for $\beta_m$ forces the preceding one to be strictly positive. Hence $U_*$ equals a constant $E=(-\lambda/c_m)^{1/m}>0$. It follows that the original $Q$ and $P$ satisfy
+\[
+      Q=z^2(z-E)D_*^2,\qquad P(z,y)=D_*(z)(z+\chi(y)),
+             \qquad D_*=P_{m-1}[E].
+\]
+Indeed $D_*$ has strictly positive coefficients, so its roots are off the cut and must be common factors. Since $D_*(0)>0$, $b\ge0$ requires $\chi\ge0$. But positivity of $\mathcal G$ below zero in \eqref{weyl} requires $(z+\chi)/z>0$ on the entire negative ray. Hence $\chi=0$ and $U=E$. This last step excludes a localized defect that would be lost by averaging.
+\end{proof}
+
+\head{Why the sign at zero matters.}
+For a test of the last step take $s(y)=\sech^2 y$ and $U=1-2s$. The operator factors as
+\[
+ -\partial_y^2+U=(\partial_y+\tanh y)^*(\partial_y+\tanh y).
+\]
+It has the square-integrable zero mode $\sech y$. Long spatial averages of every differential polynomial in $U$ coincide with those of the constant potential $1$. Nevertheless the potentials differ at every finite point.
+
+Indeed $s''=4s-6s^2$ and $(s')^2=4s^2(1-s)$ give
+\[
+ (z-U)(z-s)^2-\tfrac12(z-s)s''-\tfrac14(s')^2=z^2(z-1).
+\]
+Dividing by $z(z-1)$ identifies the formal series in \eqref{GD} as
+$G=(1-s/z)(1-1/z)^{-1/2}$. Thus $\beta_j=c_j-sc_{j-1}$ for $j\ge1$. With $\lambda=-c_m$ and $D_*=P_{m-1}[1]$ we have
+\[
+ P=(z-s)D_*,\qquad Q=z^2(z-1)D_*^2,\qquad P(0,y)=-s(y)c_{m-1}<0.
+\]
+Differentiating the identity for $Q$ gives $D_z P=0$. This example satisfies the form bound and \eqref{Q} at every finite order. It fails precisely the sign hypothesis of Proposition~\ref{rigid} in the case $\lambda<0$.
+
+\hd{Automatic growth and the right tail}\label{growth}
+
+\begin{proposition}\label{growthth}
+Any semibounded solution of \eqref{charged} in the reduced variables satisfies
+\begin{equation}\label{tails}
+ \begin{split}
+      &V(x)=O(1+|x|^{1/m})\quad\text{on the line, with polynomial bounds on all derivatives},\\
+      &V^{(j)}(x)=O(x^{-2+j/(2m)})\quad (x\to+\infty,\quad0\le j\le2m),\\
+      &R=x+O(x^{-1-1/m}),\qquad R'=1+O(x^{-1-1/(2m)})\qquad(x\to+\infty).
+ \end{split}
+\end{equation}
+Consequently $V=(g^2-1/4)x^{-2}+o(x^{-2})$ on the right. If $R\ge0$ on the left tail, then $V\sim b(x)$ there. All these estimates are uniform in families with a common form bound, fixed coefficients, $g$ bounded and smooth local compactness, with the sign condition on a common tail when used.
+\end{proposition}
+
+\begin{proof}
+Use $a_*=a_{m-1}>0$. For center $X$ and $r>0$ put $y=(x-X)/r$, $U(y)=r^2V(x)$ and $B(y)=r^{2m}R(x)$. Homogeneity gives
+\begin{equation}\label{blow}
+ \begin{split}
+ B&=r^{2m}X+r^{2m+1}y+
+          \sum_{l=1}^m a_{l-1} r^{2(m-l)}\beta_l[U],\\
+ r^{4m+2}g^2&=U B^2-\tfrac12 BB''+\tfrac14(B')^2,\qquad
+        0=\tfrac14 B'''-U B'-\tfrac12 U'B ,
+ \end{split}
+\end{equation}
+where primes now act in $y$. The differentiated equation solves for $U^{(2m+1)}$ with constant nonzero coefficient. In each other term the sum of derivative orders in a product is strictly less than $2m+1$, by homogeneity. Coefficients are locally uniformly bounded if $0<r\le1$ and $r^{2m}|X|$ is bounded, as in the rescalings below. In particular a uniformly bounded sequence of $U$ on growing intervals is precompact smoothly on compact sets.
+
+Here are details of that last use of the equation. On a fixed larger compact interval let $M(y)=\max_{1\le j<d}|U^{(j)}|^{1/j}$ with $d=2m+1$. If $M$ were unbounded on an interior subinterval, maximize the product of $M$ with distance to the boundary. Rescale about a maximizing point by inverse $M$ without changing the function amplitude. On every fixed rescaled interval lower derivatives are bounded, since $M$ there is at most twice its center value. The top derivative tends to zero by the strict derivative order inequality. Compactness gives a bounded entire polynomial with a derivative of positive order of size one at zero, impossible. This bounds all lower derivatives on interior compact sets. The equation and differentiation give the remaining bounds. The same argument gives local bounds on a single fixed interval with a smaller interval in its interior. Moreover once the lower derivatives are bounded, the equation is a homogeneous linear equation in the jets of $U$ with bounded coefficients depending on those jets, since its right side has no term independent of $U$ and its derivatives. Thus all derivatives through $2m$ on a smaller interval are bounded by a constant times $\sup |U|$ on a larger one. Otherwise normalize by the failing initial jet norm at an interior point. The linear system and Gronwall bound the normalized jets including a bounded top derivative on a neighborhood. A convergent subsequence through order $2m$ then has zero function but nonzero jet. This contradiction establishes the estimate.
+
+\step{The polynomial in a translated limit}
+Let $r\to0$ with $r^{2m}X\to a_*\lambda$ and $|U|$ uniformly bounded on expanding centered intervals. The limiting $U$ is bounded with bounded derivatives at every order, since in the limit the same local argument works uniformly on all unit intervals. Compact tests give a nonnegative limiting form since the lower bound scales by $r^2$. In \eqref{blow} the limit of $B$ is $a_*(\lambda+\beta_m[U])$. Thus $P=P_m[U]+\lambda$ satisfies \eqref{Q}. Indeed $D_0(\beta_m+\lambda)=0$ is the last equation of \eqref{blow}, and all other coefficients cancel by \eqref{rec}. The preceding scalar equation at the limit gives $Q(0)=0$.
+
+\step{The large scales}
+First $V=O(1+|x|^{1/m})$ at both ends. Otherwise choose points with $W=|V|$ and $W/(1+|x|^{1/m})\to\infty$. They can be chosen so that $W$ stays at most twice its central value on expanding multiples of the local radius $r=W(X)^{-1/2}$. In detail choose initial values so large that $j r\to0$ along index $j$. If a point within $j r$ has more than twice the current $W$, replace the center and repeat with the smaller radius. The total displacement is bounded by the geometric series with ratio $1/\sqrt2$. Infinitely many doublings are impossible on a compact interval. These centers also satisfy $r^{2m}|X|\to0$. The limit satisfies $|U(0)|=1$ but Proposition~\ref{rigid} at $\lambda=0$ gives $U=0$.
+At either end we may now take $r=|X|^{-1/(2m)}$. Compactness gives the polynomial derivative bounds. On the right $\lambda=1/a_*$, so the only limit is zero. On the left $\lambda=-1/a_*$ and if $R\ge0$ on that tail then $P(0,y)\ge0$ in every limit. Proposition~\ref{rigid} gives the asserted asymptotic. These contradictions also work with a different family member at every center under the uniformity hypotheses.
+
+\step{The small scale on the right}
+Put $w(X)=X^{-1/m}|V(X)|$. Already $w=o(1)$. We show $w=O(X^{-2-1/m})$. If not, choose points at which the ratio is unbounded and again double until $w$ is at most twice its central value throughout a neighborhood of radius, say, half the square root of the initial center. This costs $O(\log X)$ replacements since $w$ is bounded and the initial value exceeds $X^{-2-1/m}$. Total displacement is $o(X)$, so the ratio is still unbounded. With $r=X^{-1/(2m)}$ at the final points let $M=w(X)>0$, then
+\[
+                 M\to0,\qquad r^{4m+2}=o(M).
+\]
+On every fixed $y$ interval $|U|=O(M)$, with the limiting bound after division by $M$ independent of the interval. The small-jet estimates give a subsequential limit $W= \lim U/M$ through order $2m$ on all compact sets, with $W$ bounded on the whole line and $|W(0)|=1$.
+
+In \eqref{blow}, $B\to1$, $B'=O(M+r^{2m+1})$, and
+\[
+           B''/M\longrightarrow
+                  \tfrac{a_*}2(-1/4)^{m-1} W^{(2m)} .
+\]
+Indeed every other differentiated monomial has either a factor tending to zero in addition to one jet of $U$ or a prefactor $O(r^2)$. The twice differentiated linear coordinate contributes zero. Divide the undifferentiated wall equation in \eqref{blow} by $M$ to obtain
+\[
+        W+(-1)^m a_* (1/4)^m W^{(2m)}=0 .
+\]
+The real Fourier symbol $1+a_*(1/4)^m\xi^{2m}$ has no zero. A bounded solution, viewed as a tempered distribution, must vanish. This proves the desired bound on $w$. Keeping the local jet estimates now gives
+\[
+    \partial_x^j V=O(x^{-2+j/(2m)})\quad (0\le j\le 2m).
+\]
+In the formula for $R$ each monomial of weight $2j$ has at least one factor, so \eqref{tails} follows, with $R''=O(x^{-1})$. To identify the coefficient, repeat the compactness argument at arbitrary $X\to+\infty$, now with $r=X^{-1/(2m)}$ and $M=r^{4m+2}$. Then $U/M=X^2 V(X+ry)$ is locally uniformly bounded by the estimate just proved. The jet estimates and the differentiated equation give subsequential convergence through order $2m$ on compact intervals to an entire bounded function $W$. The bound on the limit is independent of the interval. For families, also take $g\to g_0$. As above $B\to1$ and $B''/M\to(a_*/2)(-1/4)^{m-1}W^{(2m)}$, while now $B'=r^{2m+1}+O(M)$. Dividing the scalar wall identity in \eqref{blow} by $M$ yields
+\[
+                  W+(-1)^m a_*4^{-m}W^{(2m)}=g_0^2-\tfrac14 .
+\]
+Subtract the constant on the right and apply the same Fourier argument. Thus $W\equiv g_0^2-1/4$. Evaluation at zero gives the claimed coefficient along every sequence, and also $X R''(X)\to0$ since $X R''(X)=B''(0)/M$.
+\end{proof}
+
+For a global solution of \eqref{PII} the same bounds apply to $V_+$ and $V_-$, using also $-q$. Thus $q$ has polynomial growth and \eqref{qR} gives
+\begin{equation}\label{qright}
+        q(x)=\alpha/x+O(x^{-2-1/(2m)})\qquad (x\to+\infty).
+\end{equation}
+
+\hd{A spectral equation for the two solutions at infinity}\label{horizontal}
+
+Begin with any semibounded wall solution and $z$ off $[-C_0,\infty)$, with $-C_0<0$ a form lower bound. We have not assumed that $V$ is a Miura potential. The spectral coordinate is $z=-p^2,\ \Re p>0$. Use the equation for a spatial wave $w$, $-w''+Vw=zw$, with column $[w]=(-w',w)^t$, whose two-column determinant is the Wronskian $W(u,v)=u v'-u'v$. Set
+\begin{equation}\label{specL}
+       C=-\tfrac12(A+R/z),\qquad
+       L=\begin{pmatrix}-C'/2&-(z-V)C-C''/2\\
+                         C&C'/2\end{pmatrix}.
+\end{equation}
+A prime denotes $x$ derivative. By $D_0R=0$ and the recurrence,
+$D_z C=-1/2,\ D_z=\partial_x^3/4+(z-V)\partial_x-V'/2$.
+Consequently $(H-z)(-C w'+C'w/2)=w$, and
+\begin{equation}\label{spectralde}
+        [w]_z=L[w]\quad\Longleftrightarrow\quad
+                          w_z=-Cw'+C'w/2 .
+\end{equation}
+The residue of $L$ at zero has trace zero and determinant $-g^2/4$ by \eqref{charged}. Let $f$ be the right wave normalized by $f\sim e^{-px}$ and $l$ the left square-integrable solution with $W(l,f)=1$. Both are holomorphic, by \secref{algebra} and the integral equation below.
+
+On the left all polynomial weights of the solution and its spatial derivative are square integrable. Here is a direct verification. If $\langle x\rangle^s u\in L^2$ there, then $\langle x\rangle^{s-1/(2m)}u'\in L^2$ by multiplying by the square of this latter weight with cutoffs, integrating by parts, absorbing the mixed term and using the first bound in \eqref{tails}. In that notation $\langle x\rangle=(1+x^2)^{1/2}$. Next multiply $u$ by $\chi=\langle x\rangle^{s+1-1/(2m)}$ cut off smoothly near the finite end and at large distance $N$ on scale $N$. The residual $-2\chi'u'-\chi''u$ has uniformly bounded $L^2$ norm by the two bounds just obtained, using standard cutoffs supported up to $2N$. The Dirichlet resolvent bound at $z$ gives the next positive gain. Begin with $s=0$ and iterate. This also proves uniqueness of the left square-integrable line by the Wronskian. Linear dependence of the two lines at opposite ends is impossible by the lower bound and essential self-adjointness, so the normalization of $l$ is valid. The local half-line lifts have square-integrable spectral derivatives there by analyticity of the resolvent.
+
+The right solution is given by elementary Volterra iteration since $V=O(x^{-2})$. In compact subsets of the cut plane
+\[
+ f=e^{-px}(1+O(1/x)),\qquad f'/f=-p+O(x^{-2}),\qquad
+                      f_z/f=x/(2p)+O(1/x).
+\]
+Indeed the backward integral for $f e^{px}$ uses kernel $(1-e^{-2p(t-x)})/(2p)$ against $V$ on $t>x$. Its $x$ derivative uses an exponentially decaying kernel, and the spectral derivative estimate follows by Cauchy on a slightly larger compact set. There are continuous boundary values at $p=\mp ik,\ k>0$, with the corresponding spatial asymptotic $e^{\pm ikx}(1+o(1))$ and $f'_\pm=e^{\pm ikx}(\pm ik+o(1))$. For fixed $x$ the same Volterra bounds give uniformly up to the rays
+\begin{equation}\label{volterra}
+          f=e^{-px}(1+O_x(1/|p|)),\qquad
+          f'=e^{-px}(-p+O_x(1))
+                  \quad(|p|\to\infty).
+\end{equation}
+
+The defect $f_z+C f'-C'f/2$ is a right square-integrable homogeneous solution, hence $\lambda(z)f$. By \eqref{tails} and the preceding spatial limits,
+\[
+             \lambda(z)=p A_\infty(z)/2-1/(4p^2),\quad
+                   A_\infty(z)=\sum_{j=0}^{m-1}a_j z^j .
+\]
+Let
+\[
+     s(z)=\frac{i}{\sqrt{2i}}p^{-1/2}e^{\Theta_0(p)/2},
+       \qquad \Theta_x(p)=-2xp+2p^3\int_0^1\sqrt{1-t} F'(-tp^2)\,dt .
+\]
+Expanding the integral by the beta identity gives
+\begin{equation}\label{phase}
+   \Theta_x(p)=-2xp+2\sum_{j=1}^m\frac{(-1)^{j-1} a_{j-1} p^{2j+1}}{2j+1},
+       \qquad \partial_z\Theta_x=x/p-p A_\infty(z).
+\end{equation}
+We take $\sqrt{2i}=1+i$. Since $s_z/s=-\lambda$, $s[f]$ is horizontal, meaning that it satisfies \eqref{spectralde}. The same defect for $l$ is square integrable at the left by \eqref{tails} and the weighted estimate. Because $W(l,f)=1$ and $L$ has trace zero, the scalar defect for $l$ equals $-\lambda$ times $l$. Consequently
+\begin{equation}\label{Y}
+                        Y=([l]/s,\ s[f]),\qquad Y_z=L Y,\quad \det Y=1 .
+\end{equation}
+No scattering law was imposed to get this spectral equation.
+
+\subsection{The lower bound improves to the wall}
+The $z$ equation has no singularity on the open negative ray. Hence $Y$ continues analytically through this entire ray with identical upper and lower values. Indeed start in the region below the lower bound and solve the ordinary differential equation through neighborhoods of successive negative points. Uniqueness on both half-planes makes the continuations agree. For $x\le t$ the resolvent kernel equals $-Y_{21}(x,z)Y_{22}(t,z)$ in these coordinates. Thus the resolvent on compact tests has equal analytic traces throughout $(-\infty,0)$. The spectral theorem by Stieltjes inversion gives no spectral subspace there, since those tests are dense. This proves $H\ge0$. On each \emph{open positive} interval the same ordinary differential equation continues the upper and lower traces separately. They need not agree. Their difference, divided by $2\pi i$, gives the locally analytic density on compact tests by Stieltjes inversion, excluding singular spectrum there. On the right the decaying potential gives the full nonnegative half-line in the spectrum by translating and dilating cutoff plane waves. From now on we work on the whole plane slit along $[0,\infty)$. In particular the left Dirichlet operators are nonnegative too.
+
+\hd{Recovering the reflection parameter}\label{exhaust}
+
+Apply \eqref{Y} to a global solution of \eqref{PII} with $-1<\nu\le0$. In particular both traces extend analytically to each open portion of the cut by the ordinary differential equation in $z$. On $z=k^2>0$ expand $l_+=(f_-+\mathfrak r(k) f_+)/(2ik)$, using $W(f_-,f_+)=2ik$. The lower expansion is its conjugate. The boundary flux $\Im(\bar l_+ l_+')\le0$ by taking limits of the left flux for $\Im z>0$, whose spatial derivative is $-\Im z\,|l|^2$ and whose boundary term at the left vanishes along a sequence. The expansion gives $|\mathfrak r|\le1$. Direct multiplication using $s_+s_-=i/(2k)$ and $s_+/s_-=i e^{2i\gamma(k)}$, $\gamma(k)=\Im\Theta_0(-ik)/2$, gives
+\begin{equation}\label{reflection}
+      Y_+=Y_- J(a),\qquad
+      J(a)=\begin{pmatrix}a&1\\|a|^2-1&\bar a\end{pmatrix},
+                 \qquad \mathfrak r(k)=-i a e^{2i\gamma(k)}.
+\end{equation}
+Since both traces solve the same $z$ equation, $a$ is constant in $k$. It is constant in $x$ as well by the spatial equation.
+
+At zero \eqref{Y} has a regular singular point. For $-1<\nu<0$ the exponents are $\nu/2,-\nu/2$. For $\nu=0$ there is at most a logarithm. To check this, writing $L=B/z+L_{\rm reg}$, one can solve for $Y=E(z)(-z)^B C_0$ with $E$ holomorphic, $E(0)=I$, and constant invertible $C_0$. The recurrence at positive $n$ in the regular gauge inverts $nI-{\rm ad}_B$, which is nonsingular with norm of its inverse $O(1/n)$. A scalar geometric majorant for the coefficients of $L_{\rm reg}$ gives convergence by this recurrence. Therefore the trace of the jump is $2\cos(\pi\nu)$. This proves \eqref{chord} and $a=1$ when $\nu=0$. The bound $Y=O(|z|^{-|\nu|/2})$ for $-1<\nu<0$ holds uniformly on both sides and throughout the slit disk. At zero exponent use $O(1+|\log|z||)$.
+
+\subsection{Uniqueness at fixed reflection parameter}
+
+For two solutions take the quotient $Y_1Y_2^{-1}$. It extends through the cut by \eqref{reflection} and has a removable singularity at zero by the preceding growth, since $|\nu|<1$. At infinity it is polynomially bounded. Here are details to avoid a growth assumption on entire solutions of the high-order equation. The diagonal Green function is $-l f$. Evaluation at each fixed $x$ is bounded for the form norm of $H+1$ since the form is $\|\chi'-q\chi\|^2$ and $q$ is bounded locally. Hence the resolvent bound in \eqref{evalbd} holds. The half-line logarithmic derivatives obey polynomial bounds in $(1+|z|)(1+1/|\Im z|)$ from the local lift and Dirichlet resolvent estimate. Together with \eqref{volterra} these give such polynomial bounds on $l e^{-px}, l'e^{-px}$. The common $s$ cancels in the quotient, as do all spatial exponentials. Taking the logarithmic submean over unit disks removes the powers of inverse imaginary part. Indeed the area average of $\log^+(1/|\Im z|)$ on any such disk is bounded absolutely. Thus each entry has polynomial growth and is polynomial.
+
+On the negative ray $p\to+\infty$ the left logarithmic derivative is asymptotic to $p$. For a lower bound take a fixed small interval ending at $x$. Split at the spatial scale of that interval with a smooth partition in squares, the component containing $x$ supported on the interval, the other vanishing near $x$. For a left function of value one at $x$ the form $\int(|u'|^2+(V+p^2)|u|^2)$ on the first component dominates the constant-coefficient form with $V$ replaced by its local lower bound. The second has nonnegative unshifted energy by extension by zero. Absorb the bounded localization error by subtracting a fixed constant from $p^2$ on both pieces. The first form is at least $\sqrt{p^2-O(1)}$ by extension to the left. The trial exponential cut off on this interval gives the matching upper bound. This variational comparison holds for the decaying solution by its weighted bounds and integration by parts. Thus \eqref{volterra} and the Wronskian normalization give
+\[
+         l e^{-p x}\sim -1/(2p),\qquad l'e^{-p x}\to-1/2 .
+\]
+The \emph{second} row of the quotient in the present companion convention tends to $(0,1)$, so equals it identically. This fixes $f$ and $V$ for all $x$. Formula \eqref{qR} then fixes $q$ on the right and by ordinary differential equation uniqueness everywhere.
+
+\hd{A Hankel equation realizing the whole segment}\label{exist}
+
+Fix $-1<\nu\le0$ and $|a|\le1$, $\Re a=\cos(\pi\nu)$. We construct a solution by a singular integral on two outgoing curves. In this section $p,t$ can be complex contour coordinates. The function $g(p)$ below is unrelated to the magnitude $|\nu|$.
+
+\subsection{A positive inverse}
+
+Choose $0<r<1/2$. On $\gamma_\pm$ given by $t=r(1-e^{-v/r})\pm iv$, $v>0$, with both paths directed away from zero, set
+\begin{align}
+ \omega(t)&=\begin{cases}a&t\in\gamma_-,\\ \bar a&t\in\gamma_+,\end{cases}
+   &d\mu_x(t)&=\omega(t)e^{\Theta_x(t)}\frac{dt}{2\pi},\label{meas}\\
+ B_x(s)&=\int_{\gamma_++\gamma_-}e^{-ts}\,d\mu_x(t),
+   &(\mathcal H_x w)(s)&=\int_0^\infty B_x(s+u)w(u)\,du .\label{H}
+\end{align}
+The same inverse argument applies with the extra factor
+\begin{equation}\label{chi}
+                  \chi_\kappa(t)=(\kappa-t)/(\kappa+t),\qquad \kappa>0
+\end{equation}
+in the measure. We use this once below. It is analytic and bounded in the right half-plane, unimodular on its boundary, real under conjugation and one at zero.
+
+For $0\le w\le2r$, the derivative in $w$ of $\Re\Theta_x(w\pm iT)$ equals $-2a_{m-1} T^{2m}+O_x(T^{2m-2})$ for large $T$ by \eqref{phase}. The real part vanishes at $w=0$ for real $x$. Thus on closing horizontally to the imaginary axis the phase has real part at most $-cwT^{2m}$. In particular $B_x$ is entire, real on the real line for real $x$. Deformation gives the distributional formula
+\[
+ B_x(s)=\frac1{2\pi}\int_\R i\sgn(v)\omega(iv)
+                  e^{\Theta_x(iv)}e^{-ivs}\,dv ,
+\]
+with the weight on the corresponding half-axis and with $\chi_\kappa(iv)$ inserted in the modified case. Indeed the closing integrals vanish uniformly on compact sets of real $s$ and one can test against smooth compactly supported functions. By Plancherel, reflection and compression, $\mathcal H_x$ is a self-adjoint contraction on $L^2(0,\infty)$.
+
+As $s\to+\infty$ one has $B_x(s)=\Re a/(\pi s)+O(s^{-2})$, locally uniformly in bounded complex $x$ and bounded complex shifts of $s$. On each initial portion subtract the constant coefficient at zero and use $\Re t\asymp |t|$ there. The rest is exponentially small. Hence $\mathcal H_x$ is a Hilbert--Schmidt perturbation of $\Re a$ times the positive operator of kernel $1/(\pi(1+s+u))$. The latter has norm at most one by the Schur test with weight $s^{-1/2}$ and is positive by its Laplace representation. The perturbation and $B_x|_{\R_+}$ are holomorphic in $x$ in the respective Hilbert--Schmidt and $L^2$ norms.
+
+There is no eigenvalue of absolute value one. Indeed let $D_\delta$ be right translation by $\delta>0$ on the positive half-line, filling the initial interval with zero. Then $D_\delta^*\mathcal H_{x-\delta} D_\delta=\mathcal H_x$, since $B_x(s)=B_0(s+2x)$. An eigenvector $f$ at $+1$ or $-1$ would, by equality in the contraction bound, give an eigenvector $D_\delta f$ for $\mathcal H_{x-\delta}$ at the same value. But this output is analytic in $s$, by the entire kernel and the uniform $O(1/t)$ bound locally in $s$ as $t$ tends to infinity. It cannot vanish throughout $(0,\delta)$ without vanishing identically. Since $\Re a>-1$, by the compact perturbation above, $1+\mathcal H_x$ is invertible with a positive inverse as a quadratic form. The inverse is locally holomorphic near every real $x$.
+
+\subsection{Building the matrix}
+
+With the original weight set $b(p)=(p,1)^t$ and solve
+\begin{align}
+ u&=(1+\mathcal H_x)^{-1}(-B_x',B_x)^t,\qquad
+ d(p)=b(p)-\int_0^\infty e^{-ps}u(s)\,ds,\label{laplace}\\
+ d(p)&=b(p)-\int\frac{d(t)}{p+t}\,d\mu_x(t),\qquad g(p)=d_2(p).\label{hankel}
+\end{align}
+In the first line the prime means the derivative in $s$. The second line follows from $u(s)=\int e^{-ts}d(t)\,d\mu_x(t)$. Fubini follows by Cauchy--Schwarz for the Laplace transform with absolute values, bounded by $O((\Re t)^{-1/2})$ near zero, and by rapid decay at infinity. Thus $d(t)=O(|t|^{-1/2})$ near zero on the two paths, $d(t)=b(t)+O(1/t)$ at infinity there. Continue \eqref{hankel} off the two reflected paths $-\gamma_\pm$.
+
+Set $\sigma=\diag(1,-1)$, $N=(2i)^{-1/2}\left(\begin{smallmatrix}1&i\\-1&i\end{smallmatrix}\right)$ and $M=p^{\sigma/2}N$. Form the matrix
+\begin{equation}\label{D}
+ \begin{split}
+ D_{\bullet1}&=\frac{d(p)-d(-p)}{2p},\qquad D_{\bullet2}=\frac{d(p)+d(-p)}2 ,\\
+ D&=I+\int\frac{d(t)(1,-t)}{z+t^2}\,d\mu_x(t).
+ \end{split}
+\end{equation}
+There is no jump through $z>0$. The images of the two outgoing paths form lips oriented from zero to infinity, the upper one coming from $\gamma_-$. On them, with plus on the left,
+\[
+           D_+=D_- M(I+\omega(p)e^{\Theta_x(p)}e_{21})M^{-1}.
+\]
+Indeed $DM e_2=i d(p)/\sqrt{2ip}$ and the additive jump is $i\omega(p)e^{\Theta_x(p)}d(p)(1,-p)/(2p)$ using $dz=-2p\,dp$. The density is analytic locally. Set
+\begin{equation}\label{psi}
+              \Psi= D M e^{-\Theta_x(p)\sigma/2}
+\end{equation}
+outside the regions between the lips and the cut. Inside, multiply this expression on the right by $I+a e_{21}$ in the upper region and by $I-\bar a e_{21}$ in the lower one. This removes the lip jumps. On the positive real axis $M_+=M_- J$ with $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$, and the phases are opposite. The remaining jump is exactly $(I+\bar a e_{21})J(I+a e_{21})=J(a)$ of \eqref{reflection}.
+
+\step{Control at zero}
+The following endpoint details allow this construction before solvability of any matrix problem is known. At $p=0$ the Cauchy continuation of $d(-p)$ is $O(|p|^{-1/2})$ in every closed sector up to both sides of a ray. Off the rays a fixed angle gives the bound by integrating $t^{-1/2}/(|p|+t)$. Close to a ray locally deform that part of the $t$ contour in the open half-plane on scale $|p|$, keeping a fixed relative separation and adding the crossed residue when needed. There $d(t)=O(|p|^{-1/2})$ by the same Laplace bound, so neither the deformation nor the residue changes the estimate. Hence $DM=O(|p|^{-1})$, using its two columns directly. 
+When $\nu=0$, $a=1$, so
+\begin{equation}\label{log}
+       \Psi=E(z)\left(I-\frac{\log(-z)}{2\pi i}e_{12}\right)
+\end{equation}
+where $E$ is holomorphic. Indeed removing the jump leaves $O(|z|^{-1/2}(1+|\log|z||))$, sufficient for removability. When $-1<\nu<0$ choose a constant $C_0$ of determinant one with $C_0^{-1}\diag(e^{-i\pi\nu},e^{i\pi\nu})C_0=J(a)$, possible by the distinct eigenvalues. Now
+\begin{equation}\label{power}
+           \Psi=E(z)(-z)^{\nu\sigma/2} C_0 ,
+\end{equation}
+since the corresponding bound is $O(|z|^{-(1+|\nu|)/2})$. In both cases we take the principal logarithm of $-z$.
+
+At infinity $D$ has a full Laurent asymptotic expansion from \eqref{D}, up to the lips. Indeed the remote contours may be displaced locally by a fixed small distance in $t$, preserving the large-height estimates and adding at most exponentially small residues. The continued integrand is polynomially bounded times that decay since $\Re t$ stays in a compact subinterval of $(0,1/2)$. This argument permits derivative estimates by Cauchy's formula and also $x$ differentiation, by local complex $x$ bounds. Thus $\det\Psi=\det D=1$ by Liouville using the removal at zero. In particular $\det E=1$.
+
+\subsection{Two logarithmic derivatives}
+
+Write $D=I+D_1/z+\cdots$, $c=(D_1)_{21}=\int g(t)d\mu_x(t)$. The $x$ derivative times the inverse of $\Psi$ has no jump or pole since the right factors are constant in $x$. Its polynomial part comes from conjugating $\left(\begin{smallmatrix}0&z\\-1&0\end{smallmatrix}\right)$ by $D$. Thus
+\begin{equation}\label{spatial}
+ \Psi_x\Psi^{-1}=\begin{pmatrix}-c&z+2(D_1)_{11}\\-1&c\end{pmatrix},
+                 \qquad c'=c^2-2(D_1)_{11}.
+\end{equation}
+The latter identity follows by comparing the $21$ coefficients of $z^{-1}$ in the resulting equation for $D_x$, using $\Tr D_1=0$. Thus both second entries solve the Schr\"odinger equation with $V=2c'$, a real analytic function. Replace the first row of $\Psi$ by that row minus $c$ times the second. Use the same shear for $E$ and retain the same letters. The columns now have the form $[w]$ of \secref{horizontal}.
+
+The $z$ derivative times the inverse has only a possible simple pole at zero by \eqref{log} or \eqref{power}. Its bottom-left entry is unchanged by the shear. To identify that entry set
+\[
+ G_0=(D_{22}^2-p^2D_{21}^2)=g(p)g(-p).
+\]
+Outside the lips $G_0=-2p\,\Psi_{21}\Psi_{22}$. Since the Wronskian of the two bottom entries is one, \eqref{GD} holds exactly for $G_0$ by expanding the square of the Wronskian. Hence the expansion of $G_0$ is $G$ to all orders. On differentiating \eqref{psi}, the terms from $D$ and $M$ are $O(z^{-2})$ in the bottom-left position. For $M$ use $M_z M^{-1}=\sigma/(4z)$. The phase term there is
+\[
+ \frac{\partial_z\Theta_x}{2p}G_0=
+       -\frac12\left(\frac{x}{z}+A_\infty(z)\right)G_0.
+\]
+Here $M\sigma M^{-1}$ has off-diagonals $-p,-1/p$. These computations use $D$ before the shear. They apply up to both sides of the lips since all the right factors in reconstructing $\Psi$ are constant. Extracting powers down to $z^{-1}$ gives exactly $C=-\tfrac12(A+R/z)$ by \eqref{RF} and \eqref{P}. There are no other terms by Liouville. Trace zero and the spatial equation force the remaining entries to equal \eqref{specL}. In particular the residue determinant is $-\nu^2/4$ and gives the wall identity \eqref{charged} by direct substitution.
+
+\subsection{Positivity below zero}
+
+We claim $g(\kappa)>0$ at every positive $\kappa$. If zero, subtract \eqref{hankel} at $\kappa$ from its second component at $p$. Then $w(p)=g(p)/(\kappa-p)$ has a removable singularity there and
+\[
+             w(p)=-\int \frac{w(t)}{p+t}\chi_\kappa(t)\,d\mu_x(t).
+\]
+Since $\Psi_{22}=s(z)e^{-px}g(p)$, the estimate at zero is now $g(p)=O(|p|^{1/2-|\nu|})$ on the paths for $\nu\ne0$, with $O(|p|^{1/2}(1+|\log |p||))$ at $\nu=0$. Thus
+$\int e^{-ts} w(t)\chi_\kappa(t)d\mu_x(t)$ is $O((1+s)^{-3/2+|\nu|})$ with an extra logarithm allowed at $\nu=0$. It is in $L^2$ precisely as needed. Its negative Laplace transform equals $w$, so it solves the homogeneous modified Hankel equation, with interchanges justified by these bounds. The modified inverse forces $w=0$, impossible since $g(p)\to1$ as $p\to+\infty$. Reality and continuity prove the claim. The nowhere zero wave $e^{-\kappa x}g(\kappa)$ gives $H\ge-\kappa^2$ by factorization with its logarithmic derivative. Let $\kappa\downarrow0$.
+
+For $-1<\nu<0$ let $u$ and $v$ now denote the two bottom entries of $E(0)$, with $W(u,v)=1$. They are zero-energy waves since the right factors are spatially constant. Equating the bottom-left residues in \eqref{power} gives
+\begin{equation}\label{uv}
+                              R=-2\nu u v.
+\end{equation}
+In the second entry of the second column, evaluated at $p=\kappa\downarrow0$, the coefficient of $\kappa^\nu$ is $u(C_0)_{12}$. This constant matrix entry is nonzero since a lower triangular $C_0$ would give zero upper-right entry of $J(a)$. By the expression $s(z)e^{-p x}g(p)$ for the same entry, $u$ has a fixed real sign up to constant phase, allowing for possible zeros. A nontrivial spatial solution of a real second-order equation cannot touch zero without changing sign. Thus $q=u'/u$ is everywhere real smooth, $V=q^2+q'$, and $R'=2qR-2\nu$ by \eqref{uv}. This is the required solution of \eqref{PII}.
+
+For $\nu=0$ the same residue in \eqref{log} gives
+\begin{equation}\label{zeror}
+                         R=i\,\Psi_{21}(0)^2/\pi.
+\end{equation}
+This identity gives a real square. Indeed on the negative real axis the first bottom entry is $-g(-p)e^{-\Theta_x(p)/2}/\sqrt{2ip}$, real up to $e^{-i\pi/4}$. There is a general argument that such a square is strictly positive in the present situation.
+
+\begin{lemma}\label{principal}
+Any semibounded wall solution at $g=0$ has $R>0$ everywhere, and $q=R'/(2R)$ is a global solution at $\alpha=1/2$. Zero is not an eigenvalue.
+\end{lemma}
+\begin{proof}
+On the right $R\sim x$ and $v=\sqrt R$ solves $Hv=0$. Extend $v$ by the spatial equation. Its square agrees with $R$ globally by uniqueness for $D_0 R=0$. If $v$ has a zero, there is a last one. Restrict $v$ to its right and extend by zero to the left. Since $\int^\infty dt/v^2=\infty$, cut it off between $N$ and $M$ on the right by a function descending from one to zero with derivative proportional to $v^{-2}$. Integration by parts makes the energy $1/\int_N^M v^{-2}$, arbitrarily small as $N,M\to\infty$. Piecewise smooth functions used here are in the form domain by local approximation. Nonnegativity of $H$ proved in \secref{horizontal} and form Cauchy--Schwarz force the pairing with any fixed compact test to vanish in the limit. This contradicts the nonzero derivative jump at the last zero. Therefore $v>0$, and \eqref{qR} applies. The second independent solution on the right is $v\int^x v^{-2}$, of order $\sqrt x\log x$. Neither line nor any nonzero combination is square integrable at the right end.
+\end{proof}
+
+\step{Checking the parameter}
+We check that the constructed value of a is its \emph{actual} parameter in \eqref{reflection}. The second column just used is the normalized $s[f]$ of \eqref{Y}. For positive $p$, $g_x(p)\to1$ as the spatial coordinate tends to positive infinity (the subscript here indicates the member of the family). Indeed the inverse Hankel norms are uniformly bounded on $x\ge0$ by translation and compression of $I+\mathcal H_0$, and $\|B_x\|_{L^2(\mathbb R_+)}\to0$. The Laplace representation in \eqref{laplace} suffices. This gives the right Jost normalization for real $p$ by uniqueness of the decaying solution, then throughout the slit plane by analyticity. The matrices \eqref{Y} and the constructed one now have the same second column, determinant and $z$ equation. Their first columns can differ only by a \emph{constant} multiple of that second column. Along a fixed nonreal ray off the lenses where $\Re\Theta_x(p)\to+\infty$ like $c|p|^{2m+1}$, both first columns tend exponentially to zero. For \eqref{Y} use the polynomial bound on $l e^{-px},l'e^{-px}$ from the preceding proof. For the constructed one use \eqref{D}. Such a ray exists with $\Re p>0$ for each $m\ge1$, since the leading phase is an odd real monomial of degree at least three. The second column grows there by \eqref{volterra}. Hence the constant vanishes. The jumps agree. This last check prevents the loss of a parameter on a disconnected contour domain.
+In particular the $\nu=0$ solution is unique by \secref{exhaust}. The two constructions used the same orientation of the jump on the positive ray.
+
+\hd{Endpoint signs and shifts of the parameter}\label{ends}
+\subsection{The endpoints for the open range of parameters}
+
+We use one elementary consequence of $V(x)\to+\infty$ at the left. A solution of the zero-energy equation with at most polynomial growth there decays faster than every fixed exponential. In fact, on $[T,L]$ with $V\ge K^2>0$, dominate its absolute value by
+$|u(T)|e^{-K(x-T)}+|u(L)|e^{K(x-L)}$ by the maximum principle, and let $T\to-\infty$. The equation gives the same decay of the derivative by the local derivative bound and polynomial growth of $V$. Conversely any square-integrable solution on that tail has polynomial pointwise bounds by the equation on unit intervals.
+
+Take $-1<\nu<0$. Let
+\[
+          u=\exp\left(\int_0^x q(t)\,dt\right),\qquad v=R/u .
+\]
+Then $Hu=Hv=0,\ W(u,v)=-2\nu$. At zero the residue of $L$ in \eqref{specL} has eigenvectors $[u]$, $[v]$ with eigenvalues $\nu/2,-\nu/2$, respectively, by \eqref{qR}. We claim
+\begin{equation}\label{endpt}
+ \begin{split}
+    R[q]>0\text{ everywhere}&\quad\Longleftrightarrow\quad a=e^{i\pi\nu},\\
+    R[-q]>0\text{ everywhere}&\quad\Longleftrightarrow\quad a=e^{-i\pi\nu}.
+ \end{split}
+\end{equation}
+
+Suppose $R>0$. By the growth argument $V$ tends to positive infinity on the left. Also $v=\mathrm{const}\cdot\sqrt R\exp(-\nu\int_0^x dt/R(t))$ grows at most polynomially there since $-\nu>0$. Therefore $v$ decays at the left by this estimate. The left Weyl line extends holomorphically through zero with limiting line $[v]$. For example place a Dirichlet endpoint far to the left and use the resolvent there below the confining lower bound. After analytic normalization the first column of $Y$ is a scalar multiple of this line. To identify the scalar take at some fixed spatial point a component nonzero in the local holomorphic frame. By \eqref{Y}, the logarithmic derivative of the scalar has residue $-\nu/2$ and otherwise is regular at zero. Therefore its boundary ratio is $e^{i\pi\nu}$, so \eqref{reflection} gives the first parameter in \eqref{endpt}.
+
+Conversely if $a=e^{i\pi\nu}$, the first column in \eqref{Y} has jump multiplication by $e^{i\pi\nu}$. The nonresonant local form after \eqref{reflection} shows it is $(-z)^{-\nu/2}$ times a holomorphic vector nonzero at zero, on the line $[v]$ there. At an endpoint $X$ with $v(X)\ne0$, the logarithmic derivative $l'/l$ is thus regular at zero. For $\lambda<0$,
+\[
+   -\partial_\lambda(l'(X,\lambda)/l(X,\lambda))
+                  =\int_{-\infty}^X |l(t,\lambda)/l(X,\lambda)|^2\,dt
+\]
+by the differentiated Wronskian, using the same left decay or resolvent construction. Fatou's lemma gives square integrability of $v$ on the left. If $v$ vanished at some point, cutting it off to the left and extending by zero at that point gives $\|(\partial-q)(\chi v)\|^2=\|\chi'v\|^2$ by \eqref{qR}. Taking the cutoff to the infinite end would force $v'=qv$ locally throughout the interval, contradicting its Wronskian with $u$. Thus $R$ has no zero and is positive at the right.
+
+Under $q\mapsto-q$, the reflection coefficient changes sign. Indeed $\partial-q$ intertwines $H$ with the companion and preserves the left Weyl line at every nonreal energy by polynomial growth and the weighted bounds. On the two right waves $f_\pm$ it gives the companion waves multiplied by $\pm ik$, by \eqref{tails} and the right asymptotics. The assertion follows by taking boundary values using \eqref{Y}. Thus a changes to $-a$, with $\nu$ changing to $-1-\nu$. The first equivalence now gives the second one.
+
+For sign interpretation, when $R[q]>0$, $v$ is positive left-decaying after normalization and $u$ is independent, so $u$ grows at the left. In fact $q\sim-\sqrt{V}$ there. This follows by comparison on unit intervals with constant potentials asymptotically equivalent to $V$ by Proposition~\ref{growthth}. Far to the left $u$ is convex and decreasing, since the contrary on the whole tail would give a bounded, hence left-decaying solution by the confining estimate. On $[x,x+1]$ reverse the coordinate. The logarithmic derivative of the reversed positive increasing solution solves $w'=V-w^2$, with nonnegative initial value. It is bounded at the other end by $\sqrt{\min V}\tanh\sqrt{\min V}$ from below and by $\sqrt{\max V}\coth\sqrt{\max V}$ from above. This proves the equivalence in size. For $R[-q]>0$ apply the same argument to $-q$. Conversely, if $q\to+\infty$ on the left then $R[-q] u^2$ tends to zero by polynomial growth and the decay of $u$. Its derivative is $2(\alpha+1/2)u^2$, strictly positive. This proves positivity on the line. The opposite sign is symmetric. In the open segment neither sign of divergence is possible.
+
+\subsection{Passing to all real parameters}
+
+For $\alpha>1/2$ any real global solution has $R>0$, since at a zero $R'=-2\nu<0$, whereas $R$ is positive on a right tail. For $\alpha=1/2$ the homogeneous first equation in \eqref{qR} gives positivity as well. The left growth result now applies. The positive $u$ just defined grows at most polynomially on the left, since $u=\mathrm{const}\cdot\sqrt R\exp(\nu\int_0^x dt/R)$ with $\nu\ge0$. Thus it decays there. The same constant-potential comparison for the increasing solution from the left gives $q\sim\sqrt V$. Since $R[-q]$ has polynomial growth and $(R[-q]u^2)'=2(\alpha+1/2)u^2$, one obtains $R[-q]>0$.
+
+For $\alpha>1/2$ the lowering formula and its exact inverse are
+\begin{equation}\label{backlund}
+    r=-q+\frac{2(\alpha-1/2)}{R[q]},\qquad
+    q=-r+\frac{2(\alpha-1/2)}{R[-r]} .
+\end{equation}
+Indeed $(-r)^2+(-r)'=q^2+q'$ by \eqref{qR}, so $R[-r]=R[q]$, and \eqref{qR} shows that $r$ satisfies \eqref{PII} at parameter $\alpha-1$. Conversely if $r$ is such a solution with $R[-r]>0$, the same identities prove \eqref{backlund} gives an everywhere smooth real solution at $\alpha$. This is the ordinary B\"acklund move in these signs. On $-1/2<\alpha-1<1/2$ condition \eqref{endpt} selects exactly one admissible $r$. At and above $\alpha-1=1/2$ positivity was just proved for every solution. Induction proves existence and uniqueness for all $\alpha>1/2$. Reflection in $q$ finishes the classification.
+
+The restrictions are real smoothness and full-line existence. No assertion is made for solutions allowed to have a finite number of real poles, for merely formal expansions or for complex solutions. The lower-end condition can change the answer on the entire open segment \eqref{chord}.
+
+\subsection{A scalar formula and continuity}
+
+In the open parameter range one can avoid computing an exponent at threshold. In the orientation above the data for $-q$ are $-a$ by the intertwining argument. The spatial derivative of $c_a=\int g_a\,d\mu_a$ is $V[q]/2$ by \eqref{spatial}. Thus $q'=(c_a-c_{-a})'$. Both $c$ values tend to zero on the right since $c_a=u_x(0)=B_x(0)-\int_0^\infty B_x(s)u_x(s)ds$ for the Hankel solution $u_x=(1+\mathcal H_x)^{-1}B_x$, and both inverses are uniformly bounded there. Here the index $x$ labels the Hankel operator and function. By \eqref{qright},
+\begin{equation}\label{scalar}
+         q(x)=c_a(x)-c_{-a}(x)
+              =2\left[(1-\mathcal H_x^2)^{-1}B_x\right](0).
+\end{equation}
+In particular an arbitrary change of only the \emph{imaginary} part of the allowed reflection parameter preserves $\alpha$. For $m=1,\alpha=0,\ a=i t,\ |t|\le1$, the contour formula gives $B_x(s)=t\,{\rm Ai}(x+s/2)/2$, since $\Theta_x(p)=8p^3/3-2xp$. On changing variables by a factor two this is the ordinary translated Airy resolvent and gives the homogeneous first-order family of Ablowitz--Segur and its Hastings--McLeod endpoints. At $a=0$ the solution vanishes identically. At the half parameters $\pm1/2$ we cannot invert $1-\mathcal H^2$ by this argument. One of the two signed Carleman limits hits the critical sign. The one-sided inverse used in \secref{exist} and the positive $R$ give the solution there instead.
+
+For fixed $\nu$ in the open range both $a$ and $-a$ have real part strictly greater than $-1$. In \eqref{H} the dependence on the real and imaginary parts of a is linear, continuous in operator norm by the Carleman subtraction. Local complex $x$ bounds apply also to the moment formula for $c$. Thus \eqref{scalar} gives continuous dependence in $C^\infty$ on compact intervals, completing Theorem~\ref{main}. In particular the bijection is a homeomorphism by compactness. The formula $V=2c'$ itself continues in this topology to $a=1$ from these parameters.
+
+\Needspace{9\baselineskip}
+\head{Author contribution and use of AI.}
+Bodi Shaibat directed the research and selected the result. OpenAI Codex developed the proposed mathematical argument, drafted the manuscript and carried out algebraic and numerical checks. A further Codex review of the classification identified the need for the second rescaling in Proposition~\ref{growthth}, a restriction on the rescaling radius and a clarification of the positive-energy boundary values. This version incorporates those changes. OpenAI ChatGPT contributed the example following Proposition~\ref{rigid}, reviewed parts of the argument and revised the exposition. These AI-assisted checks cover selected arguments and special cases. Independent specialist verification of the full proof remains outstanding.
+
+\head{Data availability.}
+The arguments in this paper require no external datasets.
+
+\Needspace{8\baselineskip}
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\bibitem{CCG}
+Cafasso, M., Claeys, T., Girotti, M. Fredholm determinant solutions of the Painlev\'e II hierarchy and gap probabilities of determinantal point processes.
+\arxiv{1902.05595}.
+\bibitem{CIK}
+Claeys, T., Its, A., Krasovsky, I. Higher order analogues of the Tracy--Widom distribution and the Painlev\'e II hierarchy.
+\href{https://arxiv.org/pdf/0901.2473}{arXiv:0901.2473v1}, Theorem~1.8 and Remark~1.9.
+\bibitem{CKV}
+Claeys, T., Kuijlaars, A.B.J., Vanlessen, M. Multi-critical unitary random matrix ensembles and the general Painlev\'e II equation.
+\pub{10.4007/annals.2008.168.601}{Ann. of Math. \textbf{168}, 601--641 (2008)}.
+\bibitem{CDM}
+Crnkovi\'c, \v C., Douglas, M.R., Moore, G. Physical solutions for unitary matrix models.
+\pub{10.1016/0550-3213(91)90413-R}{Nucl. Phys. B \textbf{360}, 507--523 (1991)}.
+\bibitem{DH}
+Dai, D., Hu, W. Connection formulas for the Ablowitz--Segur solutions of the inhomogeneous Painlev\'e II equation.
+\arxiv{1611.05285}.
+\bibitem{DJMW}
+Dalley, S., Johnson, C.V., Morris, T.R., W\"atterstam, A. Unitary matrix models and 2D quantum gravity.
+\href{https://arxiv.org/pdf/hep-th/9206060}{arXiv:hep-th/9206060v2}.
+\bibitem{JMW}
+Johnson, C.V., Morris, T.R., W\"atterstam, A. Global KdV flows and stable 2D quantum gravity.
+\href{https://arxiv.org/pdf/hep-th/9205056}{arXiv:hep-th/9205056}.
+\bibitem{Kraj}
+Krajenbrink, A. From Painlev\'e to Zakharov--Shabat and beyond. Fredholm determinants and integro-differential hierarchies.
+\arxiv{2008.01509}.
+\bibitem{Wat}
+W\"atterstam, A. A solution to the string equation of unitary matrix models.
+Phys. Lett. B \textbf{263}, 51--58 (1991).
+\bibitem{Xia}
+Xia, J., Hao, Y.-F., Xu, S.-X., Zhang, L., Zhao, Y.-Q. Asymptotics of the deformed higher order Airy-kernel determinants and applications.
+\arxiv{2306.14835}.
+\end{thebibliography}
+\end{document}

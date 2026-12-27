@@ -1,0 +1,404 @@
+% Shaibat-Selmer-v1.0
+% Standalone source. Run pdflatex main.tex three times, or tectonic main.tex.
+% The bibliography is included at the end of this file.
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[width=153mm,top=28mm,bottom=28mm,headheight=15pt,headsep=7.5mm,footskip=12mm,centering]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage{amsmath,amssymb,needspace,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={Selmer groups at one auxiliary prime and growth in cyclic fields},pdfauthor={Bodi Shaibat},
+ pdfsubject={Arithmetic geometry. Proposed proof. Revision 1.0},
+ pdfkeywords={elliptic curves, Selmer groups, cyclic extensions, Galois cohomology}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\itshape Bodi Shaibat}
+\fancyhead[CO]{\small\itshape Selmer groups at one auxiliary prime}
+\linespread{1.025}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\jot}{4pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pub}[2]{\href{https://doi.org/#1}{#2}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-3ex plus -.7ex minus -.2ex}{1.35ex plus .25ex}{\normalfont\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-2.7ex plus -.7ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\l@section}[2]{\@dottedtocline{1}{0pt}{1.75em}{#1}{#2}}
+\renewcommand{\tableofcontents}{\par\medskip\centerline{\normalsize\bfseries Contents}\smallskip\begingroup\small\@starttoc{toc}\endgroup}
+\def\@begintheorem#1#2{\trivlist\item[\hskip\labelsep\bfseries #1\ #2.]\normalfont\ignorespaces}
+\def\@opargbegintheorem#1#2#3{\trivlist\item[\hskip\labelsep\bfseries #1\ #2\ \normalfont(#3).]\normalfont\ignorespaces}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\head}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\textit{#1}\enspace\ignorespaces}
+\newcommand{\qedsymbol}{\ensuremath{\square}}
+\newcommand{\qed}{\unskip\nobreak\hfill\penalty50\hskip.4em\hbox{\qedsymbol}}
+\newenvironment{proof}[1][Proof]{\par\addvspace{.48\baselineskip}\Needspace{2.9\baselineskip}\noindent\textit{#1.}\enspace\ignorespaces}{\ifhmode\qed\else\nobreak\noindent\hfill\qedsymbol\fi\par\addvspace{.55\baselineskip}}
+\renewenvironment{abstract}{\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}\setlength{\parsep}{0pt}}\item\relax\small\textbf{Abstract.}\enspace\ignorespaces}{\end{list}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\dual}{^{\vee}}
+\newcommand{\im}{\operatorname{im}}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{Selmer groups at one auxiliary prime and growth in cyclic fields}{opening}
+\begin{center}
+{\LARGE\bfseries Selmer groups at one auxiliary prime\\[3pt]and growth in cyclic fields\par}
+\vspace{12pt}
+{\large Bodi Shaibat\par}
+\vspace{5pt}
+{\small\itshape Preprint, revision 1.0\quad $\cdot$\quad 17 December 2026\par}
+\end{center}
+
+\begin{abstract}
+Let $E$ be an elliptic curve over the rationals and let $p\ge 5$ be a prime of good
+reduction satisfying the stated local conditions. Assume that the action on $E[p]$ is
+absolutely irreducible and its image contains $-1$. We propose a distribution law for a
+symmetric pairing on the full mod $p$ Selmer group as one auxiliary prime varies. After
+averaging over choices of a cyclic generator, the pairing is uniformly distributed among
+symmetric forms. For each fixed $n\ge 1$, we identify a positive-density set of primes
+for which the rational points remain unchanged throughout a cyclic tower of degree $p^n$
+and each finite elementary divisor of the dual $p$-primary Selmer group is multiplied by
+$p^j$ at layer $j$. The argument uses global cup products and Frobenius commutators and
+does not require finiteness of the Tate--Shafarevich group.
+\end{abstract}
+\tableofcontents
+\section{Introduction and main result}
+A cyclic extension can change the Selmer group of an elliptic curve even when it
+introduces no new rational points. We ask how often this happens in the fields
+obtained by varying a single ramified prime. The main result gives a density for
+a condition on restriction at the first layer. On this set of primes, the same
+condition controls the growth of the finite elementary divisors at every layer
+up to a prescribed height.
+
+\head{Relation to earlier work.}
+The cyclic deformation, local duality and the use of an enlarged set of primes are standard tools. We use the determinant viewpoint of Burns--Kurihara--Sano \cite{BKS}. Jaswal \cite{J} varies Frobenius in a division-polynomial extension to obtain a scalar density on a pair of rational points in a Gaussian anticyclotomic problem. Here a cohomological calculation allows arbitrary Selmer classes, and over $\Q$ we obtain a symmetric matrix including its diagonal. Our hypotheses at the varying primes differ from ones used to prescribe invariant parts from new local norm indices, as in Graham \cite{G}. We treat a thin family ordered by a single ramified prime. See Keliher--Park \cite{KP} for questions on averages ordered by the product of ramified primes. We make no claim of priority.
+
+\vfill
+\noindent\begin{minipage}{\linewidth}
+\footnotesize
+\emph{2020 Mathematics Subject Classification.} Primary 11G05. Secondary 11R34, 11R18.\par
+\smallskip
+\emph{Preparation and status.} Bodi Shaibat directed the research. OpenAI Codex
+developed the arguments and drafted the manuscript. ChatGPT assisted with review,
+editing and typesetting. The proof awaits independent specialist review.
+\end{minipage}
+\clearpage
+\head{Hypotheses.} Let $E/\Q$ have conductor $N$, and $p\ge5$. We assume throughout that
+\begin{enumerate}\setlength{\itemsep}{4pt}\setlength{\parsep}{0pt}\setlength{\topsep}{6pt}\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\item $p\nmid N\operatorname{Tam}(E)\prod_{\ell\mid Np}\# E_{\rm ns}(\F_\ell)$, where the subscript denotes nonsingular reduction on a minimal model,
+\item $V=E[p]$ is absolutely irreducible and the image contains $-1$.
+\end{enumerate}
+In particular the second condition holds for full residual image. It also holds for the Gaussian CM examples with full Cartan over $\Q(i)$, since conjugation interchanges the two distinct characters over $\overline{\F}_p$. At bad primes the conditions imply $E(\Q_\ell)[p]=0$, by the component, nonsingular and formal filtrations. The same vanishing at $p$ follows from good reduction and the formal logarithm.
+
+For a number field $L$, write
+\[
+     X_L=\Sel_{p^\infty}(E/L)\dual,\qquad
+     B_L=\Sha(E/L)[p^\infty]/\Sha(E/L)[p^\infty]_{\rm div}.
+\]
+Here the dual is Pontryagin dual with inverse group action, and the denominator denotes the maximal divisible subgroup. Put
+\[
+       X_\Q\simeq \Z_p^u\oplus\bigoplus_{j=1}^{v}\Z/p^{a_j},
+       \quad a_j\ge1,\qquad
+       \cS=\Sel_p(E/\Q),\quad s=\dim_{\F_p}\cS=u+v.
+\]
+Finite generation follows from finiteness of $\cS$, and $B_\Q$ is dual to the torsion subgroup of $X_\Q$. These descriptions follow from the Kummer sequence and $E(\Q)[p]=0$. We allow $s=0$ and $u=0$.
+
+Fix $n\ge1$. Let $\mathcal Q_n$ consist of primes $q$ satisfying
+\begin{equation}\label{good}
+          q\nmid Np,\qquad q\equiv1\pmod{p^n},\qquad
+                            p\nmid\#E(\F_q).
+\end{equation}
+Let $F_{q,j}$ denote the unique degree-$p^j$ subfield of $\Q(\mu_q)$ for $1\le j\le n$. For a cyclic extension here choose a generator $\gamma$ of its Galois group, set $t=\gamma-1$, and let $\nu:G_\Q\to\F_p$ send $\gamma$ to $1$, via the quotient. All Frobenius elements are arithmetic.
+
+\begin{theorem}\label{main}
+The primes $\mathcal Q_n$ have positive natural density. For a subset of relative natural density
+\begin{equation}\label{prob}
+                   P_s=\prod_{j=1}^{\lceil s/2\rceil}(1-p^{1-2j})
+\end{equation}
+one has the following group isomorphisms and equality of points, simultaneously for $F=F_{q,j}$, $1\le j\le n$,
+\begin{align}
+      X_F &\simeq \Z_p^u\oplus
+                   \bigoplus_{i=1}^{v}\Z/p^{a_i+j},\label{growth}\\
+      E(F)&=E(\Q),\qquad
+      B_F\simeq \bigoplus_{i=1}^{v}\Z/p^{a_i+j}.\label{sha}
+\end{align}
+This subset can be taken to consist exactly of the primes for which restriction $\Sel_p(E/\Q)\to\Sel_p(E/F_{q,1})$ is onto.
+\end{theorem}
+Here and below a density claimed for a sufficient condition does not preclude other primes giving some of its consequences. In particular \eqref{prob} is not asserted to be the density for equality of ranks alone.
+
+\head{Mechanism.}
+In Section~\ref{matrix} we construct a square presentation and a bilinear form $b_\nu$ on $\cS$ from its tangent. In Section~\ref{random} we prove that for $q\in\mathcal Q_n$ this form is uniform on symmetric forms up to the unavoidable choice of a common scalar in $\F_p^\times$. More precisely it is uniform for tests invariant under this scaling. One may instead average over all choices of $\gamma$. The assertion remains valid on fixing any admissible Frobenius class on $\Q(V,\mu_{p^n})$. In Section~\ref{growthsec} we prove Theorem~\ref{main}. This part is independent of modularity and Iwasawa main conjectures.
+
+\section{The presentation and the tangent}\label{matrix}
+
+For now let $F/\Q$ be any finite abelian $p$-extension ramified only at primes satisfying \eqref{good} with $n=1$. Put $G=\Gal(F/\Q)$, $R=\Z_p[G]$, $T=T_pE$, and use $T_R=T\otimes_{\Z_p}R$ with $g\in G_\Q$ acting on $R$ by multiplication by $[g|_F]^{-1}$. Let $S$ consist of infinity, $p$, the bad primes and the ramified primes. Extra primes satisfying \eqref{good} may be included. Write $C_R$ for the global cohomology complex unramified outside $S$. We use the usual perfectness, Shapiro isomorphism, derived coefficient change and local and global duality for these complexes, as in \cite[Sections 4--5]{BKS} and \cite{Nek}. All complexes below are cohomologically graded.
+
+\begin{proposition}\label{pres}
+The fiber of localization from $C_R$ to the local quotient by the Kummer condition at $p$ is represented in degrees one and two by a square matrix $D$ over $R$. It commutes in the derived sense with passage to subextensions and with reduction of coefficients. Its cokernel is $X_F$. For $F=\Q$ and coefficients modulo $p^a$, the kernel identifies with $\Sel_{p^a}(E/\Q)$, and the dual of the cokernel identifies with the same group by local pairings. These two identifications commute with reduction in the sense of the coordinate description below. We may take a minimal matrix of size $s$, with all entries in the maximal ideal.
+\end{proposition}
+
+\begin{proof}
+Local $H^0$ vanishes on $V$ at each finite place in $S$. So does $H^2$ by local duality. Away from $p$, $H^1$ vanishes as well by the Euler characteristic. This persists after restriction to any local $p$-extension, by taking invariants under a $p$-group and using the same argument. At $p$ the extension is unramified and the formal logarithm identifies the completed points over $F\otimes\Q_p$ with $p(\OO_F\otimes\Z_p)$. This is a free rank-one $R$-module by the unramified normal basis theorem. Corestriction is trace there and induces the coinvariant identification for subextensions. The full local $H^1$ is free of rank two over $R$ by the residual calculation and minimal complexes. The local quotient is free of rank one, either by duality or by reduction and the trace description. The residual Kummer line has the same dimension one, and the reduction of the free submodule maps onto it. The same statements hold at every finite precision, by Kummer theory. Thus this local condition is compatible with the indicated base changes.
+
+Globally $H^0$ is zero at the residual representation. The Euler characteristic is $-1$ by oddness. The minimal free complex for $C_R$ therefore has ranks $d,d-1$ in degrees one and two. The fiber adds one row. Poitou--Tate duality with the Weil pairing identifies its second cohomology with the dual of the usual discrete Selmer group. Indeed all finite places of $S$ away from $p$ have zero local cohomology, the Kummer group at $p$ is the exact annihilator of the dual Kummer group, and at good places outside $S$ the unramified condition is used on both sides. The real terms in positive and Tate degrees vanish. These calculations apply both to $T$ and to finite coefficients. See also \cite[(20)--(24) and Section 5.3]{BKS}. Finally the residual kernel has dimension $s$. Splitting off all invertible blocks gives the minimal size.
+\end{proof}
+
+\head{A coordinate description.}
+For later use we give an explicit finite presentation at precision $p^a$. Write $A=\Z/p^a$, $R_a=A[G]$. Enlarge $S$ by a set $\cW$ of primes splitting completely in $F\Q(E[p^a])$ so that the residual global dual classes for $S$ inject under localization at $\cW$. To see existence, on the residual module restriction to $F\Q(E[p^a])$ is injective on $H^1$. In fact the finite group of this compositum has a central element with residual action $-1$. In the image over $\Z/p^a$, lift $-1$ and raise the lift to a sufficiently high odd $p$-power to obtain $-1$ itself, killing the action on $F$ at the same time. The element is central and acts by $-1$, so finite-group $H^1$ vanishes. Any nonzero residual class is consequently detected by some Frobenius over the identity of this compositum, by Chebotarev. There are finitely many classes to detect.
+
+In these coordinates a matrix is given by
+\begin{equation}\label{coord}
+ H^1(\Z[1/(S\cup\cW)],T_{R_a})\longrightarrow
+     \bigoplus_{\ell\in\cW} H^1_{/\rm ur}(\Q_\ell,T_{R_a})
+                   \oplus H^1_{/f}(\Q_p,T_{R_a}).
+\end{equation}
+The notation for the ring on the left inverts the finite primes of the indicated set. The first quotients on the right are by unramified classes and have rank two each. The last quotient uses the local Kummer condition described above.
+
+For clarity, the enlarged global $H^2$ maps isomorphically to the direct sum of $H^2$ at $\cW$. By Poitou--Tate this uses vanishing of global dual invariants and of the strict dual group with zero localization everywhere in $S\cup\cW$. The latter vanishing holds residually by the detection property since such a class is unramified at $\cW$. It extends through a composition series. A class with zero restrictions comes from the submodule once its quotient class is zero, and the class there has zero restrictions since local invariants in the quotient vanish at finite $S$ and lift at $\cW$, where the action is trivial. Thus enlarged $H^2$ is free of rank $2|\cW|$, by local duality and splitting. In the minimal enlarged complex this forces a zero differential, giving a free source of rank $1+2|\cW|$ commuting with base change. The localization triangle imposing the unramified condition at $\cW$ cancels the $H^2$ terms, leaving \eqref{coord}. Equivalently, the quotient complex for each such local condition is split in the derived category because both its cohomology groups are free. This gives the claimed model of the fiber.
+
+At augmentation take the scalar local Tate pairings on the target against $y\in\Sel_{p^a}(E/\Q)$, summed over the indicated primes and with $1/p^a$ identified with $1\in A$. They kill the image by reciprocity. They identify the Selmer group with the full annihilator by duality, also directly by injection at $\cW$ and equality of orders. For the injection at higher precision one uses the same induction with global $H^0=0$ and splitting at $\cW$. Reducing such a row modulo $p$ gives the row for the reduced cocycle in $H^1(\Q,V)$, by compatibility of Weil pairings. Thus both the reduction of kernel vectors and the reduction of left kernel vectors select the same intrinsic subspace
+\begin{equation}\label{flag}
+       \cS_a=\im\big(\Sel_{p^a}(E/\Q)\to\cS\big).
+\end{equation}
+We use the coefficient map $E[p^a]\to V$ given by $p^{a-1}$. In Smith coordinates these subspaces on the two sides consist of the indices with elementary divisor divisible by $p^a$, counting a zero as divisible at every precision.
+
+\head{A symmetric form.}
+Given $\nu:G\to\F_p$ use $R\to\F_p[\delta]/(\delta^2)$, $[g]\mapsto1+\nu(g)\delta$. In a presentation evaluate the coefficient of $\delta$ on the residual kernel against the residual left kernel, in the coordinates just described. This is $b_\nu(x,y)$, $x,y\in\cS$. It is intrinsic, since first-order changes of bases add terms annihilated by the two kernels. It is linear in $\nu$. We describe it on cochains to fix even the identification of the two arguments.
+
+Use normalized inhomogeneous cochains, writing $\dd$ for their differential. We use the Weil pairing $e:V\times V\to\mu_p$ additively in all cup products. Choose cocycle representatives $x,y$ unramified outside the primes dividing $Np$. A lift of $x$ in the enlarged group is $x+\delta\beta$, with action $(1-\nu\delta)\rho$ and
+\begin{equation}\label{beta}
+                        \dd\beta=\nu\cup x .
+\end{equation}
+Existence follows from freeness above, adjusting a representative by a coboundary. At $p$ choose a lift $x+\delta\beta_p^f$ in the deformed local Kummer line. Then
+\begin{equation}\label{bformula}
+   b_\nu(x,y)=
+       \sum_{\ell\in\cW}\inv_\ell(\beta\cup y)
+                       +\inv_p((\beta-\beta_p^f)\cup y).
+\end{equation}
+At $\cW$ the character is zero. At $p$ subtracting the finite lift computes the derivative in the quotient. Changing the global lift adds a global class whose pairing sum with $y$ is zero by reciprocity, and changing the finite lift gives zero by local orthogonality. Changing the auxiliary set gives the same answer by taking the union.
+
+The local finite lift can be taken linear in the unramified value $\nu(\Fr_p)$. Indeed consider first the unramified extension of $\Q_p$ of degree $p$, with Frobenius sent to $1$. Use any finite lift there, reducing to the specified cocycle. A scalar substitution for $\delta$ gives the lift for any multiple. This is the required local line by Shapiro and trace on completed points, passing first to the decomposition group and then to the degree-$p$ quotient when the character is nonzero. For a zero character take the constant lift.
+
+The two deformed actions for $\nu$ and $-\nu$ pair to $\mu_p\otimes\F_p[\delta]/(\delta^2)$. Their finite lines at $p$ are orthogonal. In detail, before specialization use the group-ring pairing with involution on the second entry. The coefficient of the identity of its local invariant is the sum of local pairings over the extension by Shapiro, and all the other coefficients are obtained by translation of a finite class. They all vanish. Specializing with opposite characters proves the assertion. Apply reciprocity to the cup product of a lift of $x$ for $\nu$ and a lift of $y$ for $-\nu$. At $p$ subtract the product of the two finite lifts. At $\cW$ use $\nu=0$ locally, and at the remaining places use local vanishing or unramifiedness. In degree $\delta$ the sum is $b_\nu(x,y)+b_{-\nu}(y,x)$, since the degree-one cup sign cancels the skew sign of the Weil pairing. This proves symmetry, including for classes with no lift to the full Tate module Selmer group.
+
+\section{A Frobenius law for the entire form}\label{random}
+
+\begin{theorem}\label{density}
+For a fixed $n$, any subset of symmetric forms on $\cS$ invariant under nonzero scaling occurs for $b_\nu$ at primes $q\in\mathcal Q_n$ with relative natural density equal to its proportion among all symmetric forms. This remains true conditional on any one allowed Frobenius conjugacy class on $\Q(V,\mu_{p^n})$. Averaging over the generators gives the uniform distribution on individual forms.
+\end{theorem}
+
+We give the proof in three steps. The first is to convert \eqref{bformula} into a Frobenius calculation that uses a fixed finite extension, independent of $q$. The fact that $q$ itself is ramified in $F_{q,n}$ will be used only in a local reciprocity map.
+
+\head{Primitives of cup products.}
+Fix $x,y$ from a basis, allowing $x=y$. Work on $G_{\Q,S_0}$ with $S_0$ the primes of $Np$ and infinity. There is a continuous one-cochain $\alpha$ with values in $\mu_p$ such that
+\begin{equation}\label{primitive}
+                       \dd\alpha=x\cup y.
+\end{equation}
+Indeed the local classes vanish by local duality on the finite conditions. The map on $H^2$ to the sum of the local groups is injective here, by Poitou--Tate. Its kernel is dual to the everywhere locally trivial classes of the constant module $\F_p$ unramified outside $S_0$, which would give everywhere unramified extensions of $\Q$ and are zero.
+
+At each bad prime $\ell$ there is a unique $v_\ell\in V$ with $y|_\ell=\dd v_\ell$ since $H^0,H^1$ vanish. Then $\alpha+x\cup v_\ell$ is a local cocycle. Subtract from $\alpha$ a multiple of the Kummer cocycle of $\ell$ so that this local class is unramified. This is possible since the quotient of $\Q_\ell^\times/\Q_\ell^{\times p}$ by the unit classes is detected by valuation, and the unit classes are the unramified subgroup for $\ell\ne p$. It does not affect this condition at any other bad prime.
+
+At $p$ the local two-cochain
+\[
+                       \beta_p^f\cup y+\nu\cup\alpha
+\]
+is a cocycle by \eqref{beta} and \eqref{primitive}. Its invariant is linear in the unramified value $\nu(\Fr_p)$. Adding a suitable multiple of the Kummer cocycle of $p$ to $\alpha$ makes that invariant zero for every unramified $\nu$, since cup with $p$ evaluates an unramified character on Frobenius up to the convention sign. This preserves all earlier normalizations. Thus we have made a single choice before varying $q$.
+
+Consider the global two-cocycle $\beta\cup y+\nu\cup\alpha$. Its invariants at $\cW$ and $p$ sum to \eqref{bformula}. Wherever $y=\dd v$ locally, it represents the class
+\begin{equation}\label{local}
+                         \nu\cup(\alpha+x\cup v),
+\end{equation}
+by differentiating $\beta\cup v$. This gives zero at bad primes by the normalization. At good primes outside $S\cup\cW$ all cochains are unramified. Thus $b_\nu(x,y)$ is minus the invariant of \eqref{local} at $q$ when $F=F_{q,n}$. More generally one sums this formula over the ramified primes. At $q$, $y=\dd v$ with $v=(\phi-1)^{-1}y(\phi)$ for $\phi=\Fr_q$, since $\phi-1$ is invertible on $V$. All cochains in the second factor are unramified there.
+
+For any group element $g$ fixing $\mu_{p^n}$ and acting without fixed vectors on $V$ put
+\begin{equation}\label{value}
+    v_g=(g-1)^{-1}y(g),\qquad
+    A_{xy}(g)=\alpha(g)+e(x(g),g v_g)\ \in \mu_p .
+\end{equation}
+This is the Frobenius value of the second factor when $g=\phi$. The map from that value to the negative of the local invariant is an isomorphism $\mu_p\to\F_p$, common to all entries. Indeed $\mu_p\subset\Q_q$, the unramified subgroup in $H^1(\Q_q,\mu_p)$ is a line, and its orthogonal under local duality consists exactly of the unramified characters. Our $\nu$ is ramified. Thus \eqref{value} recovers the entries up to one common scalar. Choosing generators uniformly makes this scalar uniform on $\F_p^\times$.
+
+\head{A fixed finite Galois group.}
+Take the finite Galois quotient containing $\Q(V,\mu_{p^n})$ through which all the chosen $x,y,\alpha$ factor. Such a quotient exists by continuity and compactness. It is unramified outside $S_0$. Write $\Gamma$ for the quotient and $\Gamma_0$ for its kernel on $\Q(V,\mu_{p^n})$. The condition on $g$ in \eqref{value} is a nonempty conjugacy condition on the base quotient. In fact $-1$ on $V$ fixes $\mu_p$ by the Weil pairing and acts trivially on the intersection with $\Q(\mu_{p^n})$ since that intersection over $\Q(\mu_p)$ has odd degree. It can therefore be lifted fixing $\mu_{p^n}$. Chebotarev proves positive density in \eqref{good}.
+
+The formula is equivariant under conjugation. For $g'=hgh^{-1}$ one has
+\[
+ x(g')=h x(g)+(1-g')x(h),\qquad v_{g'}=h v_g-y(h).
+\]
+Use
+$\alpha(ab)=\alpha(a)+a\alpha(b)-e(x(a),a y(b))$
+on $g'h=hg$. As $g'$ fixes $\mu_p$, substitution gives
+\[
+ A_{xy}(g')=h\alpha(g)-e(x(h),h y(g))+e(x(g'),hg v_g)=h A_{xy}(g).
+\]
+Consequently all scaling-invariant tests are class functions on the allowed subset of $\Gamma$.
+
+Let $x_1,\dots,x_s$ be the chosen basis of $\cS$. The homomorphism
+\begin{equation}\label{sur}
+         \Gamma_0\longrightarrow V^s,\qquad
+                   h\longmapsto(x_i(h))_{i=1}^s
+\end{equation}
+is onto. The image is a submodule, and if proper it is killed by a nonzero scalar row since $V$ is simple and $\operatorname{End}_{\Gamma}(V)=\F_p$. But no nonzero combination can vanish on this kernel. Inflation-restriction gives this by vanishing of $H^1$ of the base quotient on $V$, using the central element $(-1,1)$ above.
+
+\head{Commutators.}
+For $h,k\in\Gamma_0$ with lists $u_i=x_i(h)$, $w_i=x_i(k)$ the commutator $z=hkh^{-1}k^{-1}$ has all $x_i(z)=0$. By \eqref{primitive},
+\begin{equation}\label{comm}
+ A_{x_i x_j}(zg)-A_{x_i x_j}(g)
+       =\alpha_{ij}(z)=-e(u_i,w_j)+e(w_i,u_j).
+\end{equation}
+Indeed compare $\alpha_{ij}$ on $hk$ and $zkh$, which are equal. These translations span the full space of symmetric matrices. For $i\ne j$ use $u$ supported at $i$ and $w$ at $j$. For the diagonal use both supported at $i$ and use $2\ne0$. All such lists are available by \eqref{sur}. Products of these commutators add their translations.
+
+Thus the upper triangular entries in \eqref{value} are uniformly distributed as $g$ varies even in each fiber over an allowed element of the base quotient. Symmetry of the full form was proved above. Conjugation equivariance and Chebotarev give Theorem~\ref{density}. \hfill$\square$
+
+\section{The cyclic group ring calculation}\label{growthsec}
+
+Let $F=F_{q,n}$ and let $D$ be the minimal matrix of Proposition~\ref{pres}. Then $R=\Z_p[[t]]/((1+t)^{p^n}-1)$. Write a lift as
+\[
+                         D(t)=\sum_{k\ge0}C_k t^k .
+\]
+We have $C_0\equiv0\bmod p$, and $C_1\bmod p$ represents the form just studied in left and right bases which may differ. In particular invertibility of $C_1$ is equivalent to nonsingularity of $b_\nu$. The same criterion holds in every nontrivial subextension by base change.
+
+\begin{lemma}\label{root}
+If $C_1$ is invertible, there exist $A\in p M_s(\Z_p)$ and an invertible power series matrix $U(t)$ with
+\[
+                     D(t)=(t\,1_s-A)U(t).
+\]
+The elementary divisors of $A$ are those of $C_0$, including zero entries. For $1\le j\le n$ the resulting $X_{F_{q,j}}$ is $\Z_p^s/p^j A\Z_p^s$, with $t$ acting as $A$.
+\end{lemma}
+\begin{proof}
+The equation $\sum_{k\ge0}A^k C_k=0$ is a contraction equation on $p M_s(\Z_p)$ after isolating $A$ and multiplying on the right by $C_1^{-1}$. Every difference of powers of degree at least two gains at least one factor of $p$. The difference-of-powers identity gives
+\[
+                 U(t)=\sum_{k\ge1}\sum_{h=0}^{k-1}
+                                      t^{k-1-h} A^h C_k.
+\]
+Its constant term reduces to $C_1$ modulo $p$. In particular $C_0=-A U(0)$. The cokernel before imposing the cyclic relation is $\Z_p^s$ by evaluation of vector series at $A$, with kernel the image of $t\,1_s-A$ by the same identity. Finally
+\[
+       (1_s+A)^{p^j}-1_s=p^j A
+           \left(1_s+\sum_{k=2}^{p^j}\frac1k
+                      \binom{p^j-1}{k-1} A^{k-1}\right).
+\]
+The parenthesis is integral and invertible because $k-1-v_p(k)\ge1$ for $k\ge2$. This proves the formula.
+\end{proof}
+
+\head{Proof of Theorem~\ref{main}.}
+The constant matrix presents $X_\Q$. Lemma~\ref{root} therefore gives \eqref{growth} under nonsingularity. Conversely, if the linear coefficient is singular then already at level one the residual presentation over $\F_p[t]/t^p$ has cokernel of dimension strictly greater than $s$. Indeed reduce further modulo $t^2$ and use the matrix $t C_1$. The reduction of $X_F$ modulo $p$ is dual to $\Sel_p(E/F)$ since $E(F)[p]=0$. Restriction on $\cS$ is injective by inflation-restriction. This proves the characterization using restriction.
+
+Under \eqref{growth} the rationalized module $X_F\otimes\Q_p$ has trivial $G$-action by the lemma, or by equality of dimension with its coinvariants. Its quotient dual to the Mordell--Weil term therefore gives no rank increase. Torsion cannot grow either. The prime $q$ is totally ramified and of good reduction. The kernel of reduction on local points is torsion-free since the absolute ramification index $p^j$ is strictly less than $q-1$ by oddness of $p$ and $q$. This follows directly from injectivity of the formal logarithm at valuation greater than $1/(q-1)$ in the normalization $v_q(q)=1$. Thus the torsion injects into the common reduction and is fixed by $G$. Its order is prime to $p$. Each point over $F$ now differs from its translates by a homomorphism from a $p$-group into this torsion group, which is zero. This proves equality of points. The assertion on $B_F$ follows from the exact Kummer sequence.
+
+For the density, count nonsingular symmetric matrices by their first row. If its initial entry is nonzero one can clear the row and column and the remaining block is uniform. If the entry is zero and the rest of the row is nonzero, one can split off a nonsingular plane, again leaving a uniform block. This uses changes of basis in the remaining coordinates depending only on the first row, followed by a translation of the remaining block for each choice of the cross terms. Thus the probabilities satisfy
+\[
+ P_0=1,\quad P_1=1-p^{-1},\quad
+ P_j=(1-p^{-1})P_{j-1}
+             +p^{-1}(1-p^{1-j})P_{j-2}\quad(j\ge2).
+\]
+Substitution gives \eqref{prob}. Now apply Theorem~\ref{density}. \hfill$\square$
+
+\section{The lift filtration and a polygon}\label{polygon}
+
+List the elementary exponents of $X_\Q$ in decreasing order
+\[
+                \lambda_1\ge\cdots\ge\lambda_s,\qquad
+       (\lambda_i)=(\underbrace{\infty,\ldots,\infty}_{u},
+                          a_1,\ldots,a_v)
+\]
+after reordering. For $0\le k\le s$ put $h_k=\sum_{i>k}\lambda_i$, with empty sum zero. For $k>s$ set $h_k=0$. Write $h_k=\infty$ when the sum contains an infinite term. At any fixed precision $p^b$, $b\ge1$, and through any fixed degree $l\ge1$, take
+\begin{equation}\label{precision}
+                    n\ge b+\lfloor\log_p l\rfloor .
+\end{equation}
+Then $R/(p^b,t^{l+1})=(\Z/p^b)[t]/t^{l+1}$, since
+$v_p\binom{p^n}i\ge n-v_p(i)$ for $1\le i\le l$. Write $v_b(z)=\min(b,v_p(z))$.
+
+\begin{theorem}\label{vertices}
+For $q\in\mathcal Q_n$ and $W$ any unit multiple in $R$ of the determinant of the Selmer presentation, one has
+\begin{equation}\label{bound}
+                v_b([t^k]W)\ge\min(b,h_k)\quad(0\le k\le l).
+\end{equation}
+At $k=u,s$ and all intervening strict drops $\lambda_k>\lambda_{k+1}$ with $k\le l$ and $h_k<b$, equality holds if and only if the restriction of $b_\nu$ to the corresponding subspace of dimension $k$ of the flag \eqref{flag} is nonsingular. For $k=0$ this is automatic. If $l\ge s$ the proportion of primes giving nonsingularity on every distinct subspace in that flag is
+\[
+                     \prod_{d}P_d,
+\]
+where $d$ runs with multiplicities through the positive dimension increments of the flag ordered by inclusion, starting at zero. In particular one prime can attain all visible vertices.
+\end{theorem}
+
+\begin{proof}
+Use constant Smith changes of basis over $\Z_p$ so that $C_0$ is diagonal with entries $p^{\lambda_i}$ and $p^\infty=0$. For degree $k$ at most $k$ columns can contribute positive powers. Therefore every term has valuation at least $h_k$ when $k\le s$. This proves the lower bound, which is preserved by a multiplier as the bounds decrease. At a stated vertex with $h_k<b$, an equality term must use precisely the first $k$ columns for positive powers, each to degree one, by the strict drop or endpoint property. For $k=u$ the omitted indices cannot include a zero diagonal. For $k=s$ all nonzero diagonal entries are divisible by $p$. The residual factor after removing $p^{h_k}$ and a unit is the determinant of the leading $k$ by $k$ corner of $C_1\bmod p$. Each of the two coordinate subspaces at this corner is the reduction of the relevant kernel or left kernel at a suitable precision, by the Smith form. They are identified with the same $\cS_a$ by \eqref{flag}, using as high a coefficient precision as necessary in \eqref{coord}. Thus the test is precisely restriction to this flag member. The size-zero statement is immediate.
+
+For a uniform symmetric matrix, condition successively on nonsingularity on smaller subspaces. The Schur complement for each newly added diagonal block remains a uniform symmetric matrix, since for fixed cross terms one only translates that block. This gives the product by Theorem~\ref{density}.
+\end{proof}
+
+In particular for $b>h_u$ and $l\ge s$, on this positive-density subset the lower convex boundary starting at the first nonzero coefficient through degree $s$ has successive slopes $-\lambda_{u+1},\ldots,-\lambda_s$. Here coefficients zero modulo $p^b$ are omitted, and $s$ is the first unit coefficient. One must not assign an infinite exponent solely from a zero at bounded precision without additional information.
+
+\begin{corollary}\label{trunc}
+Let $l\ge\max(1,s)$ and $b>a l$ for some positive integer $a$. For $0\le j\le a$,
+\[
+   \log_p\#\Sel_{p^j}(E/\Q)
+      =\min_{q\in\mathcal Q_n}\ \min_{0\le k\le l}
+                         \big(jk+v_b([t^k]W_q)\big),
+\]
+where $W_q$ is any of the stated unit multiples and the $j=0$ group is trivial. The outer minimum is attained simultaneously for all $j$ on the subset in Theorem~\ref{vertices}.
+\end{corollary}
+\begin{proof}
+The left side is $\sum_i\min(j,\lambda_i)$, since $E(\Q)[p]=0$. It equals $\min_k(jk+h_k)$, attained at a vertex, by taking $k=\#\{i:\lambda_i\ge j\}$ for $j>0$, or $k=s$ for $j=0$. Truncation cannot lower this minimum as $b>al$. Apply Theorem~\ref{vertices}.
+\end{proof}
+Successive differences recover all the elementary divisors truncated at $a$. The formula also shows the direction of any one-prime bound without a genericity certificate. A particular prime can overestimate the size.
+
+\section{Higher precision in the distribution}
+
+There is a useful integral version for free lists. Suppose $a\le n$ and $x_1,\ldots,x_d$ are elements of $\Sel_{p^a}(E/\Q)$ whose reductions in $\cS$ are independent. Use $\nu:G\to\Z/p^a$ sending the chosen generator of the cyclic group of order $p^n$ to $1$. Define the tangent by the same dual-number substitution over $\Z/p^a$. This is legitimate because $p^a\mid p^n$.
+
+\begin{proposition}\label{higher}
+On this list the symmetric matrices are uniform over $\Z/p^a$, for tests invariant under scaling by a common unit or with the generators averaged uniformly.
+\end{proposition}
+\begin{proof}
+We detail the changes to Theorem~\ref{density}. Use $E[p^a],\mu_{p^a}$ and $\Z/p^a$ throughout the cochain calculation. The local lifts come by trace from the degree-$p^a$ unramified extension, and are pulled back by the substitution scaling $\delta$ by the local unramified value. The invariant pairing with a surjective tame character on inertia identifies unramified $\mu_{p^a}$-classes with $\Z/p^a$ by local duality, or by reducing modulo $p$ and using freeness. The same primitive normalization works. The base quotient is now on $\Q(E[p^a],\mu_{p^n})$, and $g-1$ is invertible on $E[p^a]$ by the residual condition. The central element $(-1,1)$ belongs to this quotient by lifting and raising to an odd $p$-power as in Section~\ref{matrix}. Thus the translation lists over the kernel surject modulo $p$ by independence of the reductions, exactly as in \eqref{sur}. They form an additive subgroup, hence a $\Z/p^a$-submodule, and surject integrally by Nakayama. The Weil pairing is perfect, so \eqref{comm} still supplies every translation. This proves the assertion.
+\end{proof}
+
+\head{Scope.}
+The formula for $u$ obtained by letting the precision grow includes the corank of the divisible part of $\Sha$. The distribution argument itself acts on the entire Selmer group and does not distinguish a locally soluble class of rational origin from the reduction of a compatible tower of nontrivial torsors. In particular stability in \eqref{growth} does not remove a pre-existing discrepancy between these ranks.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\bibitem{BKS} D.~Burns, M.~Kurihara and T.~Sano,
+\emph{On derivatives of Kato's Euler system and the Mazur--Tate conjecture},
+especially Sections~4 and~5. \arxiv{2103.11535}.
+\bibitem{G} P.~Graham, \emph{The $p$-primary Tate--Shafarevich groups of elliptic
+curves in cyclic extensions and their invariant parts}, preprint (2026).
+\href{https://hexagonmath.org/2612.00109v2}{hexagon:2612.00109v2}.
+\bibitem{J} M.~Jaswal, \emph{Tame theta elements and the Tate--Shafarevich group
+of congruent number curves of rank two}, preprint (2026), especially Lemma~3.3
+and Theorem~4.2. \href{https://hexagonmath.org/2612.00903v1}{hexagon:2612.00903v1}.
+\bibitem{KP} D.~Keliher and S.~W.~Park, \emph{Distribution of Selmer ranks in
+prime cyclic extensions}, preprint (2026). \arxiv{2607.01126}.
+\bibitem{Nek} J.~Nekov\'a\v r, \emph{Selmer complexes},
+\href{https://www.numdam.org/issues/AST_2006__310__R1_0/}{Ast\'erisque \textbf{310} (2006)}.
+\end{thebibliography}
+\end{document}

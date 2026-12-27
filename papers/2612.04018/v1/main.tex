@@ -1,0 +1,697 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[width=153mm,top=28mm,bottom=28mm,headheight=15pt,headsep=7.5mm,footskip=12mm,centering]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage{amsmath,amssymb,needspace,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={Virasoro representations on the punctured circle},pdfauthor={Bodi Shaibat},
+ pdfsubject={Mathematical physics. Proposed proof. Version 1.2},
+ pdfkeywords={Virasoro algebra, positive energy, diffeomorphism groups, conformal field theory}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\itshape Bodi Shaibat}
+\fancyhead[CO]{\small\itshape Virasoro representations on the punctured circle}
+\linespread{1.025}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\jot}{4pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pub}[2]{\href{https://doi.org/#1}{#2}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-3ex plus -.7ex minus -.2ex}{1.35ex plus .25ex}{\normalfont\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-2.7ex plus -.7ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\l@section}[2]{\@dottedtocline{1}{0pt}{1.75em}{#1}{#2}}
+\renewcommand{\tableofcontents}{\par\medskip\centerline{\normalsize\bfseries Contents}\smallskip\begingroup\small\@starttoc{toc}\endgroup}
+\def\@begintheorem#1#2{\trivlist\item[\hskip\labelsep\bfseries #1\ #2.]\normalfont\ignorespaces}
+\def\@opargbegintheorem#1#2#3{\trivlist\item[\hskip\labelsep\bfseries #1\ #2\ \normalfont(#3).]\normalfont\ignorespaces}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\head}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\textit{#1}\enspace\ignorespaces}
+\newcommand{\qedsymbol}{\ensuremath{\square}}
+\newcommand{\qed}{\unskip\nobreak\hfill\penalty50\hskip.4em\hbox{\qedsymbol}}
+\newenvironment{proof}[1][Proof]{\par\addvspace{.48\baselineskip}\Needspace{2.9\baselineskip}\noindent\textit{#1.}\enspace\ignorespaces}{\ifhmode\qed\else\nobreak\noindent\hfill\qedsymbol\fi\par\addvspace{.55\baselineskip}}
+\renewenvironment{abstract}{\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}\setlength{\parsep}{0pt}}\item\relax\small\textbf{Abstract.}\enspace\ignorespaces}{\end{list}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Diff}{\mathrm{Diff}^{+}(S^1)}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\operatorname}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{Virasoro representations on the punctured circle}{opening}
+\begin{center}
+{\LARGE\bfseries Virasoro representations\\[3pt]on the punctured circle\par}
+\vspace{12pt}
+{\large Bodi Shaibat\par}
+\vspace{4pt}
+{\small \href{https://orcid.org/0009-0007-8783-7960}{ORCID 0009-0007-8783-7960}\par}
+\vspace{4pt}
+{\small\itshape Preprint, version 1.2\quad $\cdot$\quad 19 December 2026\par}
+\end{center}
+\begin{abstract}
+Which lowest weights can be distinguished by the diffeomorphisms of a circle that fix one point? We study irreducible unitary positive-energy Virasoro representations at a fixed central charge of at least two. We propose a proof that all strictly positive lowest weights yield equivalent restrictions, while the vacuum forms a separate class. For two positive lowest weights, one unitary identifies the stress generators for every smooth vector field vanishing at the marked point. The proof starts by determining the image of the lowest-energy vector one energy level at a time. The main question is whether the squared norms of these components have a finite sum. Above central charge two we obtain a power bound from two currents. At central charge two the power bound is inconclusive. Two independent projections each supply a logarithmic factor, and their product gives convergence. We also prove that the commutant for two individually fixed points is abelian. This implies that relative rotations of the identified representations commute at each fixed angle.
+\end{abstract}
+\tableofcontents
+
+\section{What does the stabilizer of a point determine?}\label{intro}
+
+A rotation moves the marked point. If we retain only flows that fix it, can we still recover the lowest rotation energy? Write $U^c_h$ for the irreducible projective positive-energy representation of $\Diff$ on $\HH^c_h$ with central charge $c$ and lowest weight $h$. Let $T^c_h$ be its stress tensor and $G_p$ the subgroup fixing $p$. We mark $p=1$, at angle zero, and take equivalence in the projective unitary group.
+
+\begin{theorem}\label{main}
+Fix $c\ge 2$. The restrictions of $U^c_h$ and $U^c_k$ to $G_1$ are equivalent precisely when $h,k>0$ or $h=k=0$. For $h,k>0$ there is one unitary $W\colon\HH^c_h\to\HH^c_k$ such that
+\begin{equation}\label{exact}
+ W T^c_h(f) W^*= T^c_k(f)
+ \quad\text{for every real }f\in C^\infty(S^1)\text{ with } f(1)=0 .
+\end{equation}
+The equality includes the self-adjoint domains. Such a unitary is unique up to a scalar phase.
+\end{theorem}
+
+\vfill
+\noindent\begin{minipage}{\linewidth}
+\footnotesize
+\emph{2020 Mathematics Subject Classification.} Primary 17B68. Secondary 22E66, 81T40.\par
+\smallskip
+\emph{Preparation and status.} Bodi Shaibat directed the research. OpenAI Codex developed
+the proposed proofs and drafted the manuscript. ChatGPT reviewed the work and contributed
+the shorter two-point argument in Section~\ref{two}. The proofs await independent specialist verification.
+\end{minipage}
+\clearpage
+\subsection{One unitary for all intervals}
+If $I$ is an interval whose closure avoids $1$, every smooth vector field supported in $I$ vanishes at $1$. An intertwiner for the stabilizer~\cite{w1} must therefore use the same unitary on \emph{every} such interval. The vacuum shows why the order of these choices matters.
+
+Weiner's local equivalence theorem~\cite[Theorem 5.6]{w2} allows one to choose, for each interval $I$, a unitary $W_I$ identifying the local representations at equal central charge. In particular, for $h=0$ and $k>0$, a unitary exists for each such $I$. Theorem~\ref{main} says that no single unitary can intertwine the entire stabilizer for this pair, even allowing scalar phases. For $h,k>0$, equation~\eqref{exact} covers even fields that are nonzero arbitrarily close to $1$. For instance, it identifies the generators for $f(\theta)=\sin\theta$. The constant field $f=1$ generates rotations and is excluded. Its two generators have different spectral minima when $h\ne k$.
+
+For the stabilizer, Weiner~\cite[Corollaries 3.6 and 6.4]{w1} established irreducibility and exhibited the pair of equivalent restrictions
+\[
+             h=c/32,\qquad k=c/32+1/2,\qquad c>2.
+\]
+Theorem~\ref{main} treats all positive pairs and includes $c=2$. The classification for one point in the range $1<c<2$ is outside our argument. Numbered references to earlier results follow the arXiv versions where available.
+
+\subsection{How the proof works}
+The source weight is $h$ and the target weight is $k$. An exact intertwiner is determined by the image of the source lowest-energy vector. Section~\ref{criterion} determines this image up to phase, tests its norm and proves that a finite norm suffices. We cannot assume that this image lies in the domain of the target rotation generator. Lemma~\ref{domain} handles the differences of modes that generate the stabilizer directly.
+
+\head{Vacuum versus positive weight.}
+A projective equivalence could change each generator by a scalar. Section~\ref{vac} allows the character identified by Tanimoto~\cite[Lemma 2.1 and Remark 2.2]{tan}. A single direction at each energy level already forces a divergent harmonic sum for every such choice.
+
+\head{Two positive weights.}
+It suffices to connect a neighborhood of each $h$ to a common target $k$. Section~\ref{above} does this for $c>2$. At $c=2$, Section~\ref{at} shows exactly how much improvement the norm bound needs. Section~\ref{logproof} supplies it by averaging over rotations of two fermion species.
+
+\subsection{A separate result for two points}
+Let $G_{p,q}$ denote the subgroup fixing $p,q$ individually. Its commutant consists of the bounded operators commuting with each implementing unitary. A scalar change of representative leaves that condition unchanged.
+
+\begin{theorem}\label{twothm}
+For every irreducible unitary positive-energy Virasoro module and every two distinct points $p,q$, the commutant $U^c_h(G_{p,q})'$ is abelian. The common commutant of the stress algebras of the two complementary intervals is also abelian.
+\end{theorem}
+
+Section~\ref{two} proves this by a symmetry of bilinear forms, independently of the one-point estimates. It applies also to the vacuum and the discrete unitary series. We use both theorems together only in the final application to rotations.
+
+\section{A norm criterion for a single intertwiner}\label{criterion}
+
+\subsection{The equations for the transported vector}
+Fix $c>1$ and $h,k>0$ in this section. We suppress $c$ in the notation. Write $\Omega_h$ for the unit vector of lowest energy in $\HH_h$ and $\VV_h$ for the algebraic sum of its energy spaces. Level $N$ has energy $h+N$ in the source and $k+N$ in the target. Inner products are linear in the second variable. Our conventions for the modes on finite-energy vectors are
+\begin{equation}\label{br}
+ L_n^*=L_{-n},\qquad
+ [L_m,L_n]=(m-n)L_{m+n}+\tfrac{c}{12}(m^3-m)\delta_{m,-n}\id ,
+\end{equation}
+where the adjoint relation is understood in pairings. For a real smooth vector field $f$, identified with its coefficient in the angle coordinate, put
+\[
+ T_h(f)=\overline{\sum_{n\in\mathbb Z}\widehat f(n)L_n\big|_{\VV_h}},
+ \qquad
+ \widehat f(n)=\frac{1}{2\pi}\int_0^{2\pi}f(\theta)\ee^{-\ii n\theta}\,d\theta .
+\]
+We use the integration and energy bounds for positive-energy representations~\cite{w1,gw}. The finite-energy space is a core for this self-adjoint generator, whose exponentials implement the flow projectively. Each fixed $L_n$ is bounded on $\VV_h$ in the graph norm of $1+L_0$. The same conventions apply in the target.
+
+The field $1-\ee^{\ii n\theta}$ vanishes at the marked point. Its mode is
+\[
+                  K_n=L_0-L_n,\qquad K_0=0.
+\]
+These fields span the complex trigonometric fields vanishing there. The corresponding real fields have generators spanned over the reals by $K_n+K_{-n}$ and $\ii(K_n-K_{-n})$.
+
+Suppose $W$ satisfies~\eqref{exact}. Since $K_n\Omega_h=h\Omega_h$ for $n>0$, its image $w=W\Omega_h$ must solve $K_nw=hw$ in the target. Write $w_N$ for its level $N$ component. Testing the two real combinations against finite target vectors gives
+\begin{equation}\label{joint}
+       L_n w_{N+n}=(k+N-h) w_N,\qquad N\ge0,\quad n>0 .
+\end{equation}
+This equation only uses finite-dimensional maps between levels. In particular it makes sense before we know whether $L_0w$ exists in $\HH_k$.
+
+\head{The first two levels.}
+Write $\delta=k-h$. If $w_0=0$, repeated use of~\eqref{joint} gives zero pairing with every word in the negative modes on $\Omega_k$, which is impossible. Rescale $w$ to a vector $\xi$ with $\xi_0=\Omega_k$. Then
+\[
+ \pair{L_{-1}\Omega_k}{\xi_1}=\delta,\qquad
+ \pair{L_{-2}\Omega_k}{\xi_2}=\delta,\qquad
+ \pair{L_{-1}^2\Omega_k}{\xi_2}=(\delta+1)\delta .
+\]
+Since $\|L_{-1}\Omega_k\|^2=2k$, the first pairing gives $\xi_1=\delta L_{-1}\Omega_k/(2k)$. At level two the two words are not orthogonal. In the displayed order their Gram matrix and the column of prescribed pairings are
+\[
+ G_{k,2}=\begin{pmatrix}4k+c/2&6k\\6k&4k(2k+1)\end{pmatrix},
+ \qquad u_{0,2}=\begin{pmatrix}\delta\\(\delta+1)\delta\end{pmatrix}.
+\]
+The off-diagonal entry follows from $L_2L_{-1}^2\Omega_k=3L_1L_{-1}\Omega_k$. Solving for the coordinates gives $\|\xi_2\|^2=u_{0,2}^{\,t}G_{k,2}^{-1}u_{0,2}$. This is the norm we must sum over the levels.
+
+\subsection{Computing the norm at an arbitrary level}
+For a partition $\lambda=(\lambda_1,\ldots,\lambda_s)$ of $N$, with $\lambda_1\ge\cdots\ge\lambda_s\ge1$, write
+\[
+                   v_\lambda=L_{-\lambda_1}\cdots L_{-\lambda_s}\Omega_k .
+\]
+These vectors form a basis when $c>1$ and $k>0$. Indeed, in the Kac determinant formula (Wassermann, \href{https://arxiv.org/abs/1004.1287}{arXiv:1004.1287}, p.~72) the possible roots are
+\[
+ k_{r,s}=\tfrac14\big((b+b^{-1})^2-(rb+s/b)^2\big),
+ \quad c=1+6(b+b^{-1})^2,\quad r,s\ge1 .
+\]
+For $c\ge25$ take $b>0$, giving $k_{r,s}\le0$. For $1<c<25$ take $b=\ee^{\ii\varphi}$ with $0<\varphi<\pi/2$. The roots with $r\ne s$ are nonreal and the others are nonpositive.
+
+Write $G_{k,N}$ for their Gram matrix. Successive use of~\eqref{joint} gives a factor of $\delta$ plus the grade of the word remaining after each letter is removed. We need two columns of pairings. The column for $d=0$ gives the transported vector. The auxiliary column for $d=1$ includes the grade of the letter being removed and is easier to estimate using currents.
+\begin{align}
+ u_{d,N}(\lambda)&=\prod_{j=1}^s
+ \left(k+\sum_{\ell>j}\lambda_\ell+d\lambda_j-h\right),
+ \label{row}\\
+ A_{d,N}(k,h)&=u_{d,N}^{\,t}G_{k,N}^{-1}u_{d,N}.
+ \label{ad}
+\end{align}
+In particular $\pair{v_\lambda}{\xi_N}=u_{0,N}(\lambda)$ and $\|\xi_N\|^2=A_{0,N}(k,h)$. At $N=0$ both columns have single entry one and both squared norms are one.
+
+\head{Consistency for unordered words.}
+The same products give the pairings on any order of the letters. To check this, put $z=\delta$ plus the grade to the right of two adjacent letters of sizes $m,n$. The difference of the two orders is
+\[
+ (z+n+dm)(z+dn)-(z+m+dn)(z+dm)
+       =(n-m)(z+d(m+n)).
+\]
+This is the commutator of $L_{-m}$ and $L_{-n}$ in~\eqref{br}, evaluated by the same product rule. Thus the Riesz vectors defined on the ordered basis satisfy all the required recursions.
+
+\head{Why the auxiliary column suffices.}
+Put $b_j=\lambda_j+\cdots+\lambda_s$ and $b_{s+1}=0$. For $d=0$ the factors are $\delta+b_2,\ldots,\delta+b_{s+1}$. For $d=1$ they are $\delta+b_1,\ldots,\delta+b_s$. The common factors give
+\begin{equation}\label{tel}
+ (N+k-h)u_{0,N}=(k-h)u_{1,N}.
+\end{equation}
+We keep this as a polynomial identity. At $k=1$, $h=4$ and $\lambda=(3)$ the two entries are $-3$ and $0$. Division by $N+k-h$ would lose the first entry. Only the large levels matter when testing convergence.
+
+\begin{proposition}\label{test}
+Let $c>1$ and $h,k>0$. A unitary satisfying~\eqref{exact} exists if and only if
+\begin{equation}\label{sum}
+ S_c(k,h)=\sum_{N\ge0}A_{0,N}(k,h)<\infty .
+\end{equation}
+For $k\ne h$ this is equivalent to
+\begin{equation}\label{int}
+ \int_0^1 (1-x)\sum_{N\ge0}A_{1,N}(k,h)x^N\,dx<\infty .
+\end{equation}
+\end{proposition}
+
+To compare the two tests, integrate the nonnegative terms one at a time. The term of degree $N$ receives weight $1/((N+1)(N+2))$. For all sufficiently large $N$, equation~\eqref{tel} gives
+\[
+ A_{0,N}(k,h)=\frac{(k-h)^2}{(N+k-h)^2} A_{1,N}(k,h).
+\]
+For $k\ne h$ the two weights have a finite positive limiting ratio. For $k=h$ the identity operator suffices and $S_c(k,h)=1$.
+
+Any exact intertwiner yields a rescaled image $\xi$ with these components, so its squared norm is the sum in~\eqref{sum}. This proves necessity. Conversely, if~\eqref{sum} holds, the vectors $\xi_N$ assemble into a vector $\xi\in\HH_k$ satisfying~\eqref{joint} and $\|\xi\|^2=S_c(k,h)$. To prove sufficiency we must still show that the formal equations determine the actions of the closed generators and give a unitary on the whole space.
+
+\subsection{Domains of the stabilizer generators}
+On the product of all level spaces a mode acts by a matrix with a single nonzero diagonal, and $K_n$ has at most two. We call these actions formal. The following lemma allows $K_n\eta$ to be a Hilbert space vector even when the two terms $L_0\eta$ and $L_n\eta$ cannot be defined separately in norm.
+
+\begin{lemma}\label{domain}
+If $\eta\in\HH_k$ and $K_n\eta\in\HH_k$ formally for all $n>0$, then all formal $K_{-n}\eta$ also belong to $\HH_k$. For every finite list of these modes there is a common approximation to $\eta$ by finite-energy vectors on which the mode actions converge in norm to the formal actions. In particular $\eta$ lies in the domains of the closed real trigonometric generators vanishing at $1$.
+\end{lemma}
+\begin{proof}
+We first approximate the positive modes by damping the high energies. Put $D_r=r^{L_0}$ for $0<r<1$. For $n>0$, a calculation on each level gives
+\begin{equation}\label{damp}
+ K_nD_r\eta=r^n D_r K_n\eta+(1-r^n)L_0D_r\eta .
+\end{equation}
+At energy $E$ the second multiplier is bounded by $n|\log r|E r^E\le n/\ee$ and tends to zero. Dominated convergence in the sum over energy levels gives $K_nD_r\eta\to K_n\eta$ in norm. Each damped vector belongs to the domain of $L_0$, so its finite-level truncations approximate it in any finite set of mode graphs by the fixed-mode energy bounds.
+
+To control the opposite modes we use the commutator on finite vectors,
+\begin{equation}\label{kb}
+ [K_m,K_n]=mK_m-nK_n-(m-n)K_{m+n}
+               +\tfrac{c}{12}(m^3-m)\delta_{m,-n}\id .
+\end{equation}
+For $n>0$ the bracket of opposite modes is $[K_n,K_{-n}]=n(K_n+K_{-n})+\tfrac{c}{12}(n^3-n)\id$. Taking its expectation yields
+\begin{equation}\label{adj}
+ \|K_{-n}v\|^2=\|K_nv\|^2+
+ 2n\op{Re}\pair{v}{K_nv}+\tfrac{c}{12}(n^3-n)\|v\|^2.
+\end{equation}
+The identity extends to damped vectors and their differences by truncation. With $v=D_r\eta-D_s\eta$ the right side tends to zero as $r,s\uparrow1$. Thus $K_{-n}D_r\eta$ is Cauchy. At each level its limit is the formal action of $K_{-n}$.
+
+For a fixed finite list of modes, let $r$ tend to one and take a sufficiently long truncation at each $r$. This gives the asserted common approximation. Closedness gives the domain assertion for real combinations. Applying the same approximation in both entries of a pairing also gives adjunction of opposite modes on these vectors.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\subsection{Construction of the unitary}
+\head{The cyclic domain.}
+Assume~\eqref{sum}. The vector $\xi$ satisfies $K_n\xi=h\xi$ formally for $n>0$, so Lemma~\ref{domain} constructs all vectors $K_{-n}\xi$. Suppose all words of length at most $l$ in the negative $K$ modes applied to $\xi$ have been constructed. Commute a positive $K_n$ through a word of length $l$ in the product of the levels. Each bracket in~\eqref{kb} replaces two letters by at most one. Positive letters reaching $\xi$ act by $h$. Hence the result lies in the span of words already constructed. Applying Lemma~\ref{domain} to each vector of length $l$ gives the negative words of length $l+1$ and the adjunction needed on their span.
+
+\head{Isometry.}
+For each negative $K$ word $B$ set $W(B\Omega_h)=B\xi/\|\xi\|$. To compare pairings, move a negative letter across the pairing, commute the resulting positive letter to the right and use the common eigenvalue $h$. This reduces the total length. The initial pairing is one on both sides. Thus all Gram matrices agree, so the prescription is well defined even in the presence of linear relations. The highest grade of a negative $K$ word on $\Omega_h$ is the corresponding negative $L$ word up to sign. Induction on the grade shows that the domain spans $\VV_h$. The map extends to an isometry.
+
+\head{Self-adjoint generators.}
+For a real trigonometric field $f$ vanishing at $1$, the same bracket recursion and Lemma~\ref{domain} give $T_k(f)Wv=WT_h(f)v$ on $\VV_h$. Since $\VV_h$ is a core and $T_k(f)$ is closed, this identity extends to every $v$ in the domain of $T_h(f)$. Put $v=(T_h(f)-z)^{-1}u$ to obtain
+\[
+ (T_k(f)-z)^{-1}W=W(T_h(f)-z)^{-1}\qquad(z\notin\mathbb R).
+\]
+For smooth real $f$ vanishing at $1$, subtract the value at $1$ from each Fourier truncation. The stresses converge on the finite-energy cores, hence in strong resolvent sense. The identity passes to the limit.
+
+\head{Surjectivity.}
+Using both half-planes shows that the range projection commutes with every target flow fixing $1$. Let $B$ be any bounded operator commuting with these flows. Apply~\eqref{joint} to $B\Omega_k$ with $h=k$. All pairings of positive grade vanish, so $B\Omega_k=b\Omega_k$. Commutation with the real one-parameter groups implies commutation on the domains of their generators. Induction on negative $K$ words now gives $B=b\id$ on a dense space. The nonzero range projection must therefore be the identity. This argument also gives uniqueness of $W$ up to phase.
+
+\head{Passage to the group.}
+A diffeomorphism fixing $1$ admits a lift $F$ fixing angle $0$. The lifts $F_t(x)=(1-t)x+tF(x)$ have positive derivative. Their time-dependent velocity $\dot F_t\circ F_t^{-1}$ vanishes at $0$. Freezing this velocity on successively finer time partitions gives products of the indicated flows converging in the smooth topology. Projective continuity proves equivalence on $G_1$. This completes the proof of Proposition~\ref{test}.
+
+\Needspace{8\baselineskip}
+\begin{corollary}\label{overlap}
+For $c>1$, $h,k>0$ and $W$ as in~\eqref{exact},
+\[
+ |\pair{\Omega_k}{W\Omega_h}|^2=S_c(k,h)^{-1}.
+\]
+In particular, the two rays have strictly positive overlap, strictly less than one when $h\ne k$.
+\end{corollary}
+\begin{proof}
+The unnormalized vector has unit top coefficient. The level-one contribution to $S_c(k,h)$ is $(k-h)^2/(2k)$.
+\end{proof}
+
+\section{Why the vacuum is separate}\label{vac}
+
+We now allow arbitrary scalar phases in the group equivalence. The exact norm test alone would leave this possibility open. We first determine all possible changes in the generators and then test each one on the descendants of the target lowest-energy vector.
+
+\head{The scalar freedom.}
+At a fixed charge $c\ge2$, suppose that $W$ intertwines the restrictions to $G_1$ projectively. For each real trigonometric field vanishing at $1$, the one-parameter groups after conjugation differ by a continuous scalar character of $\mathbb R$. Their self-adjoint generators therefore differ by a real constant.
+
+On images of finite source vectors the target generators act by their levelwise formulas, as is seen by testing against finite target vectors. These formulas give real linearity of the scalar difference. Complexifying, write the target actions on these images as
+\[
+ K_n^{(k)} Wv=W K_n^{(h)}v+\phi_n Wv,\qquad
+ \phi_{-n}=\overline{\phi_n}.
+\]
+Here $K_n$ on the target abbreviates the combination of the two real generators. The displayed rule keeps the transported finite space invariant, so that products can be tested level by level. Applying~\eqref{kb}, with equal central terms, gives
+\[
+ m\phi_m-n\phi_n-(m-n)\phi_{m+n}=0 .
+\]
+Taking opposite indices gives $\phi_{-n}=-\phi_n$, and $(m,n)=(2,-1)$ gives $\phi_2=2\phi_1$. The pairs $(m,1)$ with $m\ge2$ then give $\phi_n=\ii n t$ for a real $t$. This is the character allowed by~\cite{tan}.
+
+\head{A divergent sequence of projections.}
+Let $h=0$, $k>0$ and $w=W\Omega_0$. The formal eigenvalues of $K_n$ on $w$ for $n>0$ are $\ii nt$. As before, $a=\pair{\Omega_k}{w}$ cannot vanish, since the recursion would then give zero pairing with every negative word.
+
+It suffices to keep the single descendant $v_N=L_{-1}^N\Omega_k$ at each level. The equation for $K_1$ and the commutator in~\eqref{br} give, respectively,
+\[
+ \pair{v_{N+1}}{w}=(k+N-\ii t)\pair{v_N}{w},
+ \qquad L_1v_{N+1}=(N+1)(2k+N)v_N .
+\]
+Thus $\pair{v_N}{w}=a(k-\ii t)_N$ and $\|v_N\|^2=N!(2k)_N$, where $(b)_N=\prod_{j=0}^{N-1}(b+j)$. The gamma function ratio asymptotic gives
+\[
+ \frac{|\pair{v_N}{w}|^2}{|a|^2\|v_N\|^2}
+ =\frac{|(k-\ii t)_N|^2}{N!(2k)_N}
+ \sim \frac{\Gamma(2k)}{|\Gamma(k-\ii t)|^2}\,\frac1N .
+\]
+The coefficient is positive for every real $t$. The unit vectors $v_N/\|v_N\|$ are orthogonal, so Bessel's inequality contradicts this harmonic divergence. Taking the inverse intertwiner covers the reverse order of the weights.
+
+\section{Positive weights above central charge two}\label{above}
+
+\subsection{Why a local estimate suffices}\label{local}
+For fixed $c>1$ and positive $h,k$ put
+\[
+ F_{k,h}(x)=\sum_{N\ge0}A_{1,N}(k,h)x^N,\qquad 0<x<1.
+\]
+By Proposition~\ref{test} it suffices for distinct weights to show that $(1-x)F_{k,h}(x)$ is integrable. The estimate we seek for $c>2$ is
+\[
+ F_{k,h}(x)\le C(1-x)^{-2+\epsilon}
+                 \quad\text{for some }\epsilon>0 .
+\]
+We are free to choose the target $k$. Indeed, suppose that for each $h$ there is a $k$ for which the norm test succeeds for every source $h'$ in a neighborhood of $h$. Composing the intertwiner from $h'$ to $k$ with the inverse of the one from $h$ to $k$ identifies $h'$ with $h$. Each equivalence class is then open in the connected interval $(0,\infty)$, so there is only one class.
+
+The construction below realizes the column $u_{1,N}$ by orthogonal projection from a space of two independent currents. In this larger space we can sum the norms explicitly. The choice of a complex coefficient in one current gives the strict improvement $\epsilon>0$.
+
+\subsection{Two currents and the stress tensor}
+For $2<c<4$ take two independent unit currents $J^1,J^2$ with
+\[
+ [J^a_m,J^b_n]=m\delta_{a,b}\delta_{m,-n}\id,\qquad
+ (J^a_m)^*=J^a_{-m}.
+\]
+Let $\Omega$ be the Fock top with zero-mode eigenvalues $(v,0)$, $v$ real, killed by positive modes. Write
+\[
+ L^0_n=\tfrac12\sum_{a=1}^2\sum_{j\in\mathbb Z}
+       {:}J^a_{n-j}J^a_j{:},
+\]
+where normal ordering puts annihilators on the right. On the polynomial domain only finitely many terms act on a given vector. The current commutator gives $[L^0_n,J^a_j]=-jJ^a_{n+j}$. Consequently $[L^0_m,L^0_n]-(m-n)L^0_{m+n}$ commutes with all current modes. It is scalar by irreducibility of the oscillator action and vanishes by grading unless $m+n=0$. For $n>0$, contraction on the top after subtracting the contribution of $2nL^0_0$ gives, per species,
+\[
+               \tfrac12\sum_{j=1}^{n-1}j(n-j)=(n^3-n)/12 .
+\]
+Thus the two currents give charge two. To raise the charge to $c$, change the stress by a term linear in the second current and a scalar shift of the zero mode. Put
+\begin{equation}\label{improved}
+ \alpha=\sqrt{(c-2)/12},\qquad
+ L_n=L^0_n+\ii\alpha n J^2_n+\tfrac12\alpha^2\delta_{n,0}\id,
+ \qquad k=\tfrac12(v^2+\alpha^2).
+\end{equation}
+Here the superscript $2$ labels the second species. The mixed commutators give the linear current term in $(m-n)L_{m+n}$. For opposite indices the added current commutator is $\alpha^2 n^3$, and the shift in $L_0$ accounts for $\alpha^2 n$. Thus~\eqref{br} holds at charge $c$ with the indicated adjoints. The cyclic stress subspace on $\Omega$ is isometric to $\HH_k$ by the word Gram matrices.
+
+\subsection{Realizing the auxiliary column}
+For a possibly complex pair $p=(p_1,p_2)$ use the formal series
+\[
+ E_p(z)=\exp\left(\sum_{j\ge1}\frac{p\cdot J_{-j}}{j}z^j\right)\Omega
+     =\sum_{N\ge0} e_N z^N.
+\]
+Here $p\cdot J_{-j}=p_1J^1_{-j}+p_2J^2_{-j}$ and $p\cdot p=p_1^2+p_2^2$. The vector $e_N$ has grade $N$. For $n>0$, commuting $J^a_n$ through the exponential gives multiplication by $p_a z^n$. The terms in $L^0_n$ containing one creator give the derivative in the following identity, while the zero modes give $vp_1$ and the pairs of positive modes give $(n-1)p\cdot p/2$. Hence
+\begin{equation}\label{ward}
+ L_nE_p(z)=z^n\left(z\partial_z+vp_1+
+       \tfrac{n-1}{2}p\cdot p+\ii\alpha n p_2\right) E_p(z).
+\end{equation}
+Choose $p$ so that the three terms after $z\partial_z$ sum to $k+n-h$ for every $n>0$. Comparing coefficients gives
+\[
+        L_n e_{N+n}=(k+N+n-h)e_N .
+\]
+The extra $n$ compared with~\eqref{joint} is exactly the extra letter size in the column $u_{1,N}$. Iterating gives the prescribed pairings with the stress words. If $P_{\rm cyc}$ projects onto their closed span, then $\|P_{\rm cyc} e_N\|^2=A_{1,N}(k,h)$. Taking the oscillator norm before projection yields
+\begin{equation}\label{coherent}
+ F_{k,h}(x)\le\sum_{N\ge0}\|e_N\|^2x^N
+ =\exp\left(\sum_{j\ge1}\frac{x^j}{j}\|p\|^2\right)
+ =(1-x)^{-\|p\|^2}.
+\end{equation}
+Here $\|p\|^2=|p_1|^2+|p_2|^2$ comes from the Hilbert space adjoint. The distinction between these two quadratic expressions is what allows a strict power bound.
+
+\subsection{Choosing the power and keeping the target fixed}
+For $0<t<\alpha$ choose
+\[
+ p=(r,-\ii t),\qquad r=\sqrt{2+t^2-2\alpha t},\qquad
+ h=\tfrac12\big((v-r)^2+\alpha^2-t^2\big).
+\]
+The square root is positive in the present charge range. The two expressions are
+\begin{align*}
+ p\cdot p &= r^2-t^2 = 2-2\alpha t,\\
+ \|p\|^2 &= r^2+t^2 = 2-2t(\alpha-t).
+\end{align*}
+The first line gives $\tfrac12 p\cdot p+\ii\alpha p_2=1$, and $vp_1-\tfrac12p\cdot p=k-h$ by the choice of $h$. Thus~\eqref{ward} has the required coefficients. The second line gives $\epsilon=2t(\alpha-t)>0$. Consequently
+\[
+ \int_0^1(1-x)F_{k,h}(x)\,dx
+ \le\int_0^1(1-x)^{-1+\epsilon}\,dx=\frac1\epsilon .
+\]
+
+Given $h>0$, first choose $t$ sufficiently close to $\alpha$ from below that $s=\sqrt{2h-\alpha^2+t^2}>0$, then take $v=r-s$. Now keep $v$ fixed. The derivative of $h$ with respect to $t$ at this choice is
+\[
+ (r-v)\frac{t-\alpha}{r}-t<0 .
+\]
+Thus varying $t$ covers a neighborhood of $h$ at the same target $k=(v^2+\alpha^2)/2$. Section~\ref{local} now gives the assertion for $2<c<4$.
+
+\head{The remaining charges.}
+For $c\ge4$, take the construction at charge three and tensor with the unitary vacuum module of charge $c-3\ge1$. The positive modes of the second stress annihilate its vacuum and its lowest energy is zero. The summed stress on $E_p(z)\otimes\Omega_0$ therefore has the same recursion and target weight. The tensor factor has norm one, so the estimate before projection is unchanged. This proves the positive-weight assertion for every $c>2$.
+
+\section{The endpoint at central charge two}\label{at}
+
+At $c=2$ we have $\alpha=0$. The coefficient of $n$ in~\eqref{ward} then forces $p\cdot p=2$, hence $\|p\|^2\ge2$. Even the best bound in~\eqref{coherent} leaves $(1-x)^{-1}$ in the integral. We can recover the needed decay by estimating how much of the coherent vector survives projection onto the stress space.
+
+Put $\ell(x)=1+\log(1/(1-x))$. The substitution $y=\ell(x)$ gives
+\[
+ \int_0^1\frac{dx}{(1-x)\ell(x)^a}
+     =\int_1^\infty \frac{dy}{y^a}
+     =
+     \begin{cases}
+         \infty & a=1,\\
+         1 & a=2 .
+     \end{cases}
+\]
+One factor of $1/\ell(x)$ would therefore be insufficient in this estimate. We obtain one factor from each of two currents.
+
+\subsection{The estimate needed for one current}
+For a single unit current $J$, let $\omega_m$ be the Fock top with charge $m/\sqrt 2$, where $m$ is a nonnegative integer. Here $m$ records the fermion filling in Section~\ref{logproof}. For $p$ real set
+\[
+ E_{m,p}(\rho)=\exp\left(p\sum_{n>0}J_{-n}\rho^n/n\right)\omega_m,
+                 \qquad 0<\rho<1 .
+\]
+Its squared norm is $(1-\rho^2)^{-p^2}$.
+
+\begin{lemma}\label{loglemma}
+The current admits a realization in a larger Hilbert space with an orthogonal projection $P_m$ whose range contains the cyclic quadratic stress space of $\omega_m$. For $\sqrt2p\notin\mathbb Z$ the projection satisfies
+\begin{equation}\label{onebound}
+       \|P_m E_{m,p}(\rho)\|^2
+       \le C_{m,p}\frac{(1-\rho^2)^{-p^2}}{\ell(\rho^2)} .
+\end{equation}
+\end{lemma}
+
+We first deduce the endpoint result from the lemma. Its proof in Section~\ref{logproof} uses only a single current and is independent of this deduction.
+
+\subsection{Combining two projections}
+Take two independent copies of the lemma with product top $\omega_m\otimes\omega_0$, $m\ge1$. The sum of their quadratic stresses has charge two and lowest weight $k=m^2/4$. We need $p_1^2+p_2^2=2$ and $(m/\sqrt2)p_1=k+1-h$ for the pairings in~\eqref{ward}. These determine
+\begin{equation}\label{choice}
+ q=\sqrt2p_1=2(k+1-h)/m,\qquad
+ \sqrt2p_2=\sqrt{4-q^2}.
+\end{equation}
+For both applications of Lemma~\ref{loglemma}, the numbers $q$ and $\sqrt{4-q^2}$ must be nonintegral. The conditions on $q$ are precisely
+\begin{equation}\label{allowed}
+ -2<q<2,\qquad q\notin\{0,\pm1,\pm\sqrt3\}.
+\end{equation}
+
+Let $P_{\rm cyc}$ project onto the cyclic space of the summed stress. Each summed-stress word expands into products of individual stress words. By the range assertion of the lemma,
+\[
+              \operatorname{Ran} P_{\rm cyc}
+              \subset \operatorname{Ran}(P_m\otimes P_0).
+\]
+This inclusion gives the upper bound in the direction we need. Set $\rho=\sqrt{x}$ for \emph{both} currents so that a tensor of total grade $N$ carries the coefficient $\rho^N$. Orthogonality after cyclic projection and the pairings of Section~\ref{above} give
+\begin{align}
+ F_{k,h}(x)
+ &=\|P_{\rm cyc}(E_{m,p_1}(\rho)\otimes E_{0,p_2}(\rho))\|^2 \notag\\
+ &\le\|P_m E_{m,p_1}(\rho)\|^2\|P_0 E_{0,p_2}(\rho)\|^2 \notag\\
+ &\le\frac{C_{m,h}}{(1-x)^2\ell(x)^2}.\label{both}
+\end{align}
+Multiplication by $1-x$ now gives the integrable case $a=2$ above.
+
+\subsection{Choosing the filling for every source weight}
+The target $k=m^2/4$ is discrete. For the argument of Section~\ref{local} we must be able to keep the same integer $m$ throughout a neighborhood of the proposed source weight.
+
+\head{If $0<h<1$.}
+Choose $m=2$. Then $q=2-h$ lies strictly between one and two. The only excluded value is $\sqrt3$. At $h=2-\sqrt3$, switch to $m=1$, which gives
+\[
+                 q=2\sqrt3-3/2\in(\sqrt3,2).
+\]
+
+\head{If $h\ge1$.}
+Choose the integer $m\ge1$ satisfying $(m-1)^2\le4(h-1)<m^2$. Then
+\[
+ 0<q=\frac{m^2-4(h-1)}{2m}\le\frac{2m-1}{2m}<1 .
+\]
+Every choice satisfies the strict conditions~\eqref{allowed}. Since $q$ is continuous in $h$ at fixed $m$, the same choice works on an open neighborhood. Thus Lemma~\ref{loglemma} and the argument of Section~\ref{local} give equivalence for all positive weights at $c=2$.
+
+\begin{example}
+At $c=2$ take $h=1$, $m=1$. Then $k=1/4$, $q=1/2$ and $\sqrt{4-q^2}=\sqrt{15}/2$, so both projections apply. Corollary~\ref{overlap} and the first two terms of~\eqref{sum} give
+\[
+ 0<|\pair{\Omega_{1/4}}{W\Omega_1}|^2\le
+ \left(1+\frac{(1/4-1)^2}{2(1/4)}\right)^{-1}=\frac8{17}.
+\]
+Thus the two transported lowest-energy rays are distinct even though the punctured-circle stresses agree.
+\end{example}
+
+\section{Proof of the single-current estimate}\label{logproof}
+
+To prove Lemma~\ref{loglemma}, realize the current using two species of fermions. Rotations of the species commute with the stress. This allows us to bound the projected norm by an average of overlaps. We estimate each overlap by counting transitions from occupied to unoccupied modes. The required logarithm comes from the harmonic sum of these transition probabilities.
+
+\subsection{A projection that contains the cyclic stress space}
+Use the charged fermion realization with two species, as in the level-one construction of~\cite[Sections 3--4]{wass}. The one-particle modes in each species are indexed by $j\in\mathbb Z+\tfrac12$. The reference state occupies all $j<0$ in each. In $\omega_m$ the first species occupies $j<m$, the second occupies $j<0$. Let $j^1,j^2$ denote the number currents and put
+\[
+ J=(j^1-j^2)/\sqrt2,\qquad D=(j^1+j^2)/\sqrt2.
+\]
+The modes $j^a_{-n}$ for $n>0$ are the normally ordered second quantizations of the shifts by $+n$ in species $a$. The zero modes count excess filling. The canonical anticommutation relations give the unit current relations, since for opposite shifts of size $n$ precisely $n$ terms cross the reference filling. Thus the polynomial $J$ vectors on $\omega_m$ have the required Fock pairings.
+
+\head{Why the stress is invariant.}
+The constant rotations $g\in\SU$ of the two species have unitary implementers $U(g)$ fixing the reference state. Although they move $J$, they preserve the total fermion stress and the current $D$. The quadratic stress of $J$ is the difference between the total fermion stress and the quadratic stress of $D$.
+
+Here are details of the last identity. For one species the fermion stress mode is the normally ordered shift $j\mapsto j-n$ with weight $j-n/2$. Its commutator with the number current of index $d$ is $-d$ times the current of index $n+d$. For opposite shifts the crossing weights sum to zero. The quadratic number-current stress has the same commutators. At integral filling $l$, both zero modes have top energy $l^2/2$ and both sets of positive modes annihilate the top.
+
+The current words span each filling sector. Indeed, list the occupied positions from the highest down. Their displacements from the filled reference at $l$ form a partition of the excess energy, and the independent oscillator words have precisely this count. The difference of the two stresses commutes with every current mode, so it vanishes by grading and equality of the top energies. Summing over the species and making the orthogonal change to $J,D$ proves the asserted identity.
+
+\head{Averaging over the species.}
+Only $m$ singly occupied modes can change in the orbit of $\omega_m$. Its span is finite dimensional. Take $P_m$ to project onto \emph{all copies} of the finitely many irreducible types in that span. The stress commutation just proved on the finite-excitation domain gives the range assertion. Integrating the characters of these types against $U(g)$ gives, for any unit vector $\zeta$ and normalized Haar measure,
+\begin{equation}\label{char}
+ \|P_m\zeta\|^2\le C_m\int_{\SU}|\pair{\zeta}{U(g)\zeta}|\,dg .
+\end{equation}
+Indeed the projection for a type of dimension $d$ uses $d$ times the conjugate character, whose modulus is at most $d$.
+
+\subsection{Bounding the overlap by empty-mode probabilities}
+For $\zeta=E_{m,p}(\rho)/\|E_{m,p}(\rho)\|$, the current commutator gives $\zeta=\mathcal W\omega_m$ where
+\[
+ \mathcal W=\exp\left(p\sum_{n>0}\rho^n(J_{-n}-J_n)/n\right).
+\]
+On the one-particle space this unitary implements multiplication by
+\[
+ M(\theta)=\op{diag}\big(\ee^{\ii p f_\rho(\theta)/\sqrt2},
+                 \ee^{-\ii p f_\rho(\theta)/\sqrt2}\big),
+ \qquad f_\rho(\theta)=2\sum_{n>0}\rho^n\sin(n\theta)/n .
+\]
+For a finite Fourier sum this action follows by commuting the exponent through a creation operator. Each commutator applies the corresponding one-particle shift to its argument. To justify exponentiation, the finite sum has bounded energy bandwidth and norm bounded by $C(1+E)$ on energies up to $E$. Iteration bounds its $l$th power on a fixed finite excitation by $C_1 C_2^l l!$. Thus the commutator expansion holds for small times between finite excitations and extends by density and iteration.
+
+At fixed $\rho<1$ we have $\sum_{n>0}\rho^{2n}/n<\infty$. The Weyl displacements therefore converge strongly on each sector of fixed fillings. This follows first on the dense span of oscillator coherent vectors from their exponential inner products. Uniform boundedness extends convergence to the direct sum. The one-particle multipliers converge uniformly.
+
+\head{Testing finitely many modes.}
+Let $P$ be the one-particle projection onto the occupied modes of $\omega_m$ and set $A=M^*gM$. The vector $\mathcal W^* U(g)\mathcal W\omega_m$ is a filled state with covariance $APA^*$. The projection onto the line spanned by $\omega_m$ is dominated by the projection requiring any given finite list of originally empty modes to stay empty. This is why an upper bound on the latter probability suffices.
+
+Let $Q\le1-P$ project onto the listed modes. The probability that they are all empty is
+\[
+ \det\nolimits_{Q}(1-QAPA^*Q)
+ \le \exp\big(-\|QAP\|_{\HS}^2\big).
+\]
+To obtain the determinant, expand the product of one minus each occupation operator. The joint occupations are the principal minors of the compressed covariance by antisymmetry of the exterior product. This covariance is a positive contraction. Apply $1-s\le\ee^{-s}$ to its eigenvalues to get the bound, where $\|\cdot\|_{\HS}$ is the Hilbert--Schmidt norm. Exhausting the empty modes and taking the square root yields
+\begin{equation}\label{empty}
+ |\pair{\zeta}{U(g)\zeta}|\le
+ \exp\big(-\tfrac12\|(1-P)AP\|_{\HS}^2\big).
+\end{equation}
+
+\subsection{The logarithm from a Fourier jump}
+The entry of $A$ from the second species to the first is $g_{12}u_\rho$ with $u_\rho=\ee^{-\ii a f_\rho}$, $a=\sqrt2p$. A shift by $n>m$ takes $n-m$ filled modes of species two to unoccupied modes of species one. Thus
+\begin{equation}\label{leak}
+ \|(1-P)AP\|_{\HS}^2\ge
+ |g_{12}|^2\sum_{n>m}(n-m)|\widehat u_\rho(n)|^2.
+\end{equation}
+The nonintegrality assumption on $a$ enters here. On $0<\theta<2\pi$ we have $f_1(\theta)=\pi-\theta$, so $u_1$ has a jump at zero exactly when $a\notin\mathbb Z$. For these $a$,
+\[
+ |\widehat u_1(n)|=\frac{|\sin(\pi a)|}{\pi|a-n|},
+ \qquad
+ \sup_n|\widehat u_\rho(n)-\widehat u_1(n)|\le C_a\sqrt{1-\rho}.
+\]
+The first formula follows by integrating the exponential. For the second, the difference of coefficients is at most $|a|\|f_\rho-f_1\|_2$ with normalized measure. Parseval reduces the squared norm to a constant times $\sum_{n>0}(1-\rho^n)^2/n^2$. Splitting at $(1-\rho)^{-1}$ gives $O(1-\rho)$.
+
+Take $n_0>2m+2|a|+2$. In the range $n_0\le n\le(1-\rho)^{-1/4}$, the error term is $o(1/n)$ uniformly as $\rho\uparrow1$. Hence $|\widehat u_\rho(n)|\ge b_a/n$ for some $b_a>0$. Since $n-m\ge n/2$, summing in~\eqref{leak} gives
+\[
+ \|(1-P)AP\|_{\HS}^2
+ \ge |g_{12}|^2\left(b'_a\log\frac1{1-\rho}-C_{a,m}\right),
+                   \qquad b'_a>0 .
+\]
+
+Under normalized Haar measure, $s=|g_{12}|^2$ is uniform on $[0,1]$ because a row is uniform on the unit sphere of $\mathbb C^2$. Substituting the lower bound into~\eqref{empty} and then~\eqref{char} gives
+\[
+ \|P_m\zeta\|^2\le C_{a,m}\int_0^1
+     \exp\left(-\tfrac12 b'_a s\log\frac1{1-\rho}\right)\,ds
+ \le \frac{C'_{a,m}}{\ell(\rho^2)} .
+\]
+Restoring the norm of $E_{m,p}(\rho)$ and increasing the constant for small radii proves Lemma~\ref{loglemma}. Together with Sections~\ref{vac}--\ref{at}, this proves Theorem~\ref{main}.\hfill\qedsymbol
+
+\section{Two fixed points and relative rotations}\label{two}
+Theorem~\ref{twothm} concerns a single representation. In this section we allow every admissible unitary pair $(c,h)$, including those with null vectors in the Verma module. The argument uses only that ordered words span. It requires no inverse Gram matrix.
+
+\subsection{Reducing commutativity to symmetry}
+Rotate the marked points to angles $\pm\gamma$ with $0<\gamma<\pi$. Let $\mathcal M$ be the commutant of the exponentials of stresses of real trigonometric fields vanishing at both points. It contains the group commutant $U^c_h(G_{p,q})'$, since all these flows fix $p$ and $q$.
+
+The real Gram matrices on negative mode words give a conjugation $J$ on the Hilbert space. Indeed, conjugating coefficients preserves null vectors and fixes each word. The map $X\mapsto JX^*J$ reverses the order of products. Thus if it fixes every $X$ in the algebra $\mathcal M$, then for $X,Y\in\mathcal M$ we have
+\[
+                   XY=J(XY)^*J=(JY^*J)(JX^*J)=YX .
+\]
+We prove this fixed-point property by showing that the following bilinear form $C$ is symmetric. For $X\in\mathcal M$ and finite vectors $v,w$ put
+\[
+ C(v,w)=\pair{Jv}{Xw},\qquad D(v,w)=C(v,w)-C(w,v)
+\]
+On finite sums, transpose is linear and sends $L_n$ to $L_{-n}$. If $A$ comes from a trigonometric field vanishing at both points, then so does $A^t$, since reflection exchanges the points. Spectral commutation for real fields, tested between finite vectors and then complexified, gives
+\begin{equation}\label{transfer}
+ C(A^t v,w)=C(v,Aw),\qquad D(A^t v,w)=D(v,Aw).
+\end{equation}
+For the second equality apply the first also to $A^t$ with the arguments exchanged.
+
+\head{Eliminating letters of size at least two.}
+We prove $D=0$ by induction on the total grade $N$ of the arguments. It vanishes at grade zero by antisymmetry. Write $x=\cos\gamma$. For $j\ge2$ the field of
+\[
+ A_j=L_j-2xL_{j-1}+L_{j-2}
+\]
+vanishes at both points by the polynomial $z^2-2xz+1$. If the left word begins with $L_{-j}$, then
+\[
+ D(L_{-j}v,w)=D(v,A_j w)+2xD(L_{1-j}v,w)-D(L_{2-j}v,w).
+\]
+Every term on the right has smaller total grade, even for $j=2$ when one of the operators is $L_0$. Antisymmetry handles the right word as well. Since we may order the words with the largest letter on the outside, only powers of $L_{-1}$ remain.
+
+\head{Connecting the remaining entries.}
+Put $v_r=L_{-1}^r\Omega_h$. The symmetric generator $A_1=L_1-2xL_0+L_{-1}$ has the same two zeros. Apply~\eqref{transfer} to $v_r,v_{N-1-r}$ for $0\le r<N$. By induction all terms except those raising the grade vanish. This gives
+\[
+ D(v_{r+1},v_{N-1-r})=D(v_r,v_{N-r}).
+\]
+All $N+1$ entries are equal, and exchange of the arguments negates them. This completes the induction.
+
+By continuity $C$ is symmetric on the whole space, which is equivalent to $JX^*J=X$. The product argument above proves that $\mathcal M$, and therefore also the two-point group commutant, is abelian.
+
+\subsection{Why the interval commutant is also abelian}
+For an open interval $I$ let $\mathcal A(I)$ be the von Neumann algebra generated by the exponentials of stresses of real smooth fields with compact support in $I$. Denote the two components of the complement of $p,q$ by $I_1,I_2$. We show
+\[
+ \mathcal A(I_1)'\cap\mathcal A(I_2)'\ \subset\ \mathcal M .
+\]
+For an energy eigenvector $v$ the vectors $L_n v$ for distinct $n$ are mutually orthogonal. By~\eqref{br}, $\|L_n v\|^2\le C_v(1+|n|^3)$ since sufficiently large positive modes annihilate $v$. Hence
+\[
+       \|T(f)v\|^2\le C_v\sum_{n\in\mathbb Z}(1+|n|^3)|\widehat f(n)|^2 .
+\]
+This explains the exponent in the next lemma. By taking finite sums of eigenvectors we get continuity of the stress action on each finite vector in the $H^{3/2}$ norm.
+
+\begin{lemma}\label{approx}
+In $H^{3/2}(S^1)$ the closure of smooth functions supported away from $p,q$ consists of the functions vanishing at $p,q$.
+\end{lemma}
+\begin{proof}
+Point evaluation is continuous by Cauchy--Schwarz on Fourier coefficients. A continuous linear functional annihilating all smooth functions supported away from $p,q$ is supported on those two points. Localize it near each point by smooth cutoffs, which act boundedly on $H^{3/2}$ by Fourier convolution.
+
+Consider one localized functional. Its absolute value on smooth functions is bounded by a constant times the $C^2$ norm, since the $H^2$ norm has that bound. If a smooth function has vanishing value and first two derivatives at the point, multiply it by a cutoff equal to one near the point and supported within distance $\epsilon$. This leaves the functional unchanged. The $C^2$ norm of the product is $O(\epsilon)$ by Taylor's formula with a rescaled fixed cutoff. Thus the functional depends only on the value and first two derivatives there.
+
+On Fourier modes this gives a unit complex exponential times a polynomial of degree at most two in the frequency. Membership in $H^{-3/2}$ requires the squared moduli to be summable against $(1+n^2)^{-3/2}$. Even a linear leading term gives a divergent harmonic sum. Hence only evaluation survives at each point. The assertion follows by duality.
+\end{proof}
+
+Now approximate a real trigonometric field with the two zeros by real smooth functions supported away from $p,q$. Each approximant splits into fields compactly supported in the two separate intervals. The flow of their sum is the product of the flows, so its implementer is the product up to a scalar. An operator in the common commutant thus commutes with each approximating exponential.
+
+The stress estimate above gives convergence of the generators on the finite-energy core. This gives strong resolvent convergence and hence strong convergence of the exponentials at each fixed time. Commutation passes to the limit. This proves the inclusion and completes the proof of Theorem~\ref{twothm}.
+
+\Needspace{14\baselineskip}
+\subsection{Relative rotations at a fixed angle}
+Fix $c\ge2$. By Theorem~\ref{main} identify all $\HH_h$ with $h>0$ with a single space, keeping the stresses of fields vanishing at $1$ identical. Denote the transported rotations by $R_h(\theta)=\exp(\ii\theta L_0^{(h)})$.
+
+\begin{corollary}\label{relative}
+For a fixed $\theta$ the family $\{R_k(\theta)R_h(\theta)^*:h,k>0\}$ is pairwise commuting.
+\end{corollary}
+\begin{proof}
+For $\theta\notin 2\pi\mathbb Z$, choose $f$ real and trigonometric with zeros at angles $0,\theta$. By~\eqref{br},
+\[
+        R_h(\theta)^* T_h(f) R_h(\theta)=T_h(f(\,\cdot+\theta)).
+\]
+Both fields vanish at zero. The identification of Theorem~\ref{main} makes each side independent of $h$. Writing the same identity for $k$ shows that $R_k(\theta)R_h(\theta)^*$ commutes with the exponentials of $T_h(f)$. All relative rotations for this angle therefore belong to the same abelian algebra $\mathcal M$ in the rotated coordinates. At multiples of $2\pi$ the rotations are scalar.
+\end{proof}
+
+The marked pair in this argument depends on the angle. The corollary gives no commutation statement between different angles and requires no formula for the spectral measure of an individual relative rotation.
+
+\clearpage
+\phantomsection
+\pdfbookmark[1]{Statements and Declarations}{declarations}
+\section*{Statements and Declarations}
+\head{Data availability.} No external data are required. The arguments are given in the text.
+\head{Author contribution and use of AI.}
+Bodi Shaibat directed the research in a personal capacity and selected the problem for publication. OpenAI Codex developed the proposed arguments and prepared the manuscript. OpenAI ChatGPT reviewed the arguments with access to earlier progress reports and supplied the shorter two-point argument used here. The AI-assisted checks cover parts of the reasoning. The full proofs have yet to receive independent specialist verification.
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\small\raggedright
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\bibitem{w1}
+Weiner, M. Restricting positive energy representations of $\Diff$ to the stabilizer of $n$ points.
+Commun. Math. Phys. \textbf{277}, 555--571 (2008).
+\url{https://doi.org/10.1007/s00220-007-0324-1}. \arxiv{math/0702704}.
+\bibitem{w2}
+Weiner, M. Local equivalence of representations of $\Diff$ corresponding to different highest weights.
+Commun. Math. Phys. \textbf{352}, 759--772 (2017).
+\url{https://doi.org/10.1007/s00220-016-2824-3}. \arxiv{1606.00344}.
+\bibitem{tan}
+Tanimoto, Y. Representation theory of the stabilizer subgroup of the point at infinity in $\mathrm{Diff}(S^1)$.
+Int. J. Math. \textbf{21}, 1297--1335 (2010).
+\url{https://doi.org/10.1142/S0129167X10006525}. \arxiv{0905.0875}.
+\bibitem{gw}
+Goodman, R., Wallach, N.R. Projective unitary positive-energy representations of $\mathrm{Diff}(S^1)$.
+J. Funct. Anal. \textbf{63}, 299--321 (1985).
+\url{https://doi.org/10.1016/0022-1236(85)90090-4}.
+\bibitem{wass}
+Wassermann, A. Operator algebras and conformal field theory III. Fusion of positive energy representations of $\mathrm{LSU}(N)$ using bounded operators.
+Invent. Math. \textbf{133}, 467--538 (1998).
+\url{https://doi.org/10.1007/s002220050253}. \arxiv{math/9806031}.
+\end{thebibliography}
+\end{document}

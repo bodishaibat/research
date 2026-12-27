@@ -1,0 +1,1026 @@
+% Shaibat-State-Counting-v1.1
+% Standalone source. Run pdflatex main.tex three times, or tectonic main.tex.
+% The bibliography is included at the end of this file.
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[width=153mm,top=28mm,bottom=28mm,headheight=15pt,headsep=7.5mm,footskip=12mm,centering]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage{amsmath,amssymb,needspace,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={Counting states in conformal nets by measurements on separated caps},pdfauthor={Bodi Shaibat},
+ pdfsubject={Mathematical physics. Proposed proof. Revision 1.1},
+ pdfkeywords={conformal field theory, state counting, relative entropy, modular theory}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\itshape Bodi Shaibat}
+\fancyhead[CO]{\small\itshape Counting states in conformal nets}
+\linespread{1.025}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\jot}{4pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pub}[2]{\href{https://doi.org/#1}{#2}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-3ex plus -.7ex minus -.2ex}{1.35ex plus .25ex}{\normalfont\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-2.7ex plus -.7ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\l@section}[2]{\@dottedtocline{1}{0pt}{1.75em}{#1}{#2}}
+\renewcommand{\tableofcontents}{\par\medskip\centerline{\normalsize\bfseries Contents}\smallskip\begingroup\small\@starttoc{toc}\endgroup}
+\def\@begintheorem#1#2{\trivlist\item[\hskip\labelsep\bfseries #1\ #2.]\normalfont\ignorespaces}
+\def\@opargbegintheorem#1#2#3{\trivlist\item[\hskip\labelsep\bfseries #1\ #2\ \normalfont(#3).]\normalfont\ignorespaces}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\head}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\textit{#1}\enspace\ignorespaces}
+\newcommand{\qedsymbol}{\ensuremath{\square}}
+\newcommand{\qed}{\unskip\nobreak\hfill\penalty50\hskip.4em\hbox{\qedsymbol}}
+\newenvironment{proof}[1][Proof]{\par\addvspace{.48\baselineskip}\Needspace{2.9\baselineskip}\noindent\textit{#1.}\enspace\ignorespaces}{\ifhmode\qed\else\nobreak\noindent\hfill\qedsymbol\fi\par\addvspace{.55\baselineskip}}
+\renewenvironment{abstract}{\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}\setlength{\parsep}{0pt}}\item\relax\small\textbf{Abstract.}\enspace\ignorespaces}{\end{list}}
+
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{Counting states in conformal nets by measurements on separated caps}{opening}
+\begin{center}
+{\LARGE\bfseries Counting states in conformal nets\\[3pt]by measurements on separated caps\par}
+\vspace{12pt}
+{\large Bodi Shaibat\par}
+\vspace{5pt}
+{\small\itshape Preprint, revision 1.1\quad $\cdot$\quad 17 December 2026\par}
+\end{center}
+
+\begin{abstract}
+Let $L$ generate time translations on the unit conformal cylinder. We
+propose an upper bound on the rank of its spectral projection through
+energy $E$ in a bosonic vacuum net. We assume a dilation-charge identity on two separated caps
+with a single vector $q$ of finite cost $Q=\|(1+L)^{1/2}q\|$. In spacetime dimension
+$D\ge4$ the bound on the logarithm of
+the rank is $C_D[1+E(2+E+Q^2)]$. In $D=3$ the energy-dependent term carries
+an additional factor $1+\log(2+E+Q^2)$. The proof compares the information that
+several caps carry about a finite reference system. A local estimate on
+the full algebra of two caps allows the comparison without assuming a
+split inclusion, finite multiplicities or a thermal partition function.
+We also give conditions under which a local stress tensor supplies the charge.
+\end{abstract}
+\tableofcontents
+
+\Needspace{7\baselineskip}\section{The counting problem}\label{sec:problem}
+
+How many orthogonal states can a conformal theory place below a fixed
+energy on the sphere? Positivity fixes the direction of energy transfer
+from the vacuum, but it leaves room for arbitrarily many species. To
+obtain a uniform bound across theories one needs an input sensitive to
+multiplicity. We take as input the cost of implementing part of a single
+spacetime symmetry in vacuum matrix elements.
+
+Entangle a reference of dimension $n$ with $n$ orthogonal states
+below the cutoff. Two antipodal caps must together account for nearly
+$2\log n$ when one adds the information available in each cap. A second
+pair on a perpendicular axis bounds the information available in a
+joint measurement of the first pair. For large $n$ the two caps would
+have to carry much of the same information.
+
+To bound this duplication we use two estimates. At a sufficiently small
+radius the low-energy mixture is close to the vacuum on the entire
+joint algebra. The charge identity makes that vacuum close to a product
+of the two vacuum marginals. The required radius depends on energy
+and on the charge cost, but is independent of $n$.
+
+\vfill
+\noindent\begin{minipage}{\linewidth}
+\footnotesize
+\emph{2020 Mathematics Subject Classification.} Primary 81T05. Secondary 46L60, 81P45.\par
+\smallskip
+\emph{Preparation and status.} Bodi Shaibat directed the research. OpenAI Codex
+developed the arguments and drafted the manuscript. ChatGPT assisted with review,
+editing and typesetting. The proof awaits independent specialist review.
+\end{minipage}
+\clearpage
+
+\subsection{Geometry and assumptions}\label{sec:data}
+Use natural logarithms and inner products linear in the second slot.
+Write $D=d+1$ with $d\ge2$. On $\mathbb R\times S^d$ with unit spatial
+radius set
+\[
+ O(x,r)=\{(t,y): |t|+\operatorname{dist}_{S^d}(y,x)<r\},
+ \qquad M_x(r)=\mathcal M(O(x,r)).
+\]
+We call these double cones caps. In the flat chart centered at
+$x$ the cap has flat radius $R=\tan(r/2)$. Its opposite pole is
+$-x$. Here are the hypotheses on the net.
+
+\begin{enumerate}
+\item The bosonic net of von Neumann algebras is isotone, local and
+covariant for a strongly continuous unitary representation of the
+connected covering conformal group on $\mathcal H$. The invariant unit
+vector $\Omega$ is cyclic in every open double cone. The flat
+translations have spectrum in the closed forward cone and their invariant
+vectors are multiples of $\Omega$. Write $\omega$ for the vacuum state.
+\item With the future time special conformal generator $K$ and the flat
+energy $H$, conformal time is implemented by $e^{itL}$, where
+$L=(H+K)/2$ on smooth representation vectors and $H,K\ge0$. We use
+geometric modular action on caps, in the convention
+\begin{equation}\label{eq:modular}
+ K_{M_x(r)}=-\log\Delta_{M_x(r),\Omega}
+             =\pi(RH-R^{-1}K)
+\end{equation}
+in the chart at $x$. The generators on the right depend on the chart.
+The modular group of the commutant has opposite generator. The vacuum
+separates each cap used here by locality and cyclicity.
+\item Each cap algebra is generated from its interior. We use bounded
+elements localized strictly inside a cap and smooth in operator norm
+under conformal conjugation. These generate the cap algebra weakly,
+since convolution over sufficiently small group neighborhoods preserves
+a prescribed margin and converges strongly with adjoints.
+\end{enumerate}
+
+Fix a pole $x$ and let $U_t=e^{itG}$ implement the flat dilation by
+$e^t$ there. Write $\delta_t=\operatorname{Ad} U_t$ and
+\[
+ r(s)=2\arctan(e^{-s}),\qquad A_s=M_x(r(s)),\qquad C_s=M_{-x}(r(s)).
+\]
+The dilation multiplies $\tan(r/2)$ by $e^t$ at $x$ and by $e^{-t}$
+at $-x$. Thus for smooth interior elements $a\in A_1$ and $c\in C_1$,
+\[
+ a_s=\delta_{-(s-1)}a\in A_s,\qquad c_s=\delta_{s-1}c\in C_s
+ \qquad (s\ge1).
+\]
+
+\head{Separated charge assumption.}
+There is a single vector $q\perp\Omega$ with
+$Q=\|(1+L)^{1/2}q\|<\infty$ such that
+\begin{equation}\label{eq:charge}
+ \langle a_s^*\Omega,Gc_s\Omega\rangle
+   =\langle\Omega,a_s c_s q\rangle-\langle q,a_s c_s\Omega\rangle
+\end{equation}
+for the above elements and all $s\ge1$. The sign convention for $G$
+can be reversed by changing the sign of $q$. Since the caps shrink
+with $s$, it suffices that the identity hold on all smooth interior
+elements of the initial pair. The second pair of caps in the proof
+needs no separate charge estimate.
+
+\Needspace{15\baselineskip}\subsection{Result and scope}
+\Needspace{5\baselineskip}
+\begin{theorem}[Spectral counting bound]\label{thm:count}
+Under the hypotheses of Section~\ref{sec:data}, including
+\eqref{eq:charge}, put
+\[
+ F_E=\mathbf1_{[0,E]}(L),\qquad B=2+E+Q^2,\qquad
+ h_D(B)=
+ \begin{cases}
+  1+\log B,&D=3,\\
+  1,&D\ge4 .
+ \end{cases}
+\]
+For every $E\ge0$ the projection $F_E$ has finite rank and
+\begin{equation}\label{eq:main}
+ \log\operatorname{rank} F_E\le C_D\bigl(1+EBh_D(B)\bigr).
+\end{equation}
+The constant depends only on the dimension in the specified geometry
+and normalization.
+\end{theorem}
+
+We derive the bound for the size $n$ of an arbitrary finite orthonormal
+family in $F_E\mathcal H$. This gives finite rank even if a continuous
+part of the spectrum was initially allowed. At fixed $Q$, summing
+over unit intervals then gives
+$\operatorname{Tr}\exp[-t(1+L)^{2+\delta}]<\infty$ for every
+$t,\delta>0$. When $D\ge4$ one can also take $\delta=0$ for sufficiently
+large $t$. The estimate does not imply finiteness of
+$\operatorname{Tr}e^{-tL}$.
+
+\head{Origin of the charge.}
+Here is a sufficient realization of \eqref{eq:charge}. On a common
+dense domain containing $\Omega$, let $G=Q_x+Q_{-x}$ with symmetric
+terms whose closures are affiliated with $C_1'$ and $A_1'$,
+respectively. Use the indicated domain as a core for each closure.
+Subtract vacuum expectations and set
+$q=Q_x\Omega=-Q_{-x}\Omega$. Then $c_s\Omega$ belongs to the domain
+of the closure of $Q_x$, with image $c_s q$. For $w$ in the common
+domain,
+\[
+ \langle w,Gc_s\Omega\rangle
+ =\langle w,c_s q\rangle+\langle Q_{-x}w,c_s\Omega\rangle .
+\]
+Smoothness gives $c_s\Omega\in\operatorname{Dom}G$. Approximate
+$a_s^*\Omega$ in the graph of the closure of $Q_{-x}$ and use
+$Q_{-x}a_s^*\Omega=-a_s^*q$ there. This proves \eqref{eq:charge}.
+
+For example, suppose that the terms are spacetime smears of a local
+stress current with a fixed time test and spatial partition across the
+belt between the caps. Suppose also that their centered vacuum
+two-point distribution is $C_T$ times a fixed distribution in this
+normalization, including the smears differentiated along cylinder
+time. Then $\|q\|^2+\|Lq\|^2\le c_D C_T$ by testing this distribution,
+and hence $Q^2\le c'_D C_T$. This specialization requires both the
+operator-domain conditions and the stated two-point control.
+A Ward identity restricted to a few point fields does not supply
+these assumptions.
+
+\head{A multiplicity check.}
+For $m$ independent copies with additive charges, $q$ in the product is
+the sum of the $m$ tensors with one factor $q$ and all other factors
+$\Omega$. Centering makes these tensors orthogonal also for the
+quadratic form of $1+L_{\rm tot}$. The squared cost becomes $mQ^2$.
+If a single copy has a normalized nonvacuum eigenvector perpendicular
+to $\Omega$ of energy $e$, the product has at least $m$ orthogonal
+vectors at energy $e$. The dependence on the charge therefore matters
+even at one fixed cutoff.
+
+\head{Relation to earlier work.}
+The geometric input is the conformal modular action studied by
+Brunetti, Guido and Longo~\cite{bgl}. For a different route to spectral
+conditions through nuclearity and thermal states see Buchholz,
+D'Antoni and Longo~\cite{bdl}. Our treatment of small regions is
+motivated by Xu's low-energy measurement estimate~\cite[Appendix D.2]{xu}.
+The one-cap argument also appears in the companion paper
+\emph{Point fields from conformal nets in three or more dimensions}.
+We include its proof because here the estimate must hold on the entire
+unit ball of a joint algebra, with no restriction on tensor rank. The nested-region inequality is
+the finite-reference version of the free-entropy argument of Blanco
+and Casini~\cite[eqs.~(20)--(21)]{bc}. The proposed step from that
+inequality to a global count uses the quantitative product comparison
+and the four-cap geometry below.
+
+\Needspace{7\baselineskip}\section{Measurements in shrinking regions}\label{sec:small}
+Put
+\[
+ p_d(r)=
+ \begin{cases}
+  \sqrt{r(1+|\log r|)},&d=2,\\
+  \sqrt r,&d>2 .
+ \end{cases}
+\]
+Constants in local estimates may change from line to line. All choices
+of fixed smooth test profiles below are made once in each dimension.
+
+\Needspace{5\baselineskip}
+\begin{lemma}[Two small caps]\label{lem:union}
+Let $X$ be a contraction in the von Neumann algebra generated by one
+or two caps of common radius $r$ at time zero. For sufficiently small
+$r$ and every $\xi\in\operatorname{Dom}L^{1/2}$,
+\begin{equation}\label{eq:small}
+ |\langle\xi,(X-\omega(X))\xi\rangle|
+ \le c_D\|\xi\|\,\|L^{1/2}\xi\|\,p_d(r).
+\end{equation}
+The constants are independent of the centers. In particular,
+\begin{equation}\label{eq:offdiag}
+ |\langle q,X\Omega\rangle|+|\langle\Omega,Xq\rangle|
+ \le c'_D Q\,p_d(r).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take a self-adjoint contraction first. Normalize $\|\xi\|=1$ and set
+$E_\xi=\|L^{1/2}\xi\|^2$. We have $H\le2L$ in form sense by positivity
+of $K$ on smooth vectors and the form core for $L$. One can obtain
+the core by time smoothing and approximating the input by group-smooth
+vectors before removing the smoothing. By the forward spectrum,
+\begin{equation}\label{eq:translate}
+ \|(U(z)-1)\xi\|\le c\sqrt{E_\xi |z|}
+\end{equation}
+for a flat translation by $z$. Indeed
+$|e^{ip\cdot z}-1|^2\le c p^0 |z|$ on the spectral cone. This also
+holds on the whole orbit of $\xi$ under spatial rotations of the sphere.
+
+\head{Spatial averaging.}
+Choose a chart with its omitted pole a fixed angular distance from
+all centers. The caps lie in flat double cones of radii $c_D r$
+with bounded centers $x_i$ at time zero. Let $X_0$ be the flat
+spacetime translation average of $X$ with a nonnegative smooth bump
+of integral one and radius $r$. For a real compactly supported smooth
+function $f$ on $\mathbb R^d$ put
+\[
+ B_f=\int f(y)\,\alpha_{(0,y)}(X_0)\,d^dy,
+\]
+where $\alpha$ denotes the flat translation action. Weak integrals
+suffice. Differentiating the smoothing kernels gives norm derivatives.
+
+For $P_j$ a spatial momentum component, take $T=H\pm P_j\ge0$.
+The second derivative of
+$\langle e^{iu B_f}\xi,T e^{iu B_f}\xi\rangle$
+is bounded above by $\|[B_f,[T,B_f]]\|$. Nonnegativity for both
+signs of $u$ gives
+\begin{equation}\label{eq:kick}
+ |\langle\xi,i[T,B_f]\xi\rangle|^2
+ \le 2\langle\xi,T\xi\rangle\,\|[B_f,[T,B_f]]\|.
+\end{equation}
+First use vectors in the generator domain, which is preserved by the
+exponential since the first commutator is bounded. Spectral truncation
+then gives the form-domain statement.
+
+Locality makes the double commutator integrand vanish unless the
+spatial difference of the translates lies in
+$\Gamma_r=\bigcup_{i,j} B(x_i-x_j,c'_D r)$. Outside this set
+\emph{every} pair of constituent regions is spacelike, so the two
+generated algebras commute. The derivative on the integrand costs
+$c_D/r$ by smoothing. Thus
+\[
+ \|[B_f,[T,B_f]]\|
+ \le \frac{c_D}{r}\int_{\Gamma_r}\!\!d^dz
+                  \int |f(y)f(y+z)|\,d^dy
+ \le c'_D r^{d-1}\|f\|_2^2 .
+\]
+Since $T\le2H$, subtracting the two first commutators in
+\eqref{eq:kick} gives
+\begin{equation}\label{eq:div}
+ |\langle\xi,i[P_j,B_f]\xi\rangle|
+ \le c_D\sqrt{E_\xi r^{d-1}}\,\|f\|_2 .
+\end{equation}
+No expansion of $X$ into simple products was used.
+
+Choose smooth radial probability densities $a_r,b_R$ on space,
+obtained by scaling fixed profiles to the ball of radius $r$ and the
+annulus $R<|y|<2R$, respectively. Take $R\ge1$. The compactly
+supported vector field
+\[
+ F(y)=\frac{y}{|S^{d-1}|\,|y|^d}
+       \int_{|z|<|y|}(a_r-b_R)(z)\,d^dz
+\]
+has divergence $a_r-b_R$. It is smooth at zero. Integration of
+$u^{1-d}$ from $r$ to $2R$ and the linear bound $O(|y|r^{-d})$
+inside the ball give
+\[
+ \|F\|_2^2\le c_D
+ \begin{cases}
+  1+\log(R/r),&d=2,\\
+  r^{2-d},&d>2.
+ \end{cases}
+\]
+Apply \eqref{eq:div} to the components of $F$ and integrate by parts.
+Remove the spacetime smoothing and the initial small spatial average
+in expectation using \eqref{eq:translate}. For $R$ fixed or $R=1/r$
+the result is
+\begin{equation}\label{eq:average}
+ \left|\langle\xi,X\xi\rangle-
+ \int b_R(y)\langle\xi,\alpha_{(0,y)}(X)\xi\rangle\,d^dy\right|
+ \le c_D\sqrt{E_\xi}\,p_d(r).
+\end{equation}
+
+\head{One cap.}
+Center it at the chart origin. For sufficiently large fixed $R$,
+each translated diamond in the annulus lies in a cylinder cap of
+radius at most $r/2$ centered at time zero. Indeed the scale of the
+flat-to-spherical map at spatial $y$ is $2/(1+|y|^2)$ at time zero.
+The cylinder null coordinates $2\arctan(t\pm|y|)$ give the same
+$O(R^{-2})$ bound on radial and time derivatives throughout the
+diamond, and stereographic projection gives this bound in transverse
+directions.
+
+For the iteration we need a zero-radius limit. A bounded observable
+in the intersection of shrinking cap algebras at a point is scalar.
+To see this, take a self-adjoint element $Y$ there. Its vacuum
+commutator with its flat translate is bounded by $2\|Y\|^2$ and
+vanishes for $|\mathbf y|>|t|$. Test with
+$g(\mathbf y)\partial_t f_\epsilon(t)$, where $g$ is a real
+Gaussian centered at zero and $f_\epsilon(t)=\epsilon^{-1}f(t/\epsilon)$
+for a smooth, compactly supported, even autocorrelation of integral
+one. The resulting bound is $O(\epsilon^{d-1})$. In spectral
+variables the modulus of the integral equals
+\[
+ 2\int p^0\,\widehat f(\epsilon p^0)\,\widehat g(\mathbf p)\,
+             d\mu_{Y\Omega}(p)
+\]
+with the unnormalized Fourier transform. The integrand is
+nonnegative. Fatou's lemma and $d>1$ imply that $Y\Omega$ has zero
+energy. Uniqueness of the translation-invariant vector and separation
+give the assertion.
+
+Take the supremum of centered expectations over self-adjoint
+contractions in the cap at the origin and over the compact rotation
+orbit of the fixed vector $\xi$. It tends to zero as $r\downarrow0$
+by weak operator compactness, nestedness and the scalar intersection
+just proved. The orbit can first be replaced by a finite norm net.
+Rotate translated centers back to the origin in \eqref{eq:average}.
+The supremum at $r$ is bounded by the one at $r/2$ plus the displayed
+error. The sum of the errors over dyadic radii is bounded by
+$c_D\sqrt{E_\xi}p_d(r)$, uniformly in the chosen orbit.
+
+\head{Two caps.}
+Use $R=1/r$ in \eqref{eq:average}. The two translated regions now
+lie inside one cylinder cap of radius $c_D r$ about the omitted pole.
+In fact the spatial radii in the translated regions are at least
+$R/2$ and the flat times are $O(r)$, so both null coordinates are
+within $O(1/R)$ of their limiting values at the pole. Apply the
+one-cap estimate inside the integral and use vacuum invariance.
+Taking the two Hermitian parts and restoring the norm of $\xi$
+proves \eqref{eq:small}. Polarize the centered form on $\Omega$ and
+$q/\|q\|$ for $q\ne0$ to obtain \eqref{eq:offdiag}.
+\end{proof}
+
+\Needspace{7\baselineskip}\section{From the charge to a joint product comparison}\label{sec:product}
+
+Fix $s\ge1$ and abbreviate $A=A_s$, $C=C_s$. There are two ways to
+represent the pair. On $\mathcal H$ the elementary tensors act by
+multiplication. On $\mathcal H\otimes\mathcal H$ they act spatially.
+To compare states without identifying the two algebras, set
+\begin{equation}\label{eq:joint}
+ \mathcal B_s=
+ \{ac\oplus(a\otimes c):a\in A,\ c\in C\}''
+ \ \subset B\bigl(\mathcal H\oplus(\mathcal H\otimes\mathcal H)\bigr).
+\end{equation}
+Here and below the spatial tensor product of von Neumann algebras is
+written $\overline\otimes$. The coordinate maps
+\[
+ \pi:\mathcal B_s\longrightarrow A\vee C,\qquad
+ \pi_{\rm sp}:\mathcal B_s\longrightarrow A\overline\otimes C
+\]
+are normal surjections. Each map is an isomorphism on a central
+summand and vanishes on its complement. Their restrictions to the
+single-cap diagonal copies, such as
+$a\mapsto a\oplus(a\otimes1)$, are normal isomorphisms onto the
+corresponding copies.
+
+\Needspace{5\baselineskip}
+\begin{proposition}[Joint norm estimate]\label{prop:mix}
+Let $\rho$ be a finite convex mixture of unit vector states of mean
+conformal energy at most $E$ each. With $r=r(s)$ sufficiently small,
+\begin{equation}\label{eq:product}
+ \big\|\rho\circ\pi-
+      (\omega_A\otimes\omega_C)\circ\pi_{\rm sp}\big\|_{\mathcal B_s^*}
+ \le c_D(\sqrt E+Q)p_d(r).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:union} bounds the difference between
+$\rho\circ\pi$ and $\omega\circ\pi$ by the first term. We compare
+the latter to the spatial product along the dilation flow.
+
+Use the norm closures $\mathcal A_0,\mathcal C_0$ of the smooth
+interior algebras in $A_1,C_1$ and put
+$\mathcal T=\mathcal A_0\otimes_{\max}\mathcal C_0$.
+The maximal tensor norm bounds all representations by commuting
+copies. In particular the maps
+\[
+ \pi_u(a\otimes c)=a_u c_u,\qquad
+ \pi_{{\rm sp},u}(a\otimes c)=a_u\otimes c_u,\quad u\ge1,
+\]
+are contractive on this fixed algebra. Write
+$\varphi_u=\omega\circ\pi_u$. The state
+$\chi=(\omega\otimes\omega)\circ\pi_{{\rm sp},u}$ is independent of
+$u$. For smooth generators, vacuum invariance gives
+\[
+ \varphi_u(a\otimes c)=
+     \langle a^*\Omega,U_{2(u-1)}c\Omega\rangle .
+\]
+Differentiate and use \eqref{eq:charge}. For a finite sum $Z$ of
+smooth elementary tensors the result is
+\[
+ \frac{d}{du}\varphi_u(Z)=
+ 2i\bigl(\langle\Omega,\pi_u(Z)q\rangle-
+         \langle q,\pi_u(Z)\Omega\rangle\bigr).
+\]
+Every summand uses the same $q$. Thus \eqref{eq:offdiag} gives
+\[
+  \left|\frac{d}{du}\varphi_u(Z)\right|
+       \le c_D Q p_d(r(u))\|Z\|_{\max}.
+\]
+Integrate before passing to the norm closure. Since $r(u)$ is
+comparable to $e^{-u}$ for $u\ge1$,
+\[
+ \int_s^\infty p_d(r(u))\,du\le c_D p_d(r(s)).
+\]
+This proves convergence in functional norm as $u\to\infty$.
+
+On an elementary tensor, keep $a$ fixed and move $c$ by the relative
+dilation $\delta_{2(u-1)}$. The moved operator shrinks towards the
+opposite pole. Every weak cluster point is scalar by the
+point-intersection argument in Lemma~\ref{lem:union}, and its vacuum
+expectation is $\omega(c)$. Therefore the norm limit is $\chi$.
+
+Finally $\varphi_s-\chi$ factors through the image of
+$\pi_s\oplus\pi_{{\rm sp},s}$ on $\mathcal T$. The norm of the induced
+functional is the same by the quotient norm. This image is weakly
+dense in $\mathcal B_s$ by interior generation on each leg. The two
+states on $\mathcal B_s$ are normal, so Kaplansky density transfers
+the bound to its unit ball.
+\end{proof}
+
+The use of the maximal norm during integration and the quotient at the
+end is essential to this proof. A bound on individual products
+$\omega(ac)-\omega(a)\omega(c)$ would not yield
+\eqref{eq:product} by summing over a tensor decomposition.
+
+\Needspace{7\baselineskip}\section{A finite reference and nested regions}\label{sec:reference}
+
+Let $\mathcal R=B(\mathbb C^n)$, $\tau$ its normalized trace and
+$S=\log n$. For a normal state $\sigma$ on
+$\mathcal R\overline\otimes M$ put
+\begin{equation}\label{eq:J}
+ J_M(\sigma)=D(\sigma\Vert\tau\otimes\sigma_M),
+\end{equation}
+where $D(\cdot\Vert\cdot)$ denotes Araki relative entropy~\cite{araki} and a
+subscript on a state denotes restriction. In particular
+$J_{\mathbb C}(\sigma)=D(\sigma_{\mathcal R}\Vert\tau)$.
+We use monotonicity, the domination bound
+$D(\sigma\Vert\zeta)\le\log c$ if $\sigma\le c\zeta$, and the
+tensor-factor chain rule
+\begin{equation}\label{eq:chain}
+ D(\sigma_{XY}\Vert\alpha_X\otimes\beta_Y)=
+ D(\sigma_X\Vert\alpha_X)+
+ D(\sigma_{XY}\Vert\sigma_X\otimes\beta_Y).
+\end{equation}
+This is the conditional-expectation identity for the slice by
+$\beta_Y$. See~\cite[Theorem 2.2]{lx} and
+\cite[Section 5.1, (21) and (23)]{longorel} for the formulation
+including nonfaithful states. All applications below involve
+nonnegative terms, with finiteness established before subtraction.
+
+\subsection{A continuity estimate independent of the physical algebra}
+
+Pinching in a basis of the reference gives
+$\sigma\le n^2\tau\otimes\sigma_M$. Indeed the pinching costs a factor
+$n$ by averaging $n$ diagonal unitary conjugations, and each diagonal
+functional is bounded by their sum $\sigma_M$. Consequently
+$0\le J_M\le2S$.
+
+For a binary mixture $\bar\sigma=\sum_i p_i\sigma_i$ with weights
+$1-p,p$, write $h(p)=-p\log p-(1-p)\log(1-p)$ with the continuous
+endpoint convention. Then
+\begin{equation}\label{eq:defect}
+ 0\le\sum_i p_i J_M(\sigma_i)-J_M(\bar\sigma)\le h(p).
+\end{equation}
+To verify this, append a classical flag indexing the terms and compute
+the entropy relative to the product of the flag distribution with
+$\tau\otimes\bar\sigma_M$. Decompose first by keeping the physical
+algebra and reference, then by keeping the flag and physical algebra,
+using \eqref{eq:chain} and the direct sum formula. The difference on
+the left of \eqref{eq:defect} is
+\[
+ \sum_i p_i D(\sigma_i\Vert\bar\sigma)
+  -\sum_i p_i D((\sigma_i)_M\Vert\bar\sigma_M).
+\]
+It is nonnegative by restriction. The first sum is at most $h(p)$
+by domination by the mixture.
+
+For normal states $\sigma,\zeta$ put $\lambda=\frac12\|\sigma-\zeta\|$
+and $c(u)=(1+u)\log(1+u)-u\log u$, with $c(0)=0$. For $\lambda>0$
+write $\sigma-\zeta=\lambda(\sigma_+-\sigma_-)$ using the normalized
+Jordan parts. Apply \eqref{eq:defect} to both decompositions of
+\begin{equation}\label{eq:jordan}
+ \frac{\sigma+\lambda\sigma_-}{1+\lambda}
+ =\frac{\zeta+\lambda\sigma_+}{1+\lambda}.
+\end{equation}
+Since $(1+\lambda)h(\lambda/(1+\lambda))=c(\lambda)$, we get
+\begin{equation}\label{eq:continuity}
+ |J_M(\sigma)-J_M(\zeta)|\le2\lambda S+c(\lambda).
+\end{equation}
+This is the binary-mixture argument of Winter
+\cite[Lemma 2]{winter}, applied with only the reference finite.
+
+\subsection{A vector identity with support projections}
+
+We need a modular energy identity even when the vector whose entropy
+is measured fails to be separating. This occurs on adjoining a
+spectator in a pure state. We give the argument to specify the
+finiteness conditions.
+
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:pure}
+Let $P$ be a von Neumann algebra with cyclic separating unit vector
+$\eta$, and $\xi$ any unit vector. Suppose the spectral measure of
+$\log\Delta_\eta$ in $\xi$ has finite absolute first moment and one of
+$D_P(\xi\Vert\eta),D_{P'}(\xi\Vert\eta)$ is finite. Here vector
+arguments denote the induced states. Then both entropies are finite
+and
+\begin{equation}\label{eq:pure}
+ D_P(\xi\Vert\eta)-D_{P'}(\xi\Vert\eta)
+   =\langle\xi,-\log\Delta_\eta\,\xi\rangle
+\end{equation}
+as a quadratic form.
+\end{lemma}
+
+\begin{proof}
+We detail the support convention for the usual modular identity
+\cite[Proposition 2.7]{hl}. Use the relative modular operator
+$\Delta_{\eta,\xi}$ in the convention in which the Tomita map takes
+$X\xi$ to $s_P(\xi)X^*\eta$ and is zero on
+$\overline{P\xi}^{\,\perp}$. Here $s_P(\xi)$ projects onto
+$\overline{P'\xi}$. Imaginary powers vanish on the kernel. Primed
+operators refer to $P'$. Write
+\[
+ d(t)=\Delta_{\eta,\xi}^{it}\xi,\quad
+ e(t)=\Delta_\eta^{it}\xi,\quad
+ f(t)=(\Delta'_{\eta,\xi})^{-it}\xi .
+\]
+All three vectors have norm one. The partial cocycle
+$u_t=\Delta_\eta^{it}\Delta_{\xi,\eta}^{-it}$ satisfies
+\begin{equation}\label{eq:isom}
+ u_t\xi=d(t),\qquad u_t f(t)=e(t).
+\end{equation}
+For the first identity use the reference change formula for the
+cocycle in~\cite[Appendix A, (A.51)]{cf}, where the order of the two
+vector indices on $\Delta$ is reversed from ours. In our convention
+\[
+ \Delta_{\eta,k}^{it}\Delta_{\xi,k}^{-it}
+           =u_t\,s_{P'}(k)
+\]
+for $k=\eta,\xi$. Set $k=\xi$ and apply to $\xi$.
+For the second, $(\Delta'_{\eta,\xi})^{-it}$ agrees with
+$\Delta_{\xi,\eta}^{it}$ on its support by relative modular inversion
+\cite[(A.23), (A.30)]{cf}. Thus $u_t$ is isometric on the span of
+$\xi,f(t)$, which lies in its initial space $s_P(\xi)\mathcal H$.
+See also~\cite[Section 2.2]{fa} for partial cocycles with the reversed
+time convention.
+
+Hence $\|d(t)-e(t)\|=\|\xi-f(t)\|$. The positive logarithmic tails
+of both relative modular operators have finite first moment because
+$\|\Delta_{\eta,\xi}^{1/2}\xi\|\le1$ and the commutant has the same
+bound. Finiteness of the respective entropy is therefore equivalent
+to absolute first-moment finiteness. For a spectral variable $z$,
+\[
+ \int_{\mathbb R}|e^{itz}-1|^2\,\frac{dt}{t^2}=2\pi|z|.
+\]
+Apply this identity by spectral calculus. The triangle inequality
+transfers finiteness from $e$ and $f$ to $d$, or from $e$ and $d$
+to $f$, by integrating squared distances to $\xi$.
+
+The same first moments give $\|d(t)-\xi\|^2=o(|t|)$ and similarly
+for $e,f$, by dominated convergence using
+$|e^{itz}-1|^2\le 4|tz|$. Now \eqref{eq:isom} implies
+\[
+ \langle \xi,f(t)\rangle
+  =\langle d(t),e(t)\rangle
+  =\langle d(t),\xi\rangle+\langle\xi,e(t)\rangle-1+o(|t|).
+\]
+Differentiating scalar coefficients at zero gives
+$iD_{P'}=iD_P+i\langle\xi,\log\Delta_\eta\,\xi\rangle$,
+which is \eqref{eq:pure}.
+\end{proof}
+
+\subsection{The information gained between caps}
+
+Take $n$ orthonormal vectors $v_i$ from $F_E\mathcal H$ and write
+\[
+ \Psi=n^{-1/2}\sum_{i=1}^n |i\rangle\otimes v_i,\qquad
+ \rho=\frac1n\sum_{i=1}^n |v_i\rangle\langle v_i|,
+ \qquad I_M=J_M(\Psi).
+\]
+The reference marginal is $\tau$, so $I_M$ is the mutual information
+of the reference with $M$. A prime on a physical algebra denotes
+its commutant on $\mathcal H$.
+
+\Needspace{5\baselineskip}
+\begin{proposition}[Nested information]\label{prop:nested}
+For cap algebras $N\subset M$ with geometric modular action,
+\begin{align}
+ I_M+I_{M'} &= 2S,\label{eq:duality}\\
+ 0\le I_M-I_N &\le \operatorname{Tr}\rho(K_M-K_N).
+ \label{eq:nested}
+\end{align}
+The same conclusions apply for $N\subset M$ when $M$ is the commutant
+of a cap algebra, with the corresponding opposite modular generator.
+\end{proposition}
+
+\begin{proof}
+We first explain the core used in the approximation. Vectors in a
+bounded $L$ interval are group smooth. Indeed group-smooth vectors
+are dense, and applying a smooth compact spectral cutoff in $L$
+preserves group smoothness. Its time kernel is Schwartz and the
+adjoint time action on the Lie algebra is bounded. On group-smooth
+vectors each self-adjoint Lie generator $Y$ satisfies
+$|\langle w,Yw\rangle|\le c_Y\langle w,Lw\rangle$.
+To see the Lie algebra bound, the closed convex cone generated by
+the adjoint orbit of the time element contains that element in its
+interior. The orbit spans by simplicity of $\mathfrak{so}(2,D)$.
+A supporting functional vanishing on the time element must vanish
+on nearby orbit elements by averaging over compact adjoint time
+and spatial rotations, whose common fixed space is the time line.
+Analyticity gives vanishing on the orbit. This proves the asserted
+interior property, and positivity on the orbit gives the form bound.
+
+The adjoint time weights in the complexified Lie algebra are
+$0,\pm1$ from its matrix representation. By conjugation each
+component shifts spectral support by its weight on smooth vectors.
+Polarization on the band enlarged by one then bounds
+$\|Yw\|\le c'_Y(1+b)\|w\|$ for smooth $w$ supported through $b$.
+Iterate on successively enlarged bands and take differences of
+smooth approximants with a common slightly enlarged spectral cutoff.
+All derivatives of their group orbits converge locally uniformly
+by the adjoint matrices. This proves smoothness of the original
+finite-energy vectors.
+
+For now take orthonormal group-smooth components $v_i=a_i\Omega$
+where $a_i\in N$ are bounded and smooth. On $M'$ and $N'$ the
+physical state $\rho$ is dominated by
+$(n^{-1}\sum_i\|a_i\|^2)\omega$. Introduce a second $n$-dimensional
+reference with algebra $\mathcal R_0$ and consider
+\[
+ P=\mathcal R\overline\otimes M\otimes 1,\qquad
+ \eta=n^{-1/2}\sum_i |i\rangle\otimes\Omega\otimes |i\rangle,
+ \qquad \xi=\Psi\otimes |1\rangle .
+\]
+Here $\eta$ is cyclic and separating. Its modular generator acts
+as $K_M$ on the physical factor and trivially on the reference pair.
+The state on $P'=1\otimes M'\overline\otimes\mathcal R_0$ induced by
+$\xi$ is a product with a pure spectator. Thus the commutant relative
+entropy is $D_{M'}(\rho\Vert\omega)+S<\infty$. The modular expectation
+has finite absolute first moment by smoothness. Lemma~\ref{lem:pure}
+and the chain rule \eqref{eq:chain} give
+\begin{equation}\label{eq:identity}
+ I_M=S+\operatorname{Tr}\rho K_M-D_M(\rho\Vert\omega)
+                                 +D_{M'}(\rho\Vert\omega).
+\end{equation}
+All terms are finite. Repeat with $M'$ in place of $M$, now using
+finiteness on the other side. Since $K_{M'}=-K_M$, adding proves
+\eqref{eq:duality}. Repeating for $N$ and subtracting gives the upper
+bound in \eqref{eq:nested} by monotonicity on $N\subset M$ and
+$M'\subset N'$. Monotonicity with the reference gives the lower bound.
+
+For arbitrary finite-energy components, approximate each by
+$a_i\Omega$ of the preceding kind in the smooth topology. In detail,
+choose a cone with a margin inside the cap for $N$. A smooth group
+approximate identity with small compact support converges on the
+target in each fixed graph norm. At a fixed smoothing width, the
+averaging map sends Hilbert norm continuously to all those graph
+norms by differentiating the kernel. Approximate its input in
+Hilbert norm using local cyclicity in the smaller cone. The averaged
+vector is created by the averaged bounded operation, still localized
+inside the cap. This order gives the required approximations.
+At fixed $n$ orthonormalize by the inverse square root of the Gram
+matrix, which tends to the identity. The modular forms converge by
+geometric action and the information quantities by
+\eqref{eq:continuity}. We pass to the limit in \eqref{eq:duality}
+and \eqref{eq:nested} only. No limit of the individual local relative
+entropies in \eqref{eq:identity} is needed.
+\end{proof}
+
+\Needspace{7\baselineskip}\section{Information shared by separated caps}\label{sec:shared}
+
+Suppose $A,C$ commute and generate a von Neumann algebra $M$.
+For states on $\mathcal R\overline\otimes M$ define
+\[
+ T(\sigma)=J_A(\sigma)+J_C(\sigma)-J_M(\sigma)-J_{\mathbb C}(\sigma).
+\]
+The final term allows for changes to the reference state. We shall
+compare the physical state to an extension of a product marginal.
+The latter need not have reference state $\tau$.
+
+\Needspace{5\baselineskip}
+\begin{lemma}[Continuity of the combined expression]\label{lem:T}
+For $\lambda=\frac12\|\sigma-\zeta\|$ one has
+\begin{equation}\label{eq:Tcont}
+ |T(\sigma)-T(\zeta)|\le4\lambda S+4c(\lambda).
+\end{equation}
+If $M=A\overline\otimes C$ in its spatial realization and
+$\zeta_M=\zeta_A\otimes\zeta_C$, then $T(\zeta)\le0$.
+\end{lemma}
+
+\begin{proof}
+By restriction, $J_{\mathbb C}\le J_A,J_C\le J_M\le2S$.
+Thus $T\in[-2S,2S]$ by grouping one positive and one negative
+difference. For a binary mixture, \eqref{eq:defect} shows that the
+absolute mixture defect of $T$ is at most $2h(p)$ since each sign
+appears twice. Compare the two decompositions in \eqref{eq:jordan}.
+The residual states cost at most $4\lambda S$ and the two defects
+cost at most $4c(\lambda)$ together.
+
+At product marginal, the chain rule on the reference and $C$ gives
+\begin{align*}
+ J_M(\zeta)-J_C(\zeta)
+  &=D(\zeta_{\mathcal R A C}\Vert\zeta_A\otimes\zeta_{\mathcal R C})\\
+  &\ge D(\zeta_{\mathcal R A}\Vert\zeta_A\otimes\zeta_{\mathcal R})\\
+  &=J_A(\zeta)-J_{\mathbb C}(\zeta).
+\end{align*}
+Tensor factors are ordered naturally. The first equality uses the
+product condition to write the second argument of $J_M$ as
+$\zeta_A\otimes\tau\otimes\zeta_C$. This also establishes finiteness
+of the displayed relative entropies.
+\end{proof}
+
+\Needspace{5\baselineskip}
+\begin{example}[Two classical records]
+Let three $n$-level systems represent the reference and the two
+regions. The equal mixture of $|i,i,i\rangle$, $1\le i\le n$, gives
+$J_A=J_C=J_M=S$ and $J_{\mathbb C}=0$. Thus $T=S$.
+Each region, read separately, carries all the classical information
+about the label. Their joint marginal has norm distance
+$2(1-1/n)$ from the product of its marginals, even though both
+single-region marginals are exactly tracial. This is why an estimate
+on each region separately would not suffice.
+\end{example}
+
+\Needspace{5\baselineskip}
+\begin{lemma}[Changing the marginal]\label{lem:lift}
+Let $\sigma$ be normal on $\mathcal R\overline\otimes M$ and let
+$\chi$ be a normal state of $M$. There is a normal extension $\zeta$
+of $\chi$ to $\mathcal R\overline\otimes M$ with
+\[
+ \tfrac12\|\sigma-\zeta\|\le\sqrt{\|\sigma_M-\chi\|}.
+\]
+\end{lemma}
+
+\begin{proof}
+In a standard form of $M$, let $u,v$ be the natural cone unit
+vectors of $\sigma_M,\chi$. The Powers--St{\o}rmer inequality in
+standard form~\cite{haa} gives
+$\|u-v\|^2\le\|\sigma_M-\chi\|$.
+Represent $\sigma$ by a unit vector $w$ in a normal representation
+of the extension. Since the first leg is a full matrix algebra, this
+representation acts on $\mathbb C^n\otimes\mathcal K$, with $M$
+represented on $\mathcal K$. The map $Xu\mapsto Xw$ extends to an
+intertwining isometry $V$ from $\overline{Mu}$ to
+$\overline{Mw}$. Let $P$ project onto $\overline{Mu}$. This subspace
+reduces $M$, so $P\in M'$ in the standard representation.
+
+Add to $\mathcal K$ a copy of the standard Hilbert space of $M$ and
+represent the desired extension by the vector
+\[
+             V Pv\ \oplus\ \bigl(|1\rangle\otimes(1-P)v\bigr).
+\]
+It has norm one and marginal $\chi$, since the two parts of $v$
+belong to orthogonal reducing subspaces. Its distance from
+$w\oplus0$ is $\|u-v\|$. Half the norm distance of the vector
+states is bounded by this distance.
+\end{proof}
+
+\Needspace{5\baselineskip}
+\begin{proposition}[Upper bound on shared information]\label{prop:overlap}
+For $A=A_s,C=C_s$ assume the left side of \eqref{eq:product} is at
+most $\epsilon$ for the marginal $\rho$ of $\Psi$. Put
+$\lambda=\min(1,\sqrt\epsilon)$. Then
+\begin{equation}\label{eq:overlap}
+ I_A+I_C-I_{A\vee C}\le4\lambda S+4c(\lambda).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Pull the extension $\Psi$ on the reference and $A\vee C$ back to
+the reference and $\mathcal B_s$ in \eqref{eq:joint} by $\pi$.
+Its $J$ values are unchanged. Indeed both states in each relative
+entropy are supported on the same central quotient summand, and
+the single-cap embeddings are normal isomorphisms.
+Lemma~\ref{lem:lift} gives a comparison extension $\zeta$ on this
+same algebra with exact marginal
+$(\omega_A\otimes\omega_C)\circ\pi_{\rm sp}$ and half-norm distance
+at most $\lambda$.
+
+Let $z$ be the central projection on which $\pi_{\rm sp}$ is an
+isomorphism. Since $\zeta$ assigns zero to $1\otimes(1-z)$,
+positivity forces its whole extension to be supported on
+$1\otimes z$. It descends to a normal extension on the spatial
+product. The same quotient invariance of $J$ thus gives
+$T(\zeta)\le0$ by Lemma~\ref{lem:T}. Apply \eqref{eq:Tcont} on the
+common algebra, using monotonicity of $c$ and the fact that the
+original reference is tracial. This proves \eqref{eq:overlap}.
+\end{proof}
+
+Only the comparison state has been passed to the spatial product.
+In particular this step uses no identification of the physical
+two-cap algebra with that product.
+
+\Needspace{7\baselineskip}\section{Four caps and the spectral count}\label{sec:end}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+Choose $0<r<\pi/4$, with $r=r(s)$ for $s\ge1$. Let $A,C$ be the
+antipodal pair at $x,-x$ and take a second pair $B_1,B_2$ at
+$y,-y$ with $y\perp x$. All four caps are mutually spacelike.
+Define $a=4\pi E\cot r$.
+
+First apply Proposition~\ref{prop:nested} to $A\subset C'$.
+The generator of $C'$ is that of the concentric cap of radius
+$\pi-r$ at $x$. Indeed cap duality follows here from geometric
+modular action. The opposite cone algebra lies in the commutant,
+is invariant under its geometric modular group, and has cyclic
+vacuum. The vacuum-preserving conditional expectation onto this
+subalgebra exists by Takesaki's theorem~\cite{tak} and acts on the
+vacuum Hilbert space by projection onto its cyclic subspace, hence
+by the identity. Separation gives equality of algebras. Therefore,
+with $R=\tan(r/2)$,
+\[
+ K_{C'}-K_A=\pi(R^{-1}-R)(H+K)=4\pi\cot r\, L .
+\]
+Since $\operatorname{Tr}\rho L\le E$, duality of reference
+information and the nested estimate imply
+\[
+ I_A+I_C\ge2S-a,\qquad I_{B_1}+I_{B_2}\ge2S-a .
+\]
+At least one $B_j$ has $I_{B_j}\ge S-a/2$. Its commutant contains
+$A\vee C$, so $I_{A\vee C}\le I_{B_j'}\le S+a/2$. Subtracting gives
+\begin{equation}\label{eq:duplicate}
+ S-\tfrac32a\le I_A+I_C-I_{A\vee C}.
+\end{equation}
+No rotation invariance of the excited state was used.
+
+To apply Proposition~\ref{prop:overlap}, set
+\[
+ r=\frac{\gamma_D}{B h_D(B)}.
+\]
+Choose $0<\gamma_D<1$ sufficiently small, independently of $E,Q$.
+Indeed $\sqrt E+Q\le\sqrt{2B}$, and if $D=3$ then
+\[
+ Bp_2(r)^2=
+ \gamma_D\frac{1+\log B+\log(1+\log B)+|\log\gamma_D|}
+                    {1+\log B}
+ \le\gamma_D(2+|\log\gamma_D|).
+\]
+For $D\ge4$, $Bp_d(r)^2=\gamma_D$. Thus the radius conditions and
+$\epsilon\le1/64$ in \eqref{eq:product} hold simultaneously.
+Combining \eqref{eq:overlap} and \eqref{eq:duplicate} with
+$\lambda\le1/8$ yields the more explicit estimate
+\[
+ \log n=S\le3a+8c(1/8)
+   \le \frac{12\pi}{\gamma_D}\,EBh_D(B)+8c(1/8).
+\]
+This holds for every finite orthonormal family in the spectral
+subspace, proving the theorem.
+\end{proof}
+
+\head{Where the energy power enters.}
+The modular comparison at a fixed angular radius costs order $E$.
+To make the two-cap marginal close to a product uniformly over
+the chosen states we reduced that radius to order $E^{-1}$ at
+fixed $Q$ in $D\ge4$. This is the source of the second power of
+energy. A stronger result on the physical thermal trace would
+require further control of the state dependence or a different
+comparison.
+
+\clearpage
+\Needspace{11\baselineskip}\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\bibitem{araki}
+H. Araki, \emph{Relative entropy for states of von Neumann algebras II},
+\pub{10.2977/PRIMS/1195190105}{Publ. Res. Inst. Math. Sci. \textbf{13}
+(1977), 173--192}.
+
+\bibitem{bc}
+D. D. Blanco and H. Casini, \emph{Localization of negative energy and
+the Bekenstein bound},
+\pub{10.1103/PhysRevLett.111.221601}{Phys. Rev. Lett. \textbf{111}
+(2013), 221601}. \arxiv{1309.1121}.
+
+\bibitem{bgl}
+R. Brunetti, D. Guido and R. Longo, \emph{Modular structure and duality
+in conformal quantum field theory},
+\pub{10.1007/BF02096738}{Commun. Math. Phys. \textbf{156} (1993),
+201--219}. \arxiv{funct-an/9302008}.
+
+\bibitem{bdl}
+D. Buchholz, C. D'Antoni and R. Longo, \emph{Nuclearity and thermal
+states in conformal field theory},
+\pub{10.1007/s00220-006-0127-9}{Commun. Math. Phys. \textbf{270}
+(2007), 267--293}. \arxiv{math-ph/0603083}.
+
+\bibitem{cf}
+F. Ceyhan and T. Faulkner, \emph{Recovering the QNEC from the ANEC},
+\pub{10.1007/s00220-020-03751-y}{Commun. Math. Phys. \textbf{377}
+(2020), 999--1045}. \arxiv{1812.04683}.
+
+\bibitem{fa}
+T. Faulkner, \emph{Proof of the QNEC, without assumptions and under
+a weight}. \arxiv{2611.11920v1}.
+
+\bibitem{haa}
+U. Haagerup, \emph{The standard form of von Neumann algebras},
+\pub{10.7146/math.scand.a-11606}{Math. Scand. \textbf{37} (1975),
+271--283}.
+
+\bibitem{hl}
+S. Hollands and R. Longo, \emph{Bekenstein bound for approximately
+local charged states},
+\pub{10.1142/S0129055X24610087}{Rev. Math. Phys. \textbf{38}
+(2026), 2461008}. \arxiv{2501.03849}.
+
+\bibitem{longorel}
+R. Longo, \emph{Axioms for relative entropy}. \arxiv{2611.21549}.
+
+\bibitem{lx}
+R. Longo and F. Xu, \emph{Relative entropy in CFT},
+\pub{10.1016/j.aim.2018.08.015}{Adv. Math. \textbf{337} (2018),
+139--170}. \arxiv{1712.07283}.
+
+\bibitem{tak}
+M. Takesaki, \emph{Conditional expectations in von Neumann algebras},
+\pub{10.1016/0022-1236(72)90004-3}{J. Funct. Anal. \textbf{9} (1972),
+306--321}.
+
+\bibitem{winter}
+A. Winter, \emph{Tight uniform continuity bounds for quantum entropies:
+conditional entropy, relative entropy distance and energy constraints},
+\pub{10.1007/s00220-016-2609-8}{Commun. Math. Phys. \textbf{347}
+(2016), 291--313}. \arxiv{1507.07775}.
+
+\bibitem{xu}
+K. Xu, \emph{The chiral ring and the mass gap in four-dimensional
+super Yang--Mills theory}. \arxiv{2612.20720}.
+\end{thebibliography}
+\end{document}

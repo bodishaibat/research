@@ -1,0 +1,1650 @@
+% A positive matrix regulator for JT gravity. Preprint, version 1.0.
+% Standalone source. Run pdflatex main.tex three times, or tectonic main.tex.
+% The bibliography is included at the end of this file.
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[width=153mm,top=28mm,bottom=28mm,headheight=15pt,headsep=7.5mm,footskip=12mm,centering]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage{amsmath,amssymb,needspace,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={A positive matrix regulator for JT gravity},pdfauthor={Bodi Shaibat},
+ pdfsubject={Mathematical physics. Proposed proof. Preprint, version 1.0},
+ pdfkeywords={JT gravity, double scaling, random matrices, topological recursion}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\itshape Bodi Shaibat}
+\fancyhead[CO]{\small\itshape A positive matrix regulator for JT gravity}
+\linespread{1.025}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\jot}{4pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pub}[2]{\href{https://doi.org/#1}{#2}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-3ex plus -.7ex minus -.2ex}{1.35ex plus .25ex}{\normalfont\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-2.7ex plus -.7ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\l@section}[2]{\@dottedtocline{1}{0pt}{1.75em}{#1}{#2}}
+\renewcommand{\tableofcontents}{\par\medskip\centerline{\normalsize\bfseries Contents}\smallskip\begingroup\small\@starttoc{toc}\endgroup}
+\def\@begintheorem#1#2{\trivlist\item[\hskip\labelsep\bfseries #1\ #2.]\normalfont\ignorespaces}
+\def\@opargbegintheorem#1#2#3{\trivlist\item[\hskip\labelsep\bfseries #1\ #2\ \normalfont(#3).]\normalfont\ignorespaces}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\head}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\textit{#1}\enspace\ignorespaces}
+\newcommand{\qedsymbol}{\ensuremath{\square}}
+\newcommand{\qed}{\unskip\nobreak\hfill\penalty50\hskip.4em\hbox{\qedsymbol}}
+\newenvironment{proof}[1][Proof]{\par\addvspace{.48\baselineskip}\Needspace{2.9\baselineskip}\noindent\textit{#1.}\enspace\ignorespaces}{\ifhmode\qed\else\nobreak\noindent\hfill\qedsymbol\fi\par\addvspace{.55\baselineskip}}
+\renewenvironment{abstract}{\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}\setlength{\parsep}{0pt}}\item\relax\small\textbf{Abstract.}\enspace\ignorespaces}{\end{list}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Ai}{\mathrm{Ai}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Res}{\operatorname*{Res}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{A positive matrix regulator for JT gravity}{opening}
+\begin{center}
+{\LARGE\bfseries A positive matrix regulator for JT gravity\par}
+\vspace{12pt}
+{\large Bodi Shaibat\par}
+\vspace{5pt}
+{\small \href{https://orcid.org/0009-0007-8783-7960}{ORCID 0009-0007-8783-7960}\par}
+\vspace{4pt}
+{\small\itshape Preprint, version 1.0\quad $\cdot$\quad 19 December 2026\par}
+\end{center}
+
+\begin{abstract}
+Can one sequence of finite Hermitian matrix ensembles reproduce both
+the thermal expansion and the late-time spectral statistics of
+Jackiw--Teitelboim (JT) gravity? We use the finite planar density of
+Saad, Shenker and Stanford and impose a fixed hard wall beyond each edge.
+The probability law is positive and permits negative energies down to
+a fixed floor. We propose a proof that, at every fixed coupling $h>0$,
+the large-matrix limit is a determinantal process with an infinite-rank
+orthogonal projection kernel. As $h\to0$ after this limit, the thermal
+cumulants reproduce the orientable JT amplitudes through every fixed
+genus. We bound the remainders uniformly in the band length and
+derive the scaled spectral form factor at times of order $1/h$.
+\end{abstract}
+\tableofcontents
+
+\section{The regulator and the results}\label{sec:results}
+The perturbative matrix description of Jackiw--Teitelboim (JT) gravity
+specifies a sequence of connected thermal amplitudes. Does one sequence
+of finite, positive probability measures have an actual limit realizing
+all these asymptotic coefficients? Which correlations does that choice
+produce at times of order the inverse coupling? We study these questions
+for a fixed choice of the allowed energy interval.
+
+\subsection{Finite measures}
+Fix $0<a<1/4$. Take $L\ge L_0$ with $L_0$ large enough that
+$a(1+a/L_0)<1/4$. We may increase $L_0$ below. Define
+\begin{equation}\label{eq:d}
+ d_L(x)=\frac{\sinh(2\pi\sqrt{x(1-x/L)})}{4\pi^2}
+ \quad(0<x<L),\qquad
+ m_L=\int_0^L d_L(x)\,dx,\qquad m_L=nh .
+\end{equation}
+Here $h>0$ and $n$ is a positive integer. At fixed $h$ this determines
+a unique $L$ for each sufficiently large $n$. The mass is continuous,
+strictly increasing by comparison on the old interval, and unbounded.
+At fixed $L$ the small parameter takes the values $m_L/n$.
+
+Write $J_L=[-a,L+a]$, $s(x)=\operatorname{dist}(x,[0,L])$ and
+\begin{equation}\label{eq:v}
+ \begin{aligned}
+  \Phi_L(s)&=\frac{1}{2\pi}\int_0^s\sin(2\pi\sqrt{t(1+t/L)})\,dt,\\
+  v_L(x)&=2\int_0^L d_L(t)\log|x-t|\,dt+\Phi_L(s(x)).
+ \end{aligned}
+\end{equation}
+The law on complex Hermitian matrices $H$ of size $n$ is proportional
+to $\exp(-\Tr v_L(H)/h)\,dH$ with all eigenvalues in $J_L$.
+The eigenvalue density is proportional to
+$\prod_{j<k}(E_j-E_k)^2\prod_j \exp(-v_L(E_j)/h)$ on $J_L^n$.
+These are finite positive measures after normalization. The adjective
+positive refers to the probability law. Both $(-a,0)$ and $(L,L+a)$
+are allowed. We call $(0,L)$ the band and the two adjoining intervals
+the collars.
+
+\subsection{Statements}
+Let $K_{L,h}$ be the orthogonal polynomial kernel for Lebesgue measure,
+extended by zero on the rest of $X=[-a,\infty)$. For either the finite
+or the limiting process put
+$Z(\beta)=\sum_j e^{-\beta E_j}$ for $\Re\beta>0$.
+Use multilinear cumulants and put $\Var U=\E|U-\E U|^2$.
+In the usual JT notation the coupling is $h=e^{-S_0}$. The size
+limit below always precedes the expansion in this coupling.
+
+\begin{theorem}[Size limit]\label{th:size}
+For each fixed $h>0$, along \eqref{eq:d} as $n\to\infty$ the kernels
+converge locally uniformly on $X^2$, including the diagonal, to a
+continuous kernel $K_h$. The operators converge in trace norm on every
+compact compression and strongly on $L^2(X)$ to an infinite-rank
+orthogonal projection. For every compact $D\subset X$,
+\begin{equation}\label{eq:tight}
+ \sup_{x\in D}\int_A^\infty |K_{L,h}(x,t)|^2\,dt
+ \le C_{D,h} A^{-1/2}
+\end{equation}
+for $A$ and $L$ sufficiently large. The bounds can be taken locally
+uniformly in $0<h<\infty$. The processes converge locally in law to
+the simple determinantal process of $K_h$, and all joint thermal moments
+converge.
+\end{theorem}
+
+\begin{theorem}[Fixed orders]\label{th:exp}
+Fix $p\ge1$ and $G\ge0$ integers. For the limiting process,
+\begin{equation}\label{eq:exp}
+ \kappa_p\big(Z(\beta_1),\ldots,Z(\beta_p)\big)
+ =\sum_{g=0}^G h^{2g+p-2} Z_{g,p}(\boldsymbol\beta)
+     +O_{p,G}(h^{2G+p}) .
+\end{equation}
+The error as $h\downarrow0$ is uniform on each compact subset of
+$\{\Re\beta_j>0\}_{j=1}^p$. The finite processes have expansions
+with coefficients $Z^{(L)}_{g,p}$ and the same error bound independent
+of $L\ge L_0$ along \eqref{eq:d}. Each $Z^{(L)}_{g,p}$ converges
+locally uniformly to $Z_{g,p}$ as $L\to\infty$. With separate principal
+roots,
+\begin{equation}\label{eq:dc}
+ Z_{0,1}=\frac{e^{\pi^2/\beta}}{4\sqrt\pi\,\beta^{3/2}},
+ \qquad Z_{0,2}=\frac{\sqrt{\beta_1}\sqrt{\beta_2}}{2\pi(\beta_1+\beta_2)}.
+\end{equation}
+For $2g+p>2$ the answer is
+\begin{equation}\label{eq:wp}
+ Z_{g,p}=\int_{\R_+^p} V_{g,p}(\boldsymbol b)
+ \prod_{j=1}^p\frac{b_j e^{-b_j^2/(4\beta_j)}}{2\sqrt{\pi\beta_j}}\,db_j .
+\end{equation}
+Here $V_{g,p}$ are the Weil--Petersson volumes with labelled boundaries
+in the convention $V_{0,3}=1$, $V_{1,1}(b)=(b^2+4\pi^2)/48$.
+\end{theorem}
+
+\begin{theorem}[Correlations]\label{th:form}
+Set $d(E)=\sinh(2\pi\sqrt E)/(4\pi^2)$ for $E>0$. After the size
+limit, the bulk and left edge have the sine and reflected Airy limits
+specified in \secref{sec:ramp}. For $\beta>0$ real and $\tau\in\R$ fixed,
+\begin{equation}\label{eq:ff}
+ \lim_{h\downarrow0}h\,\Var Z(\beta+i\tau/h)
+   =\int_0^\infty e^{-2\beta E}\min\{d(E),|\tau|/(2\pi)\}\,dE .
+\end{equation}
+The same holds for $h\,\E|Z(\beta+i\tau/h)|^2$ when $\tau\ne0$.
+At $\tau=0$ the latter diverges.
+\end{theorem}
+
+\subsection{Relation to earlier work and proof strategy}
+Saad, Shenker and Stanford \cite[Sec.~2.4, (43)--(47)]{SSS}
+gave \eqref{eq:d} after translation and a change of interval notation.
+Their recursion gives the target amplitudes \eqref{eq:dc}--\eqref{eq:wp}.
+In Sec.~5.5, (201) and Fig.~4 they discuss the instability of the
+continued potential and contours leaving the real axis at the first
+barrier. We end the real interval strictly before that barrier on
+both sides. Energy floors, nonperturbative spectra and Fredholm
+determinants in JT models have direct precedents in Johnson's work
+\cite{J1,J2,JF}. In particular the value near $-0.14649$ in
+\cite[Sec.~IV, (25)]{J2} comes from a continuity condition on a
+semiclassical string solution. We do not impose that condition here.
+Our restriction on $a$ comes from the sign of the exterior force
+in \eqref{eq:v}.
+
+The integral in \eqref{eq:ff} is a known prediction
+\cite[(2.5)]{SSSY}. For its relation to the sine approximation
+see \cite[Sec.~2]{OS}. Our proposed contribution is a convergence
+and remainder theorem for the explicit measures
+\eqref{eq:d}--\eqref{eq:v}, including the projection and correlation
+statements for that same limit.
+
+We use the orthogonal polynomial method of \cite{FIK,DKMVZ}.
+As $L$ grows, an error estimate in a single global basis loses a
+factor of order $L$. In Sections~\ref{sec:rh}--\ref{sec:bounds} we
+keep two bases. This already gives an independent proof for sufficiently
+small $h$. In \secref{sec:inverse} we prove invertibility at every
+fixed $h$ and identify the coupling that can survive between the edges.
+In \secref{sec:kernel} we bound entire projection rows, including their
+opposite ends. Sections~\ref{sec:res}--\ref{sec:volumes} combine
+uniform estimates with loop equations at fixed $L$. This order
+avoids relying on fixed-support asymptotics \cite{BG} as the support
+grows. In \secref{sec:ramp} we prove \eqref{eq:ff} separately, since
+the compact temperature sets of Theorem~\ref{th:exp} exclude the
+relevant growing imaginary parts.
+
+There is no assertion of convergence of the genus series, uniqueness
+of the nonperturbative completion, or selection of the walls by a
+gravitational path integral. The proof requires neither an infinite
+string equation nor a spatial spectral representation.
+
+\section{Exact transformations and the two local solutions}\label{sec:rh}
+
+\subsection{Scalar transform and signs}
+Take the principal logarithm in
+\[
+ g(z)=\int_0^L d_L(t)\log(z-t)\,dt .
+\]
+The boundary values on the band satisfy
+$g_++g_-=v_L$ and $g_+-g_-=2\pi i\int_x^L d_L$.
+In the upper half of a thin neighborhood of the band set
+\[
+ \phi(z)=2\pi i\int_e^z d_L(t)\,dt
+\]
+with the square root positive on the band. Use $e=0$ on the left,
+$e=L$ on the right, and take Schwarz reflection below. The two upper
+choices differ by $2\pi i n h$, so $e^{\phi/h}$ is unambiguous.
+Half-exponents will always use a specified edge. On the exterior near
+each edge, in its own convention, $\phi=\Phi_L(s)$. For example
+$d_L(-s+i0)=i\sin(2\pi\sqrt{s(1+s/L)})/(4\pi^2)$, giving the
+negative $x$-derivative on the left. The jumps of $2g'+\phi'$ cancel,
+and the sum is bounded at the tips by the square-root behavior of
+$d_L$. Thus it extends analytically to a neighborhood of $J_L$ and
+equals $v_L'$ there by the boundary formulas and continuity. This
+also verifies real analyticity of \eqref{eq:v}. Since $\Phi_L'(s)>0$
+on $(0,a]$, the effective exterior potential is strictly positive.
+The logarithmic equilibrium inequalities for $v_L/m_L$ hold with
+probability density $d_L/m_L$.
+
+Rescaling the support to a fixed interval does not remove the
+degeneration. In $u=x/L$ the probability density
+$L d_L(Lu)/m_L$ concentrates at $1/2$. For any $0<\epsilon<1/2$,
+the maximum of $\sqrt{u(1-u)}$ on $|u-1/2|\ge\epsilon$ is strictly
+below its minimum on $|u-1/2|\le\epsilon/2$. Comparison in
+\eqref{eq:d} gives a bound $C_\epsilon e^{-c_\epsilon\sqrt L}$
+for the normalized density on the former set. Its square-root
+coefficient at zero, $L^{3/2}/(2\pi m_L)$, tends to zero. Moreover
+$(v_L(L/2)-v_L(0))/m_L$ is twice the mean of
+$\log|u-1/2|-\log u$ under that law. The first mean tends to
+$-\infty$ by concentration and truncation, while the second stays
+bounded by the stated exponential bound near zero. Even up to
+additive constants the rescaled potentials therefore have no
+uniform continuous limit, as required in the setting of
+\cite[Hypothesis~1.1]{BG}.
+
+\subsection{Opening the lenses}
+Let $w=e^{-v_L/h}$ on $J_L$ and $p_j$ be monic orthogonal polynomials
+with squared norms $H_j$ for $w(t)\,dt$. Use
+\[
+ Y_1=\binom{p_n}{-2\pi i\,p_{n-1}/H_{n-1}},\qquad
+ Y=[Y_1,\cC(Y_1w)],\qquad
+ \cC f(z)=\frac{1}{2\pi i}\int\frac{f(t)}{t-z}\,dt .
+\]
+The interval is directed to the right. Jumps act on the right, the
+plus side lies to the left of the orientation, and $\cC_+-\cC_-=I$.
+Write $e_j$ for columns of the identity and $e_{jk}$ for matrix units.
+Put
+\[
+ \sigma=\operatorname{diag}(1,-1),\quad U(s)=I+s e_{12},\quad
+ B(s)=I+s e_{21},\quad J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Orthogonality gives $Y(z)z^{-n\sigma}=I+O(1/z)$ and the jump is $U(w)$.
+There are at most logarithms at the hard ends, so $\det Y=1$ by
+removability and normalization.
+
+Put $T=Y e^{-g\sigma/h}$. It tends to $I$ at infinity and extends
+across $x<-a$ by integrality in \eqref{eq:d}. The collar jump is
+$U(e^{-\Phi_L/h})$. The jump on the band is
+\begin{equation}\label{eq:jband}
+ \begin{pmatrix} e^{i\Theta_L(x)}&1\\0&e^{-i\Theta_L(x)}\end{pmatrix}
+ =B(e^{\phi_-/h})J B(e^{\phi_+/h}),\qquad
+ \Theta_L(x)=\frac{2\pi}{h}\int_0^x d_L(t)\,dt .
+\end{equation}
+In the upper lens put $S=T B(-e^{\phi/h})$, in the lower put
+$S=T B(e^{\phi/h})$, and outside put $S=T$. Both lips run from
+$0$ to $L$, with jump $B(e^{\phi/h})$. The band jump becomes $J$.
+
+Choose a small constant $0<r<a/4$. Use disks of radius $r$ about
+$0,L$. From $0$ the lips follow the rays $\arg z=\pm\pi/3$ up
+to $\Re z=2r$, then the horizontals $\Im z=\pm2\sqrt3 r$ up to
+$\Re z=L-2r$, ending by reflection in the line $\Re z=L/2$.
+On the lips outside the disks,
+\begin{equation}\label{eq:lip}
+ |e^{\phi(z)/h}|\le \exp[-c_r d_L(\Re z)/h].
+\end{equation}
+In fact on the vertical segment from $x$ to a lip the square root of
+$z(1-z/L)$ has real part at least $\sqrt{x(1-x/L)}$ and imaginary
+part bounded by $C\sqrt r$. For the latter, divide the imaginary part
+of the radicand by twice the real part of the root and use
+$|\Im z|\le \sqrt3\min(x,L-x,2r)$. Hence $\Re d_L(z)\ge d_L(x)/2$
+after decreasing $r$. Integrate vertically, noting that the height off
+the disks is bounded below. In the whole lens the exponential has
+modulus at most one. On either half $x(1-x/L)\ge\min(x,L-x)/2$,
+so \eqref{eq:lip} beats every polynomial in distance to the nearer
+edge. The exterior jumps away from the disks differ exponentially
+little from $I$ as $h\downarrow0$.
+
+\subsection{Outer solution and matching}
+Set
+\begin{equation}\label{eq:outer}
+ N=\frac1{\sqrt{2i}}\begin{pmatrix}1&i\\-1&i\end{pmatrix},\quad
+ \gamma=\left(\frac{z-L}{z}\right)^{1/4},\qquad
+ M=N^{-1}\operatorname{diag}(\gamma^{-1},\gamma)N ,
+\end{equation}
+taking the root equal to one at infinity. Then $M_+=M_-J$ on the
+band. Near $L$ put $f_R=(3\phi/4)^{2/3}$, positive to the right,
+and $\zeta=f_R/h^{2/3}$. Since
+$\phi=(2/3)(z-L)^{3/2}(1+O(z-L))$, $f_R'(L)=2^{-2/3}$. The analytic
+factors here depend analytically on $1/L$ through zero in a fixed
+disk. Thus $f_R$ is conformal there with uniform upper and lower
+derivative bounds after shrinking $r$.
+
+Let $\omega=e^{2\pi i/3}$ and
+$c_j=(\omega^j\Ai(\omega^j\zeta),\omega^{2j}\Ai'(\omega^j\zeta))^t$.
+Define $\mathcal A$ by multiplying each of the following matrices by
+$2\sqrt\pi/\sqrt{2i}$. In order from the positive ray counterclockwise,
+the four sectors are separated by the upper lens curve in the
+$\zeta$-plane, the negative ray and the lower lens curve. Use
+\[
+ [c_0,-c_2],\qquad [-c_1,-c_2],\qquad
+ [-c_2,c_1],\qquad[c_0,c_1].
+\]
+The relation $c_0+c_1+c_2=0$ gives jumps $U(1)$ on the positive
+ray directed out, $B(1)$ on the two lens curves directed in, and $J$
+on the negative ray directed in. The scalar Airy asymptotics
+\cite[9.7.5--6]{DLMF} give, for every fixed $q\ge0$,
+\begin{equation}\label{eq:airy}
+ \mathcal A(\zeta)=\zeta^{-\sigma/4}N
+ \left(I+\sum_{j=1}^q A_j\zeta^{-3j/2}
+          +O_q(|\zeta|^{-3(q+1)/2})\right)
+ e^{-(2/3)\zeta^{3/2}\sigma}.
+\end{equation}
+Use principal powers sectorwise and the corresponding one-sided
+limits. All rotated scalar arguments used in these columns avoid
+the negative ray by a fixed angle. For instance in the upper left
+sector the arguments of $\omega\zeta,\omega^2\zeta$ range near
+$[-2\pi/3,-\pi/3]$ and $[0,\pi/3]$ respectively, with arbitrarily
+small fixed angular enlargement for $r$ small. Their exponentials
+have the required column signs. Rotation by $2\pi/3$ reverses the
+sign of the inverse three-halves power with the appropriate branches.
+Equivalently one can expand the columns separately. The Wronskian
+is constant in each sector, and the jumps and leading term give
+$\det\mathcal A=1$.
+
+Define the local matrices
+\begin{equation}\label{eq:local}
+ M_R=M N^{-1}\zeta^{\sigma/4}\mathcal A(\zeta)e^{\phi\sigma/(2h)},
+ \qquad M_l(z)=\sigma M_R(L-z)\sigma .
+\end{equation}
+In the right disk the prefactor of $\mathcal A$ is analytic and
+invertible through the tip by cancellation of the fourth roots. On
+the band the opposite phases cancel across $J$. Off the band the
+diagonal exponentials give exactly the required triangular jumps.
+Under $z\mapsto L-z$ the oriented lips and real intervals reverse,
+and conjugation by $\sigma$ takes the inverse of each jump back to
+the required one. Also $\sigma M(L-z)\sigma=M(z)$. This proves the
+matching of jumps at both ends. On the circles, \eqref{eq:airy}
+gives an expansion of the matching ratios. The dependence on
+$M$ in those ratios needs an estimate in two different bases.
+
+\section{Uniform estimates at both edges}\label{sec:bounds}
+
+Divide $S$ on the right by $M$ outside the disks and by $M_i$
+inside disk $i$ to form $R$. The error contour $\Sigma$ consists of
+the clockwise circles, the two remaining collar pieces, and the
+remaining lips. Write $I+\Delta$ for its jump. On a circle this is
+$M_iM^{-1}$. On a lip or collar it is the jump of $S$ conjugated by
+$M$. Split at $\Re z=L/2$ and use $i=l,R$ with $b_l=0,b_R=L$.
+In each piece use the local coordinate $u=z-b_i$ and set
+\begin{equation}\label{eq:frames}
+ C_l=N^{-1}\operatorname{diag}(L^{-1/4},L^{1/4})N,\quad C_R=C_l^{-1},
+ \quad \mathcal M_i=C_i^{-1}M,\quad
+ \delta_{i,L}=C_i^{-1}\Delta C_i .
+\end{equation}
+In local coordinates let $\Gamma_i$ comprise the corresponding fixed
+pieces with horizontal segments extended as rays. Orient as before,
+without reflecting the right coordinates. Write $P_{i,L}$ for the
+indicator of the actual half, and extend a jump difference or a
+density by zero elsewhere. Write $\rho(u)=1+|u|$ and
+$X_i=L^2(\Gamma_i,\rho^2|du|)$, with matrix entries and their Euclidean
+norm. The direct sum uses the sum norm.
+
+\begin{lemma}[Jump estimates]\label{lem:jump}
+For every fixed integer $s\ge0$, in the norm
+$\|\rho^s\cdot\|_{L^2\cap L^\infty}$ the jumps $\delta_{i,L}$ are
+$O(h)$ for small $h$ and have expansions starting with $h$ with
+error $O_{s,q}(h^{q+1})$ after degree $q$, uniformly in $L$.
+For $h$ in any compact $H\subset(0,\infty)$ the norms are bounded
+and
+\begin{equation}\label{eq:jlimit}
+ \|\rho^s(\delta_{i,L}-\delta_i)\|_{L^2\cap L^\infty}\le C_{s,H}/L .
+\end{equation}
+Here $\delta_i$ is obtained by taking the local-coordinate limit of
+the jumps. Each expansion coefficient also has a limit.
+\end{lemma}
+
+\begin{proof}
+On the appropriate half outside the disks, \eqref{eq:outer} gives
+$\|\mathcal M_i^{\pm1}\|\le C\rho^{1/4}$ on the contours, using
+either trace if needed. In the left frame the first diagonal factor
+in the $N$ basis is $(-u/(1-u/L))^{1/4}$. Its limit gives
+\begin{equation}\label{eq:minf}
+ \mathcal M_\infty(u)
+  =N^{-1}\operatorname{diag}((-u)^{1/4},(-u)^{-1/4})N
+\end{equation}
+with $\arg(-u)=-\pi$ above the positive ray. The right frame follows
+by reflection. On the fixed circles the normalized matrices and their
+inverses are uniformly bounded. Applying \eqref{eq:airy} to
+\eqref{eq:local} in these bases proves the full circle estimate, since
+$|\zeta|^{-3/2}=O(h)$ there. Outside the circles the exponential
+estimates give $O(h^k)$ for every fixed $k$ in all the indicated
+norms. In particular there are no power corrections from either
+wall.
+
+For \eqref{eq:jlimit}, on bounded pieces the formulas in the
+appropriate edge convention have bounded derivatives in $\lambda=1/L$
+down to zero, sector by sector. The lens curves in $u$ are fixed.
+For this comparison only, continue the expressions on each half
+separately in $\lambda$, using the nearby phase origin. They agree
+with the actual jumps for $m_L/h$ integral. No differentiation
+of an integer dimension is involved.
+On a horizontal ray let $x=|\Re u|\le L/2$. For
+$0\le\lambda\le1/L$, differentiation of the phase integral from
+the nearby tip, first along the band and then vertically, costs at most
+$C(1+x)^C e^{C\sqrt{x}}$. Indeed the root derivative on the real
+part is of size $O(t^{3/2})$ since $1-\lambda t\ge1/2$, and the
+vertical estimate gives the same polynomial bound there.
+The outer factors and their $\lambda$ derivatives cost only powers
+of $1+x$. Estimate \eqref{eq:lip}, uniformly for these $\lambda$,
+absorbs all these costs, including $h^{-1}$ on $H$. Beyond the
+truncation the limiting jump difference decays faster than every
+power. Integration of the derivative proves \eqref{eq:jlimit}.
+The coefficient assertion uses just the fixed circles.
+\end{proof}
+
+\subsection{The exact equation}
+Let $D_i=C_i^{-1}(R_-\Delta)C_i$ on the corresponding half.
+At finite $L$ the error is normalized at infinity, bounded in each
+sector at junctions, and at worst logarithmic at the hard ends.
+Shrinking contours therefore gives
+\begin{equation}\label{eq:error}
+ R_i(z):=C_i^{-1}R(z)C_i
+  =I+\sum_j C_i^{-1}C_j\,\cC(P_{j,L}D_j)(z-b_j)\, C_j^{-1}C_i .
+\end{equation}
+To distinguish the multiplication order define the linear map
+$\mathcal T_L$ by
+\begin{equation}\label{eq:op}
+ (\mathcal T_L D)_i(u)=
+ \sum_j C_i^{-1}C_j\,\big[\cC_-(P_{j,L}D_j)\big](b_i+u-b_j)
+                     C_j^{-1}C_i\,\delta_{i,L}(u).
+\end{equation}
+The off-diagonal terms are ordinary Cauchy evaluations except for
+trace conventions at the split, irrelevant on sets of length zero.
+The output vanishes outside the truncated halves. We have the exact
+equation $D=\delta_L+\mathcal T_L D$.
+
+The unweighted $L^2$ Cauchy trace bounds used below are uniform.
+For lines extend by zero. On one line use the Fourier half-line
+projections, and between parallel lines the additional multiplier
+has modulus $e^{-|\xi|d}$ at separation $d$. Use Fourier series
+on circles. For incident pieces making a nonzero angle split at the
+vertex. The absolute kernel is at most $C/(s+t)$ in the two
+arclengths from it, bounded on $L^2$ by Schur's test with weight
+$s^{-1/2}$. Combine smooth continuations before restricting. For
+separated pieces with one of bounded length the squared kernel is
+integrable uniformly by integrating the squared inverse distance
+along the other line or bounded arc. The number of pieces is fixed.
+In particular the horizontal segments meeting at the artificial
+split are restrictions of one line. Treating that split as a
+positive separation would give a false bound.
+
+\begin{proposition}[Uniform inversion for small coupling]\label{prop:small}
+On $X_l\oplus X_R$ the norm of $\mathcal T_L$ is $O(h)$ uniformly
+in $L$. There exists $h_*>0$ independent of $L$ such that for
+$0<h\le h_*$ and each $q\ge0$,
+\begin{equation}\label{eq:dexp}
+ D=\sum_{k=1}^q h^k D^{[k]}_L+O_q(h^{q+1}).
+\end{equation}
+Each coefficient is bounded uniformly and the same expansion holds
+with any additional fixed nonnegative power of $\rho$ on the output.
+\end{proposition}
+
+\begin{proof}
+For a same-edge term use the unweighted bound with
+$\|\rho\delta_{i,L}\|_\infty$. For a cross term the product of the
+two conjugating norms is at most $CL$. When $|u|\le L/4$ the other
+half is at distance at least $L/4$ even if its input is near the
+middle. Use
+$\|D_j\|_1\le\|\rho^{-1}\|_2\|D_j\|_{X_j}$ and
+$\|\rho\delta_{i,L}\|_2$ on the output. When $|u|> L/4$, absorb $L$
+with one additional weight in $\|\rho^2\delta_{i,L}\|_\infty$ and
+use the full unweighted bound. In particular, the map from jump
+differences to operators is linear and bounded by a constant times
+the sum of these weighted norms. This also estimates a jump remainder
+after division by its claimed power of $h$.
+
+Take $h_*$ so the norm is at most $1/2$. Write
+$\mathcal T_{k,L}$ and $\delta_{k,L}$ for the coefficients of order
+$k$. Recursively set
+\[
+ D^{[k]}_L=\delta_{k,L}
+        +\sum_{j=1}^{k-1}\mathcal T_{j,L}D^{[k-j]}_L .
+\]
+Substitution leaves a residual $O_q(h^{q+1})$. The inverse norm is
+at most two. To upgrade the weight, use the residual equation once
+more, placing all additional weights on the final jump. This step
+does not require a Cauchy projection theorem in the weighted norm.
+\end{proof}
+
+\subsection{Limit in operator norm}
+Use a tilde for the basis change $\widetilde Q=NQN^{-1}$.
+Define constant matrices $A_i$ by the oriented integrals
+\begin{equation}\label{eq:shear}
+ \widetilde A_l(D_R)=
+   \frac{e_{12}}{2\pi i}\int_{\Gamma_R}(\widetilde D_R)_{12}\,dt,
+ \qquad
+ \widetilde A_R(D_l)=
+  -\frac{e_{21}}{2\pi i}\int_{\Gamma_l}(\widetilde D_l)_{21}\,dt .
+\end{equation}
+These are bounded maps on the weighted spaces. If $j$ denotes the
+other edge put
+\begin{equation}\label{eq:top}
+ (\mathcal T_\infty D)_i=(\cC_-D_i)\delta_i+A_i(D_j)\delta_i .
+\end{equation}
+
+\begin{lemma}\label{lem:norm}
+For $h$ in a compact $H\subset(0,\infty)$,
+$\|\mathcal T_L-\mathcal T_\infty\|\le C_H L^{-1/2}$.
+Each coefficient operator in Proposition~\ref{prop:small} converges
+in norm to the corresponding coefficient of \eqref{eq:top}.
+\end{lemma}
+
+\begin{proof}
+For the diagonal blocks use \eqref{eq:jlimit} and
+$\|(1-P_{i,L})D_i\|_2\le C L^{-1}\|D_i\|_{X_i}$.
+For the cross blocks, outputs with $|u|>L/4$ cost $O_H(L^{-k})$
+for any fixed $k$ by the preceding proof with extra weights, also
+for the limiting constant maps. For $|u|\le L/4$ the conjugations
+in the tilde basis have entry factors $1,L,L^{-1}$. The amplified
+entries are $12$ from right to left and $21$ from left to right.
+For the actual input range
+\[
+ \left|\frac{L}{\pm L+t-u}-(\pm1)\right|
+    \le \frac{4(|t|+|u|)}{L}.
+\]
+The other entries cost $O(1/L)$ before integration. On the unit ball,
+\[
+ \int_{P_{j,L}=1}|t|\,|D_j(t)|\,|dt|\le C\sqrt L,\qquad
+ \int_{P_{j,L}=0}|D_j(t)|\,|dt|\le C L^{-1/2}
+\]
+by Cauchy--Schwarz. Multiply the resulting pointwise error by the
+output jump, paying for $|u|$ with a further weight. Use
+\eqref{eq:jlimit} for the change of the jump itself. This proves
+the norm bound and the signs in \eqref{eq:shear}. For a coefficient
+the output is confined to the two fixed circles and the same proof
+applies.
+\end{proof}
+
+For sufficiently small $h$ the limiting operator is a contraction by
+the uniform estimate. Thus both the actual solutions at such fixed $h$
+and each $D^{[k]}_L$ separately converge in the weighted space.
+This argument suffices for the small-coupling version of all results
+below. We next remove the restriction on the coupling in the size
+limit.
+
+\section{Invertibility at every fixed positive coupling}\label{sec:inverse}
+
+\subsection{A local estimate for approximate null vectors}
+For the left contour $\Gamma=\Gamma_l$ write $\delta=\delta_l$.
+All solution matrices in the jump construction are now taken in
+left coordinates and in the limit, using \eqref{eq:minf} and the
+limit of $C_l^{-1}M_l$. On unweighted $L^2(\Gamma)$ of rows put
+\begin{equation}\label{eq:single}
+ \cL_h f=f-(\cC_- f)\delta=\cC_+ f-(\cC_- f)(I+\delta).
+\end{equation}
+We will prove a lower bound and use continuity from small $h$.
+In particular, injectivity on its own will not be used to infer
+surjectivity.
+
+Before the lens operations the limiting real jump is
+\begin{equation}\label{eq:jreal}
+ J_T(x)=
+ \begin{cases}
+ I,& x<-a,\\
+ U(e^{-\Phi_\infty(-x)/h}),&-a<x<0,\\
+ \begin{pmatrix} e^{i\Theta(x)}&1\\0&e^{-i\Theta(x)}\end{pmatrix},
+      &x>0,
+ \end{cases}\qquad
+ \Theta(x)=\frac{2\pi}{h}\int_0^{\max(x,0)}d(t)\,dt ,
+\end{equation}
+where $\Phi_\infty$ is \eqref{eq:v} at $1/L=0$.
+At any finite point of $\Gamma$ except $-a$ there is a local
+sectorwise analytic matrix $F$ with jump $I+\delta$, bounded with
+bounded inverse on a sufficiently small disk in the sectors.
+Indeed, at a real point use $I$ below and the local analytic
+continuation of $J_T$ above. At a nonreal point start with $I$.
+Carry out the lens transformations and divide by the respective
+normalized local or outer solutions. These operations produce $F$
+at circle intersections as well as open pieces and bends. Zero lies
+off the error contour. At the open end $-a$ the one-sided limit $Q$
+of $\delta$ satisfies $Q^2=0$ since the jump is a conjugate of a
+unipotent triangular matrix.
+
+We record two elementary analytic facts used at these junctions.
+First, $\cC$ maps contour $L^2$ boundedly into area $L^2$ on compact
+sets. For segments extend to lines, apply the parallel-line bound and
+integrate transversally. For a circle use its Fourier series on
+concentric circles on either side and integrate in the radius.
+Second, equal $L^2$ traces glue the sector functions used here
+holomorphically across open pieces. This follows by testing the
+distributional Cauchy--Riemann equation and taking traces from
+parallel lines or concentric circles. The Cauchy integrals have local
+$L^2$ convergence of these traces by the same Fourier representations,
+and the bounded analytic sector factors extend up to each open piece.
+After gluing, any isolated vertex is removable by area square
+integrability, which excludes every negative Laurent power.
+
+\begin{lemma}\label{lem:closed}
+If $\ker\cL_h=0$, then $\|\cL_h f\|_2\ge c_h\|f\|_2$ with $c_h>0$.
+\end{lemma}
+\begin{proof}
+Otherwise take unit vectors $f_m$ with $g_m=\cL_h f_m\to0$.
+After passage to a subsequence $f_m$ converges weakly to zero because
+every weak limit is in the kernel. Use a chart $F$ as above and a
+smooth cutoff $\chi$ supported in its disk, equal to one in a smaller
+disk. In the smaller disk the row
+\[
+ H_m=(\cC f_m)F^{-1}-\cC(\chi g_m F_+^{-1})
+\]
+has no jump since $F_+=F_-(I+\delta)$. It is holomorphic there by
+the two facts just proved. The area norms are bounded. At every
+off-contour point $H_m\to0$ since the Cauchy kernel is in $L^2$ as
+a function of the input there. Interior estimates and normal family
+compactness imply uniform convergence to zero on a still smaller
+closed disk. The traces of the subtracted term go to zero in $L^2$,
+so both traces of $\cC f_m$ do as well on that disk. Their difference
+is $f_m$.
+
+At $-a$ choose a fixed small cutoff $\chi$ equal to one close to the
+endpoint. Its commutator with $\cC_-$ is compact, since the difference
+quotient has bounded kernel on compact pieces and square integrable
+tails. The operator $B_Q f=(\cC_-f)Q$ satisfies $B_Q^2=0$, so
+$I-B_Q$ has inverse $I+B_Q$. Now
+\[
+ (I-B_Q)(\chi f_m)
+   =\chi g_m+\chi(\cC_- f_m)(\delta-Q)
+                    +[\chi,\cC_-]f_m\,Q .
+\]
+In the middle term replace $\chi\cC_- f_m$ by
+$\cC_-(\chi f_m)$ modulo a term tending to zero in $L^2$ on the
+support. Its norm is thus bounded by
+$\sup_{\operatorname{supp}\chi}|\delta-Q|\,
+ \|\cC_-\|\,\|\chi f_m\|_2+o(1)$.
+Choose the support small enough to absorb this after applying the
+inverse. Thus $\chi f_m\to0$.
+
+A finite covering gives convergence on any compact part. On the
+remaining tail $f_m=g_m+(\cC_-f_m)\delta$ makes the limsup of the
+norm arbitrarily small as the tail recedes. This contradicts the
+unit normalization.
+\end{proof}
+
+\subsection{The sign in the scalar problem}
+\begin{lemma}\label{lem:vanish}
+The operator \eqref{eq:single} has trivial kernel for every $h>0$.
+\end{lemma}
+\begin{proof}
+Let $\cL_h f=0$. The identity $f=(\cC_-f)\delta$ places $f$ in
+$L^2$ with every polynomial weight. From the homogeneous row
+$\cC f$, undo the local or outer division and then the lenses to
+obtain a row $T$ with real jump \eqref{eq:jreal}. The gluing just
+proved removes the other pieces. At $-a$ the first component extends
+across by the jump and area integrability. Subtract from the second
+component the first times a local scalar Cauchy integral of the
+upper-right jump entry, cut off away from $-a$. The remainder extends
+across. Thus there is at most a logarithm. Inside the disk at zero
+$\cC f$ is analytic. In the explicit Airy formulas the prefactor is
+analytic and the only fractional phase is $O(z^{3/2})$. The row has
+bounded values and bounded one-sided derivatives there. In each
+half-plane there is a common limiting value at zero from the incident
+sectors by the exact lens cancellations.
+
+For $|x|$ large the real traces of $\cC f$ and their derivatives are
+$O(1/|x|)$ and $O(1/|x|^2)$. Split the integral at $|t|=|x|/2$ and
+use arbitrary weighted decay and fixed distance to the horizontal
+lips on the tail. Thus $T_\pm=O(|x|^{-3/4})$ by \eqref{eq:minf}
+and the lens bounds. In particular both traces are in $L^2(\R)$.
+To justify closing contours, on $s<|z|<2s$ the input with
+$|t|\le s/2$ gives $O(1/s)$ in $\cC f$. The remaining Cauchy
+integral has squared area norm at most
+$Cs\|\ind_{|t|>s/2} f\|_2^2$ by the line bounds. Undoing the lenses
+costs a bounded factor by the vertical estimate, and the outer
+matrix costs $O(s^{1/4})$. Consequently
+\begin{equation}\label{eq:arcs}
+ \int_{s<|z|<2s}|T(z)|^2\,dA(z)=O(s^{1/2}) .
+\end{equation}
+There are radii tending to infinity with combined squared boundary
+integral $O(s^{-1/2})$ on the two semicircles.
+
+Integrate $T(z)(-J)T(\bar z)^*$ over an upper semicircle and its
+diameter, using these radii. The endpoint indentations vanish.
+Cauchy--Schwarz on the arc gives
+\[
+ \int_{\R}T_-(x)J_T(x)(-J)T_-(x)^*\,dx=0 .
+\]
+The Hermitian part of $J_T(-J)$ equals $\operatorname{diag}(1,0)$
+on the band, $\operatorname{diag}(e^{-\Phi_\infty/h},0)$ on the
+collar and zero to its left. This kills the first component on the
+band. It vanishes on both sides by the triangular jump, so analytic
+gluing and uniqueness give $T_1=0$ everywhere.
+
+Write $u_\pm=T_{2,\pm}$. The remaining equation is
+\begin{equation}\label{eq:scalar}
+ u_+=e^{-i\Theta}u_- .
+\end{equation}
+These traces belong to $H^1(\R)$. The logarithmic term disappeared
+with $T_1$. At infinity the second column is unchanged by the
+triangular lens factors. There the derivative is the second component
+of the derivative of $(\cC f)\mathcal M_\infty$, hence
+$O(|x|^{-7/4})$. This avoids differentiating an unbounded frequency
+to obtain the initial derivative estimate. Differentiating
+\eqref{eq:scalar} locally now gives $\Theta' u_-\in L^2(\R)$ globally.
+
+The half-plane Cauchy formulas follow by \eqref{eq:arcs}, with an
+additional Cauchy denominator on the closing arcs. Taking $L^2$
+traces, the line projections give Fourier supports $[0,\infty)$
+and $(-\infty,0]$ for $u_+$ and $u_-$ respectively, with transform
+using $e^{-ikx}$. Hence
+\begin{equation}\label{eq:freq}
+ 0\le\int_{\R}\overline u_+(-iu_+')\,dx
+   =\int_{\R}\overline u_-(-iu_-')\,dx
+       -\int_0^\infty\Theta'(x)|u_-|^2\,dx \le0 .
+\end{equation}
+Here $\Theta'\ge0$. Each signed first frequency moment vanishes.
+An $L^2$ function supported in frequency at a single point is zero.
+The Cauchy formulas give $T=0$, and reversing the transformations
+and taking the trace difference gives $f=0$.
+\end{proof}
+
+The sign is essential. For example $u_\pm(x)=1/(x\pm i)$ have the
+indicated half-line supports and solve $u_+=((x-i)/(x+i))u_-$,
+whose multiplier has phase derivative $2/(1+x^2)>0$. Positivity
+of the rank-one Hermitian part alone would miss this obstruction.
+
+\subsection{Continuity and the coupled inverse}
+\begin{proposition}\label{prop:full}
+For every $h>0$ the two single-edge operators and $I-\mathcal T_\infty$
+are invertible on the indicated weighted spaces. The finite solutions
+converge in these spaces, locally uniformly in $h$ along
+\eqref{eq:d}, with error $O_H(L^{-1/2})$ on compact coupling intervals.
+\end{proposition}
+
+\begin{proof}
+On unweighted $L^2$ the left operator is invertible for small $h$
+by the jump bound. It is norm continuous at every $h>0$ by
+continuity on bounded pieces and uniform tail decay. The set of
+invertible couplings is open. At any of its positive limit points,
+Lemmas~\ref{lem:closed} and \ref{lem:vanish} give a positive lower
+bound on the norm ratio, and hence at least half that bound in a
+neighborhood. The inverses along an approaching sequence are
+uniformly bounded there. A Neumann perturbation gives invertibility
+at the limit point. This proves the assertion on the connected
+positive axis. Given weighted data $g$, the unweighted solution
+$f=g+(\cC_- f)\delta$ is in $X_l$ with a bounded estimate, since
+$\rho\delta$ is bounded.
+
+At the right tip use the same lower-bound proof with the reflected
+local matrices. For injectivity reflect the homogeneous analytic row
+by $u\mapsto-u$ and multiply on the right by $\sigma$. The horizontal
+and real orientations reverse, the circle stays clockwise, and the
+reflected local and outer matrices obey \eqref{eq:local} and
+\eqref{eq:frames}. In particular on reversing a real jump
+$\sigma J_T^{-1}\sigma$ has the left form using the nearby tip as
+phase origin. The resulting left row obeys the estimates of
+Lemma~\ref{lem:vanish} by the reflected Cauchy integrals. This
+argument concerns homogeneous rows and does not identify two
+oppositely oriented minus projections. The same continuity and
+weight argument applies.
+
+Let $\cL_i$ be the individual weighted operators and
+$D_i^0=\cL_i^{-1}\delta_i$ on matrices, row by row. On applying
+$\operatorname{diag}(\cL_i^{-1})$ to $I-\mathcal T_\infty$ one
+gets $I-\mathcal B$, where
+\[
+  (\mathcal B D)_i=A_i(D_j)D_i^0 \qquad (j\ne i).
+\]
+Indeed constant left multiplications commute with the individual
+operators. In the tilde basis the left output has zero second row
+and the right output has zero first row. The next applications in
+\eqref{eq:shear} therefore read zero entries. Thus $\mathcal B^2=0$
+and $(I-\mathcal B)^{-1}=I+\mathcal B$. The coupled solution is
+\begin{equation}\label{eq:inhom}
+ D_i^\infty=(I+A_i(D_j^0))D_i^0 .
+\end{equation}
+The inverses are bounded on compact $h$ intervals by continuity.
+Lemma~\ref{lem:norm} and \eqref{eq:jlimit} now give the stated
+convergence by perturbation. The padded equations act by the identity
+off the actual halves. Additional fixed weights on the solutions are
+bounded by putting them on the output jump in \eqref{eq:op}.
+\end{proof}
+
+\subsection{Consequences for analytic evaluation}
+On fixed compacta off the error contours at the left end, \eqref{eq:error}
+converges, with derivatives, to
+\begin{equation}\label{eq:eval}
+   (I+A_l(D_R^0))\big(I+\cC D_l^0(z)\big).
+\end{equation}
+Indeed the same cross estimate gives the constant $A_l(D_R^\infty)
+=A_l(D_R^0)$, while the same-edge Cauchy integral uses
+\eqref{eq:inhom}. The right formula follows in its own coordinates.
+The extra constant is a shear of determinant one by
+\eqref{eq:shear}. Hence it drops out of two-column determinants and
+of the invariant traces below. The result does not require the
+constant itself to vanish.
+
+Here and below analytic evaluations a fixed positive distance from
+the error contour have the expansion inherited from \eqref{eq:dexp},
+also after any fixed number of derivatives. In particular on fixed
+near-tip compacta in the appropriate basis $R_i=I+O(h)$. We also
+need expanding rectangles. On boundaries with horizontal sides at
+$\pm i\eta$ in imaginary part and vertical sides at $-a-\eta$ and
+$L+a+\eta$, take fixed $\eta>2\sqrt3 r+r$. For
+\begin{equation}\label{eq:G}
+ G_L=C_l^{-1}R M=R_l\mathcal M_l
+\end{equation}
+the matrix, its inverse, and fixed derivatives are bounded by a
+polynomial in $1+|z|$, uniformly in $L$ for small $h$ or $h\in H$
+and sufficiently large $L$. After truncation at any fixed degree
+$q$, the remainders in the small-$h$ expansion have the same type of
+bound times $h^{q+1}$. To verify this for $R_l$ use the distance
+to the contour and the $L^1$ bounds in \eqref{eq:error}. For
+$|z|\le L/4$ the opposite denominator absorbs $L$. Elsewhere
+$L\le4|z|$ is a polynomial cost. For $\mathcal M_l$ use the explicit
+fourth roots in \eqref{eq:outer} with \eqref{eq:frames} and
+separation from $0,L$. All inverses here have determinant-one
+adjugate formulas. The functions and coefficients converge on fixed
+portions of the rectangles. In the small-$h$ result these conclusions
+also follow directly from Proposition~\ref{prop:small} and
+Lemma~\ref{lem:norm}, without the rest of this section.
+
+\section{The kernel and the mass of a row}\label{sec:kernel}
+
+\subsection{Cancellation at the hard ends}
+Use $x,t$ for real energies. Set
+\begin{equation}\label{eq:CD}
+ F_L(x)=(-1)^n C_l^{-1}Y_1(x)e^{-v_L(x)/(2h)},\qquad
+ K_{L,h}(x,t)=\frac{\det[F_L(t),F_L(x)]}{2\pi i(x-t)}
+ \quad(x,t\in J_L).
+\end{equation}
+Christoffel--Darboux and $\det C_l=1$ give this identity with the
+continuous diagonal. Equivalently the kernel sums the products of
+the first $n$ normalized polynomial wave functions
+$p_j(x)w(x)^{1/2}/\sqrt{H_j}$, $0\le j<n$, so it is an orthogonal
+projection. For clarity, the squared determinant of these functions
+at the eigenvalues reproduces the weighted squared Vandermonde up
+to a constant. Integrating it by expansion in permutations gives
+$n!$ by orthonormality. Integrating out $n-k$ coordinates in the
+same way gives the factorial density
+$\det[K_{L,h}(x_i,x_j)]_{i,j=1}^k$.
+On the band outside the disks, undoing the upper lens gives
+\begin{equation}\label{eq:osc}
+ F_L(x)=R_l(x)\mathcal M_{l,+}(x)
+ \binom{e^{-i\theta_L(x)}}{e^{i\theta_L(x)}},\qquad
+ \theta_L=\Theta_L/2 .
+\end{equation}
+The sign in \eqref{eq:CD} cancels
+$\exp(i\pi m_L/h)$. The upper trace of the outer factor extends
+analytically through an open interior interval.
+
+In a smaller disk about zero let $f_l(z)=f_R(L-z)$ and put
+\[
+ B_l(z)=\sigma\mathcal M_R(L-z)N^{-1}f_l(z)^{\sigma/4},
+ \qquad \zeta=f_l(x)/h^{2/3}.
+\]
+The matrix $B_l$ is analytic of determinant $-1$ with uniform local
+bounds including derivatives, and $f_l'(0)=-2^{-2/3}$. Formula
+\eqref{eq:local} yields
+\begin{equation}\label{eq:edge}
+ F_L(x)=\frac{2\sqrt\pi}{\sqrt{2i}}\,
+    R_l(x) B_l(x) h^{-\sigma/6}\binom{\Ai(\zeta)}{\Ai'(\zeta)} .
+\end{equation}
+Indeed $C_l^{-1}\sigma=\sigma C_R^{-1}$. For $x>0$ the phase
+pair cancels the local exponential and the second $\sigma$ gives
+input $(1,-1)^t$ on the lower side at the right tip. The Airy
+combination is $-c_2-c_1=c_0$. For $x<0$ the exterior exponential
+cancels on the first column, giving the same $c_0$.
+
+On the left collar outside the disk,
+\begin{equation}\label{eq:collar}
+ F_L(x)=R_l(x)\mathcal M_l(x)e_1 e^{-\Phi_L(-x)/(2h)} .
+\end{equation}
+The first column before the scalar has no jump there. In fact
+$D_l(t)\mathcal M_l(t)e_1=0$ there by upper triangularity.
+Thus its collar contribution in \eqref{eq:error} after multiplication
+by $\mathcal M_l(z)e_1$ is
+\[
+ \frac{1}{2\pi i}\int_{\rm collar}
+ D_l(t)\,\frac{\mathcal M_l(z)-\mathcal M_l(t)}{t-z}\,e_1\,dt .
+\]
+The divided difference and all fixed derivatives in $z$ are bounded
+on smaller neighborhoods away from zero. The other contour pieces
+are separated there. This proves bounds and convergence through
+$-a$, where estimating the complete matrix by a supremum norm would
+fail. The same calculation works at the right end in its own basis.
+Equivalently $p_j(L-x)=(-1)^j p_j(x)$ by symmetry.
+
+Use radii $r$ and $r/4$ in two applications of the construction, so
+that the smaller interior and exterior regions cover without estimates
+on the matching circles themselves. Equations \eqref{eq:osc}--\eqref{eq:collar}
+give convergence with first derivatives on every fixed compact
+subset of $X$ for fixed $h>0$. The determinant in \eqref{eq:CD}
+then gives local uniform convergence including the diagonal. Write
+$K_h$ for the limit. It is real symmetric and defines a positive
+contraction by testing compactly supported functions. On each compact
+interval the positive continuous kernel has trace equal to its diagonal
+integral. For instance compress first to step functions on successively
+refined partitions and use uniform continuity and monotone convergence
+of the positive trace. These traces converge from finite $L$. Thus
+there is trace norm convergence on that interval. To see this, first
+compress to a fixed finite-dimensional subspace capturing all but
+$\epsilon$ of the limit trace. The compressed matrices converge, and
+the positive complementary traces are eventually at most $2\epsilon$.
+Each off-diagonal block has trace norm bounded by the square root of
+the product of the two diagonal traces by factoring the positive
+square root. This proves the assertion, also for smaller measurable
+compressions.
+
+\subsection{The opposite half}
+Local trace norm convergence alone can lose the projection property.
+We prove the needed global row estimate. For fixed $h>0$,
+\begin{equation}\label{eq:waves}
+ \|F_L(x)\|\le C_h
+ \begin{cases}
+ (1+x)^{1/4}, &0\le x\le L/2,\\
+ L^{1/2}(1+L-x)^{-1/4}, &L/2\le x\le L .
+ \end{cases}
+\end{equation}
+The two collar bounds are $C_h$ on the left and $C_h L^{1/2}$ on
+the right. All constants are locally uniform in $h$.
+
+Indeed on the band outside fixed tip neighborhoods
+$|\cC D_i(x-b_i)|\le C_h/(1+|x-b_i|)$ by splitting at half the
+distance to the tip, using higher weighted bounds on the far input
+and fixed separation from the lips. This estimate is taken \emph{before}
+the change of basis. On the left it controls $R_l$, as the distance
+to the right tip is at least $L/2$. On the right write the product as
+\[
+ C_l^{-1}RM=\mathcal M_l+(\cC D_l)\mathcal M_l
+       + C_l^{-1}C_R(\cC D_R)\mathcal M_R ,
+\]
+with the corresponding translated arguments and upper traces.
+For $v=L-x$ outside the tip neighborhoods, \eqref{eq:outer} gives
+$\|\mathcal M_l\|\le C L^{1/2}v^{-1/4}$ and
+$\|\mathcal M_R\|\le C(1+v)^{1/4}$. The last term costs at most
+$C_h L^{1/2}(1+v)^{-3/4}$. There is only one factor
+$\|C_l^{-1}C_R\|\le C\sqrt L$ here. Within fixed tip neighborhoods
+and on the collars use the local bounds, with that same single
+factor to change the right basis. This proves \eqref{eq:waves}.
+
+For $x$ in a fixed compact and $A$ sufficiently large,
+\eqref{eq:CD} and \eqref{eq:waves} bound the three nonempty
+contributions from $t>A$, up to constants, by
+\[
+ \int_A^\infty t^{-3/2}\,dt,\qquad
+ L^{-1}\int_0^{L/2}(1+v)^{-1/2}\,dv,\qquad L^{-1}.
+\]
+The second and third occur only for $L\ge A-a$. This proves
+\eqref{eq:tight}. It also bounds the limiting tails by Fatou's
+lemma. Pass to the limit in
+\[
+ \int_X K_{L,h}(x,t)K_{L,h}(t,y)\,dt=K_{L,h}(x,y)
+\]
+using Cauchy--Schwarz on the tails. Thus $K_h^2=K_h$. Weak operator
+convergence on the whole space follows by density, and the identity
+$\|K_{L,h}u\|^2=\langle u,K_{L,h}u\rangle$ gives strong convergence
+to the projection. This proves a statement about complete rows at
+fixed arguments. The total unweighted trace grows with $n$.
+
+The local trace class positive contraction gives a simple
+determinantal process \cite[Theorem~3]{Soshnikov}. Local convergence
+in law follows, for example, by the Fredholm series of each compactly
+supported Laplace functional. The positive minors are bounded by the
+product of the diagonals, uniformly bounded on each such compact.
+For fixed $h$, on the limiting band $E\ge\epsilon>0$ the matrix
+multiplying the phase vector in \eqref{eq:osc} and its derivative
+are polynomially bounded in $1+E$ by \eqref{eq:eval} and separation
+from the lips. Its determinant is one. Differentiating the phase
+pair in \eqref{eq:CD} therefore gives
+\begin{equation}\label{eq:diag}
+ K_h(E,E)=h^{-1}d(E)+O_{\epsilon,h}((1+E)^C).
+\end{equation}
+The mean count tends to infinity on expanding intervals. The variance
+of each count is at most its mean by the determinantal two-point
+identity, so the total count is infinite almost surely. In particular
+the projection has infinite rank. The assertion about all thermal
+moments in Theorem~\ref{th:size} is proved next.
+
+\section{Thermal integration and uniform remainders}\label{sec:res}
+
+\subsection{Insertions at distinct arguments}
+For $x_j$ off $J_L$ write $W_p(x_1,\ldots,x_p)$ for the joint
+cumulant of the resolvent traces $\sum_i(x_j-E_i)^{-1}$.
+Let $P(x)=Y(x)e_{11}Y(x)^{-1}$ and let $\partial_{[z]}$ insert the
+infinitesimal factor $1+\epsilon/(z-t)$ in the eigenvalue weight.
+Thus $\partial_{[z]}W_p=W_{p+1}(\cdot,z)$ by normalized differentiation.
+At every finite size,
+\begin{equation}\label{eq:insert}
+ \begin{aligned}
+ W_1(x)&=(Y^{-1}Y')_{11}(x),\\
+ W_2(x,z)&=\frac{\Tr(P(x)P(z))-1}{(x-z)^2},\\
+ \partial_{[z]}P(x)&=\frac{[P(z),P(x)]}{z-x}.
+ \end{aligned}
+\end{equation}
+For the first equality the second column of $Y$ gives the integral
+with weight $w(t)/(H_{n-1}(x-t))$ and numerator
+$p_n'(x)p_{n-1}(t)-p_{n-1}'(x)p_n(t)$. Change derivatives at $x$
+to derivatives at $t$, since the divided differences vanish upon
+integration by orthogonality. The diagonal Christoffel--Darboux
+identity proves the result. Next,
+\[
+  (\partial_{[z]}Y(x))Y(x)^{-1}=\frac{P(z)-P(x)}{z-x}.
+\]
+The two sides have the same additive jump, a removable difference
+at the endpoints by logarithmic growth, and limit zero at infinity.
+The apparent pole at $x=z$ is removable. Differentiating $P$ and
+$W_1$ gives the last two formulas of \eqref{eq:insert}, using
+$\Tr(PP')=0$ and $\Tr(P^2)=1$. The variation identities are valid
+near the given weight because the finite moment determinants are
+nonzero there. Iteration at distinct spectral arguments involves
+only finitely many traces of products and powers of argument
+differences in denominators. No differentiation of a uniform
+asymptotic estimate with respect to the potential is needed.
+
+\subsection{Remove the extensive contribution first}
+Take $p$ nested positively oriented rectangles as in \eqref{eq:G}
+with fixed, distinct $\eta_j$, separated by positive distances.
+Integrating $W_p$ against $\prod_j e^{-\beta_j x_j}dx_j/(2\pi i)$
+with one factor $1/(2\pi i)$ per variable gives the desired finite
+cumulant. Outside the lens and disks $Y=C_l G_L e^{g\sigma/h}$.
+Consequently
+\begin{equation}\label{eq:disk}
+ W_1=\frac{g'}h+(G_L^{-1}G_L')_{11},\qquad
+ C_l^{-1}P C_l=G_L e_{11}G_L^{-1}.
+\end{equation}
+A common constant conjugation drops out of all higher insertions.
+The bare $g'$ need not converge. Its exact contribution after
+integration is
+\[
+ \frac1h\int_0^L e^{-\beta x}d_L(x)\,dx
+    \longrightarrow \frac1h\int_0^\infty e^{-\beta x}d(x)\,dx
+    =\frac{Z_{0,1}}h
+\]
+by $d_L\le d$ on the band and a Gaussian integral with $x=u^2$.
+This term is kept exact at finite $L$.
+
+By \eqref{eq:G}--\eqref{eq:disk}, for $p\ge1$ and every fixed
+$q\ge0$, write on these rectangles
+\begin{equation}\label{eq:wexp}
+ W_p-\ind_{p=1}\frac{g'}h
+       =\sum_{k=0}^{q} h^k w_{p,k}+
+       O_{p,q}\left(h^{q+1}\prod_j(1+|x_j|)^{C_{p,q}}\right).
+\end{equation}
+Indeed the separations bound all denominators and products of the
+matrix expansions have just this error by finite multiplication.
+The coefficient bounds are polynomial as well. For temperatures
+in a compact set as in Theorem~\ref{th:exp}, each thermal factor
+on the rightward parts is bounded by $C e^{-c\Re x_j}$ with $c>0$.
+Thus the integrated error is $O_{p,q}(h^{q+1})$ independent of $L$.
+The right vertical sides vanish as $L\to\infty$ in the coefficient
+integrals and also for the exact remainder after disk subtraction at
+each fixed $h$. On fixed portions use the convergence in
+\secref{sec:inverse}. Domination along the horizontal lines proves
+the size limit of each coefficient and of the cumulant itself.
+This proves uniform remainders without paying for the dimension or
+integrating a fixed absolute error over an expanding interval.
+
+\subsection{Identification with actual statistics}
+For any real $b>0$ the preceding first-moment calculation bounds
+$\E Z(b)$ uniformly as $L\to\infty$ at fixed $h$. The limiting
+process inherits this bound by compact exhaustion. For $E>A>0$ use
+$e^{-bE}\le e^{-bA/2}e^{-bE/2}$. Thus all thermal sums are absolutely
+convergent almost surely, simultaneously for $\Re\beta>0$ by a
+countable exhaustion. To pass a joint moment to the limit, expand
+the product of sums according to partitions of coinciding indices.
+Each term integrates one determinantal factorial density against a
+product of thermal weights with positive real parts after grouping.
+The determinant is nonnegative and bounded by the product of its
+diagonals. The preceding first-moment bound controls each factor
+and makes terms with any argument above $A$ uniformly negligible.
+On compact sets use kernel convergence. This proves moment convergence
+and completes Theorem~\ref{th:size}. It also shows that the expansion
+obtained by integration belongs to the claimed process.
+
+\section{Meromorphic reconstruction at fixed support length}\label{sec:loop}
+
+\subsection{What continues to the sphere}
+Fix $L$ throughout this section and take $h=m_L/n$.
+Let $w_{1,-1}=g'$ and set all lower orders and the negative orders
+of $W_{p\ge2}$ to zero. We give the loop argument in some detail,
+following the one-cut ideas of \cite{Eynard,BG}, to track the hard ends
+and the terms from differentiating sources.
+
+\begin{lemma}\label{lem:poles}
+Apart from the disk and leading cylinder, each coefficient
+$w_{p,k}\prod_i dx_i$ is meromorphic on the product of two-sheeted
+spheres over the $x_i$ branched at $0,L$. It is odd in each
+argument under sheet exchange and can have poles only at the branch
+points in that argument. The corrected cylinder is
+\begin{equation}\label{eq:cyl}
+ \left(w_{2,0}(x,x')+\frac1{(x-x')^2}\right)dx\,dx'
+        =\mathsf B(z,z')=\frac{dz\,dz'}{(z-z')^2}
+\end{equation}
+in any sphere coordinate $z$.
+\end{lemma}
+\begin{proof}
+For every positive order the coefficient of $R$ exterior to the
+circles is rational in $x$, vanishing at infinity, with poles only
+at the tips. In fact the circle jump coefficients are meromorphic
+germs at the corresponding tip. Apply \eqref{eq:airy} on arbitrary
+compact subannuli in the punctured disk. The sector expressions
+agree across the band because the two matrices have the same jump
+there. Across the lips and the exterior ray the discrepancies are
+exponentially small on such subannuli, so all power coefficients
+agree. The explicit powers in \eqref{eq:airy} and \eqref{eq:outer}
+give at worst polynomial growth at the tip. Only the circles enter
+the additive problem at each positive order. Its jumps are sums of
+these germs times lower interior coefficients holomorphic in the
+disk. Their exterior Cauchy transforms are sums of principal parts
+by the clockwise orientation. This proves the assertion inductively.
+
+In \eqref{eq:disk} continuation of $M$ across the cut multiplies
+it on the right by $J$ or $J^{-1}$. Two exchanges give only a
+scalar sign. Thus continuation replaces the formal $P$ by $I-P$
+and negates the nondisk part of $W_1$, since the logarithmic derivative
+has trace zero. Exchanging one sheet in $W_2$ gives $-W_2-1/(x-x')^2$.
+In the commutator identity \eqref{eq:insert}, replacing $P(x)$ by
+$I-P(x)$ negates its variation in any distinct argument. Repeated
+insertions therefore preserve oddness beyond the leading cylinder.
+Symmetry of finite cumulants passes to their coefficients by
+uniqueness, giving the rule in every variable. At degree zero
+$\Tr(P(x)P(x'))$ is
+$(\gamma(x)/\gamma(x')+\gamma(x')/\gamma(x))^2/4$ by
+\eqref{eq:outer}. This gives \eqref{eq:cyl} in coordinate
+$\gamma^2$, hence in any M\"obius coordinate.
+
+The formulas leave only possible additional poles at coincidences
+and infinity. At physical coincidences use nested Cauchy circles
+around each cluster in the exterior, disjoint as contours. The exact
+functions are holomorphic at coincidences. Cauchy's formula with the
+uniform expansion on the product contours removes the apparent poles
+coefficient by coefficient. Such exterior neighborhoods suffice to
+remove a generic diagonal pole by meromorphic continuation. Parity
+removes the other sheet coincidences. At physical infinity the
+deterministic $n/x$ in $W_1$ is exhausted by $g'/h$. In a connected
+function with $p\ge2$ the deterministic term in any variable has
+zero cumulant. By Laurent integration on a sufficiently large fixed
+circle all remaining coefficients are $O(x^{-2})$ there, hence
+regular as differentials. Parity deals with the other infinity.
+\end{proof}
+
+\subsection{The hard ends and the coefficient equation}
+Write $J'$ for the list of the other $p-1$ arguments. Modulo a
+function holomorphic near the band in $x$, the finite loop equation is
+\begin{equation}\label{eq:loop}
+ \begin{aligned}
+ 0\equiv{}&W_{p+1}(x,x,J')
+  +\sum_{I\sqcup I'=J'}W_{1+|I|}(x,I)W_{1+|I'|}(x,I')
+  -h^{-1}v_L'(x)W_p(x,J')\\
+ &+\sum_{z\in J'}\partial_z
+    \frac{W_{p-1}(x,J'\setminus z)-W_{p-1}(z,J'\setminus z)}{x-z}.
+ \end{aligned}
+\end{equation}
+The splittings are ordered. For the proof insert exponential sources
+for the other resolvents. Integrate an eigenvalue derivative with
+test field $\chi(t)/(x-t)$, where
+$\chi(t)=(t+a)(L+a-t)$. The boundary terms at \emph{both} hard
+ends vanish. The difference between this field and $\chi(x)/(x-t)$
+is polynomial in $t,x$. The derivative of the pole field and the
+Vandermonde derivative give the square of the trace, since
+\[
+ \frac{(x-t_i)^{-1}-(x-t_j)^{-1}}{t_i-t_j}
+       =\frac1{(x-t_i)(x-t_j)} .
+\]
+Replace $v_L'(t)$ by $v_L'(x)$ in the pole contribution, leaving
+a holomorphic divided difference. The source derivative is the
+partial-fraction identity
+\[
+ \frac1{(x-t)(z-t)^2}=\partial_z
+      \frac{(x-t)^{-1}-(z-t)^{-1}}{x-z}.
+\]
+Divide the expectation by the source partition function and
+differentiate in its source parameters at zero. This gives
+$\chi(x)$ times the displayed right side equal to a function
+holomorphic through $J_L$, with the other arguments outside a
+sufficiently thin neighborhood.
+
+We justify using this identity at a fixed power of $h$. At this
+fixed $L$ take a thin contour enclosing $J_L$ in the analyticity
+domain, shrinking the lens and disks if necessary. The exterior
+expansions agree for different choices by uniqueness on common
+exterior sets. The expansion on the contour, including the coincident
+term by nested Cauchy integration, gives the expansion of the
+holomorphic difference with $\chi$ still present. Apply the Cauchy
+formula to the latter on this contour. Its exterior Cauchy integral
+is zero at every finite size and hence at every order. The interior
+integrals therefore extend the coefficients through the interval,
+as is also seen by taking two nearby contours. Only now divide by
+$\chi(x)$ near $[0,L]$, where it is nonzero. Division near the hard
+ends was unnecessary. In particular no finite-size asymptotic estimate
+inside the oscillatory region was assumed.
+
+\subsection{Grading and the source terms}
+Let $A(x)=v_L'(x)-2g'(x)$ on the physical sheet near the band.
+It is locally $\phi'$, odd under sheet exchange and has a simple
+zero in a square-root coordinate at either end. At $h^{k-1}$ for
+$k\ge0$, move the two disk products and the potential term to the
+other side of \eqref{eq:loop}. This isolates $A w_{p,k}$. What remains
+is $w_{p+1,k-1}$ at coincidence, products with nonnegative orders
+summing to $k-1$, and the derivative terms with $w_{p-1,k-1}$,
+modulo functions regular in $x$. Multiplication by $dx/A$ makes
+a regular term a holomorphic differential at either tip.
+
+For $k=0$ only the cylinder can have a source, from the disk derivative.
+Every other coefficient at that order is a holomorphic differential
+on a sphere in the first variable and hence zero. Inductively the
+only remaining possible orders are $k=2g+p-2>0$, $g\ge0$ integral.
+Indeed the coincidence then uses genus $g-1$, the product genera
+sum to $g$, and the derivative uses genus $g$. Conversely any
+nonzero term with the lower grading forces this grading for the
+output. In the absence of a source, Lemma~\ref{lem:poles} again
+forces vanishing. Taking $q=2G+p-1$ in \eqref{eq:wexp} gives exactly
+the error $O(h^{2G+p})$, including $p=1,G=0$.
+
+For stable indices put
+$\omega_{g,p}=w_{p,2g+p-2}\prod_i dx_i$ and put
+$\omega_{0,2}=\mathsf B$. Let $\iota$ denote the deck map and
+write $x=x(z)$. The polar part in the first variable of a stable
+differential is the polar part of
+\begin{equation}\label{eq:polar}
+ -\frac{1}{A(x)\,dx}
+ \left[
+ \omega_{g-1,p+1}(z,\iota z,J')+
+ \sum{}'\omega_{g_1,1+|I|}(z,I)\,
+         \omega_{g_2,1+|I'|}(\iota z,I')
+ \right].
+\end{equation}
+The prime uses the ordered partitions and genera summing to $g$,
+excluding disk factors, and a negative genus gives zero. All
+differentials are pulled back, including in the second occurrence
+of $z$.
+
+To check this formula, an exchanged stable variable contributes a
+minus sign. For a cylinder set $C_j=w_{2,0}(x,x_j)$ and
+$q_j=(x-x_j)^{-2}$. By \eqref{eq:cyl} the two sheet values of
+$\mathsf B$ divided by $dx\,dx_j$ are $C_j+q_j$ and $-C_j$.
+In \eqref{eq:loop} the derivative supplies $q_j$ times the lower
+coefficient evaluated at $x$, modulo regular terms. Thus the two
+orderings with one stable factor yield $(2C_j+q_j)$ times that
+factor. With two cylinders they yield
+$2C_1C_2+q_1C_2+q_2C_1$. At coincidence
+$w_{2,0}(x,x)\,dx^2=-\mathsf B(z,\iota z)$, obtained by taking
+the regular limit on the exchanged sheet. These cases account for
+every cylinder and every derivative in \eqref{eq:polar}.
+For example, in the limiting left coordinates of
+\secref{sec:volumes}, with the two other sphere arguments set to
+one, $C=1/(4z(1+z)^2)$ and $q=(1-z^2)^{-2}$.
+The coefficient of $z^{-1}$ in $2C^2$ is $-1/2$ and that in
+$2C^2+2qC$ is zero. The defect could be hidden by averaging in the
+next step.
+
+Finally sum the residues of \eqref{eq:polar} at the two branch points
+after multiplication by
+\begin{equation}\label{eq:primitive}
+   \frac12\int_{\iota z}^{z}\mathsf B(z_1,\cdot).
+\end{equation}
+The result is $\omega_{g,p}(z_1,J')$. Indeed extend the product
+using the true differential in place of its polar representative.
+The only additional poles of the primitive as a function of $z$
+are $z_1,\iota z_1$. By oddness their residues give two equal
+negative halves of the desired value. This is Cauchy reconstruction
+on a sphere. No free holomorphic differential remains.
+
+\section{The limiting residues and the JT coefficients}\label{sec:volumes}
+
+\subsection{Separation in the coefficient calculation}
+Use the sphere coordinates
+\[
+ z=\sqrt{\frac{-x}{1-x/L}},\qquad v=\frac{L}{z},\qquad
+ x=\frac{-z^2}{1-z^2/L}=L+\frac{v^2}{1-v^2/L}.
+\]
+Choose $z>0$ for $x<0$ on the physical sheet, so $v>0$ to the
+right of $L$. The involution negates either coordinate. At the left
+tip the exact germ is
+\begin{equation}\label{eq:germ}
+ A\,dx=\frac{z\sin(2\pi z/(1-z^2/L))}
+               {\pi(1-z^2/L)^2}\,dz
+       \ \longrightarrow\ 4z\,y(z)\,dz,\qquad
+ y(z)=\frac{\sin(2\pi z)}{4\pi}.
+\end{equation}
+In fact $A=-\sin(2\pi\sqrt{s(1+s/L)})/(2\pi)$ in the left
+collar and $s=z^2/(1-z^2/L)$. The right germ has the same form
+in $v$ by reflection. In particular the leading quadratic coefficient
+is two at both ends. The sphere kernel has its usual form for two
+arguments at one end. Between the two ends it is
+\begin{equation}\label{eq:bridge}
+ \mathsf B(z,v)=-\frac{L\,dz\,dv}{(L-zv)^2}.
+\end{equation}
+
+For a fixed stable coefficient, iterate \eqref{eq:polar}--\eqref{eq:primitive}
+a finite number of times, since the positive degree drops at each
+step down to cylinders. Use nested circles in the two tip coordinates
+of small fixed radii, with descendants on smaller circles and initial
+external left points outside the largest circle. Distinct radii
+separate the same-end denominators. A coincident exchanged pair
+has separation $2|z|$ or $2|v|$. The inverses in \eqref{eq:germ} are
+bounded on each chosen circle for sufficiently large $L$. A term
+involving the right tip has a path from a left external argument to
+that tip, hence at least one factor \eqref{eq:bridge} or its local
+primitive. This factor is $O(1/L)$ there, and all other factors are
+bounded. One may take the short primitives within the inner disk,
+or use their rational expressions. Thus only the left recursion
+survives. This finite-residue statement does not discard the
+constant in \eqref{eq:eval}, which pertains to the analytic matrix
+before forming invariant observables.
+
+\subsection{An independent normalization check at finite length}
+One can compute the first one-point correction without the loop
+equations. Use $s=x-L$ near the right tip. Then
+\[
+ \phi_R=\tfrac23 s^{3/2}\big[1+
+          (3/(10L)-2\pi^2/5)s+O(s^2)\big].
+\]
+In the basis $N$, the coefficient of $h$ in the right circle jump is
+\[
+ \frac{2}{\phi_R}
+ \begin{pmatrix}0&(5/72)\gamma^{-2}\\
+                  -(7/72)\gamma^2&0\end{pmatrix}.
+\]
+Indeed the first Airy coefficients in powers of
+$((2/3)\zeta^{3/2})^{-1}$ are $5/72$ and $-7/72$ before the
+alternating signs in the decaying column. Right multiplication by
+$N^{-1}$ after removing the leading powers makes that correction
+off diagonal. The two principal parts in order are
+\[
+ a_R(s)=\frac{\sqrt L}{24}
+      \left(\frac{5}{s^2}+\frac{1/L+2\pi^2}{s}\right),
+ \qquad b_R(s)=-\frac{7}{24\sqrt L\,s}.
+\]
+The clockwise Cauchy solution has these exterior principal parts
+with positive sign. Since $N\sigma N^{-1}$ is minus the exchange
+matrix, the exterior coefficient of $R$ in the same basis has
+off-diagonal entries
+$a_1=a_R(x-L)+b_R(-x)$ and $b_1=b_R(x-L)+a_R(-x)$.
+Taking \eqref{eq:disk} at this order gives
+\begin{equation}\label{eq:airysplit}
+ \begin{aligned}
+ w_{1,1}\,dx
+   &=-\tfrac12(\gamma^2\,da_1+\gamma^{-2}\,db_1)\\
+   &=\frac18\big[(z^{-4}-c_L z^{-2})\,dz+
+                 (v^{-4}-c_L v^{-2})\,dv\big],\qquad
+       c_L=\frac3L-\frac{2\pi^2}{3}.
+ \end{aligned}
+\end{equation}
+Use $1/x=1/L-1/z^2$ and $1/(x-L)=1/v^2-1/L$ for the second
+line. Independently, \eqref{eq:germ} starts with
+$2z^2(1+c_Lz^2+O(z^4))\,dz$ at the left and the analogous
+expression at the right. Substitution of
+$\mathsf B(z,-z)=-dz^2/(4z^2)$ into the residue rule gives
+\eqref{eq:airysplit} term by term. This check tests the two tip
+contributions before taking $L$ large.
+
+\subsection{Volume convention}
+After stripping differentials the limiting residue multiplier in
+\eqref{eq:polar}--\eqref{eq:primitive} is
+\begin{equation}\label{eq:mult}
+ \frac{\pi}{(z_1^2-z^2)\sin(2\pi z)} .
+\end{equation}
+Indeed the primitive contributes $z\,dz_1/(z_1^2-z^2)$ and
+$d(-z)=-dz$ cancels the minus sign. The cylinder seed is
+$(z_1-z_2)^{-2}$ in these coordinates. Equations
+\eqref{eq:mult} and \eqref{eq:polar} are precisely the Laplace
+recursion of Eynard and Orantin \cite[Theorem~2.1, (2-1)--(2-6)]{EO},
+equivalently the recursion in \cite[(53)--(56)]{SSS}. We invoke
+the former theorem, based on Mirzakhani's volume recursion
+\cite{Mirz}, including polynomiality. In our $V_{g,p}$ the factor
+$2^{-\delta_{g,1}\delta_{p,1}}$ of \cite[(2-1)]{EO} is already
+absorbed. For instance the first stable three-point scalar in
+$z$ coordinates is $\prod_i z_i^{-2}$. The one-point genus-one
+residue is
+\[
+ \Res_{z=0}
+   \frac{\pi\,dz}{(z_1^2-z^2)\sin(2\pi z)}\frac1{4z^2}
+   =\frac1{8z_1^4}+\frac{\pi^2}{12z_1^2},
+\]
+the transform of $b(b^2+4\pi^2)/48$. This checks the exceptional
+factor and sign.
+
+On writing $z_i=\sqrt{-x_i}$, the limiting stable scalar coefficient
+in $x$ coordinates is consequently
+\begin{equation}\label{eq:transform}
+ \int_{\R_+^p}V_{g,p}(\boldsymbol b)
+          \prod_i\frac{-e^{-b_i\sqrt{-x_i}}}{2\sqrt{-x_i}}\,b_i\,db_i .
+\end{equation}
+Each minus sign comes from $dz_i/dx_i$. The physical cylinder after
+subtracting the rational term in \eqref{eq:cyl} is
+\[
+  \frac{1}{4z_1z_2(z_1+z_2)^2}
+    =\int_0^\infty
+       \frac{-e^{-bz_1}}{2z_1}\frac{-e^{-bz_2}}{2z_2}\,b\,db .
+\]
+The fixed-argument limits used here apply on every bounded part of
+the open thermal contours, by choosing the residue radii small enough.
+Their uniform integrable majorants were established in
+\secref{sec:res}.
+
+\subsection{Thermal transform}
+On the limiting rectangles open to the right one has
+$\Re\sqrt{-x}\ge c(1+|x|)^{-1/2}$. Integrating any polynomial in $b$
+against $e^{-b\Re\sqrt{-x}}$ costs only a polynomial in $1+|x|$.
+This justifies absolute interchange with the thermal contours,
+also with the common $b$ of the cylinder. For fixed $b\ge0$ deform
+one factor at a time onto the positive axis. The small circle at zero
+costs $O(\sqrt{\epsilon})$ at radius $\epsilon$, and vertical closures
+at large positive real part vanish by thermal decay. The lower minus
+upper jump of $-e^{-b\sqrt{-x}}/(2\sqrt{-x})$ divided by $2\pi i$
+is $\cos(b\sqrt{x})/(2\pi\sqrt{x})$. Thus
+\[
+ \int_0^\infty e^{-\beta x}\frac{\cos(b\sqrt{x})}{2\pi\sqrt{x}}\,dx
+       =\frac{e^{-b^2/(4\beta)}}{2\sqrt{\pi\beta}}
+       \qquad(\Re\beta>0).
+\]
+One does the deformation at fixed $b$ to avoid an unjustified
+absolute interchange on the cut. The common-$b$ integral gives
+\eqref{eq:dc} for the cylinder. Equation \eqref{eq:transform} gives
+\eqref{eq:wp}. Together with the extracted disk, the grading and
+the uniform integrated error, this proves Theorem~\ref{th:exp}.
+
+\section{Bulk, edge and the scaled form factor}\label{sec:ramp}
+
+\subsection{Local limits}
+Take the size limit first. Denote the limiting phase in
+\eqref{eq:osc} by $\theta(E)=\pi\int_0^E d(t)\,dt/h$.
+For a compact bulk subset choose a disk smaller than its distance
+to zero. In the limit the matrix multiplying the phase pair in
+\eqref{eq:osc} has determinant one, and it and its derivative are
+bounded there uniformly for small $h$. Replacing the matrix at $t$
+by its value at $x$ in \eqref{eq:CD} costs $O(|x-t|)$ in the
+determinant. The remaining phase determinant is
+$2i\sin(\theta(x)-\theta(t))$. Hence
+\begin{equation}\label{eq:sine}
+ h K_h(E+hu,E+hv)
+ \ \longrightarrow\ \frac{\sin(\pi d(E)(u-v))}{\pi(u-v)}
+\end{equation}
+locally uniformly for $E>0$, $u,v\in\R$, including the diagonal.
+By the same calculation \eqref{eq:diag} holds with a polynomial
+bound uniform in small $h$ on $E\ge\epsilon$, using the uniform
+weighted Cauchy estimates for the limiting left density.
+
+Use the limiting $f_l$ in \eqref{eq:edge} and
+$\zeta(x)=f_l(x)/h^{2/3}$. The Airy kernel is
+\[
+ K_{\rm Ai}(s,t)=
+   \frac{\Ai(s)\Ai'(t)-\Ai'(s)\Ai(t)}{s-t}.
+\]
+For $x,t$ in a fixed small interval about zero, \eqref{eq:edge}
+and a single difference of the analytic prefactors give
+\begin{equation}\label{eq:airyerror}
+ \begin{aligned}
+ K_h(x,t)&=\frac{\zeta(t)-\zeta(x)}{x-t}
+        K_{\rm Ai}(\zeta(x),\zeta(t))+O(Q_h(x)Q_h(t)),\\
+ Q_h(x)&=h^{-1/6}|\Ai(\zeta(x))|+h^{1/6}|\Ai'(\zeta(x))|.
+ \end{aligned}
+\end{equation}
+The sign uses $\det B_l=-1$ and
+$(2\sqrt\pi/\sqrt{2i})^2/(2\pi i)=-1$. The prefactor derivatives
+before $h^{-\sigma/6}$ are uniformly bounded. Thus, for
+$\lambda=2^{-2/3}$,
+\[
+ \frac{h^{2/3}}{\lambda}
+ K_h\left(-\frac{h^{2/3}s}{\lambda},-\frac{h^{2/3}t}{\lambda}\right)
+ \ \longrightarrow\ K_{\rm Ai}(s,t)
+\]
+locally uniformly. Positive-argument Airy decay in
+\eqref{eq:airyerror} gives an integrable bound of the form
+$C(1+s)^C e^{-c s^{3/2}}$ for the rescaled diagonal on the
+forbidden side in the disk. Outside the disk \eqref{eq:collar}
+has an exponentially small diagonal contribution, since the
+derivative of the common scalar cancels in the determinant.
+These bounds also control the outer tail of the reflected edge.
+
+\subsection{A diagonal estimate with an integrable weight}
+For $\beta>0$ fixed,
+\begin{equation}\label{eq:weight}
+ \int_X e^{-\beta E}
+ \left|K_h(E,E)-h^{-1}\ind_{E>0}d(E)\right|\,dE
+       \le C_\beta(1+|\log h|).
+\end{equation}
+Here and below extend $d$ by zero for $E\le0$. To prove this, first
+use \eqref{eq:diag} away from zero and the preceding bound on the
+negative side, where the total expected count is bounded. In the
+disk, the diagonal error from $Q_h^2$ on the band is at most
+$C(E+h^{2/3})^{-1/2}$ by the oscillatory Airy bounds
+\cite[9.7.9--10]{DLMF}. The Airy equation and these asymptotics give
+\[
+ K_{\rm Ai}(-s,-s)=\Ai'(-s)^2+s\Ai(-s)^2
+                 =\sqrt{s}/\pi+O((1+s)^{-1}),\qquad s\ge0 .
+\]
+The relation $(2/3)(-f_l(E))^{3/2}=\pi\int_0^E d(t)\,dt$ shows
+that the main diagonal in \eqref{eq:airyerror} is
+$d(E)/h+O((E+h^{2/3})^{-1})$. Integration proves \eqref{eq:weight}.
+
+\subsection{Exhaustion of the local sine mass}
+Let $b_h(x)=e^{-(\beta+i\tau/h)x}$. The determinantal variance is
+\[
+ \int_X |b_h(x)|^2 K_h(x,x)\,dx
+ -\int_{X^2}b_h(x)\overline{b_h(t)}|K_h(x,t)|^2\,dx\,dt .
+\]
+After multiplication by $h$ the first integral converges by
+\eqref{eq:weight}. For the second one may first restrict $x$ to a
+compact interval $D\subset(0,\infty)$. Indeed by Cauchy--Schwarz and
+the projection identity the absolute discarded integral after scaling
+is at most
+\[
+ \left(h\int_{X\setminus D}|b_h|^2K_h(x,x)\,dx\right)^{1/2}
+ \left(h\int_X |b_h|^2 K_h(x,x)\,dx\right)^{1/2}.
+\]
+This is small in the limit on exhausting $(0,\infty)$.
+
+For $x\in D$, first restrict $|t-x|\le Bh$. The change $t=x+hu$
+and \eqref{eq:sine} give the truncated integral of
+\[
+ e^{-2\beta x} e^{i\tau u}
+ \left(\frac{\sin(\pi d(x)u)}{\pi u}\right)^2 .
+\]
+The error from $|t-x|>Bh$ vanishes as $h\downarrow0$ then
+$B\to\infty$. Indeed the unweighted row has scaled mass
+$hK_h(x,x)\to d(x)$ uniformly on $D$. The sine square has exactly
+this integral and its tails are $O(1/B)$ uniformly there.
+The thermal factors are bounded on $X$. Fourier transformation
+of the sine square, by convolution of two interval indicators,
+gives $(d(x)-|\tau|/(2\pi))_+$. Subtraction proves
+\eqref{eq:ff} for every fixed $\tau$.
+
+For $\tau\ne0$, \eqref{eq:weight} bounds the discrepancy in the mean
+from the oscillatory disk integral by $O_\beta(1+|\log h|)$.
+Integration by parts bounds the latter, including $h^{-1}$, by
+$\|(e^{-\beta E}d(E))'\|_{L^1(0,\infty)}/|\tau|$.
+This is finite because $d(E)=O(\sqrt E)$ at zero with derivative
+$O(E^{-1/2})$ and subexponential growth at infinity. Therefore
+$h|\E Z(\beta+i\tau/h)|^2\to0$. At $\tau=0$ the disk in
+\eqref{eq:exp} instead makes this term asymptotic to
+$Z_{0,1}(\beta)^2/h$. This proves Theorem~\ref{th:form} without
+continuing a fixed-temperature expansion into the long-time regime.
+
+\head{Scope and provenance.}
+The argument concerns the specified two-wall law at fixed $a$.
+All power remainders are at fixed order. No uniform claim is made
+as $a\to0$, $h\to\infty$, the order grows, or nonzero $\tau$ approaches
+zero in the assertion about the full second moment.
+
+
+Bodi Shaibat directed the research and selected this result for publication.
+OpenAI Codex developed the construction and the proposed proof,
+drafted the manuscript and carried out the mathematical and numerical
+checks. A further Codex review revised the estimates at the two edges
+and the argument for invertibility at every positive coupling.
+OpenAI ChatGPT checked selected identities in Sections~7 and~8 and
+edited the preprint. These checks do not establish the analytic
+estimates. Independent specialist verification of the full proof remains
+outstanding.
+
+\Needspace{8\baselineskip}
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\bibitem{BG} G.~Borot and A.~Guionnet, Asymptotic expansion of beta
+matrix models in the one-cut regime, \arxiv{1107.1167}.
+\bibitem{DKMVZ} P.~Deift, T.~Kriecherbauer, K.~T.~R.~McLaughlin,
+S.~Venakides and X.~Zhou, Uniform asymptotics for polynomials
+orthogonal with respect to varying exponential weights and applications
+to universality questions in random matrix theory,
+\href{https://scholars.duke.edu/publication/803801}{Comm. Pure Appl.
+Math. \textbf{52} (1999), 1335--1425}.
+\bibitem{Eynard} B.~Eynard, All genus correlation functions for the
+Hermitian 1-matrix model, \arxiv{hep-th/0407261}.
+\bibitem{EO} B.~Eynard and N.~Orantin, Weil--Petersson volume of
+moduli spaces, Mirzakhani's recursion and matrix models, \arxiv{0705.3600}.
+\bibitem{FIK} A.~S.~Fokas, A.~R.~Its and A.~V.~Kitaev, The
+isomonodromy approach to matrix models in 2D quantum gravity,
+\pub{10.1007/BF02096594}{Comm. Math. Phys. \textbf{147} (1992), 395--430}.
+\bibitem{J1} C.~V.~Johnson, Non-perturbative JT gravity, \arxiv{1912.03637}.
+\bibitem{J2} C.~V.~Johnson, Consistency conditions for non-perturbative
+completions of JT gravity, \arxiv{2112.00766}.
+\bibitem{JF} C.~V.~Johnson, Quantum gravity microstates from
+Fredholm determinants, Phys. Rev. Lett. \textbf{127} (2021),
+181602, \arxiv{2106.09048}.
+\bibitem{Mirz} M.~Mirzakhani, Simple geodesics and Weil--Petersson
+volumes of moduli spaces of bordered Riemann surfaces,
+\pub{10.1007/s00222-006-0013-2}{Invent. Math. \textbf{167} (2007), 179--222}.
+\bibitem{DLMF} F.~W.~J.~Olver, Airy and related functions, in
+\emph{NIST Digital Library of Mathematical Functions},
+\href{https://dlmf.nist.gov/9.7}{Sec.~9.7}.
+\bibitem{OS} K.~Okuyama and K.~Sakai, Spectral form factor in the
+$\tau$-scaling limit, \arxiv{2301.04773}.
+\bibitem{SSS} P.~Saad, S.~H.~Shenker and D.~Stanford, JT gravity
+as a matrix integral, preprint (2019), \arxiv{1903.11115}.
+\bibitem{SSSY} P.~Saad, D.~Stanford, Z.~Yang and S.~Yao,
+A convergent genus expansion for the plateau, \arxiv{2210.11565}.
+\bibitem{Soshnikov} A.~Soshnikov, Determinantal random point fields,
+\arxiv{math/0002099}.
+\end{thebibliography}
+\end{document}

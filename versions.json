@@ -1,0 +1,312 @@
+[
+  {
+    "id": "2612.05572v1",
+    "title": "A gap above one in the central charges of compact conformal field theories",
+    "author": "Bodi Shaibat",
+    "pages": 65,
+    "date": "2026-12-21",
+    "latest": true,
+    "record": "https://hexagonmath.org/2612.05572v1",
+    "hexagon_license": "HEX NOAI 1.0",
+    "source": "https://hexagonmath.org/src/2612.05572v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.05572v1",
+    "folder": "papers/2612.05572/v1/",
+    "files": [
+      "main.tex",
+      "paper.pdf"
+    ]
+  },
+  {
+    "id": "2612.04052v1",
+    "title": "A positive matrix regulator for JT gravity",
+    "author": "Bodi Shaibat",
+    "pages": 22,
+    "date": "2026-12-18",
+    "latest": true,
+    "record": "https://hexagonmath.org/2612.04052v1",
+    "hexagon_license": "HEX NOAI 1.0",
+    "source": "https://hexagonmath.org/src/2612.04052v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.04052v1",
+    "folder": "papers/2612.04052/v1/",
+    "files": [
+      "main.tex",
+      "paper.pdf"
+    ]
+  },
+  {
+    "id": "2612.04038v1",
+    "title": "Global real solutions of the Painlevé II hierarchy",
+    "author": "Bodi Shaibat",
+    "pages": 19,
+    "date": "2026-12-18",
+    "latest": true,
+    "record": "https://hexagonmath.org/2612.04038v1",
+    "hexagon_license": "HEX NOAI 1.0",
+    "source": "https://hexagonmath.org/src/2612.04038v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.04038v1",
+    "folder": "papers/2612.04038/v1/",
+    "files": [
+      "main.tex",
+      "paper.pdf"
+    ]
+  },
+  {
+    "id": "2612.04018v1",
+    "title": "Virasoro representations on the punctured circle",
+    "author": "Bodi Shaibat",
+    "pages": 16,
+    "date": "2026-12-18",
+    "latest": true,
+    "record": "https://hexagonmath.org/2612.04018v1",
+    "hexagon_license": "HEX NOAI 1.0",
+    "source": "https://hexagonmath.org/src/2612.04018v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.04018v1",
+    "folder": "papers/2612.04018/v1/",
+    "files": [
+      "main.tex",
+      "paper.pdf"
+    ]
+  },
+  {
+    "id": "2612.03818v1",
+    "title": "Strong locality of simple unitary vertex operator algebras",
+    "author": "Bodi Shaibat",
+    "pages": 13,
+    "date": "2026-12-18",
+    "latest": true,
+    "record": "https://hexagonmath.org/2612.03818v1",
+    "hexagon_license": "HEX NOAI 1.0",
+    "source": "https://hexagonmath.org/src/2612.03818v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.03818v1",
+    "folder": "papers/2612.03818/v1/",
+    "files": [
+      "main.tex",
+      "paper.pdf"
+    ]
+  },
+  {
+    "id": "2612.03803v1",
+    "title": "Real degrees in the Selberg class",
+    "author": "Bodi Shaibat",
+    "pages": 10,
+    "date": "2026-12-18",
+    "latest": true,
+    "record": "https://hexagonmath.org/2612.03803v1",
+    "hexagon_license": "HEX NOAI 1.0",
+    "source": "https://hexagonmath.org/src/2612.03803v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.03803v1",
+    "folder": "papers/2612.03803/v1/",
+    "files": [
+      "main.tex",
+      "paper.pdf"
+    ]
+  },
+  {
+    "id": "2612.03062v1",
+    "title": "A converse theorem in degree two from one or two prime moduli",
+    "author": "Bodi Shaibat",
+    "pages": 34,
+    "date": "2026-12-17",
+    "latest": true,
+    "record": "https://hexagonmath.org/2612.03062v1",
+    "hexagon_license": "HEX NOAI 1.0",
+    "source": "https://hexagonmath.org/src/2612.03062v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.03062v1",
+    "folder": "papers/2612.03062/v1/",
+    "files": [
+      "main.tex",
+      "paper.pdf"
+    ]
+  },
+  {
+    "id": "2612.03281v1",
+    "title": "Eleven-dimensional supervertices below sixteen derivatives",
+    "author": "Bodi Shaibat",
+    "pages": 22,
+    "date": "2026-12-17",
+    "latest": true,
+    "record": "https://hexagonmath.org/2612.03281v1",
+    "hexagon_license": "HEX NOAI 1.0",
+    "source": "https://hexagonmath.org/src/2612.03281v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.03281v1",
+    "folder": "papers/2612.03281/v1/",
+    "files": [
+      "main.tex",
+      "anc/certificates.py",
+      "anc/characters.py",
+      "anc/geometry.py",
+      "anc/weights.py",
+      "paper.pdf"
+    ]
+  },
+  {
+    "id": "2612.03056v1",
+    "title": "Positive modular measures at the Virasoro threshold",
+    "author": "Bodi Shaibat",
+    "pages": 11,
+    "date": "2026-12-16",
+    "latest": true,
+    "record": "https://hexagonmath.org/2612.03056v1",
+    "hexagon_license": "HEX NOAI 1.0",
+    "source": "https://hexagonmath.org/src/2612.03056v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.03056v1",
+    "folder": "papers/2612.03056/v1/",
+    "files": [
+      "main.tex",
+      "paper.pdf"
+    ]
+  },
+  {
+    "id": "2612.03059v1",
+    "title": "Selmer groups at one auxiliary prime and growth in cyclic fields",
+    "author": "Bodi Shaibat",
+    "pages": 10,
+    "date": "2026-12-16",
+    "latest": true,
+    "record": "https://hexagonmath.org/2612.03059v1",
+    "hexagon_license": "HEX NOAI 1.0",
+    "source": "https://hexagonmath.org/src/2612.03059v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.03059v1",
+    "folder": "papers/2612.03059/v1/",
+    "files": [
+      "main.tex",
+      "paper.pdf"
+    ]
+  },
+  {
+    "id": "2612.03047v1",
+    "title": "First-prime uniqueness in the Selberg class",
+    "author": "Bodi Shaibat",
+    "pages": 7,
+    "date": "2026-12-16",
+    "latest": true,
+    "record": "https://hexagonmath.org/2612.03047v1",
+    "hexagon_license": "HEX NOAI 1.0",
+    "source": "https://hexagonmath.org/src/2612.03047v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.03047v1",
+    "folder": "papers/2612.03047/v1/",
+    "files": [
+      "main.tex",
+      "paper.pdf"
+    ]
+  },
+  {
+    "id": "2612.03032v1",
+    "title": "The bottom of the continuous spectrum of supersymmetric matrix mechanics",
+    "author": "Bodi Shaibat",
+    "pages": 17,
+    "date": "2026-12-16",
+    "latest": false,
+    "record": "https://hexagonmath.org/2612.03032v1",
+    "hexagon_license": "HEX NOAI 1.0",
+    "source": "https://hexagonmath.org/src/2612.03032v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.03032v1",
+    "folder": "papers/2612.03032/v1/",
+    "files": [
+      "main.tex",
+      "paper.pdf"
+    ]
+  },
+  {
+    "id": "2612.03032v2",
+    "title": "The bottom of the continuous spectrum of supersymmetric matrix mechanics",
+    "author": "Bodi Shaibat",
+    "pages": 17,
+    "date": "2026-12-16",
+    "latest": true,
+    "record": "https://hexagonmath.org/2612.03032v2",
+    "hexagon_license": "HEX NOAI 1.0",
+    "source": "https://hexagonmath.org/src/2612.03032v2",
+    "pdf": "https://hexagonmath.org/pdf/2612.03032v2",
+    "folder": "papers/2612.03032/v2/",
+    "files": [
+      "main.tex",
+      "paper.pdf"
+    ]
+  },
+  {
+    "id": "2612.03024v1",
+    "title": "Counting states in conformal nets by measurements on separated caps",
+    "author": "Bodi Shaibat",
+    "pages": 13,
+    "date": "2026-12-16",
+    "latest": false,
+    "record": "https://hexagonmath.org/2612.03024v1",
+    "hexagon_license": "HEX NOAI 1.0",
+    "source": "https://hexagonmath.org/src/2612.03024v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.03024v1",
+    "folder": "papers/2612.03024/v1/",
+    "files": [
+      "main.tex",
+      "paper.pdf"
+    ]
+  },
+  {
+    "id": "2612.03024v2",
+    "title": "Counting states in conformal nets by measurements on separated caps",
+    "author": "Bodi Shaibat",
+    "pages": 13,
+    "date": "2026-12-16",
+    "latest": true,
+    "record": "https://hexagonmath.org/2612.03024v2",
+    "hexagon_license": "HEX NOAI 1.0",
+    "source": "https://hexagonmath.org/src/2612.03024v2",
+    "pdf": "https://hexagonmath.org/pdf/2612.03024v2",
+    "folder": "papers/2612.03024/v2/",
+    "files": [
+      "main.tex",
+      "paper.pdf"
+    ]
+  },
+  {
+    "id": "2612.03016v1",
+    "title": "Point fields from conformal nets in three or more dimensions",
+    "author": "Bodi Shaibat",
+    "pages": 17,
+    "date": "2026-12-16",
+    "latest": true,
+    "record": "https://hexagonmath.org/2612.03016v1",
+    "hexagon_license": "HEX 1.0",
+    "source": "https://hexagonmath.org/src/2612.03016v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.03016v1",
+    "folder": "papers/2612.03016/v1/",
+    "files": [
+      "main.tex",
+      "paper.pdf"
+    ]
+  },
+  {
+    "id": "2612.02982v1",
+    "title": "Five-graviton scattering from the rank-three BFSS Hamiltonian",
+    "author": "Bodi Shaibat",
+    "pages": 15,
+    "date": "2026-12-16",
+    "latest": false,
+    "record": "https://hexagonmath.org/2612.02982v1",
+    "hexagon_license": "HEX NOAI 1.0",
+    "source": "https://hexagonmath.org/src/2612.02982v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.02982v1",
+    "folder": "papers/2612.02982/v1/",
+    "files": [
+      "main.tex",
+      "paper.pdf"
+    ]
+  },
+  {
+    "id": "2612.02982v2",
+    "title": "Five-graviton scattering from the rank-three BFSS Hamiltonian",
+    "author": "Bodi Shaibat",
+    "pages": 34,
+    "date": "2026-12-16",
+    "latest": true,
+    "record": "https://hexagonmath.org/2612.02982v2",
+    "hexagon_license": "HEX NOAI 1.0",
+    "source": "https://hexagonmath.org/src/2612.02982v2",
+    "pdf": "https://hexagonmath.org/pdf/2612.02982v2",
+    "folder": "papers/2612.02982/v2/",
+    "files": [
+      "main.tex",
+      "paper.pdf"
+    ]
+  }
+]

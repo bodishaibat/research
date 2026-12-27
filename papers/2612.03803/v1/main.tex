@@ -1,0 +1,737 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[width=153mm,top=28mm,bottom=28mm,headheight=15pt,headsep=7.5mm,footskip=12mm,centering]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage{amsmath,amssymb,needspace,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={Real degrees in the Selberg class},pdfauthor={Bodi Shaibat},
+ pdfsubject={Analytic number theory. Preprint, version 1.0},
+ pdfkeywords={Selberg class, degree, Dirichlet series, Euler products}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\itshape Bodi Shaibat}
+\fancyhead[CO]{\small\itshape Real degrees in the Selberg class}
+\linespread{1.025}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\jot}{4pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pub}[2]{\href{https://doi.org/#1}{#2}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-3ex plus -.7ex minus -.2ex}{1.35ex plus .25ex}{\normalfont\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-2.7ex plus -.7ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\l@section}[2]{\@dottedtocline{1}{0pt}{1.75em}{#1}{#2}}
+\renewcommand{\tableofcontents}{\par\medskip\centerline{\normalsize\bfseries Contents}\smallskip\begingroup\small\@starttoc{toc}\endgroup}
+\def\@begintheorem#1#2{\trivlist\item[\hskip\labelsep\bfseries #1\ #2.]\normalfont\ignorespaces}
+\def\@opargbegintheorem#1#2#3{\trivlist\item[\hskip\labelsep\bfseries #1\ #2\ \normalfont(#3).]\normalfont\ignorespaces}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\head}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\textit{#1}\enspace\ignorespaces}
+\newcommand{\qedsymbol}{\ensuremath{\square}}
+\newcommand{\qed}{\unskip\nobreak\hfill\penalty50\hskip.4em\hbox{\qedsymbol}}
+\newenvironment{proof}[1][Proof]{\par\addvspace{.48\baselineskip}\Needspace{2.9\baselineskip}\noindent\textit{#1.}\enspace\ignorespaces}{\ifhmode\qed\else\nobreak\noindent\hfill\qedsymbol\fi\par\addvspace{.55\baselineskip}}
+\renewenvironment{abstract}{\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}\setlength{\parsep}{0pt}}\item\relax\small\textbf{Abstract.}\enspace\ignorespaces}{\end{list}}
+\newcommand{\Sel}{\mathcal S}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\T}{\mathcal T}
+\newcommand{\B}{\mathcal B}
+\newcommand{\K}{\mathcal K}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\N}{\mathbb N}
+\hypersetup{bookmarksdepth=2}
+\newcommand{\hd}[1]{\Needspace{6\baselineskip}\section{#1}}
+\newcommand{\result}[2]{\Needspace{#1\baselineskip}\pdfbookmark[2]{#2}{result.\arabic{section}.#1}}
+\newcommand{\ev}{\operatorname{ev}_1}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{Real degrees in the Selberg class}{opening}
+\begin{center}
+{\LARGE\bfseries Real degrees in the Selberg class\par}
+\vspace{12pt}
+{\large Bodi Shaibat\par}
+\vspace{5pt}
+{\small\itshape Preprint, version 1.0\quad $\cdot$\quad 18 December 2026\par}
+\end{center}
+
+\begin{abstract}
+We propose a construction of entire functions in the ordinary Selberg
+class of every real degree $d>60/13$. The coefficients are real and
+completely multiplicative. The completion has one gamma factor and
+sign $+1$. The main step is to recover a difference of two Gaussians
+from its values at large primes. This includes the value at one, where
+the Dirichlet coefficient is prescribed. A derivative identity relating dimensions $d$ and $d+2$ controls
+the error of replacing a function by its mean over nearby primes.
+We invert this error in a space that records the integer values
+separately, then choose the prime coefficients by a contraction.
+We work out the estimates for degree $11/2$.
+\end{abstract}
+\tableofcontents
+
+\hd{The degree question}\label{intro}
+Can a member of the Selberg class have degree $11/2$ and completely
+multiplicative coefficients? At each prime the Euler factor would be
+the reciprocal of a polynomial of degree at most one. The degree of
+the function is twice the sum of the slopes in its gamma factors
+at infinity.
+
+The degree conjecture asserts that every member of the class has
+integral degree. For degrees below two, \mbox{Kaczorowski} and
+Perelli~\cite{KP} proved the conjecture. We propose a construction
+in a different range. A single example of degree $11/2$ would
+disprove the conjecture.
+
+\result{8}{Theorem 1. Real degrees}
+\begin{theorem}[proposed construction]\label{main}
+For every real $d>60/13$ and all sufficiently large real $M$ there
+is an entire member $F$ of the ordinary Selberg class of degree $d$.
+Its completion is entire and satisfies
+\[
+  \Lambda(s)=(M\pi^{-d/2})^s\Gamma(ds/2)F(s)=\Lambda(1-s).
+\]
+The coefficients $a(n)$ are real and completely multiplicative.
+They vanish at primes $p\le\sqrt M$ and satisfy $|a(p)|\ll p^{-\beta}$
+for some $\beta>0$.
+\end{theorem}
+
+\vfill
+\noindent\begin{minipage}{\linewidth}\footnotesize
+\emph{2020 Mathematics Subject Classification.} Primary 11M41. Secondary 11N05.\par
+\smallskip
+\emph{Preparation and status.} Bodi Shaibat directed the research. OpenAI Codex developed
+the argument and drafted the manuscript. ChatGPT revised parts of the proof and prepared
+this edition. The proposed proof awaits independent specialist verification.
+\end{minipage}
+\par
+\head{The ordinary class.}
+We write $\Sel$ for the class of Dirichlet series
+$F(s)=\sum_{n\ge1}a(n)n^{-s}$ with $a(1)=1$, absolutely convergent in
+$\Re s>1$, subject to the following conditions. The coefficients
+satisfy $a(n)\ll_\eps n^\eps$ for every $\eps>0$. For some nonnegative
+integer $m$, the function $(s-1)^m F(s)$ is entire of finite order.
+There is a completion
+\[
+  \Lambda(s)=Q^s\prod_{j=1}^r\Gamma(\lambda_j s+\mu_j)F(s),
+  \qquad \Lambda(s)=\omega\overline{\Lambda(1-\bar s)},
+\]
+where $Q,\lambda_j>0$, $\Re\mu_j\ge0$ and $|\omega|=1$. Finally,
+the branch of $\log F(s)$ tending to zero as $\Re s\to\infty$
+has an absolutely convergent Dirichlet series in $\Re s>1$ supported
+on prime powers, with coefficients $O(n^\theta)$ for some $\theta<1/2$.
+We verify directly in Section~\ref{completion} that $2\sum_j\lambda_j$
+is independent of the choice of completion for our functions.
+
+\head{Relation to earlier work.}
+Gu~\cite[Sections 5 and 6]{Gu} interpolates from prime values, inverts
+the interpolation error and solves for the Euler factors by a contraction.
+We use this strategy. In Gu's orthogonality examples the gamma degree is
+integral and the local denominators have that degree. Here we prescribe
+the gamma degree through an isometry in a real dimension and use one
+arithmetic mean on each interval. Complete multiplicativity then reduces
+the estimate for composites to a sum over tuples of primes.
+We give the argument in full and use none of Gu's conclusions about
+orthogonality or primitivity.
+
+\head{The identity to be solved.}
+Write $D=d/2$, $Y=\sqrt M$ and, for $x,t>0$, put
+\begin{equation}\label{gauss}
+ g_t(x)=\exp\{-\pi t(x/M)^{1/D}\},\qquad
+ f_t(x)=g_t(x)-t^{-D}g_{1/t}(x).
+\end{equation}
+The Mellin integral of $g_t(n)$ against $t^{Ds}\,dt/t$ is
+$(M\pi^{-D})^s\Gamma(Ds)n^{-s}$ for $\Re s>0$. Given the coefficient bounds of
+Theorem~\ref{main}, it therefore suffices to choose \emph{one}
+sequence such that
+\begin{equation}\label{target}
+  f_t(1)+\sum_{p>Y}a(p)f_t(p)
+     +\sum_{\Omega(n)\ge2}a(n)f_t(n)=0\qquad(t>0),
+\end{equation}
+where $\Omega$ counts prime factors with multiplicity. The first term
+is compulsory. The last sum is at least quadratic in the prime
+coefficients. We must recover the values of $f_t$ at one and at
+composites from the samples $f_t(p)$ with $p>Y$.
+
+\head{Plan of the proof.}
+We construct an isometry $\T$ for which $\T f_t=-f_t$.
+A derivative estimate for $\T$ controls the error of replacing a
+function by its mean over nearby primes. Inverting the resulting operator
+gives a reconstruction map $\K$ with two distinct bounds. Evaluation at
+one after reconstruction has small norm, which permits the contraction.
+Its action on a single prime sample decays with the prime, which
+controls each Euler factor. Section~\ref{completion} then recovers
+the functional equation from \eqref{target}.
+
+\head{Why the threshold occurs.}
+Put $\ell(x)=1+\max(0,\log x)$. Fix real parameters
+\begin{equation}\label{params}
+ \max\{1/3,2/d\}<\rho<13/30,\qquad
+ h=1-\rho,\qquad \frac1{2d}<\alpha<\frac1d .
+\end{equation}
+We use intervals of length comparable to $X^h$ at scale $X$.
+The prime count requires $h>17/30$. Summability of the reconstruction
+error in Section~\ref{inverse} requires $d\rho>2$. These strict
+inequalities leave room precisely when $d>60/13$. Also $\alpha<h/2$.
+Unless indicated otherwise, implied constants may depend on the fixed
+parameters, independently of $M$ and the scales being summed.
+
+
+\hd{A Gaussian transform in real dimension}\label{transform}
+
+For $c>0$ write $d\mu_c(r)=r^{c-1}\,dr$ on $(0,\infty)$.
+On the real span of $e_t(r)=e^{-\pi t r^2}$, $t>0$, set
+$\T_c e_t=t^{-c/2}e_{1/t}$. The identity
+\[
+ \langle e_t,e_u\rangle_{L^2(\mu_c)}
+   =\frac{\Gamma(c/2)}{2\pi^{c/2}(t+u)^{c/2}}
+   =\langle t^{-c/2}e_{1/t},u^{-c/2}e_{1/u}\rangle_{L^2(\mu_c)}
+\]
+makes this a well-defined isometry. Applying it twice gives the identity.
+
+The span is dense, both for a single measure $\mu_c$ and for
+$\mu_d+\mu_{d+2}$. Indeed, let $b$ be orthogonal to every $e_n$,
+$n\ge1$, for one of these measures $\mu$. The signed measure
+$b e_1\,d\mu$ is finite by Cauchy--Schwarz. Its image under
+$r\mapsto e^{-\pi r^2}$ has all polynomial moments zero, including
+the constant moment. Polynomial approximation on $[0,1]$ makes the
+image measure zero. The map is a homeomorphism onto $(0,1)$,
+so $b=0$ almost everywhere. Thus $\T_c$ extends to an isometric
+involution on $L^2(\mu_c)$.
+
+Use the variable $x=Mr^d$ and write $\T$ for $\T_d$ in this variable.
+Since $dx=(Md)\,d\mu_d(r)$, the transform is an isometry on $L^2(dx)$.
+In particular
+\begin{equation}\label{minus}
+ \T g_t=t^{-D}g_{1/t},\qquad \T f_t=-f_t .
+\end{equation}
+For any $X>0$ put $J_X=[X,2X)$ and write $\|\cdot\|_{2,X}$ for the
+unweighted $L^2$ norm there. The subscript $2$ alone refers to the
+whole positive half-line with measure $dx$.
+
+\result{10}{Lemma 2. Derivative and point values}
+\begin{lemma}\label{radial}
+Let $b\in L^2(dx)$ be supported on $J_Z$ and put $v=(XZ/M^2)^{1/d}$.
+Then $u=\T b$ has a locally absolutely continuous representative with
+\begin{align}
+ \|xu'\|_{2,X}&\ll v\|b\|_2,\label{der}\\
+ \sup_{X\le x\le2X}|u(x)|&\ll X^{-1/2}v\|b\|_2,\qquad
+ \|u\|_{2,X}\ll\min(1,v)\|b\|_2 .\label{small}
+\end{align}
+\end{lemma}
+\begin{proof}
+In radial coordinates write $B(r)=b(Mr^d)$.
+Differentiating the images of the Gaussians gives, on their span,
+\begin{equation}\label{radialid}
+  (\T_d B)'(r)=-2\pi r\,(\T_{d+2}B)(r).
+\end{equation}
+For every $B$ in both radial spaces, approximate in $L^2(\mu_d+\mu_{d+2})$.
+On each compact subinterval of $(0,\infty)$ the functions on the left
+before differentiation and the expressions on the right converge in
+ordinary $L^2$. Testing against a smooth compactly supported function
+gives \eqref{radialid} in the weak sense. This also gives the locally
+absolutely continuous representative.
+
+Since $x\partial_x=(r/d)\partial_r$, we obtain
+\[
+ \|xu'\|_{2,X}^2
+ =\frac{4\pi^2 Md}{d^2}
+ \int_{\{r:\, Mr^d\in J_X\}} r^2|\T_{d+2} B(r)|^2\,d\mu_{d+2}(r).
+\]
+On this region $r^2\ll(X/M)^{2/d}$. Isometry in dimension $d+2$
+and the support of $B$ give
+\[
+ \|\T_{d+2}B\|_{L^2(\mu_{d+2})}^2
+ =\int |B(r)|^2 r^2\,d\mu_d(r)
+ \ll (Z/M)^{2/d}\frac{\|b\|_2^2}{Md}.
+\]
+This proves \eqref{der}. To recover a point value, integrate towards
+infinity. On $J_W$ with $W=2^jX$, $j\ge0$, Cauchy--Schwarz gives
+\[
+ \int_W^{2W}|u'(x)|\,dx
+ \le (2W)^{-1/2}\|xu'\|_{2,W}
+ \ll X^{-1/2}v\,2^{j(1/d-1/2)}\|b\|_2 .
+\]
+The series converges since $d>2$. Thus $u$ has a limit at infinity,
+and square integrability forces the limit to be zero. Summing from
+$X$ bounds $|u(x)|$ for all $x\in[X,2X]$. Integration over $J_X$,
+together with the isometry on $L^2(dx)$, proves \eqref{small}.
+\end{proof}
+
+\head{Traces at integers.}
+For an absolutely continuous $u$ on a closed interval $J$ with
+$1/4\le |J|\le1$, integrate $(|u|^2)'$ from a point where $|u|^2$
+does not exceed its average. This gives
+\begin{equation}\label{trace}
+ \sup_J |u|^2
+ \le |J|^{-1}\|u\|_{L^2(J)}^2+2\|u\|_{L^2(J)}\|u'\|_{L^2(J)} .
+\end{equation}
+For $X\ge2$ intersect $[n-1/2,n+1/2]$ with $[X,2X]$ for each
+integer $n\in J_X$. The resulting intervals have disjoint interiors
+and length at least $1/2$. Sum \eqref{trace} and use Cauchy--Schwarz to obtain
+\begin{equation}\label{inttrace}
+ \sum_{n\in J_X}|u(n)|^2
+ \ll \|u\|_{2,X}^2+\|u\|_{2,X}\|u'\|_{2,X}.
+\end{equation}
+For $v$ large, this estimate uses just one power of the derivative
+in the squared norm. That saving will determine the lower bound on $\alpha$.
+
+\hd{Prime samples and integer values}\label{samples}
+
+The transform uses a function up to equality almost everywhere.
+The Euler product also requires its values at individual integers.
+We keep these two kinds of data as separate components of a real
+Hilbert space. Define $\nu$ by complete multiplicativity, with
+$\nu(1)=1$ and $\nu(p)=\mathbf 1_{p>Y}\ell(p)^{-3}$. Set
+\begin{equation}\label{measure}
+  dm(x)=x^{2\alpha}\ell(x)^{-4}\,dx+\sum_{n\ge1}n^{2\alpha}\nu(n)\delta_n,
+  \qquad \HH=L^2(dm).
+\end{equation}
+A continuous function in $\HH$ is always assigned its actual integer
+values. For a general vector the values at positive-mass atoms are
+independent coordinates. Write $\ev$ for evaluation at the unit atom.
+It has norm one. The restriction $S$ to primes above $Y$ maps $\HH$
+with norm at most one into the sequence space $\PP$ with norm
+\[
+  \|s\|_{\PP}^2=\sum_{p>Y}p^{2\alpha}\nu(p)|s_p|^2.
+\]
+
+Partition $[Y,\infty)$ into $J_X$ with $X=2^jY$, $j\ge0$. Divide each
+$J_X$ into $\lceil X^\rho\rceil$ equal half-open intervals, called cells.
+Each has length $H\asymp X^h$. For a cell $I$ write $\PP_I$ for its
+set of primes greater than $Y$ and $N_I$ for their number.
+
+\result{8}{Lemma 3. Mass of a cell}
+\begin{lemma}\label{mass}
+For all sufficiently large $M$, uniformly over all the cells,
+\[
+  N_I\asymp H/\ell(X),\qquad
+  \sum_{n\in I}\nu(n)\ll H/\ell(X)^4,\qquad
+  m(I)\ll X^{2\alpha}H/\ell(X)^4 .
+\]
+\end{lemma}
+\begin{proof}
+We use Guth and Maynard~\cite[Corollary 1.3 of the preprint]{GM}.
+For fixed $\eps>0$ their prime count is asymptotic to $y/\log x$
+uniformly when $x^{17/30+\eps}\le y\le x^{0.99}$. Since
+$17/30<h<2/3$, it gives the first estimate. Changing endpoint
+conventions and omitting a possible prime at $Y$ costs $O(1)$.
+Each prime in $\PP_I$ contributes $O(\ell(X)^{-3})$ to the second sum.
+
+Choose $0<\delta<1/4$ so small that $\rho/(1-\delta)<13/30$.
+First consider composites with a prime factor $p\ge X^{1-\delta}$.
+Writing $n=qp$ gives $1<q\le2X^\delta$. If $I=[A,A+H)$, the
+interval for $p$ starts at $x=A/q$ and has length $y=H/q$.
+The same prime count applies after division. Indeed,
+\[
+ \frac{\log y}{\log x}
+ =1-\frac{\rho\log X}{\log(X/q)}+O(1/\log X).
+\]
+The error is uniform since $\log(X/q)\ge(1-\delta)\log X-\log 2$.
+The limiting lower bound is $1-\rho/(1-\delta)>17/30$,
+and the limiting upper bound is $h<0.99$. Thus a single positive
+$\eps$ works for all $q$ once $M$ is large. The number of possible
+primes is $O(H/(q\ell(X)))$. Since $\ell(p)\asymp\ell(X)$, we obtain
+\[
+ \sum_{\substack{qp\in I,\ q>1\\p\ {\rm prime},\ p\ge X^{1-\delta}}}
+       \nu(qp)
+ \ll \frac{H}{\ell(X)^4}\sum_{q>1}\frac{\nu(q)}q .
+\]
+The last sum is $\prod_{p>Y}(1-\nu(p)/p)^{-1}-1=o(1)$, by comparison
+with the convergent series $\sum_{n\ge2}1/(n\ell(n)^3)$.
+
+For the remaining composites, multiply the prime factors in any order
+until the product $r$ first reaches $X^{\delta/2}$. The last factor
+is smaller than $X^{1-\delta}$, so $r<X^{1-\delta/2}$ and
+$s=n/r\ge X^{\delta/2}$. Since $\ell(rs)\le\ell(r)\ell(s)$ for
+$r,s\ge1$, complete multiplicativity gives $\nu(k)\le\ell(k)^{-3}$
+for every integer $k\ge1$. Consequently
+$\nu(n)\le\ell(r)^{-3}\ell(s)^{-3}\ll\ell(X)^{-6}$.
+There are at most $H+1$ integers in the cell. This proves the
+second bound. Adding the continuous mass in \eqref{measure} gives
+the third.
+\end{proof}
+
+\head{Averaging on each cell.}
+For $s\in\PP$ put $\B s=0$ below $Y$ and assign the same mean
+to both components on $I$ by the formula
+\[
+ (\B s)(x)=\frac1{N_I}\sum_{p\in\PP_I}s_p\qquad(x\in I).
+\]
+By Cauchy--Schwarz the squared norm on $I$ is at most
+\[
+  \frac{m(I)}{N_I}\sum_{p\in\PP_I}|s_p|^2
+  \ll\sum_{p\in\PP_I}p^{2\alpha}\nu(p)|s_p|^2 .
+\]
+Hence $\B:\PP\to\HH$ is uniformly bounded. If $\mathbf e_p$ is the
+sequence with a single one at $p\in I$, Lemma~\ref{mass} gives
+\begin{equation}\label{column}
+  \|\B\mathbf e_p\|_{\HH}=\frac{\sqrt{m(I)}}{N_I}
+       \ll \frac{p^{\alpha-h/2}}{\ell(p)} .
+\end{equation}
+A bound on the operator norm alone would allow a large isolated prime
+coefficient. We use \eqref{column} to rule this out in Section~\ref{coefficients}.
+
+
+
+\hd{Inverting the sampling error}\label{inverse}
+
+Start with $b\in\HH$ whose continuous component is supported on
+finitely many $J_Z$ with $Z\in Y2^{\mathbb Z}$. Ignore its input
+atoms and take the continuous representative $u=\T b$ given by
+Lemma~\ref{radial} and linearity. Define the output, including its atoms, by
+\begin{equation}\label{difference}
+ (Eb)(x)=
+ \begin{cases}
+  -u(x), & 0<x<Y,\\[2pt]
+  \displaystyle\frac1{N_I}\sum_{p\in\PP_I}u(p)-u(x), & x\in I .
+ \end{cases}
+\end{equation}
+The difference is essential. We estimate it directly without assuming
+that $\T$ acts boundedly on the whole weighted space.
+
+\result{7}{Proposition 4. Reconstruction from prime values}
+\begin{proposition}\label{error}
+The operator $E$ extends to $\HH$ with $\|E\|=o(1)$ as $M\to\infty$.
+For every $t>0$ one has $Ef_t=f_t-\B S f_t$ in $\HH$, including
+the coordinate at one.
+\end{proposition}
+\begin{proof}
+Restrict the continuous input to $J_Z$. Passing to the unweighted
+norm costs
+\begin{equation}\label{input}
+  \|b\|_2\ll Z^{-\alpha}\ell(Z)^2\|b\|_{\HH}.
+\end{equation}
+Write $E_{X,Z}$ for the part of the output on $J_X$, including all
+its atoms except the one at $x=1$. Both $X$ and $Z$ run through $Y2^{\mathbb Z}$.
+We sum the operator norms, treating the unit coordinate separately.
+
+\head{Continuous output below $Y$.}
+Set $v=(XZ/M^2)^{1/d}$. By \eqref{small} and \eqref{input},
+\[
+ \|E_{X,Z}\|\ll X^\alpha Z^{-\alpha}\ell(Z)^2\min(1,v)\qquad(X<Y).
+\]
+At $Z_0=M^2/X$ the two bounds coincide. The powers of $Z$ on the
+two sides are $1/d-\alpha>0$ and $-\alpha<0$. Thus
+\[
+ \sum_Z\|E_{X,Z}\|\ll (X/M)^{2\alpha}\ell(M^2/X)^2,\qquad
+ \sum_{X<Y}\sum_Z\|E_{X,Z}\|\ll M^{-\alpha}\ell(M)^2 .
+\]
+Here and below one may split at a point between successive dyadic
+scales. At distance $j$ scales from the split the logarithmic weight
+costs at most a factor $O((1+j)^2)$ relative to its value there.
+Strict geometric decay absorbs this factor.
+
+\head{The missing value at one.}
+No integer strictly between $1$ and $Y$ has positive mass.
+For the unit coordinate write $v_1=(Z/M^2)^{1/d}$. Applying
+\eqref{small} on $[1,2]$ gives the first estimate below. Applying
+\eqref{trace} there with isometry and \eqref{der} gives the second. Thus
+\[
+ |u(1)|\ll v_1\|b\|_2,\qquad
+ |u(1)|\ll(1+v_1)^{1/2}\|b\|_2 .
+\]
+After \eqref{input}, the power of $Z$ up to $M^2$ is $1/d-\alpha>0$.
+Above $M^2$ it is $1/(2d)-\alpha<0$. The norm sum for this coordinate
+is $O(M^{-2\alpha}\ell(M)^2)$. This is where the strict lower bound on
+$\alpha$ in \eqref{params} enters.
+
+\head{Output at or above $Y$.}
+There are two useful estimates. First, for $x,p$ in the same cell,
+$|u(p)-u(x)|\le\sqrt H\|u'\|_{L^2(I)}$. Multiplying its square
+by the mass of the cell and summing gives
+\[
+ \|Eb\|_{L^2(J_X,dm)}^2
+ \ll X^{2\alpha}H^2\|u'\|_{2,X}^2
+ \ll X^{2\alpha} X^{-2\rho}v^2\|b\|_2^2 .
+\]
+Second, the squared norm of the means is bounded by
+$C X^{2\alpha}\sum_{n\in J_X}|u(n)|^2$ by the calculation preceding
+\eqref{column}. The same bound holds for the atomic part of $u$.
+For its continuous part use isometry. From \eqref{inttrace} and
+\eqref{der} the integer sum is $O((1+v/X)\|b\|_2^2)$. Combining
+these estimates with \eqref{input} gives
+\begin{equation}\label{high}
+ \|E_{X,Z}\|\ll X^\alpha Z^{-\alpha}\ell(Z)^2
+      \min\{X^{-\rho}v,\ 1+\sqrt{v/X}\}.
+\end{equation}
+
+Split the sum at $Z_*=M^2X^{d\rho-1}$, where $v=X^\rho$.
+Below this scale the power of $Z$ in the first bound is $1/d-\alpha>0$.
+Above it, the two powers in the second bound are $-\alpha$ and
+$1/(2d)-\alpha$, both negative. At the split $\sqrt{v/X}\le1$, so
+\begin{equation}\label{total}
+ \sum_Z\|E_{X,Z}\|
+ \ll X^\alpha Z_*^{-\alpha}\ell(Z_*)^2
+ =M^{-2\alpha}X^{-\alpha(d\rho-2)}\ell(Z_*)^2 .
+\end{equation}
+Since $d\rho>2$, summing over $X\ge Y$ gives a bound of order
+$M^{-2\alpha}Y^{-\alpha(d\rho-2)}\ell(M)^2$. In particular the sum tends to zero.
+
+\head{Identification of the limit.}
+Each block extends to $\HH$ by first projecting onto the continuous
+input on $J_Z$. The blocks, including those for the unit coordinate,
+are absolutely summable in operator norm. Their sum agrees with
+\eqref{difference} on the dense subspace of finite continuous
+truncations, vanishes on purely atomic inputs and has norm $o(1)$.
+For the identity on $f_t$ we must still justify each point value in
+\eqref{difference}. Ordinary $L^2$ convergence alone would leave
+those values undetermined.
+
+Fix $M,t$ and truncate the continuous part of $f_t$ to the union of
+$J_{2^jY}$ for $|j|\le k$, retaining the original input atoms.
+Call the resulting vector $b_k$. It converges in $\HH$ to $f_t$.
+In radial coordinates the continuous truncations also converge in
+$L^2(\mu_d+\mu_{d+2})$, since the two Gaussians are bounded at zero
+and decrease exponentially in $r^2$ at infinity. By the two isometries
+and \eqref{radialid}, the transformed truncations and their first
+derivatives converge in $L^2$ on each compact subinterval of
+$(0,\infty)$. The change of variables is smooth there with smooth
+inverse. Applying \eqref{trace} to differences on finitely many intervals
+gives local uniform convergence in $x$, with limit $-f_t$ by \eqref{minus}.
+
+Each fixed cell contains finitely many prime samples. On it the
+right side of \eqref{difference} therefore converges uniformly to
+$f_t-\B S f_t$, including every atom in the cell. Below $Y$ the
+convergence is uniform on compact subintervals, in particular at one.
+Since $Eb_k\to Ef_t$ in $\HH$, these limits identify both components
+of $Ef_t$ throughout $(0,\infty)$.
+\end{proof}
+
+\head{Reconstruction.}
+For large $M$ set $\K=(I-E)^{-1}\B$. The Neumann series gives a
+bounded map from $\PP$ to $\HH$. More precisely,
+\begin{equation}\label{reconstruction}
+  \|\K\|\ll1,\qquad \K S f_t=f_t\quad(t>0),\qquad
+  \|\ev\K\|=o(1).
+\end{equation}
+Indeed, Proposition~\ref{error} gives $(I-E)f_t=\B S f_t$.
+For the last assertion, $\B$ is zero at one, so
+$\ev\K=\ev E\K$. The map thus recovers the compulsory
+term in \eqref{target} with a norm tending to zero.
+
+\hd{A single set of prime coefficients}\label{coefficients}
+
+Identify the real dual $\PP^*$ with sequences $c=(c_p)_{p>Y}$
+under the pairing $\sum_{p>Y}c_p s_p$. The corresponding norm is
+\[
+ \|c\|_*^2=\sum_{p>Y}\frac{|c_p|^2}{p^{2\alpha}\nu(p)} .
+\]
+Set $c_p=0$ for $p\le Y$. Extend $a_c(p)=c_p$ completely
+multiplicatively with $a_c(1)=1$. For $b\in\HH$ and $\|c\|_*\le1/2$ set
+\[
+ L_c(b)=\sum_{\substack{\Omega(n)\ge2\\\nu(n)>0}}a_c(n)b(n).
+\]
+We omit the zero-mass coordinates, whose coefficients vanish.
+The next estimate uses the same factor $\nu(p)$ at every occurrence
+of a prime, including repeated occurrences in a prime power.
+
+\result{15}{Lemma 5. The composite terms}
+\begin{lemma}\label{products}
+On $\|c\|_*,\|c'\|_*\le r\le1/2$ we have
+$\|L_c\|_{\HH^*}\ll r^2$ and
+$\|L_c-L_{c'}\|_{\HH^*}\ll r\|c-c'\|_*$.
+\end{lemma}
+\begin{proof}
+For each integer with $\Omega(n)=k$ choose its nondecreasing tuple
+of prime factors. Enlarging this set to all ordered tuples, with
+repetitions allowed, bounds the squared dual norm at level $k$ by
+\[
+ \sum_{\substack{\Omega(n)=k\\\nu(n)>0}}\frac{|a_c(n)|^2}{n^{2\alpha}\nu(n)}
+ \le \sum_{p_1,\ldots,p_k>Y}\prod_{j=1}^k
+       \frac{|c_{p_j}|^2}{p_j^{2\alpha}\nu(p_j)}
+ =\|c\|_*^{2k}.
+\]
+The equality on the right uses the product of the $k$ independent
+sums. For the difference, telescope the two products in the chosen
+order. Each term has one difference and $k-1$ factors from the two
+sequences. The same enlargement bounds the norm of each term by
+$r^{k-1}\|c-c'\|_*$. The triangle inequality costs a factor of $k$.
+Summing $r^k$ and $kr^{k-1}$ over $k\ge2$ gives the two assertions.
+Cauchy--Schwarz against the atomic norm of $b$ gives absolute convergence.
+\end{proof}
+
+\head{The fixed point.}
+For $\|c\|_*\le1/2$ define the functional on $\PP$ by
+\[
+            \Phi(c)=-(\ev+L_c)\K .
+\]
+By \eqref{reconstruction} and Lemma~\ref{products}, on the closed ball
+of radius $r\le1/2$ we have, with $C$ independent of large $M$,
+\[
+ \|\Phi(c)\|_*\le\|\ev\K\|+Cr^2,\qquad
+ \|\Phi(c)-\Phi(c')\|_*\le Cr\|c-c'\|_* .
+\]
+First fix $0<r\le1/2$ with $Cr<1/2$, then choose $M$ so large that
+$\|\ev\K\|\le r/2$. The contraction principle gives a fixed point
+in the ball. Neither the ball nor the map involves $t$. For every
+$t>0$, pairing this same fixed point with $S f_t$ yields
+\[
+   \sum_{p>Y}c_p f_t(p)=-(\ev+L_c)\K S f_t
+       =-f_t(1)-L_c(f_t).
+\]
+This is \eqref{target}. Finally, applying the functional to
+$\mathbf e_p$ and using \eqref{column} gives
+\begin{equation}\label{individual}
+ |c_p|\le(1+\|L_c\|)\|(I-E)^{-1}\|\|\B\mathbf e_p\|_{\HH}
+       \ll p^{\alpha-h/2}/\ell(p).
+\end{equation}
+Here $\beta=h/2-\alpha>0$. Since $p>Y$ for every active prime and the
+constant is uniform in $M$, we can require $M$ large enough that
+$|c_p|\le1$ for every prime. It follows that $|a_c(n)|\le1$ for all $n$.
+
+
+\hd{Completion and degree}\label{completion}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Put $a(n)=a_c(n)$ for the fixed point of Section~\ref{coefficients}.
+The bound $|a(n)|\le1$ implies the Ramanujan estimate and absolute
+convergence of $F(s)=\sum_{n\ge1}a(n)n^{-s}$ for $\Re s>1$.
+Complete multiplicativity gives, in this half-plane,
+\[
+ F(s)=\prod_{p>Y}(1-c_p p^{-s})^{-1},\qquad
+ \log F(s)=\sum_{p>Y}\sum_{k\ge1}\frac{c_p^k}{k p^{ks}} .
+\]
+The logarithm converges absolutely and has coefficients of modulus at
+most one. This verifies the prime-power condition with $\theta=0$.
+
+\head{The functional equation.}
+Write $\Theta(t)=\sum_{n\ge1}a(n)g_t(n)$. By \eqref{target},
+$\Theta(t)=t^{-D}\Theta(1/t)$. For $t\ge1$ we have
+$\Theta(t)=O_M(e^{-\kappa_M t})$ with $\kappa_M=\pi M^{-1/D}/2$.
+Indeed, use half the exponent in $g_t(n)$ for this decay and sum
+the remaining halves at $t=1$. For $\sigma=\Re s>1$,
+\[
+ \sum_{n\ge1}|a(n)|\int_0^\infty g_t(n)t^{D\sigma}\,\frac{dt}{t}
+ = (M\pi^{-D})^\sigma\Gamma(D\sigma)
+   \sum_{n\ge1}\frac{|a(n)|}{n^\sigma}<\infty .
+\]
+Integrate term by term, split at one and put $t=1/u$ in the lower integral. This gives
+\begin{align}
+  (M\pi^{-D})^s\Gamma(Ds)F(s)
+  &=\int_0^\infty\Theta(t)t^{Ds}\,\frac{dt}{t}\notag\\
+  &=\int_1^\infty\Theta(t)
+       \bigl(t^{Ds}+t^{D(1-s)}\bigr)\,\frac{dt}{t} .\label{fold}
+\end{align}
+The last integral converges locally uniformly on the plane and
+is invariant under $s\mapsto1-s$. Reality of $\Theta$ gives the
+conjugate form of the functional equation with sign $+1$.
+
+For $|s|\le R$ the last integral is bounded in modulus by a constant
+depending on $M$ times
+$\kappa_M^{-D(R+1)}\Gamma(D(R+1))$.
+Its growth is thus at most $\exp(O_M((R+1)\log(R+2)))$.
+Multiplication by $(M\pi^{-D})^{-s}/\Gamma(Ds)$ preserves entireness
+and finite order, since the reciprocal gamma function is entire of
+order one. This gives the continuation of $F$ required in the
+definition of $\Sel$.
+
+\head{The degree.}
+For any admissible completion in Section~\ref{intro}, fix $\sigma>1$.
+The Euler product ensures that $F(\sigma+it)\ne0$. Taking absolute
+values in the functional equation and applying Stirling's formula gives
+\[
+ \frac{|F(1-\sigma+it)|}{|F(\sigma+it)|}
+ \sim\left(Q^2\prod_{j=1}^r(\lambda_j |t|)^{2\lambda_j}
+       \right)^{\sigma-1/2}
+ \qquad (|t|\to\infty).
+\]
+Each pair of gamma factors has the same imaginary part
+$\lambda_j t+\Im\mu_j$ on the two lines, so the exponential terms
+cancel. The power of $|t|$ on the right determines $2\sum_j\lambda_j$
+independently of the presentation. In \eqref{fold} the single slope is
+$D$, giving degree $2D=d$.
+\end{proof}
+
+\hd{The example of degree \texorpdfstring{$11/2$}{11/2}}\label{example}
+Take $d=11/2$, so the gamma factor is $\Gamma(11s/4)$. Choose
+\[
+   \rho=\frac25,\qquad h=\frac35,\qquad
+   \alpha=\frac1{10},\qquad \delta=\frac1{20}.
+\]
+For a cell of length comparable to $X^{3/5}$, division by
+$q\le 2X^{1/20}$ leaves a limiting exponent of at least $11/19$
+relative to $X/q$. Thus the same prime estimate applies before and
+after division. Table~\ref{margins} gives the margins in the argument.
+
+\begin{table}[htb]
+\centering\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\hline
+Estimate & Positive quantity & Value\\
+\hline
+Prime count on a cell & $h-17/30$ & $1/30$\\
+Prime count after division & $1-\rho/(1-\delta)-17/30$ & $7/570$\\
+Integration to infinity & $1/2-1/d$ & $7/22$\\
+Input below the split & $1/d-\alpha$ & $9/110$\\
+Trace above the split & $\alpha-1/(2d)$ & $1/110$\\
+Sum over output scales & $\alpha(d\rho-2)$ & $1/50$\\
+Decay at a prime & $h/2-\alpha$ & $1/5$\\
+\hline
+\end{tabular*}
+\caption{Strict inequalities for degree $11/2$.}\label{margins}
+\end{table}
+
+\Needspace{11\baselineskip}
+In particular $Z_*=M^2X^{6/5}$ in \eqref{high}. The slowly decreasing
+term above this split has power $-1/110$ in $Z$. Summing first over $Z$
+as in \eqref{total} gives
+\[
+  \sum_Z\|E_{X,Z}\|\ll M^{-1/5}X^{-1/50}\ell(M^2X^{6/5})^2 .
+\]
+The remaining sum over $X\ge\sqrt M$ is
+$O(M^{-21/100}\ell(M)^2)$. By \eqref{individual} the prime coefficients
+satisfy $|a(p)|\ll p^{-1/5}/\ell(p)$. The construction gives no numerical threshold for $M$. At $d=60/13$ the two strict restrictions on $\rho$ meet.
+The argument gives no conclusion at that endpoint.
+
+\head{Correspondence.}
+I welcome questions about the proof, especially the recovery of integer
+values in Proposition~\ref{error}. I am happy to discuss the argument by
+email or on a mutually arranged call.
+
+\head{Author contribution and AI use declaration.}
+Bodi Shaibat directed the research and selected the result for this
+paper. OpenAI Codex developed the construction and drafted the proof
+in Sections~\ref{intro}--\ref{completion}, including the Gaussian
+isometry, the weighted space, the error estimates and the fixed point.
+ChatGPT edited and typeset this version, derived the estimate by
+integration from infinity in Lemma~\ref{radial}, adapted the prime
+count after division in Lemma~\ref{mass} and supplied the local
+uniform convergence argument in Proposition~\ref{error}. The numerical
+checks in Section~\ref{example} concern the exponents only.
+The proof awaits independent specialist review.
+
+\Needspace{11\baselineskip}
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\bibitem{Gu} Q.~Gu, \emph{Counterexamples to Selberg's orthogonality
+conjectures}, preprint (2026).
+\href{https://hexagonmath.org/2612.02573v3}{Hexagon 2612.02573v3}.
+\bibitem{GM} L.~Guth and J.~Maynard, \emph{New large value estimates for
+Dirichlet polynomials}, \pub{10.4007/annals.2026.203.2.6}{Ann. of Math.
+(2) \textbf{203} (2026), 623--675}. \arxiv{2405.20552}.
+\bibitem{KP} J.~Kaczorowski and A.~Perelli, \emph{On the structure of the
+Selberg class, VII.\ $1<d<2$}, \pub{10.4007/annals.2011.173.3.4}{Ann. of
+Math. (2) \textbf{173} (2011), 1397--1441}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,569 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[width=158mm,top=27mm,bottom=27mm,headheight=14pt,headsep=6mm,footskip=12mm,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,array,amsmath,amssymb,amsthm,needspace,fancyhdr}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hypersetup{pdftitle={Five-graviton scattering from the rank-three BFSS Hamiltonian},pdfauthor={Bodi Shaibat},pdfsubject={BFSS matrix theory. Proposed proof, revision 1.1},pdfkeywords={BFSS, matrix mechanics, supergravity, scattering, threshold, breakup}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\scshape Bodi Shaibat}
+\fancyhead[CO]{\small\scshape Five-graviton scattering in BFSS}
+\renewcommand{\thepage}{\arabic{page}}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\jot}{4pt}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-3.1ex plus -.8ex minus -.2ex}{1.55ex plus .2ex}{\centering\normalfont\large\scshape}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\l@section}[2]{\@dottedtocline{1}{0pt}{1.6em}{#1}{#2}}
+\renewcommand{\tableofcontents}{\par\medskip\centerline{\scshape Contents}\smallskip\begingroup\small\@starttoc{toc}\endgroup}
+\makeatother
+\newcommand{\hd}[1]{\Needspace{6\baselineskip}\section{#1}}
+\newcommand{\step}[1]{\par\Needspace{4\baselineskip}\noindent\textbf{#1.}\enspace}
+\newcommand{\noteid}[1]{\hyperlink{support-#1}{\textup{#1}}}
+\newcommand{\noteref}[2][]{\hyperlink{support-#2}{\textup{[#2#1]}}}
+\newcommand{\paperheading}{%
+\thispagestyle{plain}\pdfbookmark[0]{Five-graviton scattering from the rank-three BFSS Hamiltonian}{start}
+\begin{center}
+{\Large\bfseries Five-graviton scattering from the\\[2pt]rank-three BFSS Hamiltonian\par}
+\vspace{10pt}
+{\scshape Bodi Shaibat\par}
+\vspace{5pt}
+{\small\itshape Preprint, revision 1.1\quad $\cdot$\quad 17 December 2026\par}
+\end{center}}
+\renewenvironment{abstract}{\begin{list}{}{\setlength{\leftmargin}{1.8em}\setlength{\rightmargin}{1.8em}\setlength{\parsep}{0pt}}\item\relax\small\textsc{Abstract.}\enspace\ignorespaces}{\end{list}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\X}{\mathcal X}
+\newcommand{\vv}{^{\vee}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\avg}{\mathbb M}
+\newcommand{\one}{\mathbf1}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\vp}{\vartheta}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\av}{\operatorname{av}}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+
+
+
+\newcommand{\Spin}{\operatorname{Spin}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\id}{\operatorname{Id}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\half}{\tfrac12}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\cc}{\mathfrak c}
+
+
+\newcommand{\g}{\mathfrak g}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\K}{\mathfrak k}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\di}{\mathrm{div}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\slow}{\mathrm{s}}
+\newcommand{\fast}{\mathrm{f}}
+
+\newcommand{\Sf}{\mathcal S}
+\newcommand{\Wa}{\mathfrak D}
+\newcommand{\sg}{\mathfrak s}
+\newcommand{\bM}{\mathbf M}
+\newcommand{\bL}{\mathbf L}
+\newcommand{\bJ}{\mathbf J}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\bD}{\mathbf D}
+\newcommand{\bW}{\mathbf W}
+\newcommand{\bE}{\mathbf E}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cDg}{\mathfrak B}
+
+
+
+\begin{document}
+\paperheading
+\begin{abstract}
+We study the breakup of a two-unit bound state by a unit projectile in the massless $\SU(3)$ BFSS matrix model. We propose that the leading transition at momentum scale $k$ is $k^{27/2}$ times the eleven-dimensional five-point supergravity tree, in the normalization of Theorem~\ref{main}. The comparison is weak in angle and allows arbitrary smooth angular tests on a compact positive band of scaled energies. The graviton components give the Einstein amplitude. We isolate a virtual bound pair, classify the contributions from the three collision regions and use the sixteen supersymmetry identities to recover low angular modes. The proposed proof depends on the companion manuscripts listed on page~\pageref{support}.
+\end{abstract}
+\tableofcontents
+\hd{Introduction and main result}
+Banks, Fischler, Shenker and Susskind \cite{BFSS} proposed a large-$N$ description of M-theory. Susskind \cite{Su} subsequently proposed a finite-rank interpretation. We consider the five-graviton amplitude at rank three in the breakup channel
+\[
+                (1,2)\longrightarrow(1,1,1).
+\]
+The entries count longitudinal momentum units. The incident bound pair has a tail that extends into the region of three separated particles. In the reverse direction an outgoing pair can have a component along the bound state. Both effects enter at leading order.
+
+Herderschee and Maldacena \cite{HM} computed a three-graviton amplitude with an additional compact dimension. Sanjurjo and Zikopoulos \cite{SZ} studied the two-body bound state numerically. Qi's work on finite-rank scattering \cite{Sc} addresses completeness of the particle channels. Determining a transition coefficient in those channels requires further information.
+
+Qi \cite[Theorem~5.1 and Appendix~F]{Qi} obtained the leading Einstein amplitude, including its normalization, for selected breakup packets. The measurement projects onto high orbital weights and keeps the ratios $|j|/|P|$ for $j=a,b,c$ in Qi's notation away from $1/2$ and $1$. That selection removes the contact term and single poles. Their angular degrees are bounded in at least one pair. We ask whether the same Einstein comparison holds for arbitrary smooth angular tests, including low harmonics and supports meeting a pair coincidence.
+
+\par\medskip
+\noindent\emph{Reading guide.} Theorem~\ref{main} is conditional on the inputs on page~\pageref{assumptions}. Numbers in brackets cite external works. Letters refer to the author's supporting manuscripts in the separate full volume. Their proofs are needed to assess the result.\par
+\vfill
+\begingroup\footnotesize
+\noindent\emph{Preparation and status.} Bodi Shaibat directed the project. OpenAI Codex generated the proposed arguments and computational checks. ChatGPT assisted with review and editing. The proof and its supporting manuscripts await independent verification. The machine-checked identities cover selected algebraic steps only.\par
+\endgroup
+\clearpage
+\step{Channels and normalization}
+Use the massless $\SU(3)$ matrix Hamiltonian with nine traceless Hermitian positions, the trace metric, unit coupling, and the Gauss constraint, with $H$ twice the physical energy as in \noteref{I}. Work at zero total transverse momentum. The incoming relative space of the $1+2$ channel has dimension nine with momentum $p$ and spin $\Sf$ of dimension 256. In the ordered outgoing $1+1+1$ channel take any orthonormal relative Jacobi momenta $(x_i,y_i)$ of \noteref{F}, with $y_i$ pointing to spectator $i$. Its spin is $\Sf\widehat\otimes\Sf$, with the common center omitted throughout. Use full Lebesgue measure and the graded permutation projection. Physical momenta are $k$ times the scaled momenta. On shell $\lambda=p^2=x_i^2+y_i^2$, and the doubled energy is $k^2\lambda$. The incoming bound state has the positive splitting phase of \noteref{K}. Write $\bS_{OI}$ for the exact outgoing-against-incoming block of \noteref{A}. Set $r=\sqrt\lambda$ and
+\[
+                c_d(r)=(r^{d-2}/2)^{1/2},\qquad d=9,18.
+\]
+
+\begin{thm}[Proposed breakup law]\label{main}
+Assume the analytic and algebraic inputs on page~\pageref{assumptions}. For smooth incident data $f$ on $S^8$ and smooth outgoing data $g$ on $S^{17}$ with the stated symmetry, uniformly for $r$ in a compact subinterval of $(0,\infty)$ as $k\downarrow0$,
+\begin{align}
+ \ip{g}{\bS_{OI}(kr)f}
+     &=-2\pi\ii\, k^{27/2} c_9(r)c_{18}(r)
+       \int_{S^{17}\times S^8}
+          \ip{g(v')}{T(rv',rv) f(v)}\,dv'\,dv
+                  +O(k^{27/2+\tau}),\label{result}
+\end{align}
+where $\tau>0$ and $T$ is the unique rational Ward solution specified by the two residue families and tree pole structure of \noteref[, Thm.~1]{F}. The representative is the one continuous on smooth angular tests. The error is bounded by finitely many smooth seminorms uniformly on the indicated interval. The kernel is locally integrable across all outgoing pair coincidences and is not identically zero.
+\end{thm}
+
+The comparison of $T$ with the eleven-dimensional supergravity tree uses the classical action of Cremmer, Julia and Scherk \cite{CJS} and the normalization and argument of \noteref[, \S4]{F}. In particular the graviton components are the Einstein ones. The corresponding packet law uses the same $-2\pi\ii\,k^{27/2}$, the product of the scaled momentum measures and a delta function imposing equality of doubled energies. The limit is weak in angle. Pointwise convergence of the exact kernel remains open here.
+
+\medskip\step{Proof strategy}
+A wall is a region where two particles are close relative to the distance to the third. On such a region $S$ measures the size of the pair and $R$ the long separation. We first impose an auxiliary lower bound of four on the incident orbital degree. No cut on the outgoing pair degrees enters the argument.
+
+\begin{enumerate}
+\item The stationary identity in \noteref[, Thm.~1]{A} reduces the transition to one current with prefactor $-2\pi\ii/k^2$. Thus the relevant order of the current is $k^{31/2}$. Section~2 separates the contributions to this current. Section~3 evaluates the projection on the short bound state.
+\item Section~4 subtracts the long-distance force on each wall. At order eleven the original spectator gives a bound of order $R^{-11}$ per short dyadic shell. The matching of the two leading coefficients is used to improve this to $R^{-11}S^{-3/2}$ to permit summation. This is the endpoint in Proposition~\ref{local}.
+\item Section~5 transforms the remaining terms to momentum space. Section~6 first restores incident degrees zero through three and then applies the Ward equations to each coefficient. The uniqueness theorem of \noteref{F} applies only after the remainder has the restricted form established in Sections~4 and 5.
+\end{enumerate}
+
+\clearpage\phantomsection\label{assumptions}\step{Inputs to Theorem~\ref{main}}
+The arguments below rely on the following claims from the supporting manuscripts. Page~\pageref{support} locates each manuscript in the full volume.
+
+\smallskip\noindent\emph{Analytic inputs.}
+We use binary profiles and threshold estimates \textup{[\noteid{M}, \noteid{G}]}, including the uniform resolvent bound below, and the binary scattering kernel \noteref{I} with the normalization of \textup{[\noteid{K}, \noteid{J}]}. These arguments use the zero-energy results of \cite{O}. The passage from the matrix Hamiltonian to one current requires the collision expansions and overlap estimates \textup{[\noteid{D}, \noteid{C}, \noteid{B}]} and the stationary comparison \noteref[, Thm.~1]{A}.
+
+\smallskip\noindent\emph{Algebraic inputs.}
+The low-mode and pole arguments use \textup{[\noteid{E}, \noteid{F}]}. The gravity interpretation further requires the classical supersymmetry and free massless multiplet of the theory in \cite{CJS}, with the tree comparison in \noteref[, \S4]{F}. Section~7 derives a norm consequence from the rational form of the proposed coefficient.
+
+\smallskip\step{Hamiltonian and threshold input}
+For clarity we give the conventions on which the reduction depends. In the invariant space let $X_i$ be traceless Hermitian matrices, $[X_i,X_j]=(X_iX_j-X_jX_i)/\ii$ and $\alpha$ a real unit spinor of dimension sixteen. With symmetric Euclidean gamma matrices and Clifford generators $\theta$ whose anticommutator is the real inner product, the doubled Hamiltonian is $H=Q(\alpha)^2$, where
+\[
+ Q(\alpha)=\sqrt{2}\left(
+ \sum_{i=1}^9\theta(\gamma_i\alpha)\cdot(-\ii\partial_i)
+ -\sum_{i<j}\theta(\gamma_i\gamma_j\alpha)\cdot[X_i,X_j]\right).
+\]
+The stationary comparison uses the bound of \noteref[, Thm.~1]{G}. For $s_0>1/2$, $w=(1+k^2|X|^2)^{-s_0/2}$ and $\Re z$ in a fixed compact positive interval, this bound reads
+\[
+ \sup_{0<k<k_0,\ \Im z\ne0}
+ \big\| w(H/k^2-z)^{-1}w\big\| <\infty .
+\]
+It includes norm boundary values on the two sides separately. The fixed-energy assertion uses this uniformity in $k$.
+
+\smallskip\step{Characterization of the coefficient}
+We give the residues in the normalization of \noteref{F}. Write $C=-1/2$, $s=\sqrt{3}/2$, $w_i=(y_i-Cp)/s$, $t_i=(p-Cy_i)/s$, and put
+\[
+ P(v)=\sqrt{9/8}\,(vv^t-v^2 I/9),\qquad
+ \mathfrak g=\frac{\sqrt{|S^8|}\, C_{11}}{9(2\pi)^{9/2}}.
+\]
+The binary coefficient $C_{11}$ is positive with $C_{11}^2=1890\sqrt{2}$ in mass-normalized coordinates \noteref{K}. Denote by $U_i$ the Clifford lift of the Jacobi transformation $(w,p)\mapsto(-Cw+sp,sw+Cp)$, and set $B_i=U_i(P(w_i)\otimes I)$. In terms of the full binary kernels $G_{11}$ and $G_{12}$ of \noteref{I}, including spin, the prescribed residues are
+\[
+\begin{aligned}
+ \operatorname{Res}_{x_i^2=0}T
+    &=\frac{\mathfrak g}{\sqrt3}\,P(x_i)\otimes G_{12}(y_i,p),\\
+ \operatorname{Res}_{w_i^2=0}T
+    &=-\frac{2\mathfrak g}{\sqrt3\,s^9}
+         \big(G_{11}(x_i,t_i)\otimes I\big)B_i .
+\end{aligned}
+\]
+The residues refer to complexified momenta. In any Jacobi frame the sixteen equations on $T$ are
+\[
+ \big(c_x(\gamma(x)\alpha)+c_y(\gamma(y)\alpha)
+                       +c_p(\gamma(p)\alpha)\big)T=0
+\]
+for every spinor $\alpha$, with $c_p$ acting on the graded dual as in \noteref{E}. The solution has degree two. Its other possible simple poles lie on $p^2=0$ and $(p-y_i)^2=0$. The simultaneous poles are restricted to the paired legs specified in \noteref[, \S3]{F}. The task is to derive the class of possible terms from the current before invoking uniqueness.
+
+\hd{Reduction of the current}
+
+Until Section~\ref{finish} take $f$ of incoming orbital degrees at least four in the fixed spin frame. No restriction of this kind is used on $g$. We keep the notation and actual waves of \noteref{A}. Thus $f_k,g_k$ are the two monochromatic position waves, $D_R,G_R$ their shell envelopes, with $v=kR$ and $U=1+v$ as in that paper. Let
+\[
+                 \mathcal I=
+        \ip{(H-k^2\lambda)j_0 g}{j_I f}
+           +\ip{j_D g}{\beta_I f}+\ip{j_d g}{\beta_I f}.
+\]
+All three terms are exact pairings at the same energy. The virtual wave $j_d$ and the short correction $j_D$ are confined to the walls. Our aim is to find $\mathcal I$ through order $k^{31/2}$. The residual estimate \noteref[, Thm.~1]{A} then suffices.
+
+\step{Error convention}
+After removing $D_R G_R$ our error rule is a first and second bound of
+\begin{equation}\label{rule}
+                   C R^{-11-\nu},\qquad C R^{3}
+\end{equation}
+on the same exterior shell expansion, for any fixed $\nu>0$ small enough. The two estimates are at rescaled and physical derivative size one, respectively, as in \noteref[, \S3]{A}. This gives an error $O(k^{31/2+\nu})$ after decreasing $\nu$ if necessary. Indeed at $v\le1$ the product of the envelopes is bounded by $k^{35/2}R^{13}$, and at $v\ge1$ by $k^{9/2}v^{-7/2}$. Interpolation gives large-shell exponent $-7/2+3<0$. Fixed logarithms allow decreasing the margins. The bounded physical core costs $O(k^{35/2})$. We use a common hierarchy of choices, with $\delta$ sufficiently small for all fixed gap exponents, the short losses $\epsilon$ arbitrarily small relative to $\delta$, and long truncations last. In estimates using $S/R\le C R^{-\delta}$ a saving from even one power of $S/R$ is retained. We do not spend fixed gap losses in those estimates.
+
+Write $S\asymp\ang X$ for the short matrix scale, $Y$ for the spectator position and $Z$ for the resolved short coordinate. On a wall write
+\[
+ \begin{split}
+          V_i&= A(Z_i)\otimes f_k(Y_i),\qquad
+        A(Z)= C_{11} a(Z)/\sqrt\omega,\qquad
+            a(Z)=|Z|^{-11}P(Z),\\
+          V_*&=\sum_{l\ne i} V_l,\qquad
+          \mathfrak B=H_A\cV-\cV (h_Z+h_Y),\qquad
+          \mathfrak R=H_A\bM-\bM h_Y .
+ \end{split}
+\]
+Here the subscript $A$ refers to outer reduction and $h_Z,h_Y$ are the free Laplacians with minus sign. These two differences are applied to inputs of the indicated free waves at the same energy. In the regular chart let $W_\Sigma$ be the sum of the three rank-two normalized forces of \noteref{C}, acting in their respective pair coordinates.
+
+\begin{lem}\label{chambers}
+Up to errors of \eqref{rule} the current has the following description. On a wall $i$ take the integrals, with the multiplier $\xi$ of \noteref{A}, of
+\begin{align}
+      &\ip{\mathfrak B g_k}{\bM f_k+\cV V_*},\label{reg}\\
+      &\ip{Dg}{\mathfrak R f_k+\mathfrak B V_*},\label{short}\\
+      &\ip{\bM_{\le4}dg}{\mathfrak R f_k+\mathfrak B V_*}.\label{virtual}
+\end{align}
+Sum over $i$ with factor $1/\sqrt3$. On the regular triple take, with the complementary cutoff,
+\begin{equation}\label{bulk}
+           \frac{1}{\sqrt3}\sum_i \ip{W_\Sigma g_k}{V_i}.
+\end{equation}
+All wall pairings use the actual short matrix space with the normalizations of \noteref{A}. The regular pairing uses full ordered Lebesgue measure. Smooth fixed outer core cutoffs are understood.
+\end{lem}
+
+\begin{proof}
+The ordered density factor in \eqref{bulk} is $\sqrt6\sqrt2/6$. On the wall there is one independent physical short system. Its outgoing factor is $\sqrt3$, or $1/\sqrt3$ per term on summing the three equivalent labeled choices, as in \noteref[, \S2]{A}. On $V_*$ use the entire pair-symmetric sum. One can equally project each labeled summand in the short argument.
+
+In the regular region the two columns are on smooth free data. The outgoing residual is the leading fast vacuum on $W_\Sigma g_k$, with first error $O(R^{9/2-25/2+C\delta})$ after stripping its envelope, by the joint expansion in \textup{[\noteid{A}, \noteid{C}]}. The incident wave there has size $R^{-9/2+C\delta}$ with its vacuum error smaller by $R^{-3/2+C\delta}$. This proves the regular formula. At the second endpoint the terms and remainders use at most $R^{9/2+1+C\delta}$ and $R^{-9/2+C\delta}$ respectively, even with a crude scalar cost. The vacuum density is normalized. A physical gap cutoff in this leading pairing may be replaced by its slow counterpart. On a changing shell, the coordinate shift is $O(R^{-2+C\delta})$ in physical units by the nested change in \noteref{C}, and the difference of the short matrix radius and its Jacobi radius has the same bound on Gaussian moments. Thus the relative gain for a cutoff is $R^{-3+C\delta}$. Changes on the fast tails are rapid.
+
+In a joining region first consider the pairings with $\beta_I$ in \eqref{short} and \eqref{virtual}. The first norm bounds on the localized outgoing additions there are $R^{-9/2+C\delta+\epsilon}$, and that on the incident residual is $R^{-9+\eta}$ by \noteref{A}. The second bounds of the same proof suffice. Thus one can use the unjoined incident residual throughout their support, also in the transition. For \eqref{reg} split the outgoing residual with a single partition $\xi,1-\xi$. The joining commutator on this regular outgoing wave has first bound $R^{9/2-14+C\delta}$ by the gain twelve in the regular comparison of \noteref{C}. The first residual bound on either unjoined side of this seam is $R^{9/2-11+C\delta}$. Replacing the incident field there by the corresponding unjoined field has first cost $R^{-15/2+C\delta+\epsilon}$ from the incident matching. These estimates meet \eqref{rule} also after multiplication by the appropriate field. At the second endpoint one may use the crude scalar and joining bounds on the regular side and the incident wave bound $R^{-7/2+C\delta+\epsilon}$ on the joining shell. Thus a partition is retained on the leading current, without differentiating any uncorrected boundary approximation.
+
+Finally, in the wall integrals the long fast operator can be intertwined and its column canceled by formal isometry, to the indicated negligible long error. This uses \noteref[, \S3]{A} before the angular integral. In an internal or spectator integration by parts a derivative hitting the multiplier $\xi$ is confined to the seam. For the isometry a nonzero commutator uses a nonmultiplicative insertion term, gaining at least $R^{-3/2+C\delta}$ in the first bound by the refined word estimates and the cost of a rescaled cutoff derivative there. More explicitly move $\xi$ to one of the inputs in $\ip{\cJ u}{\xi\cJ v}$. The commutator on $v$ has that saving since the displaced vacuum is multiplication and a differentiated cutoff costs at most $S^{-1}$ in a short word or a fixed rescaled power $R^{C\delta}$ on the seam. For the second endpoint the same insertion terms are bounded by the refined physical derivative counts. Use the full isometry on the resulting two inputs, including the derivative of the cutoff among their word bounds. This proves \eqref{reg}--\eqref{virtual} with a single wall multiplier. No derivative of an interior dyadic partition is dropped in this argument. The isometry is used on the whole wall with a fixed lower switch and, if needed, an upper radial cutoff first. The bounded lower errors obey the core bound. At fixed $k$ the upper errors vanish by the second bounds and the envelopes. The dyadic subdivisions are used only to estimate the resulting integrals.
+\end{proof}
+
+\hd{The virtual contribution}\label{vc}
+
+We evaluate \eqref{virtual} first. Write $\bW_{12}$ and $\bE_{12}$ for the unscaled binary momentum kernels of \noteref{F}, including the specified off-shell orientation. We use $b$ for the short unit zero state.
+
+\begin{prop}\label{virt}
+Up to an error $O(k^{31/2+\nu})$ the virtual contribution is $k^{31/2}c_9 c_{18}$ times the angular matrix element of
+\begin{equation}\label{virtualanswer}
+        \frac{\mathfrak g}{\sqrt3}\sum_i
+          \frac{P(x_i)}{x_i^2}\otimes
+                   \left(\bW_{12}(y_i,p)+\bE_{12}(y_i,p)\right),
+       \qquad \mathfrak g=\frac{\sqrt{\omega} C_{11}}{9(2\pi)^{9/2}} .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+First replace $\bM_{\le4}$ by $b$. Every positive term has first norm $O(R^{-3})$ after summing short shells, while the opposite residual starts at nine on this wall, with the bounds \noteref[, \S4]{A}. Their product satisfies \eqref{rule}. Physical derivative size one is harmless by those same estimates. In the original-spectator term $b^\dagger\mathfrak R f_k$, a fixed long coefficient $j\ge9$ has first bound $C R^{-j}S^{j-14+\epsilon}$ after multiplying the two short norms. Orders $j\ge12$ therefore give errors. For $j\le11$ the short integral can be taken to infinity, with cutoff error $O(R^{-14+C\delta+\epsilon})$ in this estimate, and converges absolutely. Its value is
+\[
+          b^\dagger\mathfrak R=W_{12}\quad\hbox{through long order eleven}.
+\]
+Here $W_{12}$ denotes the physical differential operator of long order eleven. Indeed $\bL^\dagger\mathfrak R$ has this value by \noteref[, \S2]{B}, and the left test corrections begin at three, against $\mathfrak R$ starting at nine. This identity is differential in the spectator, hence holds also against the off-shell spectator in $dg$. The two low orders vanish. Through eleven use just $d_0$ since each higher $d_m$ adds $k^m$.
+
+For $b^\dagger\mathfrak B V_*$ use that at this wall $V_l$ for $l\ne i$ is smooth in $Z$ up to zero. Take its Taylor polynomial through degree two in $Z$, writing the terms as $\phi_m(Z,Y)$. In the first bound their sizes after the factor $R^{-9}$ of the tail for the other spectator have the extra $(S/R)^m$. At a fixed long order $j$ of $\mathfrak B$ this gives, with $b$ and the short volume included,
+\begin{equation}\label{alien}
+            C R^{-9-j-m} S^{j+m-11}.
+\end{equation}
+This is the regular residual bound of \noteref[, \S3]{A}, including the difference from the free operator on the polynomial itself. Terms $j+m\ge3$ give errors, including the Taylor remainder using the estimate with $m=3$. Thus $j=0$ since positive long orders start at three. The remaining integral extends to all short radii by \eqref{alien}. At this order $\mathfrak B=H_2 J_2-J_2 h_Z$. The tested result is zero for $m=0,1$ and for $m=2$ is
+\begin{equation}\label{flux}
+     \ip b{(H_2 J_2-J_2 h_Z)\phi_2}
+                    =-\ip{(-\Delta A)(Z)}{\phi_2}.
+\end{equation}
+Indeed \noteref{D} gives the first two vanishing projections and the degree-two flux
+\[
+        -11(C_{11}/\sqrt\omega)\int_{S^8}\ip{P(n)}{\phi_2(n,Y)}\,dn.
+\]
+The fourth moment on the sphere identifies this as \eqref{flux}, since
+\[
+    a=\frac1{63}P(\partial)|Z|^{-7},\qquad
+          -\Delta a=\frac{\omega}{9}P(\partial)\delta .
+\]
+Projected plane polynomials span by polarization. The expression on the right of \eqref{flux} can use the full $V_*$ instead of its quadratic Taylor term. It has long order eleven, so again only $d_0$ remains.
+
+We record second bounds for these operations. The second bounds of the original residuals pair with a bounded short kernel and the virtual moments of \noteref[, Lemma~2]{A}. Each $j\le11$ of $\mathfrak R$ has at most four spectator derivatives by \noteref[, \S4]{B} applied to the scalar difference on $\bM$. Thus the extended tails above obey \eqref{rule} as well. For the Taylor remainder for the other spectator the regular short operator terms have joint degree $d\ge11$, at most $1+(d+1)/3$ slow derivatives, with a short Taylor threshold at most three. At positive orders $j\ge3$ no Taylor subtraction is needed. The second bounds are therefore no larger than the estimates for the regular residual in \noteref{A}, or one may bound the actual input and the few subtracted terms separately for $kS>1$. Each such monomial has at least six powers of short decay relative to the regular volume at physical derivative size one. This proves the error rule. A factor $k^m$ from $d_m$ costs nothing in the second bound.
+
+We have reduced the two terms to the long integral of $W_{12}$, and to the negative pairing of $(-\Delta A)(Z_i)\otimes f'_k(Y_i)$ with each $A(Z_l)\otimes f_k(Y_l)$, $l\ne i$, with $f'_k$ the virtual $d_0g$ wave. Extend them across the lower switch by the respective finite part and tensor product. At their common origin the incident wave vanishes to fourth order before differentiation. The direct exterior kernel is of dilation order eleven in nine variables including derivatives, and the other product has order twenty in eighteen variables. Thus rescaling on a bounded ball gives $O(k^{35/2})$, with the positive excess of two powers at the origin also seen by a dyadic sum. In the second case $Z_i,Z_l$ are independent linear coordinates, so there is no unspecified product of singular distributions. At fixed $k$ large-radius convergence follows from the two spectator estimates, or directly on the support $Z_i=0$, where both spectator arguments have size comparable to $R$.
+
+Taking Fourier transforms gives the binary momentum kernels. In the second term the two other spectator assignments give the factor two in \noteref[, Eq.\ (1)]{F}: their short inner arguments have opposite orientation, which acts trivially on the even $P$. The linear change from incident split momentum to outgoing spectator gives $s^{-9}$ and the undifferentiated incident tail supplies $P(w_i)/w_i^2$ with $w_i=(y_i-Cp)/s$. For clarity the two nonunitary transforms of $A,-\Delta A$ have common coefficient $-C_{11}\sqrt\omega/9$, with just the former divided by the square. Their product, the negative sign in \eqref{flux}, and the binary Fourier factor $(2\pi)^{-9}$ give precisely $\bE_{12}$ including its sign. In the direct term scaling a finite part can add only polynomial contact terms of total degree at most two in $p,y_i$, invisible on $f$. The ratio between the outgoing normalization $(2\pi)^{-9}$ and a binary spectator normalization $(2\pi)^{-9/2}$, times \eqref{dcoef}, gives $\mathfrak g$, where we write
+\begin{equation}\label{dcoef}
+                  d_0(x)=\frac{C_{11}\sqrt\omega}{9}
+                                      \frac{P(x)^t}{x^2}.
+\end{equation}
+The incoming and outgoing dilations give $k^{9/2+9}$ and the homogeneous binary momentum kernels supply $k^2$. This proves \eqref{virtualanswer}. The integrable restrictions of these transforms to the fixed energy surfaces are justified also in Section~\ref{fourier} below.
+\end{proof}
+
+\hd{Subtraction at the collision walls}\label{pieces}
+
+We next extract the regular force term \eqref{bulk} on the whole slow space. Its distributional extension is specified as follows. For $W_l$ against $A(Z_i)$ with $l\ne i$, use independent coordinates $Z_l,Z_i$ and the tensor product of the force-coefficient distributions and $A$, with the indicated derivatives acting on the outgoing test before multiplication. Use ordinary finite parts as in \noteref{F}. For $l=i$ take for every momentum order $m$ the finite part of the product of the two coefficient functions off $Z_i=0$, homogeneous there of degree $m-20$. This extends the coefficient multiplying the indicated $m$ derivatives of the test. It is not obtained by multiplying two distributions supported at the same singularity. All choices are rotation covariant and use fixed physical cutoffs for the finite parts. Write $\mathcal I_{\rm free}$ for \eqref{bulk} so extended. The extension on a common bounded ball is harmless as in the preceding proof. For $l=i$ at $Z_i=0$ use the finite order of the short distribution on bounded sets and the fourth-order zero of $f_k(Y_i)$.
+
+A long operator of order $j$ is counted with its $Y$ derivatives, so that the coefficient of $a$ physical spectator derivatives has degree $a-j$ in $Y$. The letter $m$ in a short Taylor polynomial below counts powers of the short momentum. A coefficient at $(j,m)$ of $\mathfrak B g_k$ is bounded, after stripping $G_R$ and $k^m R^{-j}$, by
+\begin{equation}\label{BG}
+                              C S^{j+m-13/2}.
+\end{equation}
+This follows from the regular intertwining \textup{[\noteid{C}, \noteid{B}]}. Terms with $h_Z$ on the polynomial are included in this difference. On a different-wall input the Taylor degree $m$ includes derivatives of its smooth tail and of the incident phase, and the corresponding relative gain is $(S/R)^m$ in the first bound.
+
+\begin{prop}\label{local}
+Up to $O(k^{31/2+\nu})$, the sum of \eqref{reg}, \eqref{short} and \eqref{bulk}, with the indicated cutoffs and label factors, equals $\mathcal I_{\rm free}$ plus a finite sum of the following integrals on $Y_i$:
+\begin{enumerate}
+\item At the original wall, coefficients of total order $n=J+m\le11$ against the spectator phases with difference $p-y_i$. The combined long order is $J$, the short momentum polynomial has degree $m$ in $x_i$, and there are at most four spectator momenta. Four require $J\ge10$.
+\item At a different wall, the relative order beyond the leading nine is at most two, with phase difference $Cp-y_i$. Only two powers in all of the incident and final momenta are possible.
+\end{enumerate}
+Before Fourier transformation each coefficient is smooth homogeneous in $Y_i\ne0$ with finite angular content. With a total of $a$ momentum factors, including the short polynomials, its degree is $a-n$. In the second case $n$ includes the initial nine. In the first case a term with $J=0$ is independent of $Y_i$. The integrals can be extended across zero by finite parts.
+\end{prop}
+
+\begin{proof}
+Keep one wall frame throughout a calculation. We display the short powers before integrating the short variables. These are shell estimates for the integrated pairing, with the two envelopes removed in the first bound.
+
+\step{Short corrections against the incident residual}
+In \eqref{short} the term with $\mathfrak R_j$ first occurs at $j=9$. For a correction of index $n'=j'+m$ formula \noteref[, \S4]{A} gives the bound
+\[
+        C R^{-n} S^{n-14+2\epsilon},\qquad n=n'+j.
+\]
+Thus $n\ge12$ contributes an error. At $n\le11$ necessarily $j'=0$ and $m\le2$. Extend the coefficient integral to the whole short space, with error at most $C R^{-14+C\delta+2\epsilon}$. The remaining short part is polynomial in $x_i$, and the long momentum count is the one on $\mathfrak R_j$. Namely $3,4,4$ for $j=9,10,11$, by the order table of \noteref{B}, the same count for the scalar defect acting on $\bM$ as for the outgoing regular column. The scalar kinetic contribution is a commutator, raising the count by at most one for an increase of two in order.
+
+For the incident term with a different spectator in \eqref{short} a long order $j$ of $\mathfrak B$ and short degree $m'$ on the smooth $V_*$ give
+\[
+       C R^{-9-t}S^{t-11+\epsilon},\qquad t=n'+j+m'.
+\]
+Keep $t\le2$ only, with the integral again extended to all short radii. Both long indices $j,j'$ are zero. This gives precisely the second possibility of the proposition.
+
+\step{The original spectator in the regular comparison}
+Subtract the wall portion of $\mathcal I_{\rm free}$ inside \eqref{reg}, with the slow cutoff in place of the physical one. There is no subtraction left on the regular triple region by Lemma~\ref{chambers}. For the product of \eqref{BG} with $\bM_i$ we temporarily denote the long column index by $i'$ to avoid confusion with the spectator. Put $n=j+m+i'$. For $i'\ge3$ the bound is $C R^{-n} S^{n-14+\epsilon}$. Terms through eleven are integrated to infinity as above. For $i'=0$ the short state is $b$. The estimate before the subtraction is now only
+\begin{equation}\label{critical}
+                          C R^{-n} S^{n-11}.
+\end{equation}
+At $n=11$ this does not allow the extension. We need the leading coefficient of the two expressions to agree, including any derivatives on the spectator.
+
+Here are details of that agreement. In each large short shell use smooth radial subdivisions, with derivatives scaled to the radius. The leading short expansion of $\mathfrak B$ at fixed long order $j$ is exactly the order-$j$ expansion in the wall frame of the leading vacuum on $W_\Sigma$. This follows from \noteref[, Thm.~1]{C}: the successive column intertwines through joint order eleven. At that order the column multiplying the force is just the isolated pair vacuum. All other terms give the improvement $S^{-3/2}$ over \eqref{BG}, as accounted for in \noteref[, \S3]{A}. In $b$ replace first by $J_2 A$, with norm error $O(S^{-27/2})$ by \noteref{B}, then by the leading vacuum on $A$, saving at least $S^{-3/2}$ relatively. In this calculation both vacua carry the same $\sqrt2$, and their product cancels the short quotient factor. The remaining pointwise integral is the classical one on these large short annuli. The radial subdivision in $\ang X$ may be made in $|Z|$ at a relative cost $O(S^{-2})$, since the squared normal coordinate is of order $S^{-1}$ in Gaussian moments and the bracket also adds a constant. This applies also to the smooth wall multiplier on its transition. We obtain the bound on the difference
+\begin{equation}\label{saving}
+                       C R^{-n} S^{n-11-3/2}
+\end{equation}
+on each large short shell at $n\le11$. The free coefficient expansion here is simply the short force itself at long order zero, and the Taylor terms of the two smooth long forces in $Z/Y$ with their actual derivative factors. Those Taylor terms are counted at their long order, including the spectator derivatives. On bounded short sets the subtracted finite parts are applied to ordinary smooth polynomials with the same long factors, giving finite constants. Thus the subtracted coefficient integrals extend through all short radii with an acceptable error, also at the endpoint $n=11$.
+
+The degrees claimed follow from the product table in \noteref[, \S4]{B}. Here $\mathfrak B$ acts on the bare regular Taylor terms, so its bound follows by precisely the same addition of degrees in $H_2\cV$, $[h_Y,\cV]$ and $E_t\cV$ as in that proof. The subtracted long forces have at most four derivatives in all. A term with $m_Y$ spectator derivatives has long order at least $7+m_Y$, since the inverse powers in the coefficient of a momentum order at most four start at seven. For the isolated short force the spectator degree is zero.
+
+\step{A different spectator in the regular comparison}
+Now pair $\mathfrak B g_k$ against $\cV V_*$. At relative order $t$ in the two long expansions and two short Taylor degrees, the elementary bound replacing \eqref{critical} is
+\begin{equation}\label{crit2}
+                         C R^{-9-t} S^{t-2}.
+\end{equation}
+Indeed the norm on the second input costs $R^{-9}S^{9/2}$ before the Taylor and long factors. Keep only $t\le2$. No positive long orders occur there, and the only subtracted force needed is the short force. As above its leading vacuum pairing agrees exactly with the free one. The remaining difference on each large short shell improves \eqref{crit2} by $S^{-3/2}$. This justifies extension of the coefficient integrals. The incident Taylor terms are those of $A(Z_l) f_k(Y_l)$, $l\ne i$, at $Z_i=0$, where $Y_l=C Y_i$ in the chosen orientation. Derivatives in $Z_i$ on the phase bring at most their number of incident momenta. The other derivatives act on the smooth tail evaluated at a nonzero constant times $Y_i$ and increase its decay by their number. Thus the second class of terms is as claimed.
+
+\step{Control of remainders at the two derivative sizes}
+For precision, in all of these expansions take a fixed long index first and stop the short Taylor expansion at the first omitted degree. For multiple factors expand successively, keeping the first omitted total order and not multiplying two unnecessarily long remainders. At $kR\le1$, \eqref{critical} at the first omitted total degree is at most $C R^{-12} S$, and \eqref{crit2} at the first omitted relative degree is at most the same. The estimates also hold with a further bounded power of $S/R$ if a long term itself starts later. They follow from the Taylor remainder rule of \noteref{A}. Terms with extra short decay are smaller. Summing $S\lesssim R^{1-\delta}$ saves $R^{-\delta}$ over order eleven. At the free long forces use the ordinary Taylor remainder at ratio $|Z|/|Y|\ll1$, which has these same bounds. On bounded short sets the free subtractions are distributions of finite order. Taylor's formula applied with the required fixed short derivatives gives the same first estimate there. Indeed a derivative of the exponential already supplies its own momentum factor. On the compact set a derivative exceeding the Taylor threshold therefore cannot destroy the small-$k$ gain. There are only finitely many long terms, and the truncated tails of \noteref{A} are negligible. The coefficient extensions using \eqref{saving} and its counterpart for the other spectator cost $O(R^{-25/2+C\delta})$ for the critical products and at most $O(R^{-14+C\delta+2\epsilon})$ in the indicated noncritical original products.
+
+We supply more detail for $kR\ge1$ since mere validity of a Taylor expansion at fixed $kR$ would not justify a monochromatic coefficient. In the original regular contribution with $i'=0$ and fixed $j\le11$, the Taylor threshold on the outgoing wave is $12-j$. At physical derivative size one, a term of joint degree $d\ge11$ and $a$ short and $m_Y$ long derivatives therefore costs at most
+\begin{equation}\label{test}
+             C (S/R)^{j-m_Y}
+                      S^{-d+m_Y+\max(12-j,a)}
+\end{equation}
+in the stripped pairing, using Lemma 2 and Section 3 of \noteref{A}. To verify this bound, use the short Taylor remainder at $kS\le1$ or differentiate the actual expression and the short polynomial separately at $kS\ge1$. The volume $S^{9/2}$ cancels the norm of $b$. The joint term costs $S^{-d}(S/R)^j$ and a long derivative $R$ in this bound. If $a<12-j$, the exponent in \eqref{test} is at most one because $m_Y\le j$. Otherwise it is at most $-6$ by the joint derivative count. This gives the second estimate needed for the same remainder terms. Analogous statements for $kS$ near one use the integral form of Taylor's theorem. A retained polynomial through degree $11-j$ has exponent at most zero, so its tail estimate at infinity after subtraction can use the improved coefficient \eqref{saving} multiplied by the actual momentum factors. For instance its omitted integral from $R^{1-\delta}$ to infinity has second bound
+\[
+           C R^{-n+m+m_Y}
+                         (R^{1-\delta})^{n-25/2},
+                           \qquad n=j+m\le11,
+\]
+which meets \eqref{rule}. This bound uses the coefficient at infinity, not a short Taylor estimate on the wave there.
+
+For a positive column index $i'$ the short Taylor threshold decreases by $i'$, while the second column has relative cost at most $C R^{-i'+m'_Y} S^{i'-3+\epsilon}$ with respect to $S^{-9/2}$. If the threshold rather than $a$ gives the maximum, the net short exponent after allowing $m'_Y$ is at most $1-3+\epsilon$ because $m'_Y\le i'$. In the other case it is at most $-6+4-3+\epsilon$. Long orders already beyond the threshold require no Taylor bound, using the latter estimate. This proves the same second bound, including for the extended tails by the product degrees. For the different-spectator Taylor products through the first omitted relative order three, one may lose three powers of $S$ from the short expansions at physical derivative size one. The factor $R^{-9}$ remains and the two short volumes give $S^9$. The loss is harmless since the regular residual still gives $S^{-6}$ before any such additional loss. More explicitly a term at long order $j$ contributes $(S/R)^{j-m_Y}$ and the short Taylor threshold is at most three. On the incident Taylor factor derivatives on the tail use $R^{-1}$ each, while derivatives on the phase have size at most one. For the ordered remainders the sum of the retained short degrees and the one Taylor threshold is at most three. This gives the same bound on each term. Extended tails in \eqref{crit2} have at least $S^{-3/2}$ summable decay after subtraction, and at most two momentum factors in all. For \eqref{short} the physical-size bounds on $Dg$ and the residuals of \noteref{A} suffice before expansion. On the finite expanded part use the same $m_Y$ count as above on $\mathfrak R$, and the relative-order-three estimate for the other spectator terms. The extra short decay in \eqref{short} keeps all extended tails within the rule. For the regular subtractions the physical-size bounds also follow termwise from a coefficient of order $11-m$ with $m\le4$ and from the bounded finite-part seminorm on compact short sets. These proofs use the positive monomial estimates on the same expansions or Taylor integrals, as in \noteref[, \S3]{A}. They give at most $R^{1+O(\epsilon)}$ up to logarithms on the critical remainders, well within the second bound of \eqref{rule}.
+
+\step{Coefficient structure}
+A short integral at a retained order is now over the whole short system. Its only remaining spatial variable is $Y_i$. All unscaled operators have homogeneous smooth long coefficients. At fixed order they are rotation covariant tensors, including the short inversions, which commute with rotations, and the absolutely convergent subtracted pairings. After the incident, outgoing and derivative indices are fixed they belong to a finite-dimensional space of spherical harmonics in the long direction by covariance. A physical momentum takes one degree away from the long inverse power, except for the short Taylor powers, which were never counted against that inverse power. Thus with $a$ momenta in total we get degree $a-n$. At $J=0$ the short operators are independent of $Y_i$ and there is no phase derivative in that variable. This proves all the asserted restrictions.
+
+Finally extend each long coefficient across zero by finite parts. With the incident test of degree at least four the small-radius bound of the integrated term on a rescaled shell is $C k^{35/2} R^{13-n}$ for $R\le1$ and $k\le1$: an incident derivative in rescaled coordinates preserves the fourth-order estimate and other powers of $kR$ are at most one. Since $n\le11$ this is summable. The same estimate follows for an extension across a fixed ball by Taylor subtraction, using the small incident zero and its derivatives. Terms supported at zero of the allowed local extension order vanish there. This completes the proof.
+\end{proof}
+
+\hd{Fourier transformation on a whole energy sphere}\label{fourier}
+
+We identify every possible term in the scaled current. All Fourier kernels below include the plane normalizations of \noteref{A}. A coefficient on $Y$ of degree $a-n$ with finite harmonics transforms to a finite sum of harmonics times radial powers of degree $n-a-9$, also permitting logarithms multiplying local polynomials in frequency. This follows by scaling the finite parts as in \noteref[, \S2]{F}. Nonnegative polynomial degrees in position could instead yield derivatives of delta. In the present application for the original wall $n-a=J-m_Y$, which is strictly positive for $J>0$ and at least two, by \noteref[, \S4]{B}. At $J=0$ only a constant occurs. For the different spectator one has $n-a\ge9$, since each incident Taylor momentum requires at least one relative order. Thus the constant is the only case to check for delta.
+
+\step{Local terms}
+The constant gives $\delta^9(p-y_i)$ up to the scale factor. Its pairing is zero. Indeed the projection of the outgoing sphere onto $y_i$ has density a constant times $(r^2-|y_i|^2)^{7/2}$ on the ball, times a bounded angular average when the data and any momentum polynomials are included. It is continuous and zero where $|p|=r=|y_i|$. One can use an approximate delta, giving zero also in the integral against the incident variables. The other multipliers are locally integrable on the joint sphere. At the original transfer they are at worst $|p-y_i|^{-7}$ times logarithms, and in the second case at worst logarithmic near $y_i=Cp$. In each case use the bounded density of $y_i$ in dimension nine. These restrictions agree with the original large-radius integrals: multiplying first by a wide Gaussian in $Y$ convolves the multipliers with an approximate identity. A power $|q|^{-b}$ with $0<b<9$ is bounded after convolution on a bounded set by a constant times $(|q|+\epsilon)^{-b}$ for Gaussian width $\epsilon$, by splitting at $|q|/2$ or rescaling. Logarithms can use a small extra power. The long integrals at infinity converge by $D_R G_R$ and the second bounds for the retained polynomials. Gaussian removal thus gives the asserted pairing.
+
+At order $n$ the momentum factors and the degree of the transformed coefficient give total degree $n-9$. The physical scale from \eqref{result}'s wave normalizations and this degree is $k^{9/2+n}$. Powers of $\log k$ may occur. At fixed $q=p-y_i$ the momentum polynomials have degree in $p$ at most four; when that degree is four the $x_i$ degree is at most one by Proposition~\ref{local}. At fixed $q=y_i-Cp$ the degree in $p$ is at most two. Directional harmonics of $q$ contribute only polynomials in $q$ times powers of $q^2$. These are precisely admissible terms of \noteref[, \S4]{E}.
+
+\step{The extended free current}
+Use the ordered variables for $\mathcal I_{\rm free}$. For coinciding pair and force labels, the product coefficient in the short variable at momentum order $m\le4$ has degree $m-20$. Its finite-part Fourier transform has degree $11-m$, with possible logarithms or contact polynomials and is locally bounded. In the spectator it has just the same delta as in the preceding argument. Thus this entire term is zero. This assertion concerns a current against smooth tests, including those which are nonzero at the diagonal. It does not require deleting the diagonal in the incident or outgoing packets.
+
+For distinct labels take the frame of the force, with spectator $i$. The inner momentum in the incident splitting and the momentum striking the force are $w_i,t_i$ of \noteref{F}, with a choice of orientation. To see the Jacobian, expand $A$ in the incident inner momentum and use spectator conservation at the force, $y_i=s w_i+C p$. The resulting factor is $s^{-9}$. The nonunitary Fourier transform of $a$ is $-(\omega/9)P(w_i)/w_i^2$. Including the position and Fourier normalizations of the split gives $-\mathfrak g P(w_i)/w_i^2$, where $\mathfrak g$ is as in \eqref{virtualanswer}. Transport into the new Jacobi spin space and sum the two choices of the incident singleton different from $i$. They reverse the struck relative momentum with its corresponding parity action, giving twice the projected binary force. Thus the contribution at $k^{31/2} c_9c_{18}$ is
+\begin{equation}\label{freeanswer}
+      -\frac{2\mathfrak g}{\sqrt3\,s^9}
+          \sum_i\big(\bW_{11}(x_i,t_i)\otimes I\big)
+                                  \frac{B_i}{w_i^2},
+       \qquad B_i=U_i(P(w_i)\otimes I).
+\end{equation}
+We take the indicated adjoint extension of the differential expression on the outgoing side. A difference of finite parts in that convention or a scale logarithm is a polynomial of total momentum degree at most two in the force kernel. Multiplication by $B_i/w_i^2$ then gives admissible terms at $y_i-Cp$ by the fixed-transfer count of \noteref{F}. The orientation in the virtual term of Proposition~\ref{virt} is fixed independently.
+
+Here is a joint restriction check. In the distinct-label product the short variables of the two labels are independent linear coordinates on the whole slow space. In these coordinates use a separate wide Gaussian in each variable. Momentum restriction then gives separate convolutions in the incident tail frequency and the force transfer. The tail multiplier stays locally bounded, and the force multipliers have worst degree $-2$ with possible logarithms at their zero frequency. Their arguments are a constant times $p-y_j$ for $j\ne i$. In the crossed virtual term the differentiated tail multiplier is polynomial. In the direct virtual term the force argument is $p-y_i$. Thus bounded projections of the angular measure in nine dimensions give dominated convergence, including with the factors $P(x_i)/x_i^2$ in the virtual term. Singular factors need not be pulled back as arbitrary products of distributions on the same divisor. In position space the cutoff removal is justified directly too. On $R\gg1$ away from the walls the volume and derivative bounds in Lemma~\ref{chambers} apply. Near a single wall use the critical estimates in the proof of Proposition~\ref{local} before subtraction. At physical derivative size one the short force costs at most $S^{-7}$ for $S\ge1$ and the long forces at most $R^{-7}$, times smooth derivatives. The short and spectator volumes are as there. For example a smooth incident tail gives $R^{-9}S^9 S^{-7}$ and its own singular label gives $S^{-7}$ for a short force. The short finite parts on $|Z|\le1$ at fixed large $R$ use finitely many bounded physical derivatives, so also give bounded stripped factors. These bounds suffice with the large-shell product of the envelopes, uniformly on removal of the Gaussian. On the bounded region use convergence in smooth seminorms in the respective distributional pairings. This also justifies the tensor transform at the common origin and the preceding coincident-label computation.
+
+\step{A finite expansion}
+Combining the preceding results gives, against all the indicated tests,
+\begin{equation}\label{split0}
+ \begin{split}
+   \frac{\mathcal I}{c_9c_{18}}={}&
+       k^{31/2} \big\langle g,\mathcal M f\big\rangle_{\rm ang}
+       +\sum_{n\le11,\ d\ge0}
+       k^{9/2+n}(\log k)^d
+                   \big\langle g,L_{nd} f\big\rangle_{\rm ang}
+            +O(k^{31/2+\nu}) .
+ \end{split}
+\end{equation}
+Here $\mathcal M$ is the sum of \eqref{virtualanswer} and \eqref{freeanswer}, exactly \noteref[, Eq.\ (2)]{F}. The angular bracket denotes integration of its kernel at the scaled momenta, as in \eqref{result}. The sum has finitely many terms, each $L_{nd}$ admissible, of total degree at most two ignoring logarithms. The coefficients of local extensions can equivalently be taken by scaling from the unit physical cutoff. Any scaling polynomial multiplying a logarithm from that choice has the same degree bound. In the local terms a derivative of delta in $Y$ of order at most $n-a-9$ would give a polynomial with at most $n-9\le2$ total momenta, invisible by the original incident restriction. The arguments give the error with a finite number of smooth seminorms. In particular no unproved meromorphic continuation in the momentum scale of the exact scattering operator is being used.
+
+\hd{Recovery of the low angular modes}\label{finish}
+
+Work with the exact block multiplied by $-k^2/(2\pi\ii c_9 c_{18})$. By \noteref[, Thm.~1]{A} it has the expansion \eqref{split0} on the high incident space, after decreasing $\nu>0$ if needed. It is a distribution on both spheres satisfying the sixteen relative Ward equations. Indeed the common $k$ cancels in the intertwining of the free charges. The estimates on tensor tests imply the same distributional error on smooth joint tests, by expanding in spherical harmonic bases and using rapid coefficient decay against the polynomial bounds on each fixed seminorm. The energy parameter ranges over a compact positive interval.
+
+Apply \noteref[, Lemma~1]{E} to recover the low incident projection by the smooth left inverse on its Ward image. On the real angular product the matrix of this finite operation is smooth also at every $x_i=0$, since the entire output energy is positive. This gives a distributional expansion with the same powers and a possibly reduced error exponent on all tests. Each coefficient now satisfies the Ward identity, by comparison of the distinct powers and logarithms, and differs from the displayed coefficient only by incident degrees zero through three. In using the polynomial reconstruction results vary the squared radius in the open positive band as well, so the identities are on the energy quadric, not just a single-radius slice.
+
+Every coefficient except that at $k^{31/2}$ with no scale logarithm vanishes on the generic open set by \noteref[, Thm.~4]{E} with zero prescribed part. At that one order apply \noteref[, Thm.~1]{F}. This gives the unique rational answer of the statement on the generic open set. The exclusion used for the algebra is harmless for the distributions: each measured kernel was locally integrable everywhere by Section~\ref{fourier}, and taking finitely many incident moments, multiplying by smooth coefficients and restoring a low polynomial preserves joint integrability. Thus no extra term supported on an exceptional real set can remain. The complement of generic outgoing configurations has measure zero at each positive radius, being contained in finitely many proper algebraic conditions. The conclusion therefore holds on all smooth tests, precisely \eqref{result}.
+
+Finally, on the complex cut $X_i=0$ choose $x_i$ null nonzero, with $p,y_i$ of common nonzero square and otherwise generic. The X residue is a nonzero tensor by \noteref[, Thm.~1]{F} and the nonzero elastic kernel. Hence the rational answer cannot vanish identically. Real positive generic momenta are Zariski dense on the energy quadric, so the coefficient is detected by smooth real-momentum caps with suitable spin states. Permutation projection does not remove it, since the construction and recovery are permutation equivariant on the invariant channel, or equivalently by the symmetry of the tree. This completes the proof.
+
+\step{Limitations}
+This argument is for one rank and the first nonzero order of a particular change of channel. It does not control the next term, sums over longitudinal partitions with the rank growing, or the complete matrix S-matrix. A zero relative velocity in the statement concerns a smooth test supported across it, not a separate pointwise value there. The classical comparison makes no assumption about a nonperturbative construction of gravity.
+
+\clearpage
+\hd{A lower bound for the breakup probability}\label{probability}
+
+Let $A_r$ denote the integral operator multiplying $k^{27/2}$ in \eqref{result}, including $-2\pi\ii c_9(r)c_{18}(r)$. For a unit incident state $f$, the inclusive probability at this energy is the squared norm of the outgoing breakup component. Summing over a fixed finite set of angular modes commutes with the limit in Theorem~\ref{main}. Summing over all modes requires control of the discarded part of the angular expansion. We first show that the proposed limiting coefficient has finite squared norm.
+
+\begin{cor}\label{normcor}
+Assume Theorem~\ref{main}, including the rational representation of \noteref[, \S3]{F}. Then $A_r$ is Hilbert--Schmidt, uniformly for $r$ in a compact subinterval of $(0,\infty)$. For every smooth incident state $f$ at such a fixed $r$,
+\[
+ \liminf_{k\downarrow0} k^{-27}\|\bS_{OI}(kr)f\|^2
+                      \ \ge\ \|A_r f\|^2 .
+\]
+\end{cor}
+\begin{proof}
+For fixed $p$ with $|p|=r$, the simple denominators in the representation are
+\[
+ r^2,\qquad |x_i|^2,\qquad
+ \tfrac43|y_i+p/2|^2,\qquad |p-y_i|^2.
+\]
+Each summand contains at most two of them. In any Jacobi frame the pushforward of the outgoing angular measure under either nine-dimensional projection has a density proportional to $(r^2-|z|^2)_+^{7/2}$, by integration in the other nine coordinates. The proportionality factor is bounded on the indicated band. Thus $|z-b|^{-2}$ has uniformly bounded fourth power integral for any $b\in\R^9$. On the unit ball about $b$ this follows from
+$\int_0^1 h^{8}h^{-8}\,dh=1$, and outside it the integrand is bounded by one. By H\"older's inequality the product of any two inverse denominators is in $L^2$, without any independence condition on the projections. The numerators are bounded on the band and the spin spaces are finite dimensional. Integration over incident angles proves the first claim.
+
+Let $P_L$ project onto outgoing spherical harmonics of degrees at most $L$, with all spins and the required permutation symmetry. Write $B_k=k^{-27/2}\bS_{OI}(kr)$. For each fixed $L$, Theorem~\ref{main} gives $P_LB_k f\to P_L A_r f$ in norm, by testing against a finite orthonormal basis. Now use $\|B_k f\|\ge\|P_L B_k f\|$ and let $L$ tend to infinity.
+\end{proof}
+
+\step{What would imply equality}
+For fixed $f$ the orthogonal decomposition
+\[
+ \|B_k f\|^2=\|P_L B_k f\|^2+\|(1-P_L) B_k f\|^2
+\]
+shows exactly what remains to be estimated. The first term converges to $\|P_LA_r f\|^2$ for each $L$, and these limits increase to $\|A_r f\|^2$. Consequently $\|B_k f\|^2\to\|A_r f\|^2$ holds if and only if
+\[
+ \lim_{L\to\infty}\limsup_{k\downarrow0}
+         \|(1-P_L) B_k f\|^2=0.
+\]
+A sequence of normalized harmonics of increasing degree can tend to zero on every fixed smooth test. For instance, take degree tending to infinity at a rate comparable to $1/k$. Repeated use of the spherical Laplacian on the test function makes the pairing smaller than any fixed power of $k$, with a corresponding seminorm bound. This example explains why the smooth-test error in Theorem~\ref{main} alone cannot give the matching upper bound. It makes no assertion that the physical scattering operator has such a component.
+
+\clearpage
+\phantomsection\label{support}
+\pdfbookmark[1]{Supporting manuscripts}{supp}
+\begingroup
+\section*{Supporting manuscripts}
+\small
+These are parts of B.~Shaibat's \emph{Five-graviton scattering from the rank-three BFSS Hamiltonian}, full volume, version~1.0 (2026). The deposited files are restricted. The author can supply the full volume for review. The table lists the eleven manuscripts cited here, retaining the volume's letter codes and local numbering. The last column gives the PDF pages in the 169-page volume.
+
+\medskip
+\noindent\href{https://doi.org/10.5281/zenodo.25294791}{\textsc{Deposit}\quad doi:10.5281/zenodo.25294791}\hfill\emph{Unrefereed manuscripts}
+
+\smallskip
+\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.38}
+\noindent\begin{tabular}{@{}p{.065\linewidth}p{.82\linewidth}>{\raggedleft\arraybackslash}p{.115\linewidth}@{}}
+\hline
+\strut\textit{Key}&\textit{Manuscript}&\textit{Pages}\\
+\hline
+\leavevmode\hypertarget{support-A}{A} & Stationary comparison waves for breakup of a matrix bound pair & 17--26 \\
+\leavevmode\hypertarget{support-B}{B} & A bound pair and two escaping particles in a three-body matrix channel & 27--33 \\
+\leavevmode\hypertarget{support-C}{C} & Successive reduction in a three-particle channel & 34--42 \\
+\leavevmode\hypertarget{support-D}{D} & Low momentum jets at a matrix pair collision & 43--46 \\
+\leavevmode\hypertarget{support-E}{E} & What the supercharges determine at five points & 47--53 \\
+\leavevmode\hypertarget{support-F}{F} & Two binary interactions and the five-graviton residues & 54--62 \\
+\leavevmode\hypertarget{support-G}{G} & The bottom of the continuous spectrum of supersymmetric matrix mechanics & 63--72 \\
+\leavevmode\hypertarget{support-I}{I} & Four-graviton exchange at fixed matrix size & 82--100 \\
+\leavevmode\hypertarget{support-J}{J} & Absolute matrix tails from the fourth velocity coefficient & 101--108 \\
+\leavevmode\hypertarget{support-K}{K} & The diagonal boundary contribution and the absolute BFSS splitting law & 109--122 \\
+\leavevmode\hypertarget{support-M}{M} & Binary profiles at the BFSS threshold & 135--153 \\
+\hline
+\end{tabular}
+
+\medskip
+\noindent\emph{Where the restrictions enter.}
+Theorem~1 of \noteref{A} reduces the transition to a stationary current for incident orbital degrees at least four. It allows outgoing pair momenta to vanish. The extension to lower incident degrees is argued in Section~6 of the present paper using \noteref{E}. Theorem~1 of \noteref{F} gives uniqueness only within a specified class of remainders. The estimates in Sections~4 and 5 are needed to place the physical calculation in that class.
+\endgroup
+
+\begingroup\small
+\renewcommand{\refname}{External references}
+\phantomsection\pdfbookmark[1]{External references}{external}
+\begin{thebibliography}{9}
+\raggedright\setlength{\itemsep}{4pt}\setlength{\parsep}{0pt}
+\bibitem{BFSS} T.~Banks, W.~Fischler, S.~H.~Shenker and L.~Susskind, \emph{M theory as a matrix model: A conjecture}, \href{https://doi.org/10.1103/PhysRevD.55.5112}{Phys. Rev. D \textbf{55} (1997), 5112--5128}. \href{https://arxiv.org/abs/hep-th/9610043}{arXiv:hep-th/9610043}.
+\bibitem{Su} L.~Susskind, \emph{Another conjecture about M(atrix) theory} (1997). \href{https://arxiv.org/abs/hep-th/9704080}{arXiv:hep-th/9704080}.
+\bibitem{HM} A.~Herderschee and J.~Maldacena, \emph{Three point amplitudes in Matrix theory} (2023). \href{https://arxiv.org/abs/2312.12592}{arXiv:2312.12592}.
+\bibitem{SZ} S.~Sanjurjo and T.~Zikopoulos, \emph{Bound states of two D0-branes and the three-graviton coupling} (2026). \href{https://arxiv.org/abs/2611.17325}{arXiv:2611.17325}.
+\bibitem{Sc} M.~Qi, \emph{The matrix in pieces: Complete BFSS scattering at finite rank} (2026). \href{https://arxiv.org/abs/2611.31649}{arXiv:2611.31649}.
+\bibitem{Qi} M.~Qi, \emph{The tail wags the graviton: Breakup, exchange, and Einstein amplitudes in Matrix theory} (2026). \href{https://arxiv.org/abs/2612.15944}{arXiv:2612.15944}.
+\bibitem{CJS} E.~Cremmer, B.~Julia and J.~Scherk, \emph{Supergravity theory in 11 dimensions}, \href{https://doi.org/10.1016/0370-2693(78)90894-8}{Phys. Lett. B \textbf{76} (1978), 409--412}.
+\bibitem{O} OpenAI, \emph{The unique threshold bound state of the $\SU(N)$ BFSS model}, 24 September 2026. \href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-unique-threshold-bound-state-of-the-SU-N-BFSS-model-September-24-2026}{Preprint and source}.
+\end{thebibliography}
+\endgroup
+\end{document}

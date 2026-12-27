@@ -1,0 +1,1137 @@
+% Shaibat-Conformal-Nets-v1.2
+% Standalone source. Run pdflatex main.tex three times, or tectonic main.tex.
+% The bibliography is included at the end of this file.
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[width=153mm,top=28mm,bottom=28mm,headheight=15pt,headsep=7.5mm,footskip=12mm,centering]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage{amsmath,amssymb,needspace,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={Point fields from conformal nets in three or more dimensions},pdfauthor={Bodi Shaibat},
+ pdfsubject={Mathematical physics. Proposed proof. Revision 1.2},
+ pdfkeywords={conformal nets, point fields, modular theory, algebraic quantum field theory}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\itshape Bodi Shaibat}
+\fancyhead[CO]{\small\itshape Point fields from conformal nets}
+\linespread{1.025}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\jot}{4pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pub}[2]{\href{https://doi.org/#1}{#2}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-3ex plus -.7ex minus -.2ex}{1.35ex plus .25ex}{\normalfont\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-2.7ex plus -.7ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\l@section}[2]{\@dottedtocline{1}{0pt}{1.75em}{#1}{#2}}
+\renewcommand{\tableofcontents}{\par\medskip\centerline{\normalsize\bfseries Contents}\smallskip\begingroup\small\@starttoc{toc}\endgroup}
+\def\@begintheorem#1#2{\trivlist\item[\hskip\labelsep\bfseries #1\ #2.]\normalfont\ignorespaces}
+\def\@opargbegintheorem#1#2#3{\trivlist\item[\hskip\labelsep\bfseries #1\ #2\ \normalfont(#3).]\normalfont\ignorespaces}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\head}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\textit{#1}\enspace\ignorespaces}
+\newcommand{\qedsymbol}{\ensuremath{\square}}
+\newcommand{\qed}{\unskip\nobreak\hfill\penalty50\hskip.4em\hbox{\qedsymbol}}
+\newenvironment{proof}[1][Proof]{\par\addvspace{.48\baselineskip}\Needspace{2.9\baselineskip}\noindent\textit{#1.}\enspace\ignorespaces}{\ifhmode\qed\else\nobreak\noindent\hfill\qedsymbol\fi\par\addvspace{.55\baselineskip}}
+\renewenvironment{abstract}{\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}\setlength{\parsep}{0pt}}\item\relax\small\textbf{Abstract.}\enspace\ignorespaces}{\end{list}}
+\newcommand{\Dom}{\mathcal D}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{Point fields from conformal nets in three or more dimensions}{opening}
+\begin{center}
+{\LARGE\bfseries Point fields from conformal nets\\[3pt]in three or more dimensions\par}
+\vspace{12pt}
+{\large Bodi Shaibat\par}
+\vspace{5pt}
+{\small\itshape Preprint, revision 1.2\quad $\cdot$\quad 17 December 2026\par}
+\end{center}
+
+\begin{abstract}
+We propose a reconstruction of local quantum fields from a bosonic conformal vacuum
+net on the covering cylinder in spacetime dimension at least three. Under positive
+energy, local cyclicity, geometric modular implementation and double-cone duality,
+each vector in a bounded interval of conformal energy labels a point field. We allow
+continuous spectrum and arbitrary multiplicity. No stress tensor is assumed. The key
+estimate converts spectral cancellation of the modular vacuum vector into bounds on
+energy rectangles of a shrinking observable. Choosing the cancellation depth after
+fixing the cost of a local time filter accommodates a logarithmic loss in three
+spacetime dimensions. We give an asymptotic expansion in energy-weighted norms,
+construct a common smooth domain for products and give an argument for recovery of
+the original local algebras from the closed smears.
+\end{abstract}
+\tableofcontents
+\section{Introduction and main result}
+A local algebra describes the bounded observables in a region. A field is localized
+more sharply, but in general it becomes an operator only after smearing. Can one
+start from the algebras and construct fields whose smears recover those same
+algebras? The question is particularly delicate when an energy interval contains
+infinitely many independent vectors. Choosing fields one eigenvector at a time and
+summing the resulting estimates need not give a field for an arbitrary vector in the interval.
+
+\head{Related work.}
+Brunetti, Guido and Longo~\cite{bgl} treat geometric modular action and duality. We
+use the modular quarter-power formula of Buchholz, D'Antoni and Longo~\cite{bdl}. In
+the chiral setting, J\"or{\ss}~\cite{jo} constructs charged fields and Henriques and
+Tener~\cite{ht} associate a unitary vertex operator algebra to a conformal net.
+Bostelmann~\cite{bost,bope} obtains point fields and product expansions under
+microscopic phase-space conditions. Here we work directly with spectral intervals in
+higher dimensions. Xu's local measurement and separation arguments~\cite[App.~D]{xu}
+motivate the estimates in Sections~\ref{sec:cylinder} and~\ref{sec:filter}.
+
+\vfill
+\noindent\begin{minipage}{\linewidth}
+\footnotesize
+\emph{2020 Mathematics Subject Classification.} Primary 81T05. Secondary 46L60, 46L10.\par
+\smallskip
+\emph{Preparation and status.} Bodi Shaibat directed the research. OpenAI Codex
+developed the arguments and drafted the manuscript. ChatGPT assisted with review,
+editing and typesetting. The proof awaits independent specialist review.
+\end{minipage}
+\clearpage
+\hypertarget{assumptions}{}\noindent\textbf{Hypotheses.}\enspace
+Put $D=d+1\ge3$ and use the unit covering cylinder $\mathbb R\times S^d$. We work
+with the following data throughout.
+\begin{enumerate}\setlength{\itemsep}{4pt}\setlength{\parsep}{0pt}\setlength{\topsep}{6pt}\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\item An isotone local net $O\mapsto\mathcal M(O)$ of von Neumann algebras for
+double cones on $\mathcal H$, covariant under a strongly continuous unitary
+representation $U$ of the connected covering conformal group. Locality is ordinary
+bosonic commutation. The invariant unit vector $\Omega$ is cyclic for each nonempty
+double cone and unique up to scalars among flat translation-invariant vectors.
+\item The flat translation spectrum lies in the closed forward cone. Write $H$ for
+flat energy and $K$ for the future time special conformal generator conjugate to
+$H$. Conformal time has generator $L=(H+K)/2$ on smooth vectors, with $U(t)=e^{itL}$
+for cylinder time. We use the positive generators $H,K,L$.
+\item The modular unitaries coincide with the geometric implementers. For the unit
+cone $O$, $\Delta_O^{it}=U(b_{-2\pi t})$ with $b_s$ as in Section~\ref{sec:bands},
+and we assume the conjugate identity for each double cone. Duality is imposed on the
+covering cylinder. The commutant of each cone algebra is the algebra of its opposite
+cone, generated by interior subcone algebras. The argument only uses generation of
+the commutant by cones strictly spacelike to the given cone. The vacuum is
+separating by locality and cyclicity. A complement restricted to one flat chart need
+not suffice.
+\end{enumerate}
+Write $F_b=P^c_b=\mathbf1_{[0,b]}(L)$, $V_b=F_b\mathcal H$, $V=\bigcup_{b\ge0}V_b$ and
+$\Dom=\bigcap_{n\ge0}\operatorname{Dom}(1+L)^n$ with its graph seminorms. The inner
+product is linear in the second slot. For the unit double cone $O$ at the flat
+origin set $\mathcal M=\mathcal M(O)$, write $\Delta_O,J$ for its modular data and
+put $\theta(A)=\Delta_O^{1/4}A\Omega$. The flat dilation $D_r:x\mapsto rx$ induces
+$\delta_r=\operatorname{Ad}U(D_r)$.
+
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Theorem 1 (proposed reconstruction)}{result.1}
+\begin{theorem}[proposed reconstruction]\label{main}
+There is a linear map $v\mapsto X_v(0)$ from $V$ to continuous sesquilinear forms on
+$\Dom$, injective by the normalization
+\[
+ e^{-H}X_v(0)\Omega=U(D_2)e^{-K}v .
+\]
+The left side is understood by time convolution on distributions. It does not
+presume a point vector in Hilbert space. For $v\in V_b$, $p\ge1$, $p>2b$,
+\[
+ \|X_v(0)\|_{[p]}\le C_{b,p}\|v\|,\qquad
+ \|Z\|_{[p]}=\sup_{t\ge1}t^{-p}\|F_tZF_t\|.
+\]
+For each $k>0$ there exists $q<\infty$ such that, uniformly for $A\in\mathcal M$ and $0<r\le1$,
+\[
+ \big\|\delta_r A-X_{r^L\mathbf1_{[0,k)}(L)\theta(A)}(0)\big\|_{[q]}
+ \le C_k r^k\|A\|.
+\]
+The fields transform covariantly with finite Lorentz multiplets for individual
+labels. Smooth compact smears with labels in a fixed $V_b$ preserve $\Dom$, commute
+there for spacelike separated supports, and are closable. Their closures generate
+exactly the given local von Neumann algebras in the sense of affiliation. In
+cylinder rotation frames constant labels suffice. In flat translation frames the
+fields have tempered vacuum distributions at every fixed order.
+\end{theorem}
+
+\head{Scope.}
+A label need not be an eigenvector of $L$. Thus the conclusion makes no assertion
+about unsmeared eigenfields at points of a continuous spectrum. Neither a
+finite-rank phase-space approximation nor a stress tensor enters the hypotheses. The
+constants at fixed dimension, bands, charts and test seminorms are independent of
+multiplicity. The exponent $q$ can increase with $k$, so no pointwise convergence of
+a series at fixed radius follows.
+
+\head{Structure of the proof.}
+Lemma~\ref{lift} prepares a prescribed projection of $\theta(A)$ without controlling
+its high-energy remainder. Lemmas~\ref{filter} and~\ref{cancel} control the effect
+of this remainder after dilation. Matching the prepared vectors at successive radii
+gives the Cauchy sequence of forms in Proposition~\ref{forms}. Proposition~\ref{inf}
+identifies the Lie action. Finally, Lemmas~\ref{aff} and~\ref{density} supply
+affiliation and cyclicity, the two ingredients in the recovery of the net in
+Proposition~\ref{recover}.
+
+\Needspace{7\baselineskip}\section{A local estimate on the cylinder}\label{sec:cylinder}
+The comparison below uses the compact sphere to iterate an estimate on the flat
+chart. This is where the restriction $d>1$ first enters. We use $H\le 2L$ in form
+sense, initially on smooth vectors and then by the core argument in Section~\ref{sec:bands}.
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Lemma 2 (small local measurements)}{result.2}
+\begin{lemma}[small local measurements]\label{cyl}
+Write $\omega(A)=\langle\Omega,A\Omega\rangle$.
+For a contraction localized in a cylinder double cone of radius $r$ with center at
+time zero, and $0<r<r_0(d)$,
+\begin{equation}
+ \|P^c_E (A-\omega(A))P^c_E\|
+ \le
+ \begin{cases}
+ C\sqrt{E r(1+|\log r|)}, & d=2,\\
+ C_d\sqrt{E r}, & d>2 .
+ \end{cases}                                               \label{eq:cyl}
+\end{equation}
+Here $E$ is cylinder energy. Only smallness for each fixed cutoff is needed. This is
+a cylinder estimate. A two-cap variant is used in the companion paper \emph{Counting
+states in conformal nets by measurements on separated caps}.
+\end{lemma}
+
+\begin{proof}[Proof. Bounded point observables are scalar]
+The intersection of the shrinking double-cone algebras at a fixed point is scalar
+for $d>1$. For a self-adjoint element $A$ there, the vacuum commutator of $A$ with
+its translates vanishes for $|\mathbf x|>|t|$ and is bounded by $2\|A\|^2$. Its
+vacuum two-point function has a finite positive spectral measure $\mu$ from
+$A\Omega$. Integrate the commutator against $g(\mathbf x)\partial_t f_\epsilon(t)$
+with $g$ a real Gaussian, $f_\epsilon(t)=\epsilon^{-1} f(t/\epsilon)$, and $f$
+smooth even compact with nonnegative transform and integral one, for instance an
+autocorrelation. Its absolute value is at most $C\epsilon^{d-1}$ by volume. Fourier
+transformation gives, up to a constant phase,
+\[
+           2\int p^0\widehat f(\epsilon p^0)\widehat g(\mathbf p)\,d\mu .
+\]
+Fatou's lemma shows support only at zero energy. Thus $A\Omega$ is a multiple of the
+vacuum. Locality and cyclicity in a spacelike region identify $A$ itself. In
+particular for any norm compact set of vectors, the centered expectations of
+contractions in shrinking cones tend uniformly to zero on that set. Otherwise use
+weak operator compactness of the unit ball, nested weakly closed algebras and a
+finite norm net of vectors. This argument supplies no uniform rate by itself.
+
+\head{Positive generator.}
+For $G\ge0$ self-adjoint and $B=B^*$ bounded, twice norm differentiable under
+$\operatorname{Ad} e^{itG}$, set
+$M=\|[B,[G,B]]\|$. Then
+\begin{equation}
+ |\langle v,i[G,B]v\rangle|^2
+ \le 2 M\|v\|^2\langle v,Gv\rangle .
+ \label{eq:kick}
+\end{equation}
+For $v\in\operatorname{Dom}G$, expand $\langle e^{itB}v,G e^{itB}v\rangle$.
+Boundedness of $[G,B]$ gives invariance of this domain, for example by summing the
+exponential in its graph norm. The first derivative at zero is $\langle
+v,i[G,B]v\rangle$. The second derivative is the expectation of $[B,[G,B]]$ on the
+moved vector. Positivity for every real $t$ implies the quadratic upper bound with
+coefficient $M\|v\|^2/2$ is nonnegative on the line. This proves \eqref{eq:kick},
+including $M=0$.
+Pass to the form domain by spectral truncation of the input. We use $G=H+P_j$ and
+$H-P_j$, with $P_j$ the spatial momentum, and take their difference. Both generators
+lie between zero and $2H$.
+
+\head{Comparing a contraction to a distant spatial average.}
+For a unit vector $\psi$ of mean cylinder energy at most $E$, all flat translations
+over coordinate distances $u$ change the vector by at most $C\sqrt{E|u|}$. Indeed
+$|e^{ip\cdot u}-1|^2\le C p^0 |u|$ on the spectral cone. This holds also on the
+entire compact rotation orbit of $\psi$. Center the cone at the north pole by such a
+rotation. In flat coordinates it has radius at most $Cr$. Smooth a self-adjoint $A$
+in all flat coordinates with a probability bump at scale $r$, obtaining $A_0$ with
+derivatives of order one bounded by $C/r$. For a real spatial test $f$ put $B=\int
+f(x)\alpha_{(0,x)} A_0\,d^d x$. The mean-energy version of \eqref{eq:kick} gives
+\[
+ |\langle\psi,i[P_j,B]\psi\rangle|
+ \le C\sqrt{E r^{d-1}}\ \|f\|_2 .
+\]
+Indeed for $G=H\pm P_j$ locality makes the double commutator vanish outside
+$|\mathbf x-\mathbf y|\le Cr$ in the double integral. The derivative costs $C/r$. Hence
+\[
+ \|[B,[G,B]]\|\le \frac{C}{r}\int_{|z|\le Cr}
+ \int |f(x)f(x+z)|\,d^dx\,d^dz
+ \le C' r^{d-1}\|f\|_2^2 .
+\]
+Use $\langle G\rangle_\psi\le4E$ and subtract the two first commutators.
+
+Let $a_r$ be a smooth radial spatial probability supported in a ball of radius $r$,
+a fixed profile rescaled. Let $b$ be another smooth radial spatial probability
+supported in a fixed distant annulus $R<|\mathbf x|<2R$. Use the vector field
+\[
+ f(\mathbf x)=\frac{\mathbf x}{|S^{d-1}|\,|\mathbf x|^d}
+     \int_{|\mathbf y|<|\mathbf x|}(a_r-b)(\mathbf y)\,d^dy .
+\]
+It is smooth, compactly supported, has divergence $a_r-b$ and $L^2$ norm at most
+$C\sqrt{1+|\log r|}$ for $d=2$, or $C_d r^{1-d/2}$ for $d>2$. This follows by the
+radial integral of $u^{1-d}$ above $r$ and linear behavior at zero. Integrating by
+parts and summing the translation estimates controls the difference of the averages.
+Undo the common spacetime smoothing in expectation and remove the initial spatial
+smoothing at extra cost $C\sqrt{Er}$. The result bounds the difference between
+$\langle A\rangle_\psi$ and the average of $\langle\alpha_{(0,x)}A\rangle_\psi$
+against $b$ by the right side of \eqref{eq:cyl}, with fixed constants.
+
+\head{Iterating toward the point.}
+Each distant translate is localized in a cylinder double cone of radius at most
+$r/2$ centered on the time-zero sphere for a sufficiently large fixed $R$ and small
+fixed $r_0$. In flat coordinates at $t=0$ the conformal scale is $2/(1+|\mathbf
+x|^2)$. More explicitly cylinder null coordinates are $2\arctan(t\pm|\mathbf x|)$,
+so on the translated diamond the time and radial increments are $O(r/R^2)$ and the
+spherical transverse increment has the same order by stereographic projection. Bound
+the sum of the time increment and spherical distance. The radius conversion at the
+initial pole is bounded uniformly for $r<r_0$. Rotate the center back using the compact group.
+
+For the fixed compact rotation orbit of $\psi$, take the supremum of centered
+expectations over that orbit and contractions at the pole of radius at most $r$. The
+comparison gives this supremum bounded by the one at $r/2$ plus the error just
+proved. Iterate. The residual vanishes by the point-intersection argument for this
+orbit. The sum of errors is bounded by the stated expression since $\sum
+2^{-j/2}\sqrt{1+j}<\infty$. The constants are independent of the orbit. Use the
+self-adjoint variational principle and real and imaginary parts to conclude the
+proof.\end{proof}
+
+\Needspace{7\baselineskip}\section{Energy bands and modular coordinates}\label{sec:bands}
+\head{Lie generator bounds.}
+The real orbit of the time element generating $L$ spans the Lie algebra by
+simplicity. The closed convex cone generated by that orbit contains $L$ in its
+interior. To see this, average an orbit element over the compact adjoint action of
+cylinder time and spatial rotations. The fixed subspace is the line of $L$. For
+orbit elements near $L$ the average is a positive multiple of $L$. A supporting
+functional annihilating $L$ and nonnegative on the orbit would vanish on a
+neighborhood of $L$ in the orbit by the average, hence on the orbit by analyticity
+and connectedness. This contradicts spanning. Thus any fixed Lie algebra vector is
+bounded on both sides in this order by multiples of $L$. In a positive-energy
+representation take matrix elements first on smooth vectors and use a form core for
+$L$. Smooth vectors are a core, for example by first applying a smooth convolution
+in cylinder time to approximate in the graph norm and approximating its input by
+group-smooth vectors. Compactly supported time tests suffice. This proves the form
+inequalities by closure for every positive conjugate of $L$.
+Write $\mathrm dU$ for the infinitesimal representation, extended complex linearly.
+The adjoint cylinder-time action on the complexified Lie algebra has weights
+$0,\pm1$ from the standard matrix representation of $\mathfrak{so}(2,D)$.
+Approximate any vector in $V_b$ in norm by group-smooth vectors with spectrum in
+$[0,b+\varepsilon]$. Apply a smooth compact spectral cutoff, equal to one through
+$b$, to a smooth approximating sequence. Its time kernel is Schwartz and the adjoint
+time action on the Lie algebra is bounded, so it preserves smoothness. On these
+vectors the Lie components with time weights $0,\pm1$ have spectral transfer equal
+to their weights by conjugation under time. The common form estimates just obtained
+on the enlarged output band and polarization therefore bound each generator on the
+approximants by $C(1+b+\varepsilon)$ times the vector norm. Repeat on the
+successively enlarged bands for products. For every word length the estimates also
+apply to differences. The group orbits converge with every fixed number of
+derivatives on compact coordinate sets by the adjoint matrices. This proves
+smoothness, all the Lie bounds and, on letting $\varepsilon\downarrow0$, the
+spectral transfer on $V_b$.
+Consequently
+\begin{equation}
+ \|(1+H)^m F_t\|\le C_m(1+t)^m\quad(m=0,1,\ldots) .\label{eq:liepow}
+\end{equation}
+These estimates also show that $\Dom=\mathcal D_G^\infty$. For instance the
+orthogonal sum over unit bands converges after any fixed number of generators by
+using two additional powers on the input. Differentiation of group translates of the
+partial sums converges locally uniformly, using the adjoint matrices on compact
+sets. The converse holds by cylinder time. Translations by $x$ in the flat chart
+have polynomial cost in $|x|$ in each such graph estimate since the adjoint
+translation matrices are polynomials.
+
+Here $\mathcal D_G^\infty$ denotes group-smooth vectors.
+\head{The vacuum embedding.}
+The map $\theta$ is linear, has dense range and obeys
+\[
+   \|\theta(A)\|\le\|A\|,\qquad \theta(A^*)=J\theta(A).
+\]
+Use the Tomita graph core, the spectral theorem and the polar decomposition of the
+Tomita operator. The range remains dense for group-smoothed operators strictly
+inside $O$. Indeed contract slightly and then smooth, approaching $A$ strongly with
+its adjoint and hence in the indicated vacuum graph. Dense range before this
+approximation follows because the domain of $\Delta_O^{1/2}$ is a core for
+$\Delta_O^{1/4}$ and the latter has dense range.
+
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Lemma 3 (modular and flat time)}{result.3}
+\begin{lemma}[modular and flat time]\label{modular}
+For $0<r\le1$ and $A\in\mathcal M$,
+\begin{align}
+                  \theta(\delta_r A)&=r^L\theta(A),          \label{eq:theta}\\
+ e^{-H}A\Omega&=W\theta(A),\qquad W=U(D_2)e^{-K}.            \label{eq:wh}
+\end{align}
+The bounded operator $W$ is injective and has dense range. The first identity
+implies $J$ commutes with the spectral projections of $L$.
+\end{lemma}
+
+\begin{proof}
+For \eqref{eq:theta} use the modular quarter-power formula of Buchholz, D'Antoni and
+Longo \cite[Thm.~2.3]{bdl}, including the universal covering case. Their first
+interval is $(0,\infty)$ and second is $(-1,1)$. Rotate by the fractional linear
+transformation $x\mapsto(x-1)/(x+1)$ fixing $i$. This sends the first interval to
+$(-1,1)$, and the vector field $(1-x^2)/2$ of the second flow to $-x$. Thus the
+middle unitary in their formula is $U(D_{\exp(-2\pi s)})$ and the right hand side
+$e^{-2\pi s L}$. In particular the formula holds on $\theta(A)$ since $\delta_r A$
+is in $\mathcal M$ by isotony. The adjoint rule and density give the assertion about $J$.
+
+We include a direct check of the endpoint relation \eqref{eq:wh}. On the time conformal subgroup write
+\[
+ \tau_z(x)=x+z,\quad k_z(x)=x/(1-zx),\quad
+ b_t(x)=\frac{x+\tanh(t/2)}{1+x\tanh(t/2)} .
+\]
+The generators of $\tau,k$ are $H,K\ge0$, and $U(b_t)=\Delta_O^{-it/(2\pi)}$. For
+real $|z|<1$ the exact factorization, with lifts fixed at zero, is
+\[
+                 \tau_z=D_{1-z^2}\, k_z\, b_{2\operatorname{artanh} z}.
+\]
+Take the matrix element with input $\xi\in\operatorname{Dom}\Delta_O^{1/4}$ and test
+vector with compact spectral support for the dilation generator. In the open upper
+half unit disk continue the two sides. On the left use $e^{izH}$. On the right move
+$U(D_{1-z^2})$ onto the test vector, using the conjugate argument for the
+anti-linear bra. The logarithm of $1-z^2$ is single valued there and the dilation
+spectral support is compact. The remaining factors are $e^{izK}$, a contraction, and
+$\Delta_O^{-i\operatorname{artanh}(z)/\pi}$ on $\xi$. The real part of its exponent
+is between zero and $1/4$ since $(1+z)/(1-z)$ is in the open first quadrant. The
+analytic scalar functions agree by continuous equality on a real interval and
+reflection of their difference. Take $z\to i$ along the imaginary axis, using the
+spectral theorem at the endpoint. We obtain
+\[
+                     e^{-H}\xi=U(D_2)e^{-K}\Delta_O^{1/4}\xi .
+\]
+Density of the test vectors suffices. This also proves the statement about $W$.\end{proof}
+
+\Needspace{7\baselineskip}\section{Preparing an entire spectral interval}\label{sec:lift}
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Lemma 4 (bounded lifting)}{result.4}
+\begin{lemma}[bounded lifting]\label{lift}
+For every $b\ge0$ and $v\in V_b$ there is an $A\in\mathcal M$ with
+\begin{equation}
+ F_b\theta(A)=v,\qquad \|A\|\le C_b\|v\| . \label{eq:lifter}
+\end{equation}
+The statement holds also for an open upper endpoint. The choice of lift need not be linear.
+\end{lemma}
+
+\Needspace{11\baselineskip}
+\begin{proof}[Proof. Approximate preparation]
+Use $E=\max(1,b)$.
+Choose a small cone $O$ strictly inside the unit cone such that the right hand side
+of \eqref{eq:cyl} at $E$ is at most $1/1024$. This is a fixed choice across the
+class. For any unit vector $v\in V_b$, one can find $w$ with
+\[
+      \|v-w\|\le1/16,\qquad
+      \|S_O w\|=\|\Delta_O^{1/2}w\|\le K_E
+\]
+for a common finite $K_E\ge1$, with $S_O$ the closed Tomita operator. Indeed
+convolve the unitary modular orbit of $v$ with a centered Gaussian of sufficiently
+small fixed width $\sigma$. The bound $\|(\log\Delta_O)F_E\|\le C_O(1+E)$ from
+geometric modular action and the Lie estimates gives the approximation uniformly.
+The vector is
+$w=\exp[-\sigma^2(\log\Delta_O)^2/2]v$,
+so one may take $K_E=\exp(1/(8\sigma^2))$ by maximizing the scalar exponent.
+
+The graph of $S_O$ is the closure of the pairs $(T\Omega,T^*\Omega)$ for
+$T\in\mathcal M(O)$. Choose such a $T$ with
+\[
+       \|T\Omega-v\|\le 1/8,\qquad \|T^*\Omega\|\le 2K_E .
+\]
+We have no bound on $\|T\|$. Put $M=M_b=64K_E$ and $Q=\mathbf1_{(M^2,\infty)}(TT^*)$. Then
+\[
+ \|P^c_E Q\|^2\le\omega(Q)+1/1024
+                \le (2K_E/M)^2+1/1024 =1/512 .
+\]
+Consequently $T'=(1-Q)T$ has norm at most $M$ and
+\[
+    \|P^c_E T'\Omega-v\|
+                  \le 1/8 +(9/8)/\sqrt{512} <1/4.
+\]
+As $F_b\le P^c_E$, this also bounds the projected error at $b$. In particular
+$\|T'\Omega\|\le9/8$. We now return to the notation $O$ for the unit cone.
+
+\head{Exact preparation after projection.}
+Now use the modular flow of the \emph{unit} cone. Write $G=\log\Delta_O$, take a
+smooth compactly supported real function $\chi$ between zero and one equal to one on
+$[-1,1]$, and choose $R$ so large that
+\[
+       \|(1-\chi(G/R))F_b\|\le 1/8 .
+\]
+Indeed $\|G F_b\|\le C(1+b)$ by geometric modularity and the Lie bounds. Choose $f_R$ with
+$\int f_R(t)e^{itx}\,dt=e^{-x/4}\chi(x/R)$.
+It is Schwartz. The weak integral
+\[
+             B=\int f_R(t)\Delta_O^{it}T'\Delta_O^{-it}\,dt
+\]
+belongs to $\mathcal M$, has norm at most $M_b\|f_R\|_1$ and satisfies
+$\theta(B)=\chi(G/R)T'\Omega$ exactly by spectral calculus. Therefore
+\[
+             \|F_b\theta(B)-v\|
+             \le 1/4+(9/8)/8<1/2 .
+\]
+Here $\|F_b(1-\chi(G/R))\|\le1/8$ by taking adjoints. This bound multiplies
+$\|T'\Omega\|$ even though $F_b$ need not commute with $G$. Repeat on the normalized
+residuals, multiply each lift by the residual norm, and sum in operator norm. This
+gives \eqref{eq:lifter} with $C_b=2M_b\|f_R\|_1$. The same proof works for a smaller
+spectral subspace by projecting the resulting identity. \end{proof}
+
+The estimate is deliberately inefficient in $b$. The projection step is essential. A
+dense range of $\theta$ alone would not yield \eqref{eq:lifter} in infinite
+dimension. Lemma~\ref{lift} does not assert that the bounded operators on two
+regions have a tensor-product dual estimate with the same constant.
+
+\Needspace{15\baselineskip}\section{A local time filter with unequal frequency costs}\label{sec:filter}
+We need a test in an arbitrarily small double cone. Its action on \emph{inputs} of
+energy at most one should be uniformly bounded including outputs of arbitrarily high
+energy. Its adjoint may cost a great deal on the vacuum. An abstract one-sided
+density argument, as in Xu \cite[App.~D.3]{xu}, would suffice for existence. We give
+an explicit filter and estimate its operator multiplier. Frequencies and times in
+this section use the same rescaled units.
+
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Lemma 5 (local time filter)}{result.5}
+\begin{lemma}[local time filter]\label{filter}
+Use $H$ in this section for any positive time generator with invariant vacuum and $P_K=\mathbf1_{[0,K]}(H)$.
+Fix $p\ge1$, an integer $a>p+4$, $\kappa=1/4$, and $0<\eta\le1/4$. There are complex
+time tests supported on $[-\eta,\eta]$ with transform $h(x)=\int e^{ixt}f(t)\,dt$,
+such that the following hold for any point form $X$ with compatible bounded energy
+rectangles. Set
+\[
+ A=\sup_{K\ge1} K^{-p}\|P_K X P_K\|,\qquad
+ V=\sup_{K\ge1} K^{-p}\|P_K X^*\Omega\|.
+\]
+Assume $A<\infty$. Let $Y$ denote $X$ smeared only in time by $f$ at spatial position zero. Then
+\begin{align}
+ \|P_1 (Y-X)P_1\|&\le \tfrac13\|P_1 X P_1\|, \notag\\
+ \|Y P_1\|&\le B_p A,\qquad
+ \|Y^*\Omega\|\le D_{p,\eta} V .                         \label{eq:filters}
+\end{align}
+Here $B_p$ can be chosen independently of $\eta$ for a fixed choice of $a=a(p)$. In
+these estimates smears may be taken as smooth time tests with arbitrarily small
+additional support by passage to a limit. The last two norms mean the operators or
+vectors on the indicated inputs, with the formal adjoint on the vacuum.
+\end{lemma}
+
+\begin{proof}[Proof. Construction of the filter]
+Write $b=a\kappa/\eta$. On $-1<u<1$ use
+\[
+ w(u)=\frac{(1+u)^{a-1+ib}(1-u)^{a-1-ib}}
+ {2^{2a-1}\operatorname{B}(a+ib,a-ib)},\qquad
+ f(t)=\eta^{-1}w(t/\eta),
+\]
+zero outside. The beta value is positive by the gamma product and $h(0)=1$. In the
+matrix element with output energy $E'$ and input energy $E$, the argument is
+$x=E'-E$. Integration of $[(1-u^2)w]'=(-2au+2ib)w$ against the exponential yields
+\begin{equation}
+ xh''+2ah'+(\eta^2x+2a\kappa)h=0,\qquad h'(0)=-\kappa.       \label{eq:ode}
+\end{equation}
+The transform is entire and real on the real axis. For $h(x)=\sum c_jx^j$, $c_0=1,c_{-1}=0$, we have
+\[
+ j(j+2a-1)c_j=-2a\kappa c_{j-1}-\eta^2 c_{j-2}.
+\]
+Thus $\sum |c_j|t^j\le\exp(\kappa t+\eta^2t^2/(4a))$ for $t\ge0$, by summing the
+coefficient inequality for the derivative. On the unit rectangle, multiplication by
+$E'-E$ is the commutator with $H-1/2$, of operator map norm at most one. Use the
+absolutely convergent series and $\exp(\kappa+\eta^2/(4a))-1<1/3$. This proves the
+first bound in \eqref{eq:filters}.
+
+\head{Positive frequencies.}
+Let $x_0=(a-1)/\kappa$, $v=x^a h$ for $x>0$. Then
+\[
+ v''+qv=0,\qquad q(x)=\eta^2+2a\kappa/x-a(a-1)/x^2 .
+\]
+On $[x_0,\infty)$ we have $q'\le0$, $q\ge a\kappa/x$. The derivative of
+$|v'|^2+q|v|^2$ is $q'|v|^2$. The starting value is bounded by the power series
+majorant independently of $\eta$. Consequently $|v'|\le C_a$, $|v|\le C_a\sqrt x$, so
+\begin{equation}
+ \max(|h(x)|,|h'(x)|)\le C'_a(1+x)^{-a+1/2},\qquad x\ge0 .   \label{eq:hbound}
+\end{equation}
+Use the series on the missing compact interval, including down to $-2$ with $1+x$ replaced by $1+|x|$ there.
+
+\head{Summation in operator norm.}
+Fix a smooth cutoff $\chi$ equal to one on $[-1,1]$ and supported in $[-2,2]$. For
+output in $[j,j+1)$ and input in $[0,1]$ it suffices to use $m_j(x)=\chi(x-j)h(x)$.
+To see this for continuous spectrum, approximate the two restricted generators in
+norm by spectral step functions with values in the respective bands. The multipliers
+coincide on every resulting difference of energies. For each of the two integrable
+kernels, dominated convergence in operator norm gives the original time integral. By
+\eqref{eq:hbound} the convolution cost is bounded by
+\[
+ \|\check m_j\|_1\le 2^{-1/2}(\|m_j\|_2^2+\|m_j'\|_2^2)^{1/2}
+ \le C_{a,\chi}(1+j)^{-a+1/2}.
+\]
+The first inequality uses Cauchy--Schwarz with $(1+t^2)^{-1}$ and Plancherel with
+angular frequency. Sum squared norms over the mutually orthogonal output intervals.
+One may take
+\[
+ B_p^2=\sum_{j\ge0}(j+1)^{2p}
+             \sup_{0<\eta\le1/4}\tfrac12(\|m_j\|_2^2+\|m'_j\|_2^2).
+\]
+For the vacuum of the adjoint the multiplier is $\overline{h(-E')}$. Fixing $\eta$,
+integration by parts $a-1$ times is allowed since the first $a-2$ endpoint
+derivatives vanish and the next derivative is integrable. For $j=0$ take
+$d_0=\|f\|_1$, and for $j\ge1$ take $d_j=\min(d_0,\|f^{(a-1)}\|_1 j^{1-a})$. Thus
+$D_{p,\eta}^2=\sum_{j\ge0}(1+j)^{2p}d_j^2$ suffices. These formulas admit elementary
+upper bounds from the majorant and the product rule. There is no assertion of a
+small constant for the reverse sign.
+
+We will convolve once more in time before applying these bounds to a bounded
+observable. Convolution by a time probability density preserves the last two upper
+bounds by averaging translates. On the first rectangle the additional change tends
+to zero with the convolution radius by the centered commutator estimate above.\end{proof}
+
+\Needspace{16\baselineskip}\section{From vacuum cancellation to energy rectangles}\label{sec:transfer}
+The order of choice matters. We fix the target weight $p$ first, then the support of
+the filter, then the spectral cancellation depth $m$.
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Lemma 6 (deep cancellation)}{result.6}
+\begin{lemma}[deep cancellation]\label{cancel}
+Let $m\ge1$ be an integer and $A\in\mathcal M$ have
+$\mathbf1_{[0,m)}(L)\theta(A)=0$. For $0<r\le1$, $t\ge1$ one has
+\begin{equation}
+ \|P^c_t \delta_r(A)\Omega\|+\|P^c_t \delta_r(A)^*\Omega\|
+                         \le C_m(rt)^m\|A\| .                \label{eq:cancel}
+\end{equation}
+For every fixed $p\ge1$ there is a finite integer $m=m(p,D)$ such that this cancellation implies
+\begin{equation}
+                      \|\delta_r A\|_{[p]}
+                           \le C_{p,D} r^{p/2}\|A\|.          \label{eq:deep}
+\end{equation}
+Neither the integer nor these constants depend on a multiplicity or the norm of a chosen lift.
+\end{lemma}
+
+\begin{proof}[Proof of \eqref{eq:cancel}]
+For the flat projection $P_t=\mathbf1_{[0,t]}(H)$, set $u=1/t$. If $r\le u$, Lemma~\ref{modular} gives
+\[
+ e^{-uH}\delta_r(A)\Omega=U(D_u)W(r/u)^L\theta(A),\qquad
+ \|P_t\delta_r(A)\Omega\|\le e(rt)^m\|A\|.
+\]
+For $rt>1$ use the operator norm. For the cylinder projection split at flat energy
+$t$ and then into dyadic flat bands starting at $2^j t$, $j\ge0$. The norm of
+$P^c_t$ on the latter is at most $C_m 2^{-j(m+1)}$ by \eqref{eq:liepow} with $m+1$
+and adjunction. This sums against the flat bound. Use $J$ for the adjoint.
+
+\head{The time filter at a moving width.}
+Normalize $\|A\|\le1$, set $Z=\delta_r A$, $N=\|Z\|_{[p]}$. Take $1\le t\le
+r^{-1/2}$, and in Lemma~\ref{filter} in units $L/t$ set
+\[
+                  \eta=\frac{\gamma_p}{1+\log t}.
+\]
+Use also a compact nonnegative smooth probability convolution in scaled time of
+radius $\eta$, a fixed profile rescaled. Write $Y$ for the resulting time average of
+$Z$. Take $\gamma_p\le 1/8$. The additional multiplier changes the unit-rectangle estimate to
+\[
+        \|P^c_t Y P^c_t\|\ge \tfrac12 \|P^c_t ZP^c_t\|,
+                   \qquad \|Y P^c_t\|\le B_p t^p N.
+\]
+For the first bound, on the band the extra average changes the filtered block by at
+most $\eta$ times its norm by centering the generator. That block already has norm
+at most $4/3$ times the original. The second bound holds by averaging the time
+translates and by Lemma~\ref{filter} with the rescaled supremum at most $t^p N$.
+
+The radius in cylinder units is at most $2r+2\eta/t$. The condition $2\sqrt
+r(1+|\log r|/2)\le\gamma_p$ guarantees $2rt\le\eta$ uniformly on this range of $t$.
+Thus Lemma~\ref{cyl} bounds the deviation of a local projection by at most
+$C_D\sqrt{\gamma_p(1+|\log\gamma_p|)}$
+even at $d=2$, using $3\eta(1+|\log(3\eta/t)|)\le C\gamma_p(1+|\log\gamma_p|)$.
+Choose $\gamma_p$ so the square root of the deviation times $B_p$ is at most $1/12$.
+No $m$ has yet entered the choice.
+
+For the adjoint vacuum we need the full cost of the filter. Put $y=a\kappa/\eta$ in
+Lemma~\ref{filter}. The gamma recurrence gives
+\[
+ \|f\|_1=\frac{\Gamma(a)^2}{|\Gamma(a+iy)|^2}
+ =\frac{\sinh(\pi y)}{\pi y}
+    \prod_{j=1}^{a-1}\frac{j^2}{j^2+y^2}
+ \le e^{\pi y}\le e^{K_p}t^{K_p},
+ \qquad K_p=\pi a\kappa/\gamma_p .
+\]
+Thus this exponent is fixed before the choice of $m$. The extra smooth convolution
+has transform decaying faster than any inverse power beyond $t/\eta$. Split the
+adjoint vacuum into the band up to $t/\eta$ and its dyadic successors. Using
+\eqref{eq:cancel} and inverse power $m+1$ there gives
+\[
+            \|Y^*\Omega\|\le C_{p,m}t^{K_p}(rt/\eta)^m
+              \le C'_{p,m} r^{(m-K_p)/2}(1+|\log r|)^m.
+\]
+Now choose $m>K_p+p+1$. This is at most $C''_{p,m}r^{p/2}$. The derivatives of the
+extra probability density affect this last constant, never $B_p$ or $K_p$.
+
+\head{Absorption.}
+For $N>0$ put $\alpha=t^p N/12$ and take the local projection
+$Q=\mathbf1_{(\alpha^2,\infty)}(YY^*)$. Write $\epsilon$ for the deviation bound of
+Lemma~\ref{cyl} on its localization cone. Then
+\[
+ \|(1-Q)Y\|\le\alpha,\quad
+ \|F_tQ\|\le\sqrt{\omega(Q)+\epsilon}
+ \le\alpha^{-1}\|Y^*\Omega\|+\sqrt{\epsilon}.
+\]
+Split $Y=(1-Q)Y+QY$ and use $\|Y F_t\|\le B_p t^pN$ with $B_p\sqrt\epsilon\le1/12$. This gives
+\[
+ \tfrac12 t^{-p}\|P^c_t ZP^c_t\|
+        \le N/6 +12B_p t^{-p}\|Y^*\Omega\| .
+\]
+Above $r^{-1/2}$ the defining weighted norm is bounded simply by $r^{p/2}$ since $Z$
+is a contraction. Taking the supremum proves \eqref{eq:deep}. The zero case is
+immediate. Enlarge the constant on the initial range of radii away from zero.\end{proof}
+
+The dimension-dependent loss in Lemma~\ref{cyl} has now been absorbed into the
+choice of $m$. In particular, the proof in two spatial dimensions uses the cylinder
+estimate throughout.
+
+\Needspace{7\baselineskip}\section{A state-field map on spectral intervals}
+\label{sec:packets}
+
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Proposition 7 (forms and the local expansion)}{result.7}
+\begin{proposition}[forms and the local expansion]\label{forms}
+There is a linear map $v\mapsto X_v(0)$ on $V$. For $v\in V_b$ and $p>2b$, $p\ge1$,
+\begin{align}
+   \|X_v(0)\|_{[p]}&\le C_{b,p}\|v\|,&
+   X_v(0)^*&=X_{Jv}(0),                                    \label{eq:packet}\\
+   e^{-uH}X_v(0)\Omega&=U(D_u)W u^{-L}v \quad(u>0),&
+    \delta_\lambda X_v(0)&=X_{\lambda^L v}(0)\quad(\lambda>0).
+                                                               \label{eq:heatpacket}
+\end{align}
+The adjoint here is the form adjoint. If $A\in\mathcal M$ and $k>0$, there is $q=q(k,D)<\infty$ such that
+\begin{equation}
+    \left\|\delta_r A-X_{r^L\,\mathbf1_{[0,k)}(L)\theta(A)}(0)\right\|_{[q]}
+                       \le C_k r^k \|A\|,\quad 0<r\le1.     \label{eq:packetexp}
+\end{equation}
+This is an expansion uniform across theories, with one Hilbert vector for the whole low interval.
+\end{proposition}
+
+\begin{proof}
+Choose $m>b$ at the depth of Lemma~\ref{cancel} for $p$, raising it if needed. For
+every $0<r\le1$ choose a lift $A_r$ by Lemma~\ref{lift} with
+\[
+       \mathbf1_{[0,m)}(L)\theta(A_r)=r^{-L}v,\qquad
+                \|A_r\|\le C_m r^{-b}\|v\|.
+\]
+Compare $\delta_r A_r$ with $\delta_{\lambda r}A_{\lambda r}$ for
+$1/2\le\lambda\le1$. The low interval of $\theta(A_r-\delta_\lambda A_{\lambda r})$
+is exactly zero by \eqref{eq:theta}. Its operator input has norm at most
+$C_m(1+2^b)r^{-b}\|v\|$. By Lemma~\ref{cancel} the difference of the two
+approximants in $[p]$ is bounded by $C r^{p/2-b}\|v\|$. The space of compatible
+bounded rectangles with finite $[p]$ norm is complete by taking limits on each
+rectangle. Summing the geometric majorant along $r, r/2,\ldots$ gives a limit. Any
+intermediate radius is compared with the next larger dyadic one by the same bound.
+Hence the full family converges with
+\begin{equation}
+          \|\delta_r A_r-X_v(0)\|_{[p]}
+                 \le C_{b,p} r^{p/2-b}\|v\| .               \label{eq:packetrate}
+\end{equation}
+Adding any lifts with the same growth costs, or changing them with a fixed larger
+constant, gives the corresponding estimate by the same proof. In particular
+subtraction proves independence of the lifts and linearity, even though the choices
+are nonlinear. Different choices of $m,p$ and of a larger band are compared by
+taking lifts to a common higher depth with growth controlled by the \emph{actual}
+original band. Equality on energy rectangles suffices. At $r=1$ we get
+\eqref{eq:packet}. Use $J$ for the adjoints.
+
+Every such compatible family gives a continuous form on $\Dom$. Indeed the block
+between the unit intervals indexed by $j,k\ge0$ has norm at most $(1+j+k)^p$ times
+the rectangle norm. The double sum on smooth arguments converges absolutely by two
+graph weights of order greater than $p+1$. This also gives continuity of the passage
+from rectangle norm to forms.
+
+For the vacuum use \eqref{eq:wh} after taking out $D_u$. On the low interval exactly
+$u^{-L}v$ enters. The tail from $[m,\infty)$ costs at most $(r/u)^m C_m r^{-b}\|v\|$
+for $r\le u$. The left side converges weakly on smooth tests: the multiplier
+$e^{-uH}$ there can be implemented by a Schwartz time kernel whose transform agrees
+with $e^{-ux}$ on a neighborhood of $[0,\infty)$. Translation has only polynomial
+graph cost. This proves the heat identity, as a distribution on group-smooth vectors
+with an actual Hilbert vector on the right. For dilations $\delta_{\lambda r} A_r$
+is an admissible approximant for $\lambda^L v$ at radius $\lambda r$ for fixed
+$\lambda>0$. The action of a fixed group element on both smooth arguments is
+continuous, which proves the second identity of \eqref{eq:heatpacket}.
+
+\Needspace{12\baselineskip}
+For \eqref{eq:packetexp} first take $p>2k$, $p\ge1$, then $m>k$ as in
+Lemma~\ref{cancel}. Choose $q\ge p$ with $q/2>m+k$ and depth $M>m$ for $q$. Lift
+$v_0=\mathbf1_{[0,m)}(L)\theta(A)$ to $B$ through depth $M$ with $\|B\|\le
+C_M\|v_0\|$. The difference $A-B$ is canceled below $m$, so $\delta_r(A-B)$ costs
+$O(r^{p/2})\|A\|$ in $[q]$. Apply \eqref{eq:packetrate} with $b=m$, exponent $q$,
+and target $w_r=r^L v_0$. Here $B$ is a valid lift at radius $r$ because
+\[
+             \|B\|\le C_M\|v_0\|\le C_M r^{-m}\|w_r\|.
+\]
+The rate is uniform in this target, by comparison to the dyadic sequence of lifts
+for the same fixed $w_r$ at all smaller radii. The error is at most $C
+r^{q/2-m}\|A\|$. Finally the part of $w_r$ with dimension at least $k$ has norm at
+most $r^k\|A\|$, so \eqref{eq:packet} permits its removal. \end{proof}
+
+\Needspace{7\baselineskip}\section{The Lie action and uniqueness at a point}
+\label{sec:lie}
+We give a direct calculation of how local components transform. It also fixes the
+normalization of vacuum vectors. Let $\mathrm dU$ denote the skew differential on
+the real Lie algebra and its complex-linear extension. Use the matrices
+$X_\tau,X_k,X_D,X_L$ of the time subgroup corresponding to $\tau_t,k_t,D_{e^t}$ and
+the rotation with angular parameter $t$, so
+\[
+ X_\tau=\begin{pmatrix}0&1\\0&0\end{pmatrix},\quad
+ X_k=\begin{pmatrix}0&0\\-1&0\end{pmatrix},\quad
+ X_D=\tfrac12\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+ X_L=\tfrac12(X_\tau+X_k).
+\]
+Thus $\mathrm dU(X_L)=iL$. Put $c=b_{i\pi/2}$ in the complexified adjoint group.
+Only its action on the Lie algebra is needed.
+
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Lemma 8 (triangular heat factor)}{result.8}
+\begin{lemma}[triangular heat factor]\label{tri}
+On $V_b$ the operator $W$ is bijective onto $V_b$, with a uniformly bounded inverse
+at fixed $b$. More precisely put
+\[
+             T=\mathrm dU\big(X_D+i(X_k-X_L)\big).
+\]
+Then $[L,T]=-T$ on $V$, and
+\begin{equation}
+                   W|_V=2^{-L}\exp(T/2)|_V .                \label{eq:tri}
+\end{equation}
+In particular $Wv=2^{-h}v$ on a lowest vector of dimension $h$ for the time subgroup.
+\end{lemma}
+
+\begin{proof}
+The bracket follows by multiplying the displayed matrices. The operator $T$ lowers
+by one and is nilpotent on each fixed $V_b$. On that band let $C=-L+T=\mathrm
+dU(X_D+iX_k)$. For $s\ge0$, $t=\log(1+s)$, differentiate
+\[
+                   U(D_{e^{-t}})\exp(tC)v .
+\]
+The result is $-K$ applied to this vector, using
+$\operatorname{Ad}(D_{e^{-t}})X_k=e^t X_k$
+and $dt/ds=e^{-t}$. The solution is $e^{-sK}v$ by positivity and uniqueness, or by
+differentiating the norm of the difference squared. Hence
+$U(D_{e^t})e^{-sK}v=\exp(tC)v$. The bracket gives
+$\exp(tC)=e^{-tL}\exp((1-e^{-t})T)$, by differentiation. Set $s=1$. Bounded
+invertibility on each band follows from the exponential of a bounded operator there.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\head{A second derivation of the scaling identity.}
+One can also recover \eqref{eq:theta} from \eqref{eq:wh} and \eqref{eq:tri} alone.
+Write $A_D=\mathrm dU(X_D)$. Since $T=A_D+H-L$ and $[L,T]=-T$, the triangular
+formula gives $WL=(L+T)W=(A_D+H)W$ on $V$. For $v\in V$ and $s\ge0$ differentiate
+\[
+       Y(s)=U(D_{e^s})W e^{-sL}v .
+\]
+The band bounds justify the differentiation. We obtain $Y'(s)=-e^s H Y(s)$, hence
+$Y(s)=e^{-(e^s-1)H}Wv$ by uniqueness for the positive generator. Taking $r=e^{-s}$
+and extending the bounded operators by density gives
+\[
+       W r^L=U(D_r)e^{-(r^{-1}-1)H}W .
+\]
+On $\theta(A)$ the right side becomes $e^{-H}\delta_r(A)\Omega$ by \eqref{eq:wh} and
+dilation covariance. Another application of \eqref{eq:wh} and injectivity of $W$
+give \eqref{eq:theta}. This argument uses only the time subgroup computation in
+Lemma~\ref{tri}, which is independent of the lifting and cancellation estimates.
+
+\head{Uniqueness from the vacuum.}
+Let $Y$ be a continuous form on two group-smooth vectors at the origin which
+commutes in the form sense with all bounded group-smoothed operations in a fixed
+small strictly spacelike cone. For clarity this means
+\[
+                    Y(\xi,B\eta)=Y(B^*\xi,\eta).
+\]
+If $Y(\xi,\Omega)=0$ for all smooth $\xi$, then $Y=0$. Indeed $B\Omega$ spans a
+dense space even in the group-smooth topology. Use a smaller cone with a margin and
+ordinary local cyclicity, smooth its operations with arbitrarily narrow group
+convolutions and apply a further small cylinder-time convolution. Such a convolution
+maps Hilbert norm continuously to all fixed energy graph norms. An approximate
+identity in time converges in these norms on a smooth input. The products of
+smearings remain in the cone, giving the claim. Each $X_v(0)$ commutes this way by
+its defining bounded approximants. Each infinitesimal commutator with a Lie
+generator does too. For fixed such $B$ first conjugate the form by a small group
+element. The transformed approximants are still spacelike to $B$, so one can
+differentiate the commuting form identity at zero.
+
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Proposition 9 (infinitesimal covariance)}{result.9}
+\begin{proposition}[infinitesimal covariance]\label{inf}
+For every real Lie generator $Y$, as forms on group-smooth vectors,
+\begin{equation}
+         [\mathrm dU(Y),X_v(0)]=X_{\mathrm dU(\operatorname{Ad}c\,Y)v}(0).
+                                                                 \label{eq:liefield}
+\end{equation}
+In particular translations give the derivatives of the fields. The label operators
+for the stabilizer of the origin preserve each $V_b$, with bounds independent of the
+theory there.
+\end{proposition}
+
+\begin{proof}
+On group-smooth vectors and also the dual distributions one has
+\[
+                e^{-H}\mathrm dU(Y)
+              =\mathrm dU(\operatorname{Ad}\tau_i\,Y)e^{-H}.
+\]
+To justify the complex argument use a Schwartz time kernel with Fourier multiplier
+equal to $e^{-p}$ in a neighborhood of $[0,\infty)$ and rapidly decreasing also at
+negative infinity. The real translation identity involves a polynomial in time
+through $\operatorname{Ad}\tau_t$. Integrate it. Multiplication by $t^j$
+differentiates the multiplier $j$ times with the factor $i^{-j}$ in our convention.
+On the positive spectrum this gives precisely $i^j e^{-p}$. On the dual the same
+argument follows by pairing with group-smooth tests, whose translates have
+polynomial cost in each graph norm. This heat action is injective there. Indeed,
+take $\chi\in C^\infty_c(\mathbb R)$ equal to one near the origin. For $\xi\in\Dom$,
+\[
+ \chi(H/n)\xi=e^{-H}g_n(H)\xi,\qquad g_n(x)=e^x\chi(x/n).
+\]
+Both spectral multipliers preserve $\Dom$ by the Schwartz kernel estimate. The left
+side converges to $\xi$ in every graph seminorm by rescaling the kernel and using
+the polynomial translation bound. Thus $e^{-H}\Dom$ is dense in $\Dom$ and the
+transpose on its continuous antidual is injective.
+
+By Lemma~\ref{tri} and the finite spectral transfer,
+\[
+     W^{-1}\mathrm dU(\operatorname{Ad}\tau_i\,Y)W
+                  =\mathrm dU(\operatorname{Ad}c\,Y)
+                  \quad\hbox{on } V.
+\]
+For detail differentiate the conjugation by $\exp(tC)$, on a band enlarged by one
+for the output. All generators here are bounded between the indicated bands. This
+gives conjugation on the Lie algebra by $\exp(t(X_D+iX_k))$. At $t=\log 2$ this
+matrix is $D_2 k_i$. The identity $\tau_i=D_2 k_i\,c$ is exactly the endpoint
+factorization in Lemma~\ref{modular}. The adjoint equality also holds on the full
+conformal Lie algebra by the time subgroup action.
+
+Apply $e^{-H}$ to the two vacuum distributions in \eqref{eq:liefield}. The vacuum is
+invariant and \eqref{eq:heatpacket} gives the same vector on both sides, by this
+conjugation. Use injectivity and the point uniqueness just proved. This establishes
+the commutator identity.
+
+Finally $\operatorname{Ad}c\,X_D=-iX_L$ by the matrices. In the stabilizer algebra
+the eigenvalues of $\operatorname{ad}X_D$ are zero on the Lorentz and dilation
+generators and $-1$ on the special conformal generators. Hence the label operators
+preserve or lower energy. Translations have weight $+1$. Their bounds on $V_b$
+follow from the Lie estimates.\end{proof}
+
+The argument also supplies a criterion to identify fields from an existing
+realization. If a continuous point form on the smooth domain has the indicated
+bounded-operation locality, and its damped vacuum vector is $Wv$, it equals the
+reconstructed $X_v(0)$. Without the locality or domain property the assertion needs
+another argument.
+
+\Needspace{7\baselineskip}\section{Local operators and recovery of the net}\label{sec:local}
+\head{From the Lie algebra to the local rule.}
+For a stabilizer generator $Y$, the operator $B_Y=\mathrm dU(\operatorname{Ad}c\,Y)$
+is bounded on $V_b$. Thus $e^{tB_Y}$ is defined there, uniformly bounded on fixed
+compact time sets. By \eqref{eq:liefield} differentiating
+$\operatorname{Ad}U(\exp(tY)) X_{\exp(-tB_Y)v}(0)$
+on smooth arguments gives zero. The stabilizer is connected in our covering
+geometry. Indeed the cylinder $\mathbb R\times S^{D-1}$ is simply connected, the
+full connected action is transitive and the stabilizer is the fiber of the orbit
+bundle. This gives the assertion by the homotopy sequence. Finite products therefore
+give a representation $R$ of the stabilizer on $V_b$, well-defined by injectivity of
+$X$ from \eqref{eq:heatpacket}. Products in local coordinates show that it is smooth
+in operator norm with uniform estimates for all derivatives on fixed compact sets.
+Write $s(x)$ for a smooth local section carrying the chosen origin to $x$ and put
+$X_v^s(x)=\operatorname{Ad}U(s(x))X_v(0)$. In another section $s'$ the transformation is
+\[
+ \operatorname{Ad}U(g)X_v^s(x)
+  =X^{s'}_{R(s'(gx)^{-1}g s(x))v}(gx).
+\]
+The element inside $R$ fixes the origin. The compact-support smearing convention
+uses test densities, so change of variables includes the Jacobian. It also proves
+that changing a local section of the group just changes the label by a smooth family
+of bounded linear maps.
+
+The Lorentz subalgebra commutes with dilations. Its complexified action through
+$\operatorname{Ad}c$ identifies its complexification with the complexified spatial
+rotation algebra on the cylinder, since it centralizes $X_L$ and is semisimple of
+the right dimension. Explicitly the complex centralizer is
+$\mathbb C X_L\oplus\mathfrak{so}(D,\mathbb C)$
+in $\mathfrak{so}(2+D,\mathbb C)$. On $V_b$ the compact rotation generators are
+bounded. There are only finitely many irreducible rotation types there, since their
+highest weights on a fixed Cartan are bounded and lie on the weight lattice. Each
+vector lies in a finite-dimensional rotation-invariant subspace even with infinite
+multiplicities, by expanding its finitely many components with respect to a basis in
+each representation factor. The complexified action and hence the connected Lorentz
+group preserve this subspace. In this definite sense one obtains finite-component
+Poincar\'e fields. The number of distinct labels in the entire system need not be finite.
+
+\head{Variable labels, products and algebras.}
+Work first in small cylinder frames $s(t,n)$ obtained by a spatial rotation carrying
+the north pole to $n$, followed by cylinder time translation by $t$. Use smooth
+compact tests with values in $V_b$. For the block between unit energy intervals
+$j,k$ the bound on the smeared operator is
+\[
+ C_{b,m,p}(1+j+k)^p(1+|j-k|)^{-m}
+                \sum_{\ell\le m}\|\partial_t^\ell f\|_{L^1(V_b)}
+            \qquad (p>2b,\ p\ge1).
+\]
+Indeed before time conjugation the form matrix is a bounded linear function of its
+label by Proposition~\ref{forms}. Factor out $\exp(it(j-k))$, and differentiate the
+remaining conjugations on intervals of length one. Integrate by parts. The rotation
+matrices in this frame are unitary and commute with $L$. For a variable label the
+integral can first be taken for simple finite sums of test functions times constant
+labels. Pass to smooth compact tests in the displayed seminorms using finite-rank
+projections on the compact images of all required derivatives. This also justifies
+the use of the section changes above.
+
+\Needspace{13\baselineskip}
+\head{The common domain.}
+Let $\Pi_j=\mathbf1_{[j,j+1)}(L)$ and denote the smear by $T(f)$. For a desired
+output weight $s\ge0$, the inequality
+\[
+ (1+j)^s(1+j+k)^p
+ \le 2^p(1+k)^{s+p}(1+|j-k|)^{s+p}
+\]
+and the summability of $(1+|j-k|)^{s+p-m}$ for $m>s+p+1$ give, by convolution on $\ell^2$,
+\[
+ \|(1+L)^s T(f)\xi\|
+ \le C\sum_{\ell=0}^m\|\partial_t^\ell f\|_{L^1(V_b)}
+              \|(1+L)^{s+p}\xi\| .
+\]
+This proves continuity on $\Dom$ and gives continuity of finite products by
+iteration. The form adjoint has label $Jv$ in the same real group frame, with the
+scalar test conjugated. Its domain contains $\Dom$, hence the smear is closable.
+
+For fixed $v$ transport the bounded approximants $\delta_r A_r$ of
+Proposition~\ref{forms} by the same cylinder frames and smear with a scalar test.
+Their difference from the limiting smear satisfies the preceding graph estimates
+with an extra factor $O(r^{p/2-b})$, since the proof uses only the initial rectangle
+bound and time differentiation of the test and bounded residual phases. Each
+approximant belongs to the algebra of any prescribed open cone containing the
+compact support once $r$ is sufficiently small. This follows by uniform localization
+on the support and weak integration. Products converge on $\Dom$ by the graph
+estimates. For spacelike separated compact supports the bounded approximants commute
+for sufficiently small $r$. Thus their limiting products commute on $\Dom$. Finite
+sums followed by the test approximation above give the same result for variable
+labels. This order avoids assuming measurable or linear dependence of the lifts on a
+variable label.
+
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Lemma 10 (affiliation)}{result.10}
+\begin{lemma}[affiliation]\label{aff}
+For compact support in a cone $O_1$, the closure of $T(f)$ from $\Dom$ is affiliated with $\mathcal M(O_1)$.
+\end{lemma}
+
+\begin{proof}
+Let $B$ be bounded in a strictly interior subcone of the opposite cone. Convolve $B$
+with a smooth approximate identity of small compact support on the covering
+conformal group. The resulting $B_j$ and their adjoints converge strongly to $B$ and
+$B^*$, stay spacelike to the test support, and preserve $\Dom$ by norm
+differentiability under cylinder time. For a finite sum of fixed labels commute
+$B_j$ through the bounded approximants, then pass to the limit on $\Dom$. The graph
+estimate extends the result to variable labels. Thus $B_j\oplus B_j$ preserves the
+initial graph, as does $B_j^*\oplus B_j^*$.
+
+For each fixed $j$ take the graph closure first. Its orthogonal projection commutes
+with both diagonal actions, hence with their strong limits. By the commutant
+hypothesis this projection commutes with the diagonal action of all of $\mathcal
+M(O_1)'$. This is affiliation. No invariance of the initial smooth domain under an
+arbitrary element of that commutant has been presumed.\end{proof}
+
+\head{Flat translation charts.}
+The change from cylinder to flat translation sections on a fixed compact patch uses
+the smooth label maps above. For a Schwartz test use a smooth partition into
+translates of a patch of fixed size with uniformly bounded derivatives and bounded
+overlap. Translate each term back to the fixed patch. The polynomial graph cost of
+the translations on both arguments is summable against rapid decay of the test and
+its derivatives. At each output seminorm the input loss stays fixed. This gives
+tempered operator-valued distributions on $\Dom$. Iterating the estimates and
+applying the Schwartz kernel theorem gives tempered vacuum distributions at every
+fixed order. Translation covariance and the spectral condition come from $U$.
+
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Lemma 11 (local one-field density)}{result.11}
+\begin{lemma}[local one-field density]\label{density}
+In each nonempty open patch, the vectors $T(f)\Omega$ span a dense subspace as the
+supported tests and finite-band labels vary.
+\end{lemma}
+
+\begin{proof}
+First work globally in one Minkowski chart. Convolve the vacuum distribution of a
+constant flat label in time by a Schwartz kernel with multiplier $e^{-x}$ near
+$[0,\infty)$, as in Proposition~\ref{inf}. The resulting vector at the spatial
+origin is $Wv$ by \eqref{eq:heatpacket}. A spatial approximate identity gives
+averages of translates of $Wv$, converging in Hilbert norm by strong continuity.
+These are genuine one-field vectors. Lemma~\ref{tri} gives $\bigcup_b WV_b=V$, which is dense.
+
+Now suppose a vector annihilates all one-field vectors in an open patch in this
+chart. Pair it with translated smears of each fixed flat label. For any test of
+sufficiently small compact support the resulting function of the translation
+vanishes on an open set of translations fitting the support inside the patch. On a
+line in a future timelike direction it is a continuous boundary value, holomorphic
+on the upper half-plane, by the positive translation spectrum applied to the smeared
+vacuum vector. Vanishing on an interval forces vanishing along the line. Starting
+with an open parallelepiped, iterate along a basis of future timelike directions.
+The function vanishes everywhere. A partition of unity and Schwartz continuity give
+vanishing against all tests in the chart. The global argument gives the conclusion.
+A conformal change of patch preserves this reasoning because variable labels are
+allowed.\end{proof}
+
+\Needspace{6\baselineskip}
+\pdfbookmark[2]{Proposition 12 (equality of local algebras)}{result.12}
+\begin{proposition}[equality of local algebras]\label{recover}
+Let $\mathcal F(O_1)$ be generated by the bounded transforms $S(1+S^*S)^{-1/2}$ of
+the closures $S$ of all the above smears supported in $O_1$, and their adjoints. Then
+\[
+                      \mathcal F(O_1)=\mathcal M(O_1).
+\]
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{aff} gives inclusion. Each closed smear is affiliated with $\mathcal
+F(O_1)$ by the bounded transform characterization. Its bounded polar truncations
+applied to $\Omega$ converge to $S\Omega$, so Lemma~\ref{density} makes $\Omega$
+cyclic for $\mathcal F(O_1)$. The point transformation rule carries compact smears
+to compact smears with smooth labels in the same band, also for the inverse
+transformation. The common domain is invariant under the group, so unitary
+conjugation transports their graph closures as well. In particular the geometric
+modular group of $\mathcal M(O_1)$ preserves $\mathcal F(O_1)$.
+
+By Takesaki's theorem \cite{takesaki} a vacuum-preserving conditional expectation
+from $\mathcal M(O_1)$ onto $\mathcal F(O_1)$ exists. On vacuum vectors it acts by
+projection onto $\overline{\mathcal F(O_1)\Omega}$, which is all of $\mathcal H$.
+Separation for $\mathcal M(O_1)$ makes this expectation the identity.\end{proof}
+
+\Needspace{10\baselineskip}
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Let $\mathcal N$ be generated just by the closed constant-component smears in
+time-independent spatial rotation frames, using the same bounded transform
+convention. Fix $B\in\mathcal N'$ and a compact test support strictly inside $O_1$
+in one frame. For small $s$ the translates of $B$ by cylinder time commute in the
+graph sense with all constant-component smears on this smaller support. Indeed the
+oppositely shifted smears are still constant-component smears inside $O_1$. Average
+these translates of $B$ against a time approximate identity. The diagonal action
+preserves each closed graph and its orthogonal complement, so the averages do too.
+The averages and their adjoints preserve $\Dom$ and commute there with the constant
+smears. By the graph estimate they commute there also with the variable-label
+limits, and likewise for finite sums on a finite cover of the support. As in
+Lemma~\ref{aff} pass to the graph closure before taking the strong limit of the
+averages. Every variable smear is therefore affiliated with $\mathcal N$.
+Proposition~\ref{recover} gives equality.\end{proof}
+
+In a general flat frame the generation statement allows variable labels.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\small\raggedright
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\bibitem{bost} H.~Bostelmann, \emph{Phase space properties and the short distance
+structure in quantum field theory}, \pub{10.1063/1.1883313}{J. Math. Phys.
+\textbf{46} (2005), 052301}. \arxiv{math-ph/0409070}.
+\bibitem{bope} H.~Bostelmann, \emph{Operator product expansions as a consequence of
+phase space properties}, \pub{10.1063/1.2007567}{J. Math. Phys. \textbf{46} (2005),
+082304}. \arxiv{math-ph/0502004}.
+\bibitem{bgl} R.~Brunetti, D.~Guido and R.~Longo, \emph{Modular structure and
+duality in conformal quantum field theory}, \pub{10.1007/BF02096738}{Commun. Math.
+Phys. \textbf{156} (1993), 201--219}. \arxiv{funct-an/9302008}.
+\bibitem{bdl} D.~Buchholz, C.~D'Antoni and R.~Longo, \emph{Nuclearity and thermal
+states in conformal field theory}, \pub{10.1007/s00220-006-0127-9}{Commun. Math.
+Phys. \textbf{270} (2007), 267--293}. \arxiv{math-ph/0603083}, Thm.~2.3 and App.~9.3.
+\bibitem{ht} A.~G.~Henriques and J.~E.~Tener, \emph{Every conformal net has an
+associated unitary VOA}, preprint (2025). \arxiv{2507.20735}.
+\bibitem{jo} M.~J\"or{\ss}, \emph{The construction of pointlike localized charged
+fields from conformal Haag--Kastler nets}, \pub{10.1007/BF00398350}{Lett. Math.
+Phys. \textbf{38} (1996), 257--274}. \arxiv{hep-th/9506016}.
+\bibitem{takesaki} M.~Takesaki, \emph{Conditional expectations in von Neumann
+algebras}, \pub{10.1016/0022-1236(72)90004-3}{J. Funct. Anal. \textbf{9} (1972), 306--321}.
+\bibitem{xu} K.~Xu, \emph{The chiral ring and the mass gap in four-dimensional super
+Yang--Mills theory}, preprint (2026). \arxiv{2612.20720}, App.~D.
+\end{thebibliography}
+\end{document}

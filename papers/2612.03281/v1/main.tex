@@ -1,0 +1,783 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[width=153mm,top=28mm,bottom=28mm,headheight=15pt,headsep=7.5mm,footskip=12mm,centering]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage{amsmath,amssymb,needspace,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={Eleven-dimensional supervertices below sixteen derivatives},pdfauthor={Bodi Shaibat},
+ pdfsubject={Mathematical physics. Proposed proof. Revision 1.0},
+ pdfkeywords={supervertices, eleven-dimensional supergravity, Ward identities, spinor geometry}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\itshape Bodi Shaibat}
+\fancyhead[CO]{\small\itshape Eleven-dimensional supervertices}
+\linespread{1.025}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\jot}{4pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-3ex plus -.7ex minus -.2ex}{1.35ex plus .25ex}{\normalfont\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-2.7ex plus -.7ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\l@section}[2]{\@dottedtocline{1}{0pt}{1.75em}{#1}{#2}}
+\renewcommand{\tableofcontents}{\par\medskip\centerline{\normalsize\bfseries Contents}\smallskip\begingroup\small\@starttoc{toc}\endgroup}
+\def\@begintheorem#1#2{\trivlist\item[\hskip\labelsep\bfseries #1\ #2.]\normalfont\ignorespaces}
+\def\@opargbegintheorem#1#2#3{\trivlist\item[\hskip\labelsep\bfseries #1\ #2\ \normalfont(#3).]\normalfont\ignorespaces}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\head}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\textit{#1}\enspace\ignorespaces}
+\newcommand{\qedsymbol}{\ensuremath{\square}}
+\newcommand{\qed}{\unskip\nobreak\hfill\penalty50\hskip.4em\hbox{\qedsymbol}}
+\newenvironment{proof}[1][Proof]{\par\addvspace{.48\baselineskip}\Needspace{2.9\baselineskip}\noindent\textit{#1.}\enspace\ignorespaces}{\ifhmode\qed\else\nobreak\noindent\hfill\qedsymbol\fi\par\addvspace{.55\baselineskip}}
+\renewenvironment{abstract}{\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}\setlength{\parsep}{0pt}}\item\relax\small\textbf{Abstract.}\enspace\ignorespaces}{\end{list}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Spin}{\operatorname{Spin}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Sf}{\mathcal S}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\step}[1]{\head{#1.}}
+\newcommand{\hd}[1]{\Needspace{6\baselineskip}\section{#1}}
+\newcommand{\spt}{\mathbb S}
+\newcommand{\Ss}{\mathcal S}
+\newcommand{\mult}{\widehat\otimes}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\Qb}{\widetilde{\mathsf Q}}
+\newcommand{\htp}{\mathbb H}
+\newcommand{\nfr}{\mathfrak n}
+\newcommand{\OGr}{\operatorname{OGr}}
+\newcommand{\cx}{\mathcal C}
+\newcommand{\tq}{\mathcal T}
+\newcommand{\Srep}{\mathbf S}
+\newcommand{\fl}{\mathfrak F}
+\newcommand{\tht}{\mathcal B}
+\newcommand{\Ff}{\mathsf F}
+
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{Eleven-dimensional supervertices below sixteen derivatives}{opening}
+\begin{center}
+{\LARGE\bfseries Eleven-dimensional supervertices\\[3pt]below sixteen derivatives\par}
+\vspace{12pt}
+{\large Bodi Shaibat\par}
+\vspace{5pt}
+{\small\itshape Preprint, revision 1.0\quad $\cdot$\quad 17 December 2026\par}
+\end{center}
+
+\begin{abstract}
+We propose that the massless eleven-dimensional supergravity multiplet admits no nonzero local supervertex with $n\geq 5$ external legs and fewer than sixteen derivatives. We impose Lorentz covariance, graded permutation symmetry, the linearized supersymmetry Ward identities and regularity at nonzero complex momenta, including configurations with degenerate span. A Clifford complex on a spinor quadric gives a degree bound at arbitrary multiplicity. At five points a pole at a degeneration of the momentum span forces additional vanishing. Five cases remain at six and seven points. We use rotation and permutation symmetry to test the restriction to four-dimensional momenta, then examine the first possible normal derivative to exclude vertices invisible on that restriction. The accompanying programs reproduce the finite character and rank calculations.
+\end{abstract}
+\tableofcontents
+
+\medskip
+\noindent\textit{Scope.}\enspace
+The question is whether a new local contact amplitude can satisfy all the supersymmetry identities on its own once the lower-point amplitudes are fixed. A contact term required to complete a factorization channel need not satisfy those identities separately.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lll@{}}
+\hline
+Legs & Degrees left by the transverse bound & Further test\\
+\hline
+$5$ & $8,10,11,12,13,14,15$ & Gram degeneration\\
+$6$ & $11,13,14,15$ & Rotations and normal derivatives\\
+$7$ & $14$ & Rotations and normal derivatives\\
+$\ge8$ & None & \textemdash\\
+\hline
+\end{tabular}
+\end{center}
+
+\vfill
+\noindent\begin{minipage}{\linewidth}\footnotesize
+\emph{Preparation and status.}
+Bodi Shaibat directed the research. OpenAI Codex developed the mathematical arguments, drafted the manuscript and implemented the calculations. ChatGPT assisted with review, editing and typesetting. The proposed proof awaits independent specialist verification. The computational checks cover only the finite steps specified in the text.
+\end{minipage}
+\clearpage
+
+\hd{Introduction and main result}\label{intro}
+
+Wang and Yin conjectured that the four-point F-term supervertices exhaust the F-term supervertices of eleven-dimensional supergravity \cite[\S4.4]{WY}. Their lifting argument treats the half-BPS vertices obtained from nine dimensions. At sufficiently high multiplicity, the external momenta need no longer fit in a nine-dimensional subspace. We study the local Ward identities directly through degree fifteen, without assuming a classification of BPS types. This leaves the higher-derivative part of the conjecture open.
+
+\step{Kinematics and regularity}
+We work over $\C$ and remove the momentum-conserving delta function. The external momenta belong to
+\[
+ \bigl\{(k_1,\ldots,k_n)\in(\C^{11}\setminus\{0\})^n:
+     k_i^2=0,\ \textstyle\sum_i k_i=0\bigr\}.
+\]
+A local supervertex is a Lorentz-equivariant regular tensor of physical states on this variety, annihilated by the total supercharges. Equivalently one can use amplitudes on the dual states with the same crossing conventions. Regularity is algebraic in regular physical frames and extends to momenta with degenerate span. We use spin double covers for frames. In a standard light-cone patch the coefficients are regular in transverse coordinates and the nonzero longitudinal square roots. We impose graded permutation symmetry, so exchanging two odd states introduces a minus sign. We impose no spacetime reflection symmetry.
+
+The one-particle spin space is the irreducible graded Clifford module $\Sf$ of the sixteen-dimensional spin representation $\spt$ of $\Spin(9)$. Its even states are the trace-free symmetric two-tensor and the three-form, of dimensions 44 and 84. Its odd states are the gamma-traceless vector-spinor, of dimension 128. We use the standard massless representation, specified more explicitly below. A derivative order $d$ is homogeneity under common scaling of momenta in transported spin frames, with the usual half power of momentum per external spinor included. We consider ordinary nonnegative integer orders. An invariant has even fermion parity by the central spin rotation.
+
+\begin{theorem}[Proposed exclusion]\label{main}
+For the massless eleven-dimensional supergravity multiplet, every local supervertex in the above sense with $n\ge5$ external legs and integral derivative order $0\le d<16$ vanishes.
+\end{theorem}
+
+\step{Reduction}
+We first keep the legs labelled and drop permutation symmetry. We call a solution of these weaker conditions a labelled vertex.
+
+\begin{theorem}[Reduction for labelled vertices]\label{result}
+For $n\ge5$ and $d<16$, a nonzero labelled vertex requires
+\[
+                (n,d)\in\{(6,11),(6,13),(6,14),(6,15),(7,14)\}.
+\]
+\end{theorem}
+
+Writing $m=n-2$, the transverse equations give $d=3m-1$ or $d\ge3m+1$ in the range under consideration. Sections~\ref{reduction}--\ref{weights} prove this by resolving the locus where the spinor map loses rank. For five particles, Sections~\ref{five} and~\ref{pole} use the stronger requirement of regularity under changes of Lorentz frame.
+
+We then restore permutation symmetry. The use of exterior variables for Ward identities and of Young diagrams for their solutions is standard \cite{EFK,EK,DMW}. Sections~\ref{flags}--\ref{special} test which solutions survive the rotations fixing momenta in a smaller span. Section~\ref{normal} treats the possibility that a vertex vanishes on this span but survives away from it. Section~\ref{cert} supplies the finite rank calculations used in the proof.
+
+\hd{The transverse problem}\label{reduction}
+
+Choose a null pair and use coordinates $(a,p,b)$ with square $p^2-2ab$, $p\in\C^9$. At $a\ne0$ put $b=p^2/(2a)$. Use the spin frame transported from $p=0$ by the null rotation taking zero transverse momentum to $p$. Write $c(u)^2=u^t u$ for Clifford multiplication on $\Sf$ and $\gamma(p)$ for the symmetric vector gamma matrices on $\spt$. With immaterial fixed factors in the two sets of charges, the one-particle action is
+\[
+          c(\sqrt a\,t),\qquad c(\gamma(p)s/\sqrt a),
+                     \qquad t,s\in\spt .
+\]
+Indeed their squares and cross form are $a t^2,\,2b s^2,\,t^t\gamma(p)s$. At $p=0$ the first set is the physical Clifford action and the second vanishes. The null rotation adds the indicated multiple of the first set to the second, as is also seen from the spin representation in the two light-cone halves. Use graded sums on different particles. The same normalizations apply when a patch is restricted to smaller momentum dimension.
+
+In slot space $\C^n$ let $u=(\sqrt{a_i})$. It is isotropic, and $(p_i/\sqrt{a_i})$ is orthogonal to $u$ in each component. A null rotation removes its multiple of $u$ in a chosen Witt splitting. Put
+\[
+     m=n-2,\quad V=(\C^9)^m,\quad v\in V,\qquad D(v)=\sum_{i=1}^m v_i^2,
+\]
+using orthonormal slots in $u^\perp/\C u$. The minus conservation equation is $D=0$. Taking the common kernel of the first sixteen charges removes the hyperbolic pair of slots through $u$. Indeed they are sixteen annihilators on a factor with sixteen exterior generators, leaving just its vacuum. That line carries the trivial $\Spin(9)$ character. On the remaining module $\Ss_m=\Sf^{\mult m}$ the second set is exactly
+\begin{equation}\label{q}
+    q(t)=\sum_{i=1}^m c_i(\gamma(v_i)t),\qquad
+                q(t)^2=D B(t),\qquad B(t)=t^t t .
+\end{equation}
+These statements use the Clifford factorization for orthogonal sums and so are independent of choices up to fixed spin isomorphism.
+
+At fixed longitudinal momenta the result is a $\Spin(9)$-equivariant polynomial $P(v)$ modulo $D$, with values in $\Ss_m$, killed by all $q(t)$. It is homogeneous of degree $d$. A momentum scaling followed by a longitudinal boost restoring all $a_i$ scales $p_i$ once and $b_i$ twice, and induces no rotation in the chosen frames. Regular functions on the affine transverse quadric are polynomials modulo its equation. On this patch no momentum can vanish. Conversely we will use such polynomials only as necessary data. Every finite list of nonzero momenta admits a common patch with all $a_i\ne0$.
+
+\begin{theorem}[Transverse bound]\label{bound}
+Let $m\ge3$ and let $P$ as above be nonzero of degree $d<16$. Then
+\[
+               d=3m-1\qquad\hbox{or}\qquad d\ge3m+1.
+\]
+\end{theorem}
+
+Sections~\ref{complex}--\ref{weights} prove this theorem. In particular all $m\ge6$ are excluded. At $m=5$ the bound leaves degree 14.
+
+\hd{A complex on the spinor quadric}\label{complex}
+
+Let $X=\{B(t)=0\}\subset\mathbb P(\spt)$, a smooth projective quadric of dimension 14. Consider the cochain complex $\cx$ on $X$ with terms
+\begin{equation}\label{terms}
+ \cx^p=\Ss_m\otimes\Sym^{j}(V^\vee)\otimes\cO_X(p),
+            \qquad j=p+d-2,\qquad \partial=q(t).
+\end{equation}
+Negative symmetric powers are zero. It is bounded below, with $\partial^2=0$ by \eqref{q}. The usual hypercohomology spectral sequences apply, or one can truncate far above the total degrees under consideration.
+
+\begin{lemma}\label{translate}
+For $d<16$ the space of transverse solutions before taking invariants is naturally isomorphic to $\htp^1(X,\cx)$.
+\end{lemma}
+\begin{proof}
+Choose a lift of the solution $P$ off the quadric $D=0$. The polynomial
+\[
+                            F=q(t)P/D
+\]
+is linear in $t$ and satisfies $q(t)F=B(t)P$. It is closed at degree one on $X$. Changing the lift by $DC$ changes $F$ by $q(t)C$. Conversely any closed global section in degree one is uniquely linear in $t$ before restriction to $X$. Its image under $q(t)$ is divisible by $B(t)$ with quotient a polynomial $P$ independent of $t$. Multiplying again by $q(t)$ gives $q(t)P=DF$. This identifies the desired space with degree-one cohomology on global sections.
+
+For the hypercohomology step the first page has entries $H^i(X,\cx^p)$. By the quadric restriction sequence and projective space cohomology \cite{StP}, only $i=0,14$ can occur. The upper row starts in complex degree at least $2-d\ge-13$. Its first possible contribution in total degree one is at $p=-13$, $d=15$. Here $H^{14}(\cO_X(-13))=0$ since the canonical bundle is $\cO_X(-14)$. No term of total degree zero can hit the lower row from above. This proves the assertion.
+\end{proof}
+
+\step{The incidence variety}
+Put $G=\Spin(9)$ and $Q=\{[z]\in\mathbb P^8:z^2=0\}$. Write
+\[
+   w(t)_i=t^t\gamma_i t,\qquad
+   Y=\{([t],[z])\in X\times Q:\gamma(z)t=0\}.
+\]
+Projections onto $X,Q$ will be denoted by $f,g$. Denote the twists from these two spaces, in this order, by $\cO_Y(a,b)$. Projective bundles parametrize lines. We detail the geometry to keep track of the locus where rank changes.
+
+For any null vector $z$, $\gamma(z)$ has image equal to its kernel of dimension eight. This follows by using a dual null vector with nonzero pairing. The kernel is isotropic for $B$, so $Y$ is the projective bundle over $Q$ of the rank-eight bundle of kernels. Over a fixed null line use a null partner, splitting $\C^9$ into this pair and a nondegenerate seven-space. The spin space splits into two halves, paired by $B$, the first the kernel of $\gamma(z)$. On the first half $t$ the vector $w(t)$ is a multiple of $z$, and the multiplier is a nondegenerate quadratic form. Indeed the seven gamma matrices preserve the first half, and the partner gamma matrix pairs it nondegenerately with itself under $B$. This defines a smooth relative quadric $H\subset Y$ where $w=0$.
+
+For all $t$ we have
+\begin{equation}\label{hopf}
+           w(t)^2=B(t)^2,\qquad \gamma(w(t))t=B(t)t .
+\end{equation}
+Here is one verification. In eight-dimensional blocks take $\gamma_9=\diag(I,-I)$ and take the eight off-diagonal upper blocks $E_i$ of the other gamma matrices, with lower blocks $E_i^t$. For $t=(a,b)$ the columns $E_i b$ have Gram matrix $(b^t b)I$, so their outer products sum to $(b^t b)I$, by density also for null $b$. Apply the same argument to $E_i^t a$. Substituting $2a^t E_i b$ and $a^t a-b^t b$ for the components of $w$ proves \eqref{hopf}. The model exists, for example with the identity and the seven imaginary octonion left multiplications.
+
+For $w\ne0$ the kernel of $x\mapsto\gamma(x)t$ is exactly $\C w$. Indeed rotate so that the ninth component of $w$ is nonzero. Then $b^t b\ne0$ on $X$, and the first eight images are independent by the same Gram computation. Thus $f$ is an isomorphism there, with inverse supplied by $[w]$. The projective image is all of $X$.
+
+On $H$, for fixed $z$, the seven-dimensional Clifford multiplication on the first half has the form of seven skew matrices $A_i$ for the nondegenerate quadratic form there, with $A_i A_j+A_j A_i=-2\delta_{ij}$. This follows by multiplying the seven restricted vector gamma matrices by $\ii$ and using the partner pairing. For $t\ne0$ null in that half the matrix with columns $t,A_1t,\ldots,A_7t$ has rank four. Its transpose times itself is $t^2 I$ in orthonormal coordinates for that form. The image is isotropic, and polarizing with a partner of $t$ gives the reverse rank inequality. The seven columns alone have rank four, since vectors $x$ in the kernel of $x\mapsto A(x)t$ are totally isotropic in seven dimensions and hence have dimension at most three. Adding the vector $\gamma(z')t$ from a null partner $z'$ increases this rank to five.
+
+Consequently the locus $Z\subset X$ where $w=0$ is the pure spinor space with four-plane annihilator
+\[
+                    E(t)=\{x:\gamma(x)t=0\}.
+\]
+It identifies with $\OGr(4,9)$, the space of isotropic four-planes. For each $E$ the common annihilator in $\spt$ is the vacuum line in the exterior realization for a Witt decomposition with first space $E$. This line is in $Z$ by the weights of its square, or by computing in that model. The inverse maps are algebraic by constant rank. The fiber of $f$ there is $\mathbb P(E)$ and $H$ is the corresponding flag space.
+
+In fact $f$ is the blow-up of $Z$ in $X$. The components of $w$ generate its ideal locally. At $[t]\in Z$ their affine differential has rank five by the rank just computed, and restriction to $B=0$ reduces the rank to four. For the latter assertion the vector $t$ lies in the span of the $\gamma(x)t$, since already the seven columns above span $t$. The scaling direction drops out. The rank on $X$ is therefore the codimension of the smooth $Z$, and the ideal assertion follows in local coordinates. The closure of the graph of this linear system is the blow-up. It is $Y$ since the latter is smooth irreducible and agrees on the dense open set. In particular
+\begin{equation}\label{push}
+                       R f_*\cO_Y=\cO_X .
+\end{equation}
+For example this can be checked in smooth coordinates where the blow-up is a flat base change from the blow-up of a coordinate space at the origin. The latter is the total space of $\cO(-1)$, with function cohomology given by the nonnegative twists on projective space. Equation \eqref{push} and the projection formula identify the hypercohomology with that of $f^*\cx$.
+
+\step{Coordinates near the exceptional divisor}
+One can also see the normal coordinates in a Witt decomposition $E\oplus E^\vee\oplus\C$ at a pure spinor. Here $E$ has dimension four and the vector square is $u(x)+c^2$ on $(x,u,c)$. Realize the spin representation as $(\det E)^{1/2}\otimes\bigwedge E^\vee$, with Clifford action given by contraction, exterior multiplication and $c$ times parity. In the chart with scalar component one, use the exponential of a one-form wedge times parity, then of a two-form wedge, to remove the components of degrees one and two. These operations are triangular in exterior degree and have algebraic inverses. The null equation now sets the top component to zero. The remaining spinor has the form $1+\beta$, with $\beta\in\bigwedge^3 E^\vee$, and its vector map has components
+\[
+ (x,u,c)\longmapsto(c,u,\iota_x\beta,-c\beta,u\wedge\beta).
+\]
+Fix a volume form on $E$. For $\beta\ne0$ the kernel is the line of $z$ with $\beta=\iota_z\vol$. On an incidence chart normalize a nonzero coordinate of $z$ to one. The incidence equations give $\beta=\rho\,\iota_z\vol$, with $\rho$ a local equation for $H$. In particular, the three contraction columns transverse to this line acquire precisely one factor of $\rho$.
+
+\hd{The two pieces of cohomology}\label{pieces}
+
+Write $M=\C^m$ for the slot space. On $H$, let $K_t\subset\Sf$ be the simultaneous kernel of the Clifford operators $c(\gamma(x)t)$ for all $x$. Its defining isotropic space in $\spt$ has dimension five. It is a bundle pulled back from $Z$.
+
+\begin{lemma}\label{pieceslemma}
+At $j=p+d-2\ge0$ the cohomology sheaf of $f^*\cx$ in degree $p$ is an extension
+\begin{equation}\label{ses}
+ 0\longrightarrow \tq^p\longrightarrow
+    \cH^p(f^*\cx)\longrightarrow
+    \cO_Y(p-m,j-m)\otimes\Sym^j M^\vee\longrightarrow 0 .
+\end{equation}
+The first term is killed by the ideal of $H$ and, on that flag space, is a homogeneous subbundle of
+\begin{equation}\label{ambient}
+             K_t^{\mult m}\otimes\Sym^j((E\otimes M)^\vee)
+                            \otimes\cO_Y(p,0)|_H .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first give the local description even at rank loss. In the splitting at $z$ used above put $\rho=t^2$ for the quadratic form in the first half, working in local trivializations. The image of the seven columns lies in the hyperplane of that half perpendicular to $t$ for this form. The matrix with $t$ adjoined has both Gram products equal to $\rho I$ by density from $\rho\ne0$. Therefore the seven columns generate a module containing $\rho$ times the entire hyperplane. This follows by applying the outer-product formula to vectors orthogonal to $t$. On adjoining the independent partner column $\gamma(z')t$ the saturated image is a rank-eight maximal isotropic bundle in $\spt$, by continuity of isotropy.
+
+As a map from vectors modulo the $z$ line into this saturated bundle the matrix has, in local bases near $H$, five unit entries and three entries $\rho$ on the diagonal. To see this, split a rank-five minor. The remaining block vanishes modulo $\rho$, since the rank is five everywhere on the reduced divisor. Its image contains $\rho$ times the remaining free bundle, so on division by $\rho$ it is invertible. The same argument works on a patch varying $z$ by choosing local partner and complement frames.
+
+Complete the saturated images to hyperbolic frames in each spinor slot. In the spin module let the saturated directions act as exterior multiplications. The differential then has five ordinary Koszul coordinates and three Koszul coordinates multiplied by $\rho$ per slot, plus one free polynomial variable per slot. First take the ordinary Koszul cohomology, setting those $5m$ coordinates to zero and retaining their top exterior power. This is legitimate also for the total differential, by the augmentation to top exterior degree in those coordinates and the two Koszul complexes in disjoint variables. What remains has differential $\rho\partial_0$, where $\partial_0$ is Koszul on the remaining $3m$ coordinates. All statements are compatible with grading by polynomial degree because exterior multiplication and coordinate multiplication both raise the corresponding degree by one.
+
+Since $\rho$ is regular, the kernel is $\ker\partial_0$ and the image is $\rho\,\im\partial_0$. The quotient by the torsion $\im\partial_0/\rho\,\im\partial_0$ therefore has just the free-variable answer, with values in the saturated common annihilator line in each slot. The torsion injects into the original fiber cohomology along $H$ by reduction. In the local description $\im\partial_0$ in fixed degree is a direct subbundle, as the remaining ordinary Koszul matrix has constant coefficients on the base. The map is intrinsic, induced by restricting cocycles, and the fiber cohomology for $\rho=0$ is exactly \eqref{ambient}. This proves the assertion about $\tq^p$.
+
+We identify the line without leaving a possible divisor twist. Put $P_2(z)=zz^t-z^2 I/9$ in the 44. There is a bilinear $J$ such that
+\[
+                  c(\gamma(x)t)P_2(x)=x^2 J(x,t).
+\]
+Indeed at a nonzero null $x$ the space $\im\gamma(x)=\ker\gamma(x)$ is maximal isotropic. The highest weight two along the $x$ line in $\Sf$ is $P_2(x)$ and is killed by all eight raising Clifford vectors, proving divisibility. Differentiating at $z$ when $\gamma(z)t=0$ gives
+\[
+                   c(\gamma(y)t)P_2(z)=2(z\cdot y)J(z,t).
+\]
+For $z\cdot y\ne0$ the left side is nonzero, since $\gamma(z)\gamma(y)t=2(z\cdot y)t$ and the Clifford annihilator of $P_2(z)$ is exactly $\ker\gamma(z)$. Multiplying by $c(\gamma(y)t)$ again gives zero since $B(t)=0$. Varying $y$ proves that $J(z,t)$ is the annihilator line generator off $H$ and, by continuity and nonvanishing, for the saturated bundle everywhere. It has bidegree $(1,1)$. Consequently the value line in a single slot is $\cO_Y(-1,-1)$. Restricting the polynomial variables to the $z$ line in each slot contributes $\cO_Y(0,j)\otimes\Sym^j M^\vee$. Including the original twist gives \eqref{ses}.
+\end{proof}
+
+\step{Descent of the supported term}
+For clarity we identify the inclusion in \eqref{ambient} without choosing compatible splittings of the Koszul complexes. Write $C_Y=f^*\cx$, $i:H\hookrightarrow Y$, $\mathcal N_H=\cO_H(H)$ and $\mathcal D^p=\cH^p(i^*C_Y)$. The ordinary Koszul calculation on $H$ identifies $\mathcal D^p$ with \eqref{ambient}. The termwise exact sequence
+\[
+ 0\longrightarrow C_Y(-H)\longrightarrow C_Y
+   \longrightarrow i_*i^*C_Y\longrightarrow 0
+\]
+gives a connecting map from $i_*\mathcal D^{p-1}$ to $\cH^p(C_Y)(-H)$. Reduce the output on $H$ and tensor by $\mathcal N_H$ to obtain
+\[
+ \mathcal D^{p-1}\otimes\mathcal N_H\longrightarrow \mathcal D^p.
+\]
+Locally one lifts a cocycle, applies the differential, divides by $\rho$ and restricts. Replacing $\rho$ by $u\rho$ multiplies the divided expression by $u^{-1}$, exactly the coordinate change for the conormal factor before tensoring. In the reduced Koszul model the map is induced by $\partial_0$.
+
+By exactness, the connecting image is the kernel of multiplication by the divisor equation, with twist $-H$. It injects on reduction. Indeed, if a torsion section is $\rho$ times a section, that section maps to zero in the locally free quotient in \eqref{ses}, and multiplication by $\rho$ kills the torsion. The displayed map therefore has image precisely $\tq^p$ viewed on $H$, with no further normal twist in the target. This construction is equivariant and allows a nonsplit extension in \eqref{ses}.
+
+\hd{Invariant cohomology and the degree gap}\label{weights}
+
+We recall the small part of homogeneous bundle cohomology needed here \cite{Bo,Ko}. On $G/P_0$ for a parabolic $P_0$ with Levi factor $L_0$ and nilpotent radical Lie algebra $\nfr$, let a homogeneous bundle have fiber $A$ with trivial radical action. Then
+\begin{equation}\label{homogeneous}
+ H^b(G/P_0,\cE_A)^G=
+         \big(H^b(\nfr,\C)\otimes A\big)^{L_0}.
+\end{equation}
+For clarity, use the compact form with isotropy the compact Levi. The invariant Dolbeault forms are the invariant alternating maps from the antiholomorphic tangent $\nfr$ to $A$, since the holomorphic tangent is $\g/\operatorname{Lie}P_0$. Their differential is the Lie algebra differential. This follows by pulling forms to the compact group, using the bracket formula for exterior differentiation and the infinitesimal fiber action in the antiholomorphic directions of the complex parabolic. The latter action vanishes here. Averaging on the compact form commutes with cohomology, and the same invariant spaces are obtained for the complex groups. The Dolbeault and algebraic coherent cohomologies agree on these projective spaces and flag varieties. This also fixes our sign convention. A central weight of $A$ must match a weight of $\bigwedge^b\nfr$, with no dual on this last exterior power.
+
+We work in total degree $p+i=1$ of the cohomology-sheaf spectral sequence of $f^*\cx$. All maps are equivariant. A nonzero invariant requires an invariant on that diagonal of the second page, and then in one of the two terms bounding the middle of \eqref{ses}. This uses exactness of invariants for the reductive group over $\C$.
+
+\step{The line term}
+For $p=1-i$ and $m\ge3$ the twist $p-m$ on the projective seven-space fibers of $g$ is negative. Their only possible cohomology is in degree seven with $p-m\le-8$. If $\cL_z=\ker\gamma(z)$ is the rank-eight bundle, the resulting term on $Q$ is
+\[
+      \Sym^{m-p-8}\cL_z\otimes\det\cL_z
+                        \otimes\cO_Q(j-m),
+\]
+up to the constant multiplicity. This is the projective bundle formula or relative duality in the lines convention. The radical of the null-line parabolic acts trivially on the kernel, as its generators on spinors contain $\gamma(z)$ times a perpendicular gamma matrix. Normalize the central weight of $z$ to one, so that $\cL_z$ has weight $1/2$. The nilpotent radical is abelian of weight one. If $e=i-7\ge0$, \eqref{homogeneous} therefore requires
+\[
+                    (m-p)/2-j+m=e.
+\]
+Substitution gives $2d=22+3m+e$, impossible for $m\ge3$ and $d\le15$.
+
+\step{The flag term}
+Use the projection $H\longrightarrow Z$ with fiber $\mathbb P(E)$. Normalize the central weight of $E$ for the four-plane parabolic to one. In a Witt splitting the spinor module is $\det(E)^{1/2}\bigwedge E^\vee$, and $t$ is the initial line of weight two. The space spanned by $\gamma(x)t$ has one weight two and four weights one. The six-dimensional residual Clifford vector space has weight zero. Thus $K_t$ has weight
+\[
+                              (2+4)/2=3.
+\]
+Indeed the common kernel of the raising operators has half the sum of the positive Clifford weights, as seen by writing the exterior representation with the vacuum shift. It is the top weight space and the positive radical acts trivially on it. The radical also acts trivially on $E$ and the flag fiber. By \eqref{ambient} it acts trivially on the torsion bundle over this fiber. The center fixes the projective fiber pointwise. On the restricted vector bundle and hence on every cohomology group of that bundle it acts by the weight
+\[
+                3m-j-2p=3m-d-1+3i .
+\]
+The higher direct images are homogeneous bundles with these cohomology fibers, by homogeneous local trivialization.
+
+Let $a$ be the fiber cohomology index and $b=i-a$ the index on $Z$. The Lie algebra of the radical is $E\oplus\bigwedge^2 E$ of weights one and two. Its bracket on $E$ is, up to a nonzero constant, exterior product, and the second summand is central. These descriptions follow by taking the strictly upper triangular blocks in the orthogonal Lie algebra in a Witt frame. For $b=0$ the required weight in \eqref{homogeneous} is zero. For $b>0$ it is at most $2b-1$. Indeed the weight $2b$ test would use only covectors on the center in the cochain complex. The differential on their exterior power is injective in positive degree, by evaluating on two elements of $E$ and the remaining central arguments, since brackets span the center.
+
+For $i=0$ one obtains $d=3m-1$. If $i>0$ and $b=0$ one gets $d=3m-1+3i$. If $b>0$ the inequality gives
+\[
+                 d\ge 3m+i+2a\ge3m+1 .
+\]
+This proves Theorem~\ref{bound}. In particular the rank loss cannot be discarded, even though its image in the spinor quadric has codimension four.
+
+\hd{Five momenta in four dimensions}\label{five}
+
+For $n=5$ every tuple is contained in a linear space of dimension at most four. A generic tuple spans a nondegenerate four-space, and complex Lorentz transformations move it to a fixed one. Such tuples are dense. Indeed on a patch with all longitudinal momenta nonzero, the transverse variables after a boost lie on the irreducible quadric of Section~\ref{reduction}. The patches vary by Lorentz transformations and the rank condition is open and attained. It suffices to prove vanishing on this four-dimensional restriction. The use of regularity away from this restriction in Section~\ref{pole} will be essential.
+
+\step{The reduced equations}
+In a fixed four-space write the null momenta as two-by-two matrices $k_i=\lambda_i\tilde\lambda_i^t$. Use the rows of the two spinor matrices
+\[
+         X_\alpha=(\lambda_{\alpha i})_{i=1}^5,\qquad
+         Y_{\dot\alpha}=(\tilde\lambda_{\dot\alpha i})_{i=1}^5 .
+\]
+Then $X Y^t=0$. There are eight exterior variables $\eta_i^A$ per leg in the spinor 8 of the transverse $\Spin(7)$. The equations on the exterior tensor are, for each $A$,
+\begin{equation}\label{four}
+         \QQ_{\alpha A}=\sum_i \lambda_{\alpha i}\eta_i^A,
+     \qquad \Qb_{\dot\alpha A}=\sum_i
+                   \tilde\lambda_{\dot\alpha i}\partial_{\eta_i^A}.
+\end{equation}
+We recall the conventions making this a reduction of the same module. The spacetime spinor under $\Spin(4)\times\Spin(7)$ splits as the two chiral doublets tensored with the 8. On one null matrix the Clifford form pairs their two rank-one quotients through that matrix and the invariant symmetric form of the 8. Exterior generators and contractions give \eqref{four}. At a reference ray the transverse vector space splits as a two-plane and a seven-plane. The two halves of the Clifford space have opposite half-unit weights under the plane rotation. The exterior vacuum has extremal helicity two and each generator changes helicity by one half. Thus these are the physical states, including the two helicity-two gravitons. See also \cite{EK} for related four-dimensional local superamplitudes.
+
+Use the little-group convention
+\begin{equation}\label{little}
+  (\lambda_i,\tilde\lambda_i,\eta_i)
+       \longmapsto(c_i\lambda_i,c_i^{-1}\tilde\lambda_i,c_i^{-1}\eta_i),
+  \qquad\hbox{amplitude weight }\ \prod_i c_i^{-4}.
+\end{equation}
+For example the term independent of $\eta_i$ is the positive helicity graviton, and the top term the opposite graviton. These rules also follow by choosing the chirality of exterior generators in \eqref{four}. A common scaling of the two spinor matrices by $r$ has weight $2d$. On the locus with no zero leg the coefficients are regular in these spinors. One may complete each nonzero two-component spinor to a determinant-one frame on patches by inverting a nonzero entry. The freedom in the completion is a massless little-group translation, which acts trivially. Thus regularity in physical frames suffices.
+
+\step{Polynomial coefficients}
+The variety $\cA=\{XY^t=0\}$ of these matrices is normal. On the rank-two $X$ locus it is a vector bundle of dimension $10+6=16$ over the open matrix set, where the stated dimension includes the base. For rank one $X$ the dimension is $6+8=14$ and for zero $X$ it is ten. The four equations therefore give a complete intersection with just one component, smooth in codimension one, proving normality. The rank-drop set for $Y$ has the same bound. A zero column of $X$ has codimension at least two, by counting on the rank-two locus and its complement. The same holds for $Y$. In particular the coefficients extend to polynomials on $\cA$.
+
+Let $l_A$ be the two-form given by the exterior product of the two rows of $X$ in flavor $A$. Let $h_A$ be the three-form given by contracting the five-variable volume by the two rows of $Y$. On the rank-two loci the simultaneous kernel for each $A$ is exactly the span of $l_A,h_A$. Wedge annihilation requires both $X$ directions, while contraction allows just the three-dimensional space perpendicular to $Y$. Hence every solution has the form
+\begin{equation}\label{basis}
+                \sum_{J\subset\{1,\ldots,8\}} f_J
+                       \prod_{A=1}^8
+             \begin{cases} h_A,&A\in J,\\ l_A,&A\notin J .\end{cases}
+\end{equation}
+The product is in increasing order. The multi-degrees distinguish all terms. On both full-rank loci each coefficient can be recovered locally using any nonzero component in its term. By normality these coefficients too are polynomials on $\cA$. Each has spinor degree $2(d-8)$. The flavor representation at $k=|J|$ is the $k$-th exterior power of the 8. Indeed the common first two directions in all flavors contribute just determinant characters trivial on $\Spin(7)$, while the choice of a third direction is exterior in the flavors.
+
+The only singlets have $k=0,4,8$, each with multiplicity one. To check this, identify the exterior module on eight generators with one copy of $\Sf$ under the transverse two-plane and seven-plane splitting. The only $\Spin(7)$-invariants are the three in the 44, the symmetric tensors of the two-plane completed by a trace correction on the seven-plane. The three-form has none, and the vector-spinor has nontrivial spin center. The plane weights $2,0,-2$ give precisely the asserted three exterior degrees.
+
+Under \eqref{little} each $l_A$ has weight zero and each $h_A$ has weight $\prod c_i^{-1}$. The coefficient therefore has weight $\prod c_i^{k-4}$. For $k=0,8$ a polynomial needs at least twenty spinor factors for these weights. The relations preserve the grading, so for $d<18$ neither term occurs. Only a single amplitude $\Phi$ of degree eight remains, formed with the invariant four-form in the flavor indices. It is nonzero at every pair of full-rank matrices. Its multiplier is little-group neutral and invariant under $\SL(2)\times\SL(2)$.
+
+\step{Invariant multiplier}
+The multiplier of $\Phi$ is the restriction of a polynomial in the momenta because neutrality pairs the spinors in each column. More explicitly we can lift to a polynomial with the same torus and Lorentz symmetries by reductivity, then pair each undotted factor with a dotted one of the same column. Eliminate $k_5$ using conservation. The orthogonal invariant theorem \cite{LZ} for four vectors gives the expression
+\begin{equation}\label{scalar}
+  F_{\rm sc}=A(s)+\Delta C(s),\quad s_{ij}=k_i\cdot k_j\quad(1\le i,j\le4),
+        \qquad \Delta^2=\det s
+\end{equation}
+with a fixed choice of volume normalization. Here $s$ is symmetric with zero diagonal and $\sum_{i<j}s_{ij}=0$. There are no further relations on $s$ since any such matrix has a Gram realization. The homogeneities in momenta of $A$ and $C$ are $d-8$ and $d-12$. A negative homogeneity gives zero.
+
+\hd{The pole at a degenerate momentum span}\label{pole}
+
+We show that regularity in eleven dimensions forces $\det s$ to divide $A$ and $C$ in \eqref{scalar}. It is enough to test a generic point of each component of the Gram divisor.
+
+\step{The divisor}
+In the five-dimensional linear space of $s$ the determinant is nonzero as a polynomial, for example on a pair of off-diagonal two-by-two blocks with entries 1 and $-1$. The locus of rank at most two has dimension at most three, since it is parametrized by four null vectors in a two-space, on finitely many choices of null lines and with a common rotation redundancy for rank two. Rank one with zero diagonal gives zero. At rank three the adjugate is proportional to $u u^t$ for the kernel vector $u$. A vanishing derivative along the five-space requires all $u_i u_j$, $i<j$, equal. Thus $u$ is proportional to the all-ones vector or a coordinate vector. Each of these loci has dimension at most two. In the first case the four row sums vanish, in the second one row vanishes and the other entries still satisfy the sum equation. Consequently every component has a dense smooth rank-three locus and the determinant is square-free. For such generic $s$ a three-space realization has all five momenta nonzero.
+
+There is also a direct polynomial check. Write
+$(s_{12},s_{13},s_{14},s_{23},s_{24})=(a,b,c,d_0,e)$,
+so $s_{34}=-(a+b+c+d_0+e)$. For $C_0=a(a+b+c+d_0)+cd_0$ one finds
+\begin{align*}
+ \det s&=\big((a+b)e+C_0\big)^2-4bcd_0e,\\
+ \operatorname{disc}_e(\det s)&=-16abcd_0(a+b+c)(a+b+d_0).
+\end{align*}
+The leading and constant coefficients are relatively prime, since $C_0$ does not vanish identically at $b=-a$. The discriminant is nonzero, so primitivity gives square-freeness in the full polynomial ring.
+
+\step{Frames at rank three}
+Take that realization in a nondegenerate three-space inside the four-space. Let $f$ denote the fourth unit axis and $g$ a unit axis outside the four-space. We claim that $\Phi$ has a nonzero weight of absolute value two for the complex rotations of $(f,g)$, in a frame in which all momenta of the three-dimensional realization are fixed. We spell out the little-group identification in this assertion.
+
+Choose a light-cone pair in the three-space with all longitudinal components nonzero. The single remaining transverse direction in the three-space is $e$. Transport the light-cone frames within the three-space, so that $\Spin(8)$ rotating its orthogonal complement acts the same way on every leg. In bispinor coordinates the three-space consists of symmetric matrices, up to fixed choices of bases. Choose the spinors so that $X=Y$, using the column rescalings. Then the common two-dimensional row space $R\subset\C^5$ is totally isotropic. The conditions \eqref{four} are the full sixteen Clifford generators in each of the two null slots spanning $R$. In a Witt splitting of the five slots the solution space is the vacuum of these two hyperbolic pairs times one residual $\Sf$, since $\dim R^\perp/R=1$. The pair vacuum is invariant under the simultaneous spin rotations, including those of the transverse nine-space acting on the generators. This is the same factorization as in Section~\ref{reduction}. In particular it intertwines the physical $\Spin(8)$ just described. Equivalently, the reference spin frames can be transported by the diagonal $\SL(2)$ of the three-space, which preserves the equality of the two column spinors and commutes with this $\Spin(8)$.
+
+A term with four $h_A$ has total exterior degree twenty on the five slots, hence zero weight for the formal common $(e,f)$ rotation in the spin modules. The singlet on the residual slot is therefore the trace-free tensor with equal entries along $e$ and $f$, and a different common entry on the remaining seven axes. This distinction of entries is nonzero since $\Phi$ is nonzero. Restricted to $(f,g)$ it has both weight-two components, of opposite signs. This proves the claim. The $(e,f)$ rotation in this calculation only reads the exterior grading on the common frame, whereas the $(f,g)$ rotation is in the actual stabilizer of the momenta.
+
+\step{A boundedness test}
+Choose a transverse arc $s(\tau)=s(0)+\tau^2 s_1$ in the linear space with nonzero derivative of $\det$ in direction $s_1$ at $s(0)$. Realize three independent vectors with nonsingular Gram block analytically in the fixed three-space. Solve for the three-space projection of the fourth using its cross entries. Its remaining component along $f$ has square given by the Schur complement. This is $\tau^2$ times a unit, so it can be chosen analytic with a simple zero. Define $k_5$ by conservation. Thus $\Delta$ has a simple zero. Spinor frames and the light-cone frames can be chosen regular along the arc.
+
+Now scale the null axes $f+\ii g,f-\ii g$ by $\tau^{-1},\tau$ using the complex orthogonal group. All momenta remain bounded with nonzero limiting longitudinal components. The light-cone frames are equivariant under these rotations because the null pair stays fixed. The null rotations parametrized by a transverse vector conjugate to those parametrized by its rotation. Thus the action on states between the original and transformed frames is the fixed transverse spin action. By the preceding weight calculation, a component of $\Phi$ has a pole of order two after the rotation. For a regular lifted vertex the scalar multiplier in \eqref{scalar} must vanish to order at least two.
+
+The constant term along the arc gives $A(s(0))=0$, and the linear term gives $C(s(0))=0$. The square-free assertion proves the divisibility on every component. Since $\det s$ has momentum degree eight, this forces both coefficients to vanish for $d<16$. It proves the five-particle part and completes the proof of Theorem~\ref{result}.
+
+\step{Restoring permutation symmetry}
+The remaining pairs are
+\begin{equation}\label{list}
+               (6,11),\ (6,13),\ (6,14),\ (6,15),\ (7,14).
+\end{equation}
+We now require graded permutation symmetry. The argument for these five pairs uses the four-dimensional restriction of the physical state bundle and its normal derivatives. In the rest of the paper the slot space $M$ indexes the external legs, replacing the transverse slot space of Section~\ref{pieces}.
+
+\hd{Four-dimensional Ward identities on a flag variety}\label{flags}
+
+Fix a nondegenerate four-space $V_4\subset\C^{11}$. We now put the undotted spinors in rows, transposing the convention for $X$ in Section~\ref{five}. Write its null vectors as rank-one bispinors $k_i=x_i y_i^t$, with $x_i,y_i$ two-component columns. Use a slot space $M=\C^n$ with its labelled basis. Assemble $x$ into an $n\times 2$ matrix $X$ of rows $x_i^t$ and $y$ into a $2\times n$ matrix $Y$ of columns $y_i$. Conservation is $YX=0$. On the rank-two loci for both matrices define the flag and quotient spaces
+\begin{equation}\label{flag}
+        U=\im X\ \subset\ D=\ker Y\ \subset M,\qquad
+               R=D/U,\qquad W=M/D,\qquad s=\dim R=n-4 .
+\end{equation}
+The flag variety is denoted by $\fl$. Thus the block sizes are $2,s,2$. We use the same letters for the tautological bundles.
+
+\step{The equations}
+Use the exterior algebra on $M\otimes H$, where $H$ is the spinor 8 of $\Spin(7)$ for the seven normal directions. Write $\eta_{iA}$ for the corresponding generators. In each flavor $A$ the Ward equations are wedge annihilation by the two columns of $X$ and contraction annihilation by the two rows of $Y$. Indeed the spacetime spinor splits under $\Spin(4)\times\Spin(7)$ into the two Weyl doublets tensored with $H$. The massless Clifford pairing between the two halves on each leg is given by $x_i y_i^t$ and the invariant form of $H$. Taking the two quotients and using exterior generators and contractions gives precisely these operators. Take the vacuum to have helicity two. In the standard spinor frames the little-group and permutation laws for the amplitude tensor $\Psi$ are
+\begin{align}
+ \Psi(LX,YL^{-1})&=(\det L)^{-4}\bigwedge(L\otimes I_H)\Psi(X,Y),
+                         && L\ \hbox{diagonal},\label{little-four}\\
+ \Psi(\sigma X,Y\sigma^{-1})&=\bigwedge(\sigma\otimes I_H)\Psi(X,Y),
+                         && \sigma\in S_n .\label{perm}
+\end{align}
+In \eqref{little-four} one exterior excitation changes helicity by half. In \eqref{perm} the exterior algebra already accounts for the signs. The same conventions follow by transporting the reference states by determinant-one spin frames on the two spinor patches. A completion of a column to such a frame is unique up to a unipotent transformation acting trivially on the states. In particular there is no choice of reference spinor in the formulas that would impose an additional regularity restriction.
+
+Satisfying the wedge and contraction conditions in each flavor amounts to including the two $U$ generators and using only generators in $D$. The common kernel is
+\begin{equation}\label{kernel}
+               (\det U)^8\otimes\bigwedge(R\otimes H).
+\end{equation}
+The constant determinant of $H$ appearing in a choice of basis is trivial on $\Spin(7)$. By exterior Schur duality the part of residual degree $K$ splits as
+\[
+             \bigoplus_{\substack{|\lambda|=K,\ \ell(\lambda)\le s\\
+                                 \lambda_1\le 8}}
+                    \Srep_\lambda R\otimes \Srep_{\lambda^t} H .
+\]
+The rows of $\lambda$ will include zeros up to $s$. We write $\Srep$ for a Schur functor.
+
+\step{Weights}
+Fix such a shape. Write $a,b$ for the determinant exponents on the two spinor frames. Equivalently the degrees in $X$ and $Y$ separately are $2a,2b$. These exponents are integers by the two special linear symmetries. Common scaling and the scalar case of \eqref{little-four} give
+\begin{equation}\label{ab}
+                    a+b=d,\qquad a-b=K/2-2s .
+\end{equation}
+Indeed the total number of exterior generators is $16+K$. The dependence on the two frames thus descends to sections of
+\begin{equation}\label{bundle}
+     \tht(\lambda,a,b)=(\det U)^{8-a}\otimes\Srep_\lambda R
+                                      \otimes(\det W)^b .
+\end{equation}
+To check the signs, use an adapted frame $T=(X,L_R,L_W)$ of $M$ with $YL_W=I$, the middle columns representing $R$. After the common exterior product in $U$ has been removed, the residual tensor under an upper block triangular change with diagonal blocks $A,B,C$ transforms in coordinates by
+\[
+                  (\det A)^{a-8}(\det C)^{-b}\Srep_\lambda(B^{-1}).
+\]
+The upper off-diagonal blocks do not change the residual tensor. Thus \eqref{bundle} uses the line of $W$ with exponent $+b$. These sections are regular wherever no leg vanishes, and extend over the rest of the flag by normality. Indeed a zero leg would require a vanishing row of $X$ or column of $Y$, each of codimension at least two. This can be seen by projecting the flag to either of the Grassmannians for the two planes $U$ and $W^\vee$.
+
+For the value on $V_4$ we need only the singlets in $\Srep_{\lambda^t} H$ under $\Spin(7)$. We will later use the full space when considering normal derivatives.
+
+\hd{The finite character test}\label{characters}
+
+In the frame $T$ take the coefficient of the lowest weight of $\Srep_\lambda R$ in the middle block, retaining all flavor multiplicities. For a nonzero section this coefficient cannot vanish identically as the adapted frame varies. The orbit of its determining covector spans the dual irreducible module. As a function on $\GL(M)$ the coefficient is right upper triangular semi-invariant of weight
+\begin{equation}\label{weight}
+                 (a-8,a-8,-\lambda_s,\ldots,-\lambda_1,-b,-b).
+\end{equation}
+Consequently \eqref{weight} must be nonincreasing. This follows from the highest-weight theorem on matrix coefficients, or the degree-zero case of Borel--Weil--Bott \cite{Bo,We}. In particular
+\begin{equation}\label{ineq}
+                  a\ge8-\lambda_s,\qquad b\ge\lambda_1 .
+\end{equation}
+On multiplying the coefficient by $(\det T)^b$ its possible space consists of polynomials with right highest weight
+\begin{equation}\label{mu}
+                \mu=(d-8,d-8,b-\lambda_s,\ldots,b-\lambda_1,0,0).
+\end{equation}
+Here and below highest-weight functions use the convention $f(TB)=\chi(B)f(T)$ on the right. They are spanned by products of minors of the first consecutive columns, of sizes the column lengths of $\mu$. As functions of the rows they form the usual Schur representation with character $s_\mu$, evaluating row substitutions directly. These assertions also follow by the ordinary Cauchy decomposition of the polynomial ring on matrices and localization at the determinant.
+
+By \eqref{little-four} and \eqref{perm} each row must occur with degree $b-4$, and row permutations must act by $\sgn^b$. Let $u$ be the resulting dimension in the Schur representation and let $v$ be the spin singlet multiplicity. The table gives all fourteen shapes with $uv>0$ for \eqref{list}. In particular there are none at orders 11 and 13. Digits in the shape column are row lengths. The final column is a nonvanishing certificate used in Section~\ref{special}.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+$n$&$d$&$\lambda$&$u$&$v$&minor modulo 65537\\
+\hline
+6&14&22&1&1&25610\\
+ &&62&1&1&56238\\
+ &&44&2&2&32010\\
+ &&66&1&1&25610\\
+\hline
+6&15&51&1&1&25595\\
+ &&33&1&1&26716\\
+ &&73&1&1&39942\\
+ &&55&1&1&38821\\
+\hline
+7&14&741&1&1&63384\\
+ &&422&1&1&17165\\
+ &&642&1&2&58979\\
+ &&543&1&1&41351\\
+ &&444&2&2&38806\\
+ &&664&1&1&17165
+\end{tabular}
+\end{center}
+
+Here are exact formulas for reproducing the two counts. They use standard Schur identities \cite{Sta}. For a permutation $\sigma$ put a variable $z_C$ on each cycle $C$. In the Jacobi--Trudi determinant for $s_\mu$ specialize the complete symmetric functions by
+\begin{equation}\label{trace}
+           \sum_{j\ge0} h_j t^j=\prod_C(1-z_C t^{|C|})^{-1}.
+\end{equation}
+Extract the coefficient of $\prod_C z_C^{b-4}$ and average over the permutations with sign $\sgn(\sigma)^b$. This gives $u$. Indeed the right side of \eqref{trace} is the inverse characteristic determinant of a diagonally weighted permutation matrix, with $z_C$ the product of the diagonal variables in a cycle. Extracting this coefficient computes the trace on the balanced weight space. The average projects to the required character.
+
+For $v$ take the eight formal monomials of weights $(\pm1,\pm1,\pm1)$, using doubled spin weights, and evaluate $s_{\lambda^t}$ by the dual Jacobi--Trudi determinant $\det(e_{\lambda_i-i+j})$. If $c_\alpha$ is the resulting weight multiplicity and $\rho=(5,3,1)$, then
+\begin{equation}\label{v}
+                    v=\sum_{\sigma}\det(\sigma)c_{\rho-\sigma\rho},
+\end{equation}
+summing over all signed permutations in three dimensions. This is the trivial-character coefficient by the Weyl denominator formula. The maximum determinant sizes for these two computations after dropping zero rows are five and three. In particular the upper bounds in the table are characteristic-zero calculations.
+
+\hd{The three-dimensional specialization}\label{special}
+
+We next test the value of the section itself. Choose a nondegenerate three-space inside the four-space by using symmetric bispinors, so that $Y=X^t$ in suitable column frames. Thus $X^t X=0$ and
+\[
+              R=U^\perp/U
+\]
+has a nondegenerate symmetric form induced from the standard form on the labelled slot space. Use a Witt frame $T=(X,L_R,L_W)$ with
+\begin{equation}\label{witt}
+                T^t T=\begin{pmatrix}0&0&I_2\\0&J&0\\I_2&0&0\end{pmatrix},
+             \qquad J_{ij}=\delta_{i,s+1-j}.
+\end{equation}
+We need the following two finite assertions.
+\begin{lemma}\label{tests}
+For each row of the table the following hold.
+\begin{enumerate}
+\item On the $u$-dimensional space of balanced semi-invariants the restriction to the frames \eqref{witt} is injective.
+\item In the lowest slot weight $ (\lambda_s,\ldots,\lambda_1)$, on the $v$-dimensional space of spin singlets, the operator
+\begin{equation}\label{F}
+  \Ff=\sum_{i,j,A,B}J_{ij}(\Gamma_1)_{AB}
+                         \partial_{\eta_{iA}}\partial_{\eta_{jB}}
+\end{equation}
+is injective if $K\le 4s$. For $K>4s$ the corresponding two-creation operator is injective there. The matrices $\Gamma_l$ are skew Clifford generators of the seven-space on $H$, with $\Gamma_l^2=-I$.
+\end{enumerate}
+\end{lemma}
+The certificate and full data for the lemma are given in Section~\ref{cert}.
+
+\step{Why these are necessary tests}
+At a three-space frame the physical stabilizer contains $\Spin(8)$ rotating its orthogonal complement. It acts on the residual exterior module as the common transverse $\Spin(8)$ on the spin factors for $R$. To see this, take one light-cone pair in the three-space and transport spin frames inside that space. The two doublets then use the same column spinors and the transport commutes with the transverse $\Spin(8)$. Since the constrained Clifford vectors are all sixteen directions in each of the two isotropic slots $U$, the two removed pairs give only their vacuum. The group preserves this line and its character is trivial. The remaining Clifford space is $R\otimes\spt$, with the symmetric form $J$ in $R$. In exterior coordinates this is precisely the quotient \eqref{kernel} without the vacuum factor.
+
+Let $f$ be the extra fourth direction inside the four-space. There is one transverse direction $e$ within the three-space after removal of the light-cone pair. Under the $(e,f)$ plane and the normal $\Spin(7)$, the Clifford space $\spt$ has two halves $H$ of opposite weight $1/2$ and $-1/2$. The generator mixing $f$ with a unit normal $g_l$ acts on the spin module by a nonzero multiple of the two-contraction operator of \eqref{F} with $\Gamma_l$, plus a nonzero multiple of the corresponding two-creation operator. Indeed on the Clifford vectors the two off-diagonal maps between the halves are the skew Clifford matrices of the seven-space, from the vector gamma product $\gamma(f)\gamma(g_l)$. The two diagonal blocks vanish by the plane weights. The lift of a skew endomorphism to the spin representation is the quadratic Clifford action. Carrying out the same rotation on all slots contracts the slot indices with the form or its inverse, both $J$ here. This description can also be checked by commuting the two exterior quadratics with the generators and contractions. There is no constant term in this generator.
+
+For fixed $n,d$ the surviving values of $K$ are $4,8,12$ for $(6,14)$, $6,10$ for $(6,15)$, and $8,12,16$ for $(7,14)$. At the smallest $K$ the two-contraction part must vanish separately, by looking at degree $K-2$. At the largest $K$ use the two-creation part. Once those components have been removed, the middle degree, if present, must separately satisfy the contraction test.
+
+For a fixed $K$ take the surviving shape of largest $\lambda_1-\lambda_s$. It is unique among the displayed shapes of that $K$. Use the diagonal subgroup of the orthogonal slot group with entries $(t,t^{-1})$ or $(t,1,t^{-1})$. The minimum exponent in the representation of shape $\lambda$ is $-\lambda_1+\lambda_s$, attained only at the lowest weight, with multiplicity one within each irreducible copy. Indeed the indicated cocharacter is strictly dominant. The operator in \eqref{F} and the two-creation operator commute with this subgroup. Thus no smaller-width shape can cancel the extreme term. The second test in Lemma~\ref{tests} forces its entire multiplicity vector to vanish at every frame \eqref{witt}. By the first test all its coefficient functions vanish on the full flag. A section is determined by these functions on adapted frames, so this eliminates the shape. Descend through the widths and then remove the other $K$ levels as above. We obtain
+\begin{equation}\label{slicezero}
+                 \Psi|_{\{\textstyle k_i\in V_4\}}=0
+                 \qquad\hbox{for every case in \eqref{list}} .
+\end{equation}
+
+The force of the specialization comes from the change in the rotation group, together with the injectivity on a small space of functions. There is no assumption that a general polynomial on four-dimensional momenta is determined by its values in three dimensions.
+
+\hd{Normal derivatives and momentum relations}\label{normal}
+
+A vertex can vanish in a four-space for dimensional reasons. We now exclude this possibility in \eqref{list}. Work at the locus where the momenta span a nondegenerate four-space. It is smooth in the momentum variety. Indeed the individual cones are smooth, and failure of the sum map to have surjective differential on their product requires a common vector in all momentum lines, impossible here. The four-span locus is locally the family over the nondegenerate Grassmannian with the analogous smooth fiber in the selected space. Near a tuple with four specified independent momenta one can read off the span algebraically.
+
+The normal directions at a tuple in $V_4$ are the variations $z_i\in\C^7$ of sum zero modulo the variations $z_i=C k_i$ for $C:V_4\to\C^7$. These last variations move the whole plane. Write
+\[
+ N=\C^n/\C(1,\ldots,1),\qquad
+ A_k=\ker\left(N\longrightarrow V_4,\quad
+                         [c]\longmapsto\sum_i c_i k_i\right).
+\]
+Thus the conormal space is $A_k\otimes\C^7$, using the normal metric. In the flag description this gives the sequence
+\begin{equation}\label{relations}
+ 0\longrightarrow A\longrightarrow N\otimes\cO
+ \longrightarrow U^\vee\otimes W\longrightarrow 0,
+\end{equation}
+where $[c]$ acts by the diagonal matrix with entries $c_i$, restricted to $U$ and projected to $W$. Indeed in the two spinor frames its matrix is $Y\diag(c)X$. Surjectivity holds on the open subset $\fl_*$ where the momenta span $V_4$. This map respects the diagonal torus and the permutation action, with $N$ trivial for the torus and standard for permutations. We do not need it to respect arbitrary changes among the $n$ legs.
+
+If a nonzero vertex satisfies \eqref{slicezero}, take its first nonzero normal order $r\ge1$ along the generic four-span locus. This order is finite. On a patch with all longitudinal components nonzero the momentum space is locally a product of the longitudinal and boost variables with the transverse quadric from Section~\ref{reduction}. One may pass to local square-root frames. The quadric is irreducible. A regular tensor with all normal jets zero at smooth points of the four-span locus vanishes in a neighborhood and hence identically. Equivalently use separation of the local ring by its maximal-ideal powers. The generic four-span locus meets the patches in question, and changing the nondegenerate four-space is a Lorentz transformation.
+
+Let $\mathcal I$ denote the ideal of the four-span stratum locally in the smooth momentum variety. Both loci are smooth here, so the embedding is regular. Its first nonzero coefficient is the class of the section modulo $\mathcal I^{r+1}$, with the state bundle tensored by
+\[
+ \mathcal I^r/\mathcal I^{r+1}
+       \simeq \Sym^r(\mathcal I/\mathcal I^2)
+       \simeq \Sym^r(A\otimes\C^7).
+\]
+This construction is regular on the whole nonzero-leg full-span open set. Indeed, a lower coefficient which vanishes generically vanishes there by regularity, inductively in the order. No basis of relations, connection or division by a Gram determinant is needed.
+
+The first nonzero coefficient still obeys all four-dimensional Ward equations. In differentiating a charge or a frame transformation all extra terms multiply a lower jet and vanish. Its degree in the momenta is $d-r$, since $r$ normal vector arguments have been taken out. The seven-space carries no four-dimensional Lorentz or column weight. Thus the calculation \eqref{kernel}--\eqref{bundle} applies with
+\begin{equation}\label{jetweight}
+             a+b=d-r,\qquad a-b=K/2-2s
+\end{equation}
+and the indicated extra factor. In particular there is no premise of separate polynomial dependence on a chosen basis of relations.
+
+\step{Size of the omitted locus}
+The complement of $\fl_*$ has codimension at least $n-4$. Here one can count in the rank-two spinor matrices before quotienting by the two frame groups. Their dimension is $4n-4$. A proper span lies in a hyperplane of the four-space. For a fixed nondegenerate hyperplane, $p$ nonzero null momenta of sum zero have dimension at most $2p-3$ for $p\ge3$. Choose the first $p-1$ and impose the nontrivial null equation on their sum. Add $p$ column scalings and two parameters for each zero momentum, then three for the hyperplane. The bound is $3n$. With just two nonzero momenta the analogous bound is $2+2+2(n-2)+3\le3n$ here. For a tangent hyperplane the null cone is a union of two two-planes, so the sum equation imposes at least two conditions for a nonempty choice of nonzero legs. There are only two parameters for the tangent hyperplane. This gives the same bound. The all-zero case is smaller still. Thus the claimed codimension holds. Within $\fl_*$, missing zero legs may be filled in by extension in codimension two as in Section~\ref{flags}, now for a locally free bundle. For ordinary bundles already defined on $\fl$, restriction to $\fl_*$ preserves $H^0$ when $n\ge6$ and also $H^1$ when $n=7$, by the local cohomology depth bound on a smooth variety \cite{St}.
+
+\step{Six legs}
+Here $A$ is a line. By \eqref{relations},
+\[
+              \det A=\det N\otimes(\det U)^2(\det W)^{-2}.
+\]
+Consequently one uses \eqref{bundle} with $a'=a-2r$, $b'=b-2r$, and includes the permutation character $\sgn^r$ from $\det N$. Now $d'=a'+b'=d-5r\le10$. Only $r=1$ can pass \eqref{ineq}, which requires at least eight in the sum. With no spin singlet restriction, all possible $(d',\lambda)$ through ten by \eqref{jetweight} and \eqref{ineq} are
+\[
+                         (8,44),\quad (10,44),\quad (10,53).
+\]
+The permutation test \eqref{trace} with sign exponent $b'+1$ gives zero in all three cases. For example at eight the polynomial has degree zero and the required character is the sign. At ten the two shapes for $\mu$ after dropping zeros are $(2,2,1,1)$ and $(2,2,2)$. The content is one of each index and neither Specht module has a one-dimensional trivial or sign constituent. This proves the claim for six legs.
+
+\step{Seven legs}
+Here $A$ has rank two. Insert the symmetric power in the tensor power, retain one $A$ and include the remaining copies in $N^{\otimes(r-1)}$ by \eqref{relations}. All normal vector factors can be carried as constant multiplicities. Use $A=A^\vee\otimes\det A$ on the first copy. We obtain a putative section with factors
+\begin{equation}\label{target}
+      \tht'\otimes A^\vee\otimes\det N\otimes N^{\otimes(r-1)},\qquad
+      \tht'=\tht(\lambda,a-2,b-2).
+\end{equation}
+Write $a'=a-2$, $b'=b-2$. Then $d'=a'+b'=14-r-4\le9$ and the difference is unchanged.
+
+We need a global lift through the dual of \eqref{relations}. The obstruction group is a constant multiplicity of
+\begin{equation}\label{obstruction}
+                 H^1(\fl_*,\tht'\otimes U\otimes W^\vee).
+\end{equation}
+It is zero. Indeed we may use the full flag variety $\fl$ by the codimension estimate, and the Borel--Weil--Bott rule \cite{Bo,We} uses the list
+\[
+                  (a'-8,a'-9,-\lambda_3,-\lambda_2,-\lambda_1,
+                                         1-b',-b')
+\]
+in the convention \eqref{weight}. Add $(6,5,4,3,2,1,0)$ and require distinct entries with just one inversion for decreasing order. To verify impossibility let $g=a'-9+\lambda_3$, $h=b'-1-\lambda_1$ be the two block gaps before adding. One gap must be $-2$, the other nonnegative. A gap $-1$ gives equality after the shift. A gap at most $-3$ gives a second inversion or an equality, using the adjacent entry in the end block of length two. Moreover if $g=-2$ one needs $\lambda_2>\lambda_3$, and if $h=-2$ one needs $\lambda_1>\lambda_2$, by comparison with the next middle entry. Since $g+h=d'-10-\lambda_1+\lambda_3$, we need $d'=9$, width one and the other gap zero. In the first case $\lambda=(l+1,l+1,l)$ and $a'=7-l,b'=l+2$. In the second $\lambda=(l+1,l,l)$ and $a'=9-l,b'=l$. The difference equation in \eqref{jetweight} requires $7l=20$ or $7l=29$, respectively, both impossible. This proves the vanishing of \eqref{obstruction}.
+
+Hence sections in \eqref{target} lift with $A^\vee$ replaced by the constant $N^\vee$. Projecting to the required torus weights and averaging over permutations gives a lift in the required symmetry space. The remaining $\tht'$ sections extend to $\fl$.
+
+For ordinary sections write $\lambda_i=l+\epsilon_i$ with $\epsilon_3=0$ and $w=\epsilon_1$. By \eqref{ineq},
+\[
+ a'=8-l+u,\qquad b'=l+w+v,\qquad
+ u,v\ge0,\qquad u+v=d'-8-w .
+\]
+Using \eqref{jetweight} gives $7l=28-2w+2u-2v-\sum_i\epsilon_i$. At $d'=9$ the right side is $26,30,25$ or $24$, none divisible by seven. At $d'=8$ only $\lambda=(4,4,4)$ remains, with $r=2$ and $a'=b'=4$. Now $\tht'=(\det M)^4$ is constant with trivial permutation character. But $\det N\otimes N^\vee\otimes N$ has no invariant. The standard representation of $S_7$ is irreducible and its trace at a transposition is $4$, whereas that of its sign twist is $-4$. Thus the lift vanishes. This proves the normal derivative exclusion at seven points, subject to the finite lemma.
+
+\hd{Reproducing the two rank certificates}\label{cert}
+
+We prove Lemma~\ref{tests}. The finite arithmetic below is included as part of the proof candidate. A direct implementation is \texttt{anc/certificates.py}. Only nonvanishing of minors uses reduction modulo a prime. The character bounds and the conditions of being highest-weight vectors are over the integers.
+
+\step{Flag evaluation}
+For ordered row indices $I$ let $[I]$ be the minor of those rows of $T$ on its first $|I|$ columns, numbering rows from zero in this certificate. Each string below denotes a product of minors, one per group of digits. For each product $Z(T)$ take
+\begin{equation}\label{certsec}
+              (\det T)^{-b}\sum_{\sigma\in S_n}
+                               \sgn(\sigma)^b Z(\sigma T).
+\end{equation}
+The column heights in each product are the column lengths of \eqref{mu}, and each index occurs $b-4$ times. Thus, before the determinant division, these polynomials belong to the exact balanced symmetry spaces counted in Section~\ref{characters}. In the two cases with $u=2$ the two rows give two functions.
+\begin{center}\small
+\begin{tabular}{rl}
+$\lambda$&indices for $Z$\\ \hline
+22&\texttt{0123 0123 0145 0145 2345 2345}\\
+62&\texttt{0123 012 012 345 345 45}\\
+44&\texttt{0123 0123 0123 45 45 45}\\
+44&\texttt{0123 0124 0125 34 35 45}\\
+66&\texttt{01 01 23 23 45 45}\\
+51&\texttt{0123 0124 0134 015 235 245 345}\\
+33&\texttt{0123 0123 0145 0145 2345 23 45}\\
+73&\texttt{012 013 014 234 25 35 45}\\
+55&\texttt{0123 0145 01 23 23 45 45}\\
+741&\texttt{0123 0123 0123 456 456 456}\\
+422&\texttt{01234 01234 01256 01256 3456 3456}\\
+642&\texttt{01234 0123 0123 456 456 56}\\
+543&\texttt{01234 01235 0123 456 46 56}\\
+444&\texttt{01234 01234 01234 56 56 56}\\
+444&\texttt{01234 01235 01236 45 46 56}\\
+664&\texttt{012 012 34 34 56 56}
+\end{tabular}
+\end{center}
+
+Here is a short specification of the evaluation matrices, with no selection step. Start with the ordered standard basis $u_0,\ldots,u_{n-1}$ of $M$, and a state $x$ equal to 314 for the first frame and 91 for the second. Repeat the following reflection $n+3$ times. To form its vector $w$, produce $n$ successive entries by replacing $x$ each time by
+\[
+                 (1103515245 x+12345)\bmod 2^{31}
+\]
+and using $x\bmod65537$ as the entry. Apply $u\mapsto u-2w(w^tu)/(w^tw)$ to every current basis vector. After all reflections set
+\[
+    A_i=u_{2i}+\ii u_{2i+1},\qquad
+    B_i=(u_{2i}-\ii u_{2i+1})/2,\qquad i=0,1,2 .
+\]
+Use columns $A_0,A_1,A_2$, then $u_6$ if $n=7$, then $B_2,B_0,B_1$. These give \eqref{witt} over $\Q(\ii)$. In the calculation reduce $\ii$ to 256 modulo 65537. All reflection denominators and the frame determinants are units in this reduction. The first two columns have no simultaneous zero entry in a row. The last column of the character table is the value of \eqref{certsec} at frame one for a single function, and the two-by-two evaluation determinant for two functions in their listed order. For example the two rows for 444 give
+\[
+                        \begin{pmatrix}37962&16055\\11464&8827\end{pmatrix}
+                 \pmod {65537}.
+\]
+The minors are nonzero, establishing the first test by the upper bounds for $u$. In particular the evaluations are in the image of characteristic-zero frames. No assertion about lifting arbitrary modular solutions is needed.
+
+\step{Exterior contraction}
+We give an integer construction of the tested vectors. Number the $s$ slots from zero and the eight spin coordinates from zero. Take $\Gamma_l$ to be left multiplication by the imaginary octonion unit $l$, $1\le l\le7$, with positive triples
+\[
+              123,\quad145,\quad176,\quad246,\quad257,\quad347,\quad365 .
+\]
+These matrices are skew and have anticommutator $-2\delta_{lm}I$. Use the coordinate order $8i+A$ in the exterior algebra. Define
+\[
+      B_{ij}=\sum_A\eta_{iA}\eta_{jA},\qquad
+      C^l_{ij}=\sum_{A,B}(\Gamma_l)_{AB}\eta_{iA}\eta_{jB}.
+\]
+A pair of digits ij means $B_{ij}$. A group of four digits ijkm means the sum over distinct permutations of these digits of $\sum_l C^l_{ij} C^l_{km}$. Both are spin singlets, since the seven gamma matrices transform as the seven-dimensional vector under $\Spin(7)$. Multiply the indicated groups in the following table.
+
+Let $E_{ij}=\sum_A\eta_{iA}\partial_{\eta_{jA}}$, and put
+\[
+   L=\sum_{i<j}E_{ji}E_{ij},\qquad
+        c(\nu)=\sum_{i=0}^{s-1}(\nu_i^2-2i\nu_i)
+\]
+using zero-based rows here. On each raw product of weight $\lambda$ apply the polynomial
+\begin{equation}\label{project}
+                         \prod_z(z-L).
+\end{equation}
+Take $z$ once per distinct value $(c(\nu)-c(\lambda))/2$, with $\nu$ running over partitions of $K$ in the same rectangle strictly dominating $\lambda$ and having positive multiplicity in \eqref{v}. This choice uses the quadratic Casimir, since $2L$ is the difference of the Casimir and its diagonal contribution at the given weight. For the certificate it suffices to perform the indicated operations and check that each adjacent raising operator $E_{i,i+1}$ kills the result. Those checks are over $\Z$. The following are the inputs and sizes of support of the resulting highest-weight vector and its image under \eqref{F}.
+\begin{center}\small
+\begin{tabular}{rlrrr}
+$\lambda$&product&vector&image&pivot mask\\ \hline
+22&\texttt{01 01}&28&8&258\\
+33&\texttt{01 01 01}&56&48&1286\\
+44&\texttt{01 01 01 01}&70&120&1803\\
+44&\texttt{0000 1111}&588&392&1848\\
+51&\texttt{01 0000}&56&8&86\\
+62&\texttt{01 01 0000}&84&56&318\\
+422&\texttt{0000 12 12}&6104&1624&66318\\
+741&\texttt{0000 01 01 01 12}&560&440&3903\\
+642&\texttt{0000 1111 02 02}&6608&6064&69438\\
+642&\texttt{0000 01 01 12 12}&6104&6096&69463\\
+543&\texttt{0000 01 12 12 12}&24080&25720&200463\\
+444&\texttt{0000 1111 2222}&37352&39952&462603\\
+444&\texttt{0000 12 12 12 12}&38024&40704&462648
+\end{tabular}
+\end{center}
+
+For reproducibility the exterior operations can all be performed by toggling bits. A generator at bit $j$ acts by addition if absent and annihilates the monomial otherwise. A left derivative removes the bit if present and gives zero otherwise. The sign of either nonzero operation is $(-1)$ to the number of occupied smaller bits before the operation. The final column reports the least occupied mask with nonzero coefficient after reduction modulo 65537 and elimination against earlier images of the same shape, with pivots normalized to one. This gives $v$ independent images in each case. The calculation uses highest weights. Reversing the slot order preserves $J$ and takes highest to lowest, giving the required test on the latter.
+
+For the larger $K$ levels use the exterior duality exchanging $\eta_{iA}$ with $\sum_j J_{ij}\partial_{\eta_{jA}}$. It intertwines the spin action and exchanges the contraction and creation tests up to a nonzero scalar. It takes the highest shape $\lambda$ to $(8-\lambda_s,\ldots,8-\lambda_1)$, as follows either from the slot generators or by complementing the bits and reversing slot order. The omitted shapes $66,73,55,664$ therefore use $22,51,33,422$, respectively. This proves Lemma~\ref{tests} and finishes the finite part of the argument.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Theorem~\ref{result} reduces a possible nonzero vertex to \eqref{list}. Lemma~\ref{tests} and the specialization in Section~\ref{special} imply \eqref{slicezero}. A surviving vertex would then have a first nonzero normal coefficient. Section~\ref{normal} excludes every such coefficient at six and seven points. This exhausts the list.
+\end{proof}
+
+\hd{Consequences and limits}\label{end}
+
+Suppose two rational, permutation-symmetric tree systems obey the linearized Ward identities, have fixed lower-order data, and agree in their physical residues at a given order once the lower multiplicities agree. If their first difference at that order is a regular local vertex as above, it must vanish above four points through order fifteen. This is the usual factorization induction, with regularity of the remainder an essential premise. In particular independent six- or seven-point coefficients of this kind at fourteen derivatives would be excluded. No numerical coefficient of an effective action has been derived here. Threshold cuts, infrared subtractions and exceptional singularities in other classes of amplitudes require separate analysis.
+
+The arity bound and the tests on normal derivatives do different work. In general a restriction to four-dimensional momenta need not determine a higher-dimensional tensor. Nor can a little-group weight count on its own replace the regularity tests. Extending the argument to higher orders requires handling full supercharge products, including the distinction between covariant polynomial seeds and primitives existing only in a fixed momentum gauge. Those questions remain open in this work.
+
+\step{Reproducing the finite calculations}
+From the extracted source directory, run the following commands with Python 3.12, leaving assertions enabled. The programs use only the standard library.
+\begin{quote}\small\ttfamily
+python anc/certificates.py\\
+python anc/characters.py\\
+python anc/geometry.py\\
+python anc/weights.py
+\end{quote}
+The first program implements the character and rank tests. Before imposing the additional rotation test, the dimensions for $(6,14)$, $(6,15)$ and $(7,14)$ are respectively $7$, $4$ and $10$. The second uses an alternative character and spin calculation. The third reads the tableau data from \texttt{main.tex} and checks the flag evaluations and local coordinate models. The last checks the Weyl weights, normal derivative cases, permutation signs and Gram discriminant.
+
+As a sensitivity check, removing the determinant sign in the constant cases of Section~\ref{normal} changes the invariant dimension from zero to one at both six and seven points. In the opposite-sign control for the flag evaluation, the witnesses for $22$, $55$ and $741$ vanish. These tests do not verify passage from the local models to global sections or the completeness of the reduction to finite cases.
+
+\begingroup\small
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{3pt plus 1pt minus 1pt}\setlength{\parsep}{0pt}
+\bibitem{WY} Y.~Wang and X.~Yin, \emph{Supervertices and non-renormalization conditions in maximal supergravity theories}, \href{https://arxiv.org/abs/1505.05861}{arXiv:1505.05861}.
+\bibitem{EK} H.~Elvang and M.~Kiermaier, \emph{Stringy KLT relations, global symmetries, and $E_{7(7)}$ violation}, \href{https://arxiv.org/abs/1007.4813}{arXiv:1007.4813}.
+\bibitem{LZ} G.~Lehrer and R.~Zhang, \emph{Invariants of the special orthogonal group and an enhanced Brauer category}, \href{https://arxiv.org/abs/1612.03998}{arXiv:1612.03998}.
+\bibitem{Bo} R.~Bott, \emph{Homogeneous vector bundles}, Ann. of Math. (2) 66 (1957), 203--248.
+\bibitem{Ko} B.~Kostant, \emph{Lie algebra cohomology and the generalized Borel--Weil theorem}, \href{https://doi.org/10.2307/1970237}{Ann. of Math. (2) 74 (1961), 329--387}.
+\bibitem{StP} The Stacks Project Authors, \emph{The Stacks Project}, \href{https://stacks.math.columbia.edu/tag/01XS}{Cohomology of projective space}.
+\bibitem{EFK} H.~Elvang, D.~Z.~Freedman and M.~Kiermaier, \emph{Solution to the Ward identities for superamplitudes}, \href{https://arxiv.org/abs/0911.3169}{arXiv:0911.3169}.
+\bibitem{DMW} A.~Delgado, A.~Martin and R.~Wang, \emph{Hidden $U(N)$ symmetry behind $\mathcal N=1$ superamplitudes}, \href{https://arxiv.org/abs/2309.15802}{arXiv:2309.15802}.
+\bibitem{We} J.~Weyman, \emph{Cohomology of Vector Bundles and Syzygies}, Cambridge University Press (2003), Chapter 4.
+\bibitem{St} The Stacks Project Authors, \emph{The Stacks Project}, \href{https://stacks.math.columbia.edu/tag/0AVY}{Depth} and \href{https://stacks.math.columbia.edu/tag/0DWP}{Local cohomology}.
+\bibitem{Sta} R.~P.~Stanley, \emph{Enumerative Combinatorics}, Vol.~2, Cambridge University Press (1999), Chapter 7.
+\end{thebibliography}
+\endgroup
+\end{document}

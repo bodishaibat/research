@@ -1,0 +1,390 @@
+% Shaibat-Selberg-Hexagon-v4.1
+% Standalone source. Run pdflatex main.tex three times, or tectonic main.tex.
+% The bibliography is included at the end of this file.
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[width=153mm,top=28mm,bottom=28mm,headheight=15pt,headsep=7.5mm,footskip=12mm,centering]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage{amsmath,amssymb,needspace,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={First-prime uniqueness in the Selberg class},pdfauthor={Bodi Shaibat},
+ pdfsubject={Number theory. Proposed proof. Revision 4.1},
+ pdfkeywords={Selberg class, strong multiplicity one, Euler products, boundary values}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\itshape Bodi Shaibat}
+\fancyhead[CO]{\small\itshape First-prime uniqueness in the Selberg class}
+\linespread{1.025}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\jot}{4pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pub}[2]{\href{https://doi.org/#1}{#2}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-3ex plus -.7ex minus -.2ex}{1.35ex plus .25ex}{\normalfont\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-2.7ex plus -.7ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\l@section}[2]{\@dottedtocline{1}{0pt}{1.75em}{#1}{#2}}
+\renewcommand{\tableofcontents}{\par\medskip\centerline{\normalsize\bfseries Contents}\smallskip\begingroup\small\@starttoc{toc}\endgroup}
+\def\@begintheorem#1#2{\trivlist\item[\hskip\labelsep\bfseries #1\ #2.]\normalfont\ignorespaces}
+\def\@opargbegintheorem#1#2#3{\trivlist\item[\hskip\labelsep\bfseries #1\ #2\ \normalfont(#3).]\normalfont\ignorespaces}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\head}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\textit{#1}\enspace\ignorespaces}
+\newcommand{\qedsymbol}{\ensuremath{\square}}
+\newcommand{\qed}{\unskip\nobreak\hfill\penalty50\hskip.4em\hbox{\qedsymbol}}
+\newenvironment{proof}[1][Proof]{\par\addvspace{.48\baselineskip}\Needspace{2.9\baselineskip}\noindent\textit{#1.}\enspace\ignorespaces}{\ifhmode\qed\else\nobreak\noindent\hfill\qedsymbol\fi\par\addvspace{.55\baselineskip}}
+\renewenvironment{abstract}{\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}\setlength{\parsep}{0pt}}\item\relax\small\textbf{Abstract.}\enspace\ignorespaces}{\end{list}}
+\newcommand{\Scl}{\mathcal S}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle_T}
+\newcommand{\Var}{\operatorname{Var}}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{First-prime uniqueness in the Selberg class}{opening}
+\begin{center}
+{\LARGE\bfseries First-prime uniqueness\\[3pt]in the Selberg class\par}
+\vspace{12pt}
+{\large Bodi Shaibat\par}
+\vspace{5pt}
+{\small\itshape Preprint, revision 4.1\quad $\cdot$\quad 17 December 2026\par}
+\end{center}
+
+\begin{abstract}
+For two functions $F,G$ in the Selberg class, let $L_j$ be the sum of
+$|a_F(p)-a_G(p)|/\sqrt p$ over the primes $e^j\le p<e^{j+1}$.
+We present a proof candidate that the condition
+$\sum_{J\le j\le CJ}L_j^2\to0$ for each fixed $C>1$ implies $F=G$.
+In particular, the criterion includes agreement at all but finitely many primes.
+The argument approximates the boundary argument of the Euler logarithm of $F/G$
+in long-interval mean, and then uses the discrete phase constraint from the
+functional equation. The approximation at prime squares uses the spacing of
+integer roots in logarithmic frequency cells. The hypotheses include neither
+polynomial local Euler factors nor an additional prime-square or zero-distribution estimate.
+\end{abstract}
+\tableofcontents
+\section{Introduction and statement}
+The Selberg class, introduced by Selberg \cite{Selberg}, is an axiomatic
+framework for Dirichlet series with functional equations and Euler products;
+see the surveys \cite{KPSurvey,Perelli}. Its strong multiplicity-one problem
+asks whether two members with identical first-prime coefficients outside
+finitely many primes must coincide. Murty and Murty \cite{Murty} studied
+uniqueness using additional local Euler data. Kaczorowski and Perelli
+\cite{KP} established the assertion for polynomial Euler products. Soundararajan \cite{Sound} showed that agreement
+outside a set of primes of counting function $O(x^{1/2-\delta})$, with
+$\delta>0$, implies equality of degrees, and obtained equality of the
+functions under a further bound on prime-square coefficients. Farmer
+\cite[Theorem 1.1]{Farmer} relaxed that additional bound and also gave an
+alternative criterion involving the symmetric difference of critical-line
+zero multisets. See also \cite{FPRS} for multiplicity-one results in a
+framework with additional local Euler-factor structure.
+
+The argument below is proposed to remove the extra prime-square or
+zero-distribution hypothesis under the same thin-exceptional-set condition,
+and to permit small nonzero discrepancies at first primes. A seminar
+announcement by Ki \cite{Ki} in 2015 also reports a proof of strong
+multiplicity one. The relationship to that announcement has not been
+resolved. We make no claim of historical priority.
+
+\vfill
+\noindent\begin{minipage}{\linewidth}
+\footnotesize
+\emph{2020 Mathematics Subject Classification.} Primary 11M41. Secondary 11M26.\par
+\smallskip
+\emph{Preparation and status.} Bodi Shaibat directed the research. OpenAI Codex
+and ChatGPT contributed substantially to the mathematical arguments, internal
+checks and manuscript preparation. The author has not independently reconstructed
+the full proof. The proposed proof has received neither independent specialist review nor formal verification.
+\end{minipage}
+\clearpage
+\begin{theorem}[Proof candidate]\label{main}
+Let $F,G\in\Scl$ and, for integers $j\ge0$, set
+\[
+ L_j=\sum_{e^j\le p<e^{j+1}}\frac{|a_F(p)-a_G(p)|}{\sqrt p}.
+\]
+If, for every fixed $C>1$,
+\begin{equation}\label{condition}
+ \lim_{J\to\infty}\sum_{J\le j\le CJ}L_j^2=0,
+\end{equation}
+where $J$ runs through positive integers, then $F=G$.
+\end{theorem}
+\begin{corollary}\label{cor}
+If $a_F(p)=a_G(p)$ for all but finitely many primes, then $F=G$. More generally, either of the conditions
+\begin{align*}
+ \#\{p\le x:a_F(p)\ne a_G(p)\}&=O(x^{1/2-\delta})\quad(\delta>0),\\
+ \sum_{p\le x}|a_F(p)-a_G(p)|&=o\bigl(\sqrt{x/\log x}\bigr)
+\end{align*}
+is sufficient.
+\end{corollary}
+\begin{proof}[Deduction from Theorem \ref{main}]
+The first quantitative hypothesis and Ramanujan with $0<\epsilon<\delta$ give $L_j\ll e^{-(\delta-\epsilon)j}$. The second gives $L_j=o(j^{-1/2})$. Both imply \eqref{condition}. A finite exceptional set is covered by the first condition.
+\end{proof}
+
+\section{The Euler logarithm and its boundary phase}
+Recall that $F\in\Scl$ has an absolutely convergent Dirichlet series $F(s)=\sum_{n\ge1}a_F(n)n^{-s}$ for $\Re s>1$, with $a_F(1)=1$ and $a_F(n)\ll_\epsilon n^\epsilon$ for each $\epsilon>0$. There is an integer $m_F\ge0$ such that $(s-1)^{m_F}F(s)$ is entire of finite order. Its completion satisfies
+\[
+ \Lambda_F(s)=Q_F^s F(s)\prod_\nu\Gamma(\lambda_\nu s+\mu_\nu)
+ =\omega_F\overline{\Lambda_F(1-\bar s)},
+\]
+where $Q_F,\lambda_\nu>0$, $\Re\mu_\nu\ge0$, and $|\omega_F|=1$. Finally, for $\Re s$ sufficiently large, the Euler logarithm on the branch normalized to tend to zero as $\Re s\to+\infty$ is a Dirichlet series supported on prime powers with coefficients $O(n^{\theta_F})$ for some $\theta_F<1/2$. We absorb the factor $1/k$ in the coefficient of $p^k$ if using the convention $\log F(s)=\sum_{p,k}b_F(p^k)p^{-ks}/k$.
+
+Set $H=F/G$ and write, on the normalized Euler branch,
+\[
+ \ell(s)=\log H(s)=\sum_{n\ge2}c(n)n^{-s},\qquad d_n=c(n)n^{-1/2}.
+\]
+Here $c(p)=a_F(p)-a_G(p)$. At every fixed $k\ge1$ we have
+\begin{equation}\label{fixedpower}
+ c(p^k)\ll_{k,\eta}p^\eta\qquad(\eta>0).
+\end{equation}
+Indeed the coefficient of degree $k$ in the formal logarithm of the local Dirichlet series is a polynomial in the first $k$ local coefficients, of weighted degree $k$. Apply Ramanujan with an exponent smaller than $\eta/k$. Exponentiation of the absolutely convergent Euler series and uniqueness of Dirichlet coefficients justify this local calculation. We use one common strict exponent $\theta<1/2$ for the Euler logarithms of $F$ and $G$.
+
+\begin{lemma}\label{coeff}
+Under \eqref{condition}, $\ell$ converges absolutely in $\Re s>1/2$, and
+\begin{equation}\label{summability}
+ \sum_p\sum_{k\ge3}|d_{p^k}|<\infty,\qquad
+ \sum_{n\ge2}(1+\log n)^2|d_n|^2<\infty,\qquad
+ \sum_{k\ge1}|d_{p^k}|<\infty\quad\text{for each fixed }p.
+\end{equation}
+In particular $H=\exp\ell$ on that half-plane.
+\end{lemma}
+\begin{proof}
+The sequence $L_j$ is bounded, by taking $J=j$ and $C=2$ in \eqref{condition}. For $\Re s=1/2+\epsilon$, summation of $e^{-\epsilon j}L_j$ controls the first powers. For squares use \eqref{fixedpower} with $\eta<2\epsilon$. For the powers $k\ge3$, choose an integer $k_0$ with $k_0(1/2-\theta)>1$; the geometric tail for $k\ge k_0$ is summable over primes at the boundary. The finitely many lower powers $3\le k<k_0$ are summable by \eqref{fixedpower}. For the weighted square sum, Ramanujan gives
+$\sup_{e^j\le p<e^{j+1}}|d_p|\ll e^{-j/4}$. Hence the first-prime
+contribution in block $j$ is $O((j+1)^2e^{-j/4}L_j)$. The square contribution
+converges even after multiplication by $(1+2\log p)^2$, since
+$d_{p^2}\ll_\eta p^{-1+\eta}$ for every $\eta>0$. For higher powers use
+$\sum |d_{p^k}|<\infty$ and
+$\sup_{n\ge2}(1+\log n)^2|d_n|<\infty$, which follows from the strict Euler
+exponent. For a fixed prime, the strict exponent gives geometric convergence of the local series. The identity for $H$ now follows by meromorphic uniqueness from $\Re s>1$.
+\end{proof}
+
+Let $\gamma(s)$ denote the quotient of the completing factors of $F$ and $G$, including their exponential factors, and let $w=\omega_F/\omega_G$. All gamma arguments have positive real part there, so $\gamma$ is a holomorphic unit on $\Re s>0$ and admits a holomorphic logarithm on that half-plane. For real $t$ off the divisor of $H$ on $\Re s=1/2$, put
+\[
+ u(t)=\lim_{\epsilon\downarrow0}\Im\ell(1/2+\epsilon+it),\qquad
+ v(t)=\Im\log\gamma(1/2+it).
+\]
+Local continuation gives the first limit. The functional equation of the completed quotient gives
+\begin{equation}\label{phase}
+ u(t)+v(t)\in\tfrac12\arg w+\pi\mathbb Z.
+\end{equation}
+The sum is constant on intervals free of divisor points. At a divisor of signed order $m$ it has jump $m\pi$, obtained from $m\log(s-\rho)$ approached from the right. We use right limits at jumps. Stirling's formula gives $v'(t)=O(\log(2+|t|))$ and $v''(t)=O(1/|t|)$ for large $|t|$.
+
+\begin{lemma}\label{var}
+For $T\ge2$,
+\begin{equation}\label{branch}
+ \sup_{0<\epsilon\le1}|\Im\ell(1/2+\epsilon+it)|
+ \ll\log(2+|t|),\qquad
+ \Var_{[-3T,3T]}u\ll T\log T.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a common pole-clearing exponent $m$ and put $U(s)=(s-1)^mF(s)$, $V(s)=(s-1)^mG(s)$. Both are entire and polynomially bounded on every fixed vertical strip. This follows from absolute convergence on a far right line, the functional equation and Stirling on a far left line, and finite-order Phragm\'en--Lindel\"of on the intervening strip after division by a sufficiently large power of $s+c$, with $-c$ outside the strip. The exponential factors of the paired gamma products cancel in modulus, leaving polynomial growth on the left.
+
+Fix $b>2$ sufficiently far right that $|U(b+it)|$ and $|V(b+it)|$ are bounded below uniformly in real $t$. For an entire function $D$ write $D^\#(z)=\overline{D(\bar z)}$. Form the entire functions
+\begin{align*}
+ W_t(z)&=U(z+it)V^\#(z-it),\\
+ R_t(z)&=\tfrac12\bigl(e^{-i\alpha_t}W_t(z)+e^{i\alpha_t}W_t^\#(z)\bigr),
+ \qquad \alpha_t=\arg W_t(b).
+\end{align*}
+At $z=b$, $R_t(b)=|W_t(b)|$ is bounded below. On $|z-b|\le b+2$ the maximum modulus is polynomially bounded in $2+|t|$. Jensen's formula therefore bounds its number of zeros, with multiplicity, in $|z-b|\le b+1$ by $O(\log(2+|t|))$.
+
+On the real segment $1/2<x\le b$, we have
+\[
+ R_t(x)=|V(x+it)|^2\Re\bigl(e^{-i\alpha_t}H(x+it)\bigr).
+\]
+This identity extends through common zeros by continuity, since Lemma \ref{coeff} gives a holomorphic unit $H$ on the entire segment. Between successive zeros of $R_t$ a continuous argument of $H$ stays in an interval of length $\pi$. Its initial value $\Im\ell(b+it)$ is bounded by absolute convergence. Continuity through the zeros of $R_t$ bounds the difference between the argument at any point of the segment and its initial value by $\pi$ times the number of zeros plus a constant. This proves the first assertion of \eqref{branch}; it bounds the imaginary part only, not the full logarithm near a boundary divisor.
+
+Jensen applied directly to $U(z+it)$ and $V(z+it)$ in the same disks (centered at $b$) bounds the total multiplicity on each unit segment of the central line by $O(\log(2+|t|))$. Formula \eqref{phase} expresses $u$ as a step function minus $v$. The sum of absolute jumps over $[-3T,3T]$ and the integral of $|v'|$ there are both $O(T\log T)$, proving the variation estimate.
+\end{proof}
+
+\section{Approximation by finitely many prime powers}
+Choose a real, even Schwartz function $K$ with integral one and smooth Fourier transform $\widehat K(\xi)=\int_{\mathbb R}K(x)e^{-ix\xi}\,dx$ supported in $[-1,1]$. Fix $A\ge1$, let $R=A\log T$ and set $K_R(x)=RK(Rx)$. Convolving the absolutely convergent Euler series at $1/2+\epsilon$ and then sending $\epsilon\downarrow0$, using Lemma \ref{var} and dominated convergence at fixed $T,A$, gives
+\begin{equation}\label{convolution}
+ (K_R*u)(t)=\Im\sum_{n\le T^A}d_n\widehat K(\log n/R)e^{-it\log n}.
+\end{equation}
+Here and below $\avg{f}=T^{-1}\int_T^{2T}f(t)\,dt$. For every fixed real $b'$,
+\begin{equation}\label{smooth}
+ \avg{|u(t+b')-(K_R*u)(t+b')|}\le C_K/A+o(1).
+\end{equation}
+In fact, for $|x|\le T/2$, both arguments of the translation difference
+lie in $[-3T,3T]$ for large $T$. Writing the difference as an integral against
+the distributional derivative $du$ and using Fubini, its absolute integral
+on $[T,2T]+b'$ is bounded by $|x|\Var_{[-3T,3T]}u$. The first absolute moment of $K_R$ is $O_K(1/R)$. For $|x|>T/2$, the logarithmic bound in \eqref{branch} and rapid decay of $K$ make the normalized integral $o(1)$. The constant $C_K$ is independent of $A$.
+
+We use an elementary frequency-cell estimate (compare the separated-frequency
+mean-value estimates of Montgomery and Vaughan \cite{MV}). For a finite exponential sum, partition the frequencies into $I_j=[j/T,(j+1)/T)$ and put $M_j=\sum_{\lambda\in I_j}|z_\lambda|$. Then
+\begin{equation}\label{cell}
+ \avg{\left|\sum_\lambda z_\lambda e^{-it\lambda}\right|^2}\ll\sum_j M_j^2.
+\end{equation}
+To prove it, majorize $1_{[1,2]}$ by a nonnegative smooth function of compact support in the variable $t/T$. Its Fourier decay bounds the contribution from cells $j,l$ by $O((1+|j-l|)^{-2})M_jM_l$. Sum using $2M_jM_l\le M_j^2+M_l^2$. The same bound holds on a fixed translated averaging interval, by absorbing the translation into the coefficients.
+
+Fix an integer $N\ge2$ (independent of $T$ and $A$). The part of \eqref{convolution} with $N<n\le\sqrt T$ has mean square $O(\sum_{n>N}|d_n|^2)$, uniformly in $A$, since the logarithms of those integers are separated by more than $1/T$. For the larger indices, distinguish the three types of prime powers.
+
+\emph{First powers.} Split frequency cells at integer log boundaries. This costs at most a factor two in the sum of squared masses. The sum of the squared subcell masses within the unit block $[j,j+1)$ is at most a constant times $L_j^2$. Thus the relevant sum from $\lfloor(\log T)/2\rfloor$ to $\lceil A\log T\rceil$ is $o(1)$ by \eqref{condition} with fixed $C>2A$.
+
+\emph{Squares.} For $p>T^{1/4}$ the roots $p$ whose $2\log p$ lie in a cell form a subset of an interval with ratio at most $e^{1/(2T)}$. Counting integers yields
+\[
+ \sum_{p\text{ in cell}}p^{-1}\ll T^{-1/4}+T^{-1}.
+\]
+In more detail, if the smallest root in the cell is $P$, all the roots
+lie in $[P,Pe^{1/(2T)}]$. There are $O(1+P/T)$ integers in this interval;
+dividing by $P$ gives the stated reciprocal sum. Thus, writing
+$M_I=\sum_{2\log p\in I,\,T^{1/4}<p\le T^{A/2}}
+|c(p^2)\widehat K(2\log p/R)|/p$, we have
+\[
+ M_I^2\le \|\widehat K\|_\infty^2
+ \left(\sum_{p\text{ in cell}}\frac1p\right)
+ \left(\sum_{p\text{ in cell}}\frac{|c(p^2)|^2}{p}\right),
+\]
+where both sums are restricted to the indicated roots.
+Summing over the disjoint cells and applying \eqref{fixedpower} gives
+\begin{align*}
+ C_K(T^{-1/4}+T^{-1})\sum_{p\le T^{A/2}}\frac{|c(p^2)|^2}{p}
+ &\ll_{A,\eta,K}T^{-1/4+A\eta}=o(1),
+\end{align*}
+where $0<\eta<1/(4A)$; here $\sum_{p\le X}p^{-1+2\eta}\ll_\eta X^{2\eta}$ follows even by summing over all integers. In this estimate $A$ is fixed before choosing $\eta$.
+
+\emph{Higher powers.} The absolute tail for $n>\sqrt T$ tends to zero by \eqref{summability}.
+
+Write
+\[
+ P_N(t)=\Im\sum_{2\le n\le N}d_ne^{-it\log n}.
+\]
+The multiplier in \eqref{convolution} tends to one for each fixed $n$. Combining \eqref{smooth} with \eqref{cell}, the preceding estimates and Cauchy--Schwarz, first let $T\to\infty$ with $A,N$ fixed, then let $A\to\infty$. We obtain
+\begin{equation}\label{approx}
+ \limsup_{T\to\infty}\avg{|u(t+b')-P_N(t+b')|}
+ \ll\left(\sum_{n>N}|d_n|^2\right)^{1/2}
+\end{equation}
+for each fixed translate $b'$, with the surviving constant independent of $N$. In particular this argument does not require pointwise convergence of the unsmoothed Euler series on the central line.
+
+\section{Rigidity of the boundary phase}
+The next argument needs only the distinctness of the frequencies $\log n$,
+not the independence of the prime phases. For a fixed $h>0$, define
+\[
+ D_h f(t)=f(t+2h)-2f(t+h)+f(t),\qquad
+ w_n(h)=(e^{-ih\log n}-1)^2.
+\]
+By \eqref{phase} and the estimate on $v''$,
+\begin{equation}\label{lattice}
+ \operatorname{dist}(D_hu(t),\pi\mathbb Z)
+ \le |D_hv(t)|\ll_h T^{-1}
+ \quad(T\le t\le 2T)
+\end{equation}
+almost everywhere. We use the elementary inequality, for real $x$,
+\begin{equation}\label{elementary}
+ \pi|x|\le x^2+\pi\operatorname{dist}(x,\pi\mathbb Z).
+\end{equation}
+For $|x|\ge\pi$ this is immediate; for $0\le y=|x|\le\pi$,
+$y(\pi-y)\le\pi\min(y,\pi-y)$ proves it.
+
+Put $X_N=D_hP_N$. From \eqref{approx} and \eqref{lattice},
+\begin{equation}\label{latticeapprox}
+ \lim_{N\to\infty}\limsup_{T\to\infty}
+ \avg{\operatorname{dist}(X_N(t),\pi\mathbb Z)}=0.
+\end{equation}
+For any fixed $n\ge2$ and $N\ge n$, elementary orthogonality of distinct
+positive real frequencies gives
+\begin{align*}
+ \lim_{T\to\infty}\avg{X_N(t)e^{it\log n}}
+     &=\frac{d_nw_n(h)}{2i},\\
+ \lim_{T\to\infty}\avg{X_N(t)^2}
+     &=\frac12\sum_{2\le m\le N}|d_m|^2|w_m(h)|^2.
+\end{align*}
+Indeed each nonconstant exponential has mean tending to zero, and there
+are only finitely many terms at each fixed $N$. The modulus of the first
+mean is bounded by the mean of $|X_N|$. Applying \eqref{elementary}, taking
+$T\to\infty$, then $N\to\infty$ using \eqref{latticeapprox}, we obtain
+\begin{equation}\label{increment}
+ \pi|d_n||e^{-ih\log n}-1|^2
+ \le\sum_{m\ge2}|d_m|^2|e^{-ih\log m}-1|^4.
+\end{equation}
+Divide by $h^2$. Each summand on the right tends to zero as $h\downarrow0$
+and is bounded by $4(\log m)^2|d_m|^2$, since
+$|e^{-ix}-1|\le\min(2,|x|)$. Equation \eqref{summability} gives a summable majorant.
+Dominated convergence in \eqref{increment} therefore yields
+$\pi|d_n|(\log n)^2=0$. Since $n\ge2$ was arbitrary, every logarithmic
+coefficient vanishes. The quotient $F/G$ is identically one on the
+half-plane of absolute convergence and hence meromorphically everywhere.
+This completes the proof of Theorem~\ref{main}.\qed
+
+\section{An alternative final step}
+For completeness, the same boundary approximation also admits a proof
+using only unweighted square summability and absolute convergence on
+individual prime circles, both included in Lemma~\ref{coeff}.
+Choose $h>0$ such that $h\log p/(2\pi)$ is irrational for every prime $p$.
+By \eqref{lattice}, \eqref{approx} and
+$|e^{2ix}-e^{2iy}|\le 2|x-y|$, one has
+\[
+ \lim_{N\to\infty}\lim_{T\to\infty}\avg{e^{2i D_hP_N(t)}}=1.
+\]
+For fixed $N$, the vector $(p^{-it})_{p\le N}$ is equidistributed on its
+finite product of circles: each nonconstant Laurent monomial has a
+nonzero frequency by unique factorization of integers, and Laurent
+polynomials are uniformly dense in continuous functions on that torus.
+Thus the inner limit is
+\[
+ \prod_{p\le N}\int_{\mathbb T}
+ \exp\!\left(2i\Im\sum_{p^k\le N}d_{p^k}w_{p^k}(h)z^k\right)dm(z),
+\]
+where $m$ is Haar probability measure on the unit circle. Every factor
+has modulus at most one. For any fixed prime, its modulus must tend to
+one as $N\to\infty$. The local sum converges uniformly by
+\eqref{summability}. Equality in the triangle inequality then forces the
+continuous exponential of its imaginary part to be constant. By
+connectedness, that imaginary part is itself constant (not merely
+constant modulo $\pi$). Taking Fourier coefficients of positive index
+shows $d_{p^k}w_{p^k}(h)=0$ for all $k\ge1$. The choice of $h$ makes
+$w_{p^k}(h)\ne0$. Repeating for each prime gives the conclusion.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{10}
+\small\raggedright
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\bibitem{FPRS} D. W. Farmer, A. Pitale, N. C. Ryan and R. Schmidt,
+Multiplicity one for analytic $L$-functions and applications,
+\pub{10.1017/S0305004126102011}{\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{181} (2026), 885--911}.
+\bibitem{Farmer} M. Farmer, Strong multiplicity one for the Selberg class,
+\pub{10.1112/mtk.12093}{\emph{Mathematika} \textbf{67} (2021), 627--638}.
+\bibitem{KP} J. Kaczorowski and A. Perelli, Strong multiplicity one for the
+Selberg class, \pub{10.1016/S0764-4442(01)01984-X}{\emph{C. R. Acad. Sci. Paris S\'er. I Math.} \textbf{332}
+(2001), 963--968}.
+\bibitem{KPSurvey} J. Kaczorowski and A. Perelli, The Selberg class: a survey,
+in \emph{Number Theory in Progress}, vol.~2, de Gruyter, Berlin, 1999,
+953--992.
+\bibitem{Ki} H. Ki, On the strong multiplicity one for the Selberg class,
+seminar announcement, University of California, Irvine, 3 February 2015.
+\href{https://www.math.uci.edu/node/35012}{UCI seminar record}.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, Hilbert's inequality,
+\pub{10.1112/jlms/s2-8.1.73}{\emph{J. London Math. Soc.} (2) \textbf{8} (1974), 73--82}.
+\bibitem{Murty} M. R. Murty and V. K. Murty, Strong multiplicity one for
+Selberg's class, \emph{C. R. Acad. Sci. Paris S\'er. I Math.}
+\textbf{319} (1994), 315--320.
+\href{https://www.persee.fr/doc/cras_0764-4442_1994_num_319_4_59170}{Pers\'ee archival record}.
+\bibitem{Perelli} A. Perelli, A survey of the Selberg class of
+$L$-functions, Part I, \pub{10.1007/s00032-005-0037-x}{\emph{Milan J. Math.} \textbf{73} (2005), 19--52}.
+\bibitem{Selberg} A. Selberg, Old and new conjectures and results about a
+class of Dirichlet series, in \emph{Proceedings of the Amalfi Conference on
+Analytic Number Theory} (Maiori, 1989), Universit\`a di Salerno, 1992,
+367--385; also in \emph{Collected Papers}, vol.~II, Springer, 1991, 47--63.
+\bibitem{Sound} K. Soundararajan, Strong multiplicity one for the Selberg class,
+\pub{10.4153/CMB-2004-046-0}{\emph{Canad. Math. Bull.} \textbf{47} (2004), 468--474}.
+\end{thebibliography}
+\end{document}

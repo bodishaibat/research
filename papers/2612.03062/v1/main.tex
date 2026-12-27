@@ -1,0 +1,1276 @@
+% Shaibat-Converse-v1.0
+% Standalone source. Run pdflatex main.tex three times, or tectonic main.tex.
+% The bibliography is included at the end of this file.
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[width=153mm,top=28mm,bottom=28mm,headheight=15pt,headsep=7.5mm,footskip=12mm,centering]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage{amsmath,amssymb,needspace,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={A converse theorem in degree two from one or two prime moduli},pdfauthor={Bodi Shaibat},
+ pdfsubject={Analytic number theory. Proposed proof. Revision 1.0},
+ pdfkeywords={Selberg class, converse theorems, Dirichlet twists, automorphic L-functions}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\itshape Bodi Shaibat}
+\fancyhead[CO]{\small\itshape A converse theorem in degree two}
+\linespread{1.025}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\jot}{4pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pub}[2]{\href{https://doi.org/#1}{#2}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-3ex plus -.7ex minus -.2ex}{1.35ex plus .25ex}{\normalfont\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-2.7ex plus -.7ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\l@section}[2]{\@dottedtocline{1}{0pt}{1.75em}{#1}{#2}}
+\renewcommand{\tableofcontents}{\par\medskip\centerline{\normalsize\bfseries Contents}\smallskip\begingroup\small\@starttoc{toc}\endgroup}
+\def\@begintheorem#1#2{\trivlist\item[\hskip\labelsep\bfseries #1\ #2.]\normalfont\ignorespaces}
+\def\@opargbegintheorem#1#2#3{\trivlist\item[\hskip\labelsep\bfseries #1\ #2\ \normalfont(#3).]\normalfont\ignorespaces}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\head}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\textit{#1}\enspace\ignorespaces}
+\newcommand{\qedsymbol}{\ensuremath{\square}}
+\newcommand{\qed}{\unskip\nobreak\hfill\penalty50\hskip.4em\hbox{\qedsymbol}}
+\newenvironment{proof}[1][Proof]{\par\addvspace{.48\baselineskip}\Needspace{2.9\baselineskip}\noindent\textit{#1.}\enspace\ignorespaces}{\ifhmode\qed\else\nobreak\noindent\hfill\qedsymbol\fi\par\addvspace{.55\baselineskip}}
+\renewenvironment{abstract}{\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}\setlength{\parsep}{0pt}}\item\relax\small\textbf{Abstract.}\enspace\ignorespaces}{\end{list}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\X}{\mathcal X}
+\newcommand{\vv}{^{\vee}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\wF}{\mathcal W}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\Arg}{\operatorname{Arg}}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{A converse theorem in degree two from one or two prime moduli}{opening}
+\begin{center}
+{\LARGE\bfseries A converse theorem in degree two\\[3pt]from one or two prime moduli\par}
+\vspace{12pt}
+{\large Bodi Shaibat\par}
+\vspace{5pt}
+{\small\itshape Preprint, revision 1.0\quad $\cdot$\quad 17 December 2026\par}
+\end{center}
+
+\begin{abstract}
+Let $F$ be a degree-two member of the Selberg class with rational conductor $N/D$ in
+lowest terms. We propose a converse theorem using all nonprincipal Dirichlet twists at
+one or two odd primes outside $ND$. We require these twists to belong to the extended
+Selberg class, without specifying their functional equation parameters. In the class
+$1$ modulo $N$, one prime from a set of relative density one suffices. In any other
+reduced class, we require a prime from such a set and a second distinct prime in the
+same class. We deduce that the conductor is integral and that, after normalization, $F$
+is a cuspidal $L$-function on $\mathrm{GL}_2$ or a product of two shifted Dirichlet
+$L$-functions. A separate argument treats the case of a pole without any twist
+hypothesis.
+\end{abstract}
+\tableofcontents
+\vfill
+\noindent\begin{minipage}{\linewidth}
+\footnotesize
+\emph{2020 Mathematics Subject Classification.} Primary 11M41. Secondary 11F66, 11F41.\par
+\smallskip
+\emph{Preparation and status.} Bodi Shaibat directed the research. OpenAI Codex
+developed the arguments and drafted the manuscript. ChatGPT assisted with review,
+editing and typesetting. The proof awaits independent specialist review.
+\end{minipage}
+\clearpage
+\section{Statement and scope}\label{sec:intro}
+
+Use $e(x)=\exp(2\pi i x)$ and $J\vv(s)=\overline{J(\bar s)}$. The extended Selberg class $\mathcal S^\sharp$ consists here of nonzero Dirichlet series absolutely convergent for $\Re s>1$ which, after multiplication by some $(s-1)^m$, are entire of finite order, and which satisfy
+\begin{equation}\label{fe}
+ J(s)=M_J(s)J\vv(1-s),\qquad M_J(s)=\omega_J Q_J^{1-2s}
+                     \frac{G_J\vv(1-s)}{G_J(s)},\qquad
+ G_J(s)=\prod_{j=1}^{h}\Gamma(\ell_j s+\mu_j).
+\end{equation}
+We require $Q_J,\ell_j>0$, $\Re\mu_j\ge0$, $|\omega_J|=1$, and write
+\[
+ d_J=2\sum\ell_j,\qquad L_J=\prod\ell_j^{\ell_j},\qquad
+ q_J=(2\pi)^{d_J}(Q_J L_J)^2,\qquad \tau_J=2\Im\sum\mu_j.
+\]
+The last parameter is unscaled. For positive degree its quotient by the degree is the internal shift. In the ordinary class $\mathcal S$ also require $j(1)=1$, $j(n)\ll_\delta n^\delta$ for each $\delta>0$, and a logarithm given in a right half-plane by an ordinary Dirichlet series supported on positive prime powers with coefficients $O(n^\theta)$ for some $\theta<1/2$. Here $j(n)$ denotes the Dirichlet coefficients of $J$. In particular $j$ is multiplicative. For a character $\eta$ set $J_\eta(s)=\sum j(n)\eta(n)n^{-s}$.
+
+Let $F\in\mathcal S$ have degree two, $q=q_F=N/D$ in lowest terms with $N,D\in\N$, and put $A(s)=F(s-i\tau_F/2)$, $a(n)=f(n)n^{i\tau_F/2}$. For an odd prime $p\nmid ND$ denote by $(\mathcal T_p)$ the condition
+\begin{equation}\label{hyp}
+                    F_\eta\in\mathcal S^\sharp
+              \quad\text{for every nonprincipal character $\eta\bmod p$}.
+\end{equation}
+In particular the ordinary coefficient axioms of these twists are automatic. No hypothesis of distinctness is imposed.
+
+\begin{theorem}\normalfont\label{main}
+For each reduced class $a_0\bmod N$ there is a set $\mathcal G(N,a_0)$ of relative density one among the primes of the class, depending only on $N,a_0$, with the following property. Let $p\in\mathcal G(N,a_0)$ be an odd prime outside $ND$ satisfying $(\mathcal T_p)$. If $a_0\not\equiv1\bmod N$, assume also $(\mathcal T_r)$ at one other odd prime $r\equiv a_0\bmod N$ outside $ND$. Then $q$ is an integer, and one of the following identities holds.
+\begin{enumerate}\setlength{\itemsep}{4pt}\setlength{\parsep}{0pt}\setlength{\topsep}{6pt}\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\item $A(s)=L(s,\pi)$ for a cuspidal automorphic representation of $\GL_2/\Q$ in unitary normalization, with central character of finite order.
+\item $A(s)=L(s-it,\xi)L(s+it,\psi)$ for primitive Dirichlet characters $\xi,\psi$ and $t\in\R$, allowing characters of conductor one.
+\end{enumerate}
+The identities include all Euler factors. A whole reduced arithmetic progression of primes in each $\mathcal G(N,a_0)$ can be specified in advance.
+\end{theorem}
+
+Here relative density is with respect to the ordinary count of primes through $X$ as $X\to\infty$. In particular \emph{one} prime from the indicated set for $a_0=1$ suffices. So does a family satisfying \eqref{hyp} on a set of positive upper relative density among all primes. We give the group condition explicitly in Section~\ref{sec:group}. The original pole restriction applies after undoing the shift.
+
+\begin{theorem}\normalfont\label{local}
+Let $p,r$ be distinct odd primes outside $ND$ congruent modulo $N$, with $(\mathcal T_p),(\mathcal T_r)$. Alternatively take $p\equiv1\bmod N$ with $(\mathcal T_p)$ and $r=1$. No density restriction on the chosen primes is needed. At each of the chosen primes, denoted here by $p$,
+\begin{align*}
+ \left(\sum_{j\ge0}a(p^j)X^j\right)^{-1}&=1-a(p)X+z_p X^2,\qquad |z_p|=1,\\
+           d_{A_\eta}=2,\qquad q_{A_\eta}&=qp^2,\qquad \tau_{A_\eta}=0
+                       \qquad(\eta\ne1\bmod p).
+\end{align*}
+One has $z_p=z_r$ for two primes and $z_p=1$ for $r=1$.
+\end{theorem}
+
+We will also determine exact functional equations for the entire series in this comparison, including the parity of the twists, with a possible real nonintegral holomorphic weight eliminated in the group step.
+
+\begin{theorem}\normalfont\label{pole}
+Without \emph{any} twist hypotheses, if $F$ as above has a pole, then
+\[
+                         F(s)=\zeta(s)L(s+iv,\psi)
+\]
+for a primitive Dirichlet character $\psi$ and $v\in\R$. If $\psi$ is principal then $v=0$. In every case $q$ is the conductor of $\psi$.
+\end{theorem}
+
+\head{Context and scope.}
+Kaczorowski and Perelli \cite{KPI,KPII} address the determination of degree, shift and conductor in the Weil converse problem. For a squarefree modulus congruent to one modulo an integer conductor, their first theorem assumes polynomial splitting, saturation and the primitive twists coming from all characters of that modulus. The second uses quadratic splitting to recover twisted conductors. See also their results on polynomiality and characters \cite{KPP,KPN}, and conductor one \cite{KPone}. Theorem~\ref{local} uses the ordinary class for $F$, allows rational conductor and imposes no splitting or saturation condition. It uses prime moduli only. Our finite families and their general squarefree modulus are different settings.
+
+The use of a single modulus for generation of a congruence subgroup has important precedent in Bettin et al.\ \cite[Section 3]{BBB}. We use that idea together with an extra test for the branch of a complex power. For work on converse theorems with unspecified root numbers see \cite{Booker,AK}. Booker, Lee and Zubrilina \cite{BLZ} give a finiteness result for prescribed holomorphic data without twists, and modularity at a list of levels. Our assumption \eqref{hyp} prescribes no degree, shift, conductor, gamma factors or root numbers for the twists. Their continuation and functional equations are a substantive hypothesis. This paper does not deduce them from the axioms for $F$. The general classification in degree two would require more.
+
+\head{Plan.}
+Sections~\ref{sec:normal}--\ref{sec:sign} prove Theorem~\ref{local}. First we continue the inverse local series. Stationary phase at a scale dictated by the largest degree then tests the leading data of all twists at once. A character comparison eliminates coincidences on thin support. Theorem~\ref{pole} is proved separately in the appendix. In the remaining entire case a composition of changes of variable tests every inverse-power correction to Stirling's formula. A comparison of rescaled Taylor coefficients detects the exponential terms which that expansion misses. We then obtain a modular lift and derive Hecke eigenrelations at all large primes from multiplicativity by finite determination of Fourier modes.
+
+\section{Normalization and uniqueness}\label{sec:normal}
+
+Use the hypotheses of Theorem~\ref{local}. The letter $r=1$ will always mean the untwisted comparison. We call the chosen prime or primes the test primes and denote their set by $\mathcal P$. The simultaneous translation of all series changes the shifts in \eqref{fe} to $\mu_j-i\ell_j\tau_F/2$ and changes the phase. We have $\tau_A=0$ but initially know neither the degree nor the parameter of $A_\eta$. Displaced poles are allowed. All the series have polynomial bounds on fixed closed vertical strips away from their poles by Stirling, absolute convergence on the right and the strip principle after clearing poles.
+
+\begin{lemma}\normalfont\label{fin}
+Suppose two normalized multiplicative series as above agree at every prime power outside a fixed finite set. They are identical and their degrees, conductors and parameters $\tau$ agree. It suffices in this assertion that both satisfy \eqref{fe} with possibly different parameters, have convergent Euler products sufficiently far right, and that the exceptional local logarithms and their derivatives converge absolutely in a half-plane containing $\Re s=1/2$.
+\end{lemma}
+
+\begin{proof}
+The quotient is $\exp H(s)$ on the line, by continuation from the right, where $H$ is the finite sum of the differences of those local logarithms, normalized with zero constant. Zeros on the line cancel. The functional equations give, at large $t>0$, with $s=1/2+it$,
+\[
+  2\frac{\dd}{\dd t}\Im H(s)
+     =(d_2-d_1)\log(t/(2\pi))+\log(q_2/q_1)+O(1/t).
+\]
+Indeed the argument derivative of $M_J$ is $-2\log Q_J-2\Re G'_J/G_J$ there. The left side is bounded with mean zero, so both displayed coefficients on the right vanish. Taking its mean against each nonzero frequency now annihilates every coefficient of $H$, since its own frequencies are strictly negative and those of its conjugate strictly positive. The two multipliers agree identically. Stirling on the same line gives for their ratio a nonzero constant times $t^{-i(\tau_1-\tau_2)}(1+O(1/t))$, proving the last equality. The proof allows any fixed real parts of the gamma shifts for the comparison functions.
+\end{proof}
+
+For each test prime $p$ let
+\[
+   V_p(X)=\sum_{j\ge0}a(p^j)X^j,\qquad P_p=V_p^{-1}.
+\]
+The series $V_p$ is holomorphic in $|X|<1$. The inverse exists in $|X|<p^{-\theta}$ after increasing $\theta$ into $(0,1/2)$ if necessary, by the Euler logarithm. Call $p$ active if $V_p\ne1$.
+
+For any $m$ supported on test primes let $H_m$ be the subgroup of $(\Z/m)^\times$ generated by the residue classes attained by prime powers $\ell^j$, $j\ge1$, $a(\ell^j)\ne0$, for infinitely many distinct primes $\ell$. Every member of $H_m$ occurs as $n\bmod m$ with $a(n)\ne0$ avoiding any prescribed finite set of primes. Indeed one may multiply representatives at distinct primes since a finite group expresses inverses by positive powers. Outside a finite set every contributing prime power is in $H_m$ by the finite number of classes. The projection to a divisor $d$ of $m$ is $H_d$, by the same finiteness.
+
+\begin{lemma}\normalfont\label{support}
+For an active prime $p$ among the tests, $H_p=(\Z/p)^\times$. With two prime tests, if at least one is active, $H_{pr}=H_p\times H_r$. More generally, characters of $H_p$ and $H_r$ agreeing on $H_{pr}$ represent identical series. Here extend to characters of the units and take the associated twists, representing a trivial character by $A$.
+\end{lemma}
+\begin{proof}
+A character of the units at $p$ trivial on $H_p$ gives a series equal to $A$ off finitely many primes, hence everywhere by Lemma~\ref{fin}. At an active $p$ a nonprincipal character cannot do so since the twist vanishes on positive powers of $p$. At an inactive $p$ it follows that all $n$ with $a(n)\ne0$ are units belonging modulo $p$ to $H_p$, so different extensions of a character give identical twists. All characters extend by elementary finite abelian duality. If a pair of characters agree on $H_{pr}$, the same argument off finitely many primes proves equality everywhere. A relation involving a nontrivial character at an active prime is impossible by its positive prime powers, where the other twist is nonzero at least once. Thus in that case there is no nontrivial character annihilating $H_{pr}$ within $H_p\times H_r$, proving the product assertion.
+\end{proof}
+
+For a test prime write $h_p=|H_p|$. The weights
+\begin{equation}\label{alpha}
+      \alpha_{p,\eta}=\frac1{h_p}\sum_{v\in H_p}e(v/p)\bar\eta(v)
+                       \qquad(\eta\in\widehat H_p)
+\end{equation}
+are all nonzero. The numbers $e(v/p)$, $1\le v\le p-1$, are independent over $\Q(e(1/(p-1)))$ by the degree formula for cyclotomic fields and multiplication by $e(1/p)$. This includes the trivial group.
+
+\section{Reflection to arbitrary order}\label{sec:W}
+
+Here $J$ has degree two and $\tau_J=0$. Put
+\[
+ \kappa_J=\Re\sum\mu_j-(h-1)/2,\qquad B_J=(2\pi)^{(h-1)/2}
+                    \prod\ell_j^{\mu_j-1/2},\qquad
+ \Omega_J=\omega_J\bar B_J/B_J.
+\]
+For $\lambda\in\C$ use $k=1+2\lambda$ and set
+\begin{equation}\label{D}
+ D_{J,\lambda}(s)=M_J(s)(q_J/(4\pi^2))^{s-1/2}
+                              \frac{\Gamma(s+\lambda)}{\Gamma(1-s+\lambda)}.
+\end{equation}
+At the two ends $\Im s\to\pm\infty$ of fixed vertical strips,
+\begin{equation}\label{formal}
+ D_{J,\lambda}(s)\sim d_{J,\lambda}^\pm
+      \left(1+\sum_{m\ge1}b_{J,\lambda,m}s^{-m}\right),\qquad
+ d_{J,\lambda}^\pm=\Omega_J e^{\mp i\pi(\kappa_J-\lambda)} .
+\end{equation}
+Indeed $G_J(s)$ has the expansion of $B_J L_J^s\Gamma(s)s^{\kappa_J}$ times a series in $s^{-1}$ starting with one. Substitute this and the dual expansion at $w=1-s$, using $\log w-\log s=\mp i\pi+\log(1-1/s)$. Stirling remainders are uniform to every fixed order. In particular the coefficients after removing the constants are the same at both ends. At $\lambda=0$ the first coefficient is real by $|D_{J,0}(1/2+it)|=1$, and
+\begin{equation}\label{shift}
+                     b_{J,\lambda,1}=b_{J,0,1}+\lambda^2 .
+\end{equation}
+For this last identity expand $\Gamma(s+\lambda)/\Gamma(s)$ as $s^\lambda(1+\lambda(\lambda-1)/(2s)+O(s^{-2}))$ and divide by its analogue at $1-s$. Also $D_{J,\lambda}(s)D_{J\vv,\lambda}(1-s)=1$.
+
+In $\HH=\{z:\Im z>0\}$ use principal arguments and set
+\[
+ f_{J,\lambda}(z)=\sum_{n\ge1}j(n)n^\lambda e(nz),\qquad
+ (\wF_{Q,k} f)(z)=(\sqrt Q z)^{-k} f(-1/(Qz)),\quad Q>0.
+\]
+The symbol $Q$ here is the level of the substitution. Its value for $J$ will be $q_J$. The square of $\wF_{Q,k}$ is $e^{-i\pi k}$ times the identity.
+
+\begin{lemma}\normalfont\label{reflect}
+For $x=\Re z$ in a compact subinterval of the positive or the negative real half-axis one has
+\begin{equation}\label{expand}
+ \wF_{q_J,k} f_{J,\lambda}(z)=
+ C_{J,\lambda}^\pm \sum_{m=0}^{M} c_{J,\lambda,m} z^{-m}
+                   f_{J\vv,\lambda-m}(z)+E_M(z),\qquad
+ C_{J,\lambda}^\pm=e^{-i\pi k/2}d_{J,\lambda}^\pm .
+\end{equation}
+Here $c_{J,\lambda,0}=1$. For each integer $l\ge0$ the remainder extends $C^l$ to the interval for $M$ sufficiently large in terms of $l,J,\lambda$. The first nonzero correction, if any, occurs at the same index as in \eqref{formal}. In particular
+\[
+ C_{J,\lambda-m}^\pm=C_{J,\lambda}^\pm\quad(m\in\Z),\qquad
+ C_{J,\lambda}^\pm C_{J\vv,\lambda}^\mp=e^{-i\pi k}.
+\]
+\end{lemma}
+
+\begin{proof}
+Mellin inversion initially integrates
+\[
+     (\sqrt{q_J}z)^{-k}\Gamma(s+\lambda)
+                    (q_J(-iz)/(2\pi))^{s+\lambda}J(s)
+\]
+against $\dd s/(2\pi i)$ far to the right. Move to $\Re s=1-c$, with $c>1$ fixed and chosen to avoid poles, and use \eqref{fe}. Besides finitely many residues holomorphic near the interval (with local branches), this gives
+\begin{equation}\label{inverse}
+ e^{-i\pi k/2}\int_{\Re w=c}
+       \Gamma(w+\lambda)D_{J,\lambda}(1-w) J\vv(w)
+                  (-2\pi i z)^{-w-\lambda}\frac{\dd w}{2\pi i}.
+\end{equation}
+All these moves have exponential decay for each $z\in\HH$. On the end with $\sgn\Im s=\sgn x$, match the expansion of $\Gamma(w+\lambda)D_{J,\lambda}(1-w)$ through order $M$ by a linear combination of $\Gamma(w+\lambda-m)$, $0\le m\le M$. This is triangular since their quotients by $\Gamma(w+\lambda)$ begin with $w^{-m}$. On the other end the gamma decay reinforced by the power of $-iz$ permits the same subtraction with a holomorphic remainder near the interval. On the matched end, up to $l$ derivatives, the residual integrand at the boundary is bounded by a constant times
+\[
+                    (1+|\Im w|)^{c+\Re\lambda-1/2-M-1+l}.
+\]
+Take $M$ large. Choose $c$ avoiding all model poles, or indent at bounded height. For each model term move its line to the right if necessary and invert, absorbing any residues in the remainder. The result is a constant times $(-2\pi i z)^{-m} f_{J\vv,\lambda-m}(z)$, with the initial constant in \eqref{expand}. This also proves the assertions on the first correction and on the constants by \eqref{formal}.
+\end{proof}
+
+Write $U=f_{A,0}$, $U^*=f_{A\vv,0}$, $C^\pm=C_{A,0}^\pm$ and $Wz=-1/(qz)$. Put $L_c z=z/(1+qcz)$ for $c\in\Z$. The action at weight one is $U|L_c(z)=(1+qcz)^{-1}U(L_c z)$. Lemma~\ref{reflect} gives
+\begin{equation}\label{lower}
+  U|L_c(z)=
+  \frac{C^{-\sgn((1+qcx)/x)}}{C^{-\sgn x}} U(z)
+                        +O_\delta(y^{-\delta}),\qquad z=x+iy,\quad y\downarrow0,
+\end{equation}
+on compact intervals with $x(1+qcx)\ne0$, for any $\delta>0$. Indeed $L_c z=W(Wz-c)$ and $U^*$ is one-periodic, so compare the reflection at $Wz-c$ with that at $Wz$. The terms of order $m\ge1$ on such windows are $O_\delta(y^{-\delta})$ by the coefficient bound.
+
+When $1+qcx>0$, the full expansion has the form
+\begin{equation}\label{lowerexp}
+     U|L_c(z)=U(z)+\sum_{m=1}^M h_m(z) f_{A,-m}(z)+R_M(z)
+\end{equation}
+with $h_m$ holomorphic near the window, and $R_M$ of arbitrarily prescribed finite smoothness up to it for large $M$. To see this, apply \eqref{expand} at $Wz-c$, use periodicity at each lowered weight and apply \eqref{expand} to $f_{A\vv,-j}$ at the argument $Wz$, using the weight $1-2j$ in the last operation. All powers introduced by the change of weight are analytic locally. For $C^l$ regularity it suffices to take $M>l+3$ and increase it as needed for the first expansion. In the second expansion one may first take enough terms separately for each first index $j$, and then discard terms of total order $>M$, which already have $C^l$ boundary values by absolute summation. The same convention will be used in longer compositions.
+
+\section{Continuing the inverse factors}\label{sec:inverse}
+
+For a rational $x$ let $S(x,s)=\sum a(n)e(nx)n^{-s}$ initially for $\Re s>1$. Write $\mathfrak g(\eta)=\sum_{v\bmod p}\eta(v)e(v/p)$ for the Gauss sum at $p$. Separating multiples of $p$ gives
+\begin{equation}\label{add}
+ S(1/p,s)=\left(1-\frac{p}{p-1}P_p(p^{-s})\right)A(s)
+        +\frac1{p-1}\sum_{\eta\bmod p,\;\eta\ne1}\mathfrak g(\bar\eta) A_\eta(s).
+\end{equation}
+We first show that the local series used here have extremely rapid convergence. For related continuations and the two-prime comparison under weak twist regularity see \cite{KPP}.
+
+\begin{lemma}\normalfont\label{ent}
+At each test prime $p$, $P_p$ is an entire function of $X$.
+\end{lemma}
+
+\begin{proof}
+Put $c=(p-r)/q\in\Z$, $h=p/r$. Suppose each test inverse series at a prime $l$ is holomorphic in $|X|<l^{-\alpha}$, for $\alpha\le\theta<1/2$. This holds initially with $\alpha=\theta$. In $\Re s>\alpha$ both additive series below are meromorphic with poles at bounded heights by \eqref{add}, with $S(1,s)=A(s)$ in the single-prime case. We claim
+\begin{equation}\label{onestep}
+         S(1/p,s)-h^{1-2s} S(1/r,s)
+\end{equation}
+continues meromorphically to $\Re s>\alpha-1$ with possible poles at bounded heights.
+
+Indeed, $L_c^{-1}(1/p+iy)=1/r+ih^2y+O(y^2)$ analytically in $y$, and the multiplying denominator at the preimage is $h+O(y)$. Use \eqref{lowerexp} at this preimage and Mellin integrate against $(2\pi)^s y^{s-1}\dd y/\Gamma(s)$ near zero. For clarity, in the $m$th term of the expansion, after extracting $e(n/r)e^{-2\pi n h^2 y}$ the other exponential has argument $n O(y^2)$. Taylor expansion through exponent $H-1$ in that argument has total error
+\[
+       \ll y^{2H}\sum_{n\ge1}n^{H+\delta}e^{-\pi n h^2 y}
+                            \ll y^{H-1-\delta}
+\]
+for small $y>0$. Each retained power $n^b$ is multiplied by an analytic function of $y$ vanishing at least to order $2b$. Expand these finitely many functions to sufficiently high order, using absolute summation for the remainders. For a monomial $n^b y^v$, extension of the Mellin integral to infinity changes it by an entire term. Its value, up to constants and an entire power of $h$, is $\Gamma(s+v) S(1/r,s+v+m-b)/\Gamma(s)$. The shift is positive except for $b=v=m=0$, which gives the subtracted term in \eqref{onestep}. Finally the smooth remainder contributes only Taylor poles at bounded heights as far left as required by taking enough derivatives. This proves the claim, first by an identity on the right and then by continuation.
+
+Multiply \eqref{onestep} by $p^{2s-1}$, use \eqref{add} and divide by $A(s)$. We obtain continuation of $H_p-H_r$ to the larger half-plane, where in this proof only
+\[
+                  H_p(s)=\frac{p^{2s}}{p-1}P_p(p^{-s}),\qquad H_1(s)=0.
+\]
+Away from bounded heights the only possible poles are zeros of $A$. Put $T_l=2\pi/\log l$ for primes $l$. If $r>1$, subtract the translate by $iT_r$ to cancel $H_r$. Thus $H_p(s)-H_p(s+iT_r)$ for $r>1$, or $H_p(s)$ for $r=1$, continues and is periodic of period $iT_p$ by uniqueness. A pole would give a whole vertical progression with fixed real part $\le\theta$. At large heights this progression would be covered by the zeros of $A$ and, if $r>1$, $A(\cdot+iT_r)$. This is impossible. By the functional equation their zeros there reflect to real part at least $1-\theta>1/2$, apart from gamma singularities of bounded height. For fixed $1/2<\sigma<1-\theta$, the degree-two density estimate of \cite[Lemma 7]{KPP} gives $O_\epsilon(T^{3/2-\sigma+\epsilon})=o(T)$ such zeros through height $T$ on choosing $\epsilon$ small. The fixed displacements in height have no effect. Hence the continued periodic function is holomorphic.
+
+Its Laurent series in $X=p^{-s}$ now converges for $0<|X|<p^{1-\alpha}$. For $r=1$ this already gives the enlargement. For $r>1$, at exponent $j\ne0$ the multiplier on the old coefficients is $1-e(-j\log p/\log r)$. This has modulus $\gg_{p,r}(1+|j|)^{-C_{p,r}}$ by the lower bound for linear forms in logarithms \cite{BW}, applied to $j\log p-b\log r$ with $b$ the integer nearest to $j\log p/\log r$. The form is nonzero by distinct primality. Division by this multiplier preserves the radius. The constant coefficient is already fixed, and no new powers below $-2$ occur. We have therefore enlarged the disc of $P_p$ by a factor of $p$. In the two-prime case, interchanging the primes gives the enlargement for $P_r$ at the same step. Iteration proves the lemma.
+\end{proof}
+
+In particular, with
+\[
+                  1-\frac{p}{p-1}P_p(X)=\sum_{j\ge0}b_{p,j}X^j,
+\]
+one has $\sum_j |b_{p,j}|p^{jH}<\infty$ for every fixed $H$. We will use the conclusion before proving polynomiality. This order of the argument lets us test the degrees of the twists without any a priori bound on them.
+
+\section{A measurement at positive frequencies}\label{sec:probe}
+
+For real $d\ge2$, $x>0$, fixed $b\in\R$, put
+\[
+        z_b=x^{d-1}+b+i x^{d-2},\qquad
+        \mathcal U_J(B,z)=\frac1{\sqrt B z}
+                    f_{J,0}\left(-\frac1{Bz}\right),\qquad B>0 .
+\]
+A term is negligible in this section if for each $\xi>0$ and each smooth $\phi$ compactly supported in $(1,2)$ its integral against
+\[
+                        e(-\xi x)\phi(x/X)\,\dd x/X
+\]
+tends to zero as $X\to\infty$. This includes $o(1)$ and certain growing nonoscillatory terms. The measurement separates linear frequencies and also separates finitely many powers with purely imaginary exponents.
+
+\begin{lemma}\normalfont\label{stat}
+Let $J$ be any of our series with $d'=d_J\le d$, without assuming $\tau_J=0$. If $d'<d$, then $x^{d/2-1}\mathcal U_J(B,z_b)$ is negligible. If $d'=d$, put
+\[
+       s_J=B/q_J,\qquad v_n=2\pi(s_J n)^{1/(d-1)}.
+\]
+Up to a negligible term the same expression is
+\begin{equation}\label{signal}
+  K_J x^{-i\tau_J}
+    \sum_{n\ge1}\frac{\overline{j(n)}}{\sqrt n}
+        \left(\frac{v_n}{2\pi(d-1)}\right)^{1/2}
+             v_n^{-i\tau_J}e^{-v_n} e^{i b v_n\mathrm{1}_{d=2}}\,
+                            e^{i x(d-1)v_n}.
+\end{equation}
+Here $|K_J|=1$ and $K_J=C_{J,0}^+$ when $d'=2$, $\tau_J=0$. Termwise measurement is valid also for a sum over $B=B_0 p^{-j}$, $j\ge0$, with coefficients $u_j$ satisfying $\sum_j|u_j|p^{jH}<\infty$ for every fixed $H$.
+\end{lemma}
+
+\begin{proof}
+We give estimates including the dependence on the dilation, since polynomiality is still at issue. Move the Mellin line of $\mathcal U_J$ to $\sigma=-a$ with $a>2$ nonintegral and sufficiently large, using the integrand
+\[
+     B^{-1/2} z_b^{-1}\Gamma(s)(B(-iz_b)/(2\pi))^s J(s).
+\]
+The residue terms, after the outside normalization, are finite sums of powers of $x,z_b$ times powers of logarithms, with coefficients of at most polynomial growth in $B+B^{-1}$. The $l$th derivative in $x$ has size $O_l((B+B^{-1})^{C} x^{C-l})$ for all large $x$, for a fixed sufficiently large $C$. This follows by factoring $x^{d-1}$ from $z_b$. Repeated integration by parts proves negligibility. Use \eqref{fe} on the new line and expand $J\vv(1-s)$ absolutely. Bounded heights and the negative tail cost
+\[
+        O\left(B^{-1/2-a}x^{-d/2-(d-1)a}\sum_n |j(n)|n^{-1-a}\right)
+\]
+because $\Gamma(s)$ and the power of $-iz_b$ reinforce the decay on the latter tail.
+
+For $s=-a+it$, $t\ge t_0$ large, the phase at the $n$th dual term is
+\[
+             t\log\frac{B|z_b|n(2\pi)^{d'-1}}{q_J}
+                      -(d'-1)t\log(t/e).
+\]
+In this display $e$ inside the logarithm is the base of natural logarithms. Put
+\[
+  \beta=(d'-1)(1/2+a),\qquad
+  \gamma_J=\omega_J\prod_j\ell_j^{\bar\mu_j-\mu_j}
+         \exp\left(-\frac{i\pi}{2}(d'/2+2\Re\textstyle\sum\mu_j-h)\right).
+\]
+Stirling's formula, including $\dd t/(2\pi)$ and the outside power of $x$, gives the amplitude
+\begin{align}
+ &\frac{e^{-i\pi/4}\gamma_J}{\sqrt{2\pi}}
+      \left(\frac{q_J}{(2\pi)^{d'}}\right)^{1/2+a}(2\pi)^a
+      B^{-1/2-a}\overline{j(n)}n^{-1-a} x^{-d/2-(d-1)a}
+        \notag\\[-2pt]
+ &\hspace{37mm}{}\times t^{\beta-i\tau_J}\exp(-t\Arg z_b)
+                \big(1+O(1/t)+O(1/x)\big)\dd t .\label{amp}
+\end{align}
+For example the two factors from the gamma quotient have combined $t$-power $d'(1/2+a)-i\tau_J$ and phase $-d't\log(t/e)-2t\log(Q_J L_J)$. The remaining gamma factor and the power of $-iz_b$ supply the displayed $e^{-i\pi/4}$ and the other power of $t$.
+
+Since $x\Arg z_b\to1$, absolute integration for $d'<d$ gives, apart from the fixed dilation and summable $n$-factors,
+\[
+ O\left((\log x)\big(x^{-d/2-(d-1)a}
+                  +x^{1/2-(d-d')(1/2+a)}\big)\right)=o(1)
+\]
+on taking $a$ large. This includes $d'\le1$. If $d'=d$, the integrated errors in \eqref{amp} are $O(x^{-1/2})$ with the same factors. Rescale by $t=xv$, extending the leading term down to zero at negligible cost. Apart from the constant and the $B,n$ factors we now have $x^{1/2-i\tau_J}$ times the integral with phase $x\Psi_n(v)$ and amplitude $g_x(v)$, where
+\begin{align*}
+  \Psi_n(v)&=(d-1)v(1+\log(v_n/v)),\\
+  g_x(v)&=v^{\beta-i\tau_J}\exp\left(-xv\Arg z_b
+                     +ixv\log(|z_b|/x^{d-1})\right).
+\end{align*}
+On compact subintervals of the positive ray, the functions $g_x$ converge in every fixed derivative order to $v^{\beta-i\tau_J}\exp(-v+ibv\mathrm{1}_{d=2})$, since $x\log(|z_b|/x^{d-1})\to b\mathrm{1}_{d=2}$.
+
+Here $\Psi_n''(v)=-(d-1)/v$ is independent of $B,n$. On $[V,2V]$ the second derivative bound gives an integral of size
+\[
+         O\left(x^{-1/2} V^{\beta+1/2}(1+V)e^{-cV}\right),
+\]
+using the supremum and the integral of the absolute derivative of $g_x$. This bound is summable over all dyadic $V$ and permits uniform truncation at both ends after multiplication by $x^{1/2}$. For fixed $B,n$ use one-dimensional stationary phase on a compact interval containing $v_n$ in its interior, with a smooth cutoff equal to one there. Outside a neighborhood of $v_n$ on this compact interval one integration by parts suffices. The main term of the integral is
+\[
+     e^{ix(d-1)v_n-i\pi/4}
+              \sqrt{\frac{2\pi v_n}{x(d-1)}}\,g_x(v_n).
+\]
+Letting the compact intervals exhaust $(0,\infty)$ justifies the formula with error $o(x^{-1/2})$. Substitution in \eqref{amp} gives \eqref{signal}, since $v_n^{d-1}=(2\pi)^{d-1} Bn/q_J$, with $K_J=-i\gamma_J$. In particular for $d=2$, $\tau_J=0$ this is the specified reflection constant. Dominated convergence applies by the dyadic bound and $\sum |j(n)| n^{-1-a}<\infty$. It also applies to the asserted sum of dilations, including the previously integrated residues. The resulting frequency series is absolutely summable even in that case.
+\end{proof}
+
+\head{Uniqueness in this measurement.}
+If an absolutely convergent series as in \eqref{signal}, with finitely many parameters $\tau$, is negligible, its coefficient at every pair $(\xi,\tau)$ is zero. Indeed integrate at a fixed $\xi>0$. Dominated convergence for all unequal frequencies gives $o(1)$ without any separation condition. For the remaining finite sum one has
+\[
+             \sum_\tau c_{\xi,\tau}X^{-i\tau}
+                            \int_1^2\phi(v)v^{-i\tau}\dd v=o(1).
+\]
+Use a nonnegative smooth weight supported sufficiently close to one interior point to make all its indicated integrals nonzero, then take ordinary means in $\log X$ at each frequency. In particular accumulation at zero from an infinite set of dilations is harmless.
+
+\section{Recovering degrees and terminating the inverse series}\label{sec:scales}
+
+Use the pair $p,r$ of Theorem~\ref{local}, allowing $r=1$. For $l=p,r$ put
+\[
+       w_l(z)=\frac1l-\frac1{q l^2 z},\qquad
+       B_l(z)=\frac{U(w_l(z))}{\sqrt q\,l z}.
+\]
+Set
+\begin{equation}\label{cusp}
+        c=(p-r)/q,\qquad u=c/(pr)=1/(qr)-1/(qp).
+\end{equation}
+Then $w_p(z)=L_c w_r(z+u)$ and $1+qc w_r(z+u)=(p/r)z/(z+u)$. At $z=z_0=x^{d-1}+ix^{d-2}$, $d\ge2$ fixed, \eqref{lower} near $1/r$ therefore gives
+\begin{equation}\label{compare}
+                  x^{d/2-1}\big(B_p(z)-B_r(z+u)\big)=o(1).
+\end{equation}
+The denominator at $1/r$ is $p/r>0$ and $\Im w_r(z+u)\asymp x^{-d}$, giving normalized error $O(x^{-d/2+d\delta})$. For a test prime $p$ we use the list
+
+\begin{equation}\label{list}
+ B_p(z)=\sum_{j\ge0} b_{p,j}p^{-j/2}\mathcal U_A(qp^{2-j},z)
+       +\sum_{\eta\bmod p,\;\eta\ne1}
+                   \frac{\mathfrak g(\bar\eta)}{p-1}\mathcal U_{A_\eta}(qp^2,z).
+\end{equation}
+
+This is \eqref{add} in Fourier series. At $r=1$ the other list consists just of $\mathcal U_A(q,z)$, by periodicity. Otherwise it is as at $p$. At each inactive prime $p$ replace its list by the single term at $B=qp^2$ for each character of $H_p$, using weight $\alpha_{p,\eta}$ in \eqref{alpha}, with $A$ representing the trivial character. This is exact by the support lemma, since coefficients at the multiples of $p$ vanish. At active primes the nonprincipal weights are also $\alpha_{p,\eta}$ by $h_p=p-1$.
+
+\head{Eliminating degrees above two.}
+Choose $d$ equal to the maximum of two and all degrees in these lists. If $d>2$, only finitely many terms survive in Lemma~\ref{stat}, all from nontrivial characters of the respective groups. Define the scale of a surviving term to be $B/q_J$. Equal frequencies mean equal products of scale and positive integer index. Take the smallest scale $s_0$ and fix one value of $\tau$ occurring there.
+
+Choose indices $n$ prime to $pr$ and to a further finite set of primes excluding collisions of $s_0 n$ with larger scales. Indeed, for a ratio of a larger scale to $s_0$ equal to $a/b>1$ in lowest terms, collision requires $a\mid n$, and irrational ratios do not collide. For $a(n)\ne0$ divide the coefficient identity of \eqref{compare} by the common nonzero factors in \eqref{signal}, including $\bar a(n)$. Translation by $u$ makes no contribution here. This gives a vanishing linear combination of characters on $H_{pr}$ by the choice of representatives in Section~\ref{sec:normal}. Within a side they are distinct by projection, with nonzero coefficients. Across the two sides equality of restrictions would force equality of the two series and hence of their conductors by Lemmas~\ref{support} and \ref{fin}. Their scales $qp^2/q_J$ and $qr^2/q_J$ would differ. Thus orthogonality excludes the vanishing combination. All degrees are at most two.
+
+\head{Polynomiality.}
+Take $d=2$ from now on. At an active $p$, the frequencies $p^{2-j}$ for arbitrarily large $j$ cannot arise from a nonprincipal term, since these finitely many terms have frequencies bounded away from zero. On the other side the principal dilations have frequencies $r^{2-l}n$ when $r>1$, integral frequencies when $r=1$. Neither is $p^{2-j}$ for $j>2$. Thus the coefficient for $p^{2-j}$ at $\tau=0$ on the first side must vanish. Up to a nonzero factor this is
+\begin{equation}\label{tail}
+                     \sum_{k\ge0}b_{p,j+k}\bar a(p^k)p^{-k}.
+\end{equation}
+Indeed the dilation index must be $j+k$ and the Fourier index $p^k$, giving $p^{-(j+k)/2}p^{-k/2}$. Multiply the zero identity at $j+l$ by $p^{-l}$ times the conjugate of the coefficient of $X^l$ in $P_p$, then sum over $l\ge0$. The sums are absolutely convergent by Lemma~\ref{ent}. Convolution leaves $b_{p,j}=0$ for every sufficiently large $j$. Hence the inverses are polynomial, with the inactive case automatic.
+
+\section{The smallest scale on restricted support}\label{sec:units}
+
+The degree-two lists are now finite. For their least scale $s_0$ and a parameter $\tau$ there, \eqref{signal} yields
+\begin{equation}\label{YP}
+                       Y_p(n)=e(s_0 u n)Y_r(n)
+\end{equation}
+whenever $a(n)\ne0$ and $n$ is prime to $pr$ and the finitely many collision factors as above. Here $Y_p$ is the sum at this scale and parameter of the conjugate characters on $H_p$ times their weights from \eqref{list} or \eqref{alpha}, times $K_J$. For a principal dilation the corresponding character is one. There is at most one summand for each character, and every indicated coefficient is nonzero. The factors involving $v_n$ and $n$ in \eqref{signal} are common. For $r=1$ use the single constant $C^+$ at scale one and parameter zero. An empty sum is zero. Since the projections of $H_{pr}$ are full onto $H_p,H_r$, neither side can be empty.
+
+The same argument works at the least \emph{rational} scale having a specified valuation at an inactive test prime, provided this set of scales is nonempty. In fact every contributing index in both lists is prime to that prime. Hence neither an irrational scale nor a rational scale of a different valuation can collide with a tested frequency from this set. As before we may exclude a further finite set of primes in choosing the index.
+
+\begin{lemma}\normalfont\label{normarg}
+With two prime tests, in either of these comparisons at least one side contains a principal component.
+\end{lemma}
+\begin{proof}
+Suppose both sides contain nonprincipal characters only. Average the squared moduli in \eqref{YP} over $H_{pr}$ using one allowed representative per element. This gives equality of the squared norms on the projection groups, namely
+\[
+                 \sum_{\eta\in I_p}|\alpha_{p,\eta}|^2
+                      =\sum_{\eta\in I_r}|\alpha_{r,\eta}|^2 ,
+\]
+by orthogonality and $|K_J|=1$, where $I_p,I_r$ are the nonempty character sets occurring. Suppose $p>r$. Apply the cyclotomic automorphisms varying the $p$th roots of unity while fixing the roots of order dividing $(p-1)r(r-1)$. The right side is fixed. On averaging on the left, each summand becomes $p/(h_p(p-1))$. Indeed, the average of $e(t(v-w)/p)$ over units $t$ is one for $v=w$ and $-1/(p-1)$ otherwise, and the character has mean zero. The common norm is therefore rational. One may now average at $r$ in the same way since that side equals this rational number. Writing $k_l=|I_l|$ gives
+\begin{equation}\label{div}
+                        \frac{p k_p}{h_p(p-1)}
+                          =\frac{r k_r}{h_r(r-1)} .
+\end{equation}
+But $p\nmid r h_p(p-1)$, so $p\mid k_r$, impossible for $1\le k_r\le r-1$.
+\end{proof}
+
+\head{An inactive prime is impossible.}
+At an inactive prime $r$ the trivial character contributes scale $r^2$. If the other list is the single untwisted comparison at one, use the least rational scale of $r$-valuation two. The comparison at one has no such scale and cannot match it. Here we have relabeled the prime for this sentence. If $p$ is an active prime and $r$ is inactive, use the same minimum of valuation two at $r$. No principal scale $p^{2-j}$ can occur there. Lemma~\ref{normarg} therefore forces $s_0=r^2$, parameter zero. In \eqref{YP} the phase at $r^2$ is $e(cr n/p)$, primitive modulo $p$ since $c=(p-r)D/N$. The pair group is the product by Lemma~\ref{support}. The $p$ side must then be a nonzero multiple of this additive character on all units, impossible without a principal component since its mean is nonzero. Interchanging the two sides if necessary handles the other order.
+
+Suppose both are inactive, say $p>r$. Use the global minimum, at most $r^2$. By Lemma~\ref{normarg} it equals $r^2$, with parameter zero. For $(v,w)\in H_{pr}$ the comparison is
+\[
+                       Y_p(v)=e(cr v/p)Y_r(w).
+\]
+Put $K=\{v:(v,1)\in H_{pr}\}$. No character occurring in $Y_p$ can be trivial on $K$. Otherwise its restriction to $H_{pr}$ would factor through $H_r$ and the corresponding series would occur in the $r$ list by Lemma~\ref{support}. Since it has degree two and the same conductor, its scale there would be $r^2(r/p)^2<r^2$, impossible. Now take $w$ with $Y_r(w)\ne0$ and average the displayed identity over its fiber, a coset of $K$. The left side averages to zero. The additive character on the right has nonzero average on this coset by independence of the nonzero powers of a primitive $p$th root of unity. This contradiction finishes the inactive case.
+
+\head{The scale is one.}
+Both projection groups and their product are now full. If $r=1$, comparison with the single term at one forces $s_0=1$ and parameter zero. With two primes, Lemma~\ref{normarg} forces a principal component at the global minimum, say at $p$. Thus $s_0=p^j$ for some integer $j\le2$ and the parameter is zero. Both functions in \eqref{YP} are everywhere nonzero on the units, since their moduli agree on the full product. If $j>0$ the phase is primitive at $r$ only, and as above $Y_r$ would require a principal component at the same scale, impossible.
+
+Suppose $j<0$. Put $b=1-j\ge2$. In the subgroup $H_{p^b r}$ of Section~\ref{sec:normal} the equation is
+\[
+                 Y_p(x\bmod p)=e(c x/(p^b r))Y_r(x\bmod r),
+                               \qquad x\in H_{p^b r}.
+\]
+It holds because each class has an allowed representative. The projection modulo $pr$ is the full product. For $y$ in this subgroup with $y=1\bmod p$, divide the identity at $xy$ by that at $x$. For two choices $x_1,x_2$ with equal $r$ components and distinct $p$ components the quotients of the $Y_r$ values agree. Thus
+\[
+                  p^b\mid c(x_1-x_2)(y-1),
+                            \quad\text{so}\quad y\equiv1\bmod p^b .
+\]
+Such $y$ exist above every unit at $r$. Restricting to them makes $Y_r$ a multiple of a primitive additive character modulo $r$, again impossible without a principal component. This proves $s_0=1$ in all cases. No other parameter can occur there, since the same argument requires a principal component for each.
+
+\section{The leading parameters}\label{sec:sign}
+
+Let $t_p\equiv-q^{-1}\bmod p$, reducing rationals with unit denominator. At scale one the phase is $e(t_p n/p)e(-t_r n/r)$ with the second factor omitted at $r=1$. Thus $Y_p$ is a nonzero scalar times $e(t_p n/p)$ on all units. This additive character has \emph{every} multiplicative coefficient nonzero, including its mean. Hence every nonprincipal character must occur at this scale and parameter. Also the principal dilation is the one indexed by $2$ in \eqref{list}, and a higher power would give a smaller scale. We have proved, at each test prime,
+\begin{equation}\label{recovered}
+ \begin{split}
+   d_{A_\eta}=2,\qquad q_{A_\eta}=qp^2,\qquad
+                       \tau_{A_\eta}=0 &\qquad(\eta\ne1\bmod p),\\
+   P_p(X)=1-a(p)X+z_pX^2,\qquad z_p&\ne0 .
+ \end{split}
+\end{equation}
+The principal coefficient in \eqref{list} at scale one is $b_{p,2}/p=-z_p/(p-1)$ before multiplication by $C^+$. Consequently
+
+\begin{equation}\label{Y}
+ Y_p(v)=\frac{-z_p C^++\sum_{\eta\ne1}\mathfrak g(\bar\eta)
+                          C_{A_\eta,0}^+\bar\eta(v)}{p-1}
+                          = z_p C^+ e(t_p v/p).
+\end{equation}
+Here the scalar in the last expression is determined by the mean over units. Thus $z_p=z_r$ for two test primes, and $z_p=1$ if $r=1$. Taking character coefficients in \eqref{Y} gives
+\begin{equation}\label{twC}
+   C_{A_\eta,0}^+=m_\eta C^+,\qquad
+   m_\eta=z_p\,\eta(q)\mathfrak g(\eta)^2/p .
+\end{equation}
+Here $\mathfrak g(\eta)\mathfrak g(\bar\eta)=\eta(-1)p$. The constants of the weight-one reflection have modulus one, so $|z_p|=1$. Both parameters of the reciprocal polynomial have modulus at most one since $V_p$ is holomorphic in $|X|<1$. Their product is $z_p$. Consequently
+\begin{equation}\label{unit}
+           |\alpha_p|=|\beta_p|=1,\qquad
+           a(p)=\alpha_p+\beta_p=z_p\bar a(p),\qquad |a(p)|\le2 .
+\end{equation}
+Apply the same comparison to the coefficient conjugates. Since $C_{J\vv,0}^+=-\overline{C_{J,0}^-}$ and the corresponding twist is by $\bar\eta$, we obtain $C_{A_\eta,0}^-=m_\eta C^-$ as well. By \eqref{formal}, for any common $\lambda$ both $d_{A_\eta,\lambda}^\pm=m_\eta d_{A,\lambda}^\pm$.
+
+This finishes Theorem~\ref{local}. \hfill$\square$
+
+\head{Poles and the scope of the remaining steps.}
+Theorem~\ref{pole}, proved in the appendix without invoking any assertion about test primes, finishes Theorem~\ref{main} whenever $A$ has a pole. If a test twist $A_\eta$ has a pole, then $F_\eta\in\mathcal S$ and \eqref{recovered} gives it degree two and rational conductor. Apply Theorem~\ref{pole} to $F_\eta$, undo the character twist outside its modulus and pass to the primitive inducing characters. Lemma~\ref{fin} gives equality at every prime. The sum of the two imaginary displacements of a Dirichlet product is its parameter $\tau$, so they are opposite after internal normalization. We henceforth take $A$ and all test twists entire.
+
+\head{Nondecay with only finitely many test primes.}
+One has $\sum |a(n)|n^{-1/4}=\infty$. Otherwise $A$ would be bounded on $\Re s=1/4$, and $A\vv$ would tend to zero at both ends of $\Re s=3/4$ by \eqref{fe} and Stirling. This contradicts the mean coefficient one. Explicitly integrate $A\vv(s)\exp((s-3/4)^2/T^2)$ on the latter line with measure $\dd s/(i\sqrt{\pi}T)$ and shift to $\Re s=2$. The normalized mean tends to one by absolute convergence and the Gaussian Fourier transform. The divergent sum stays divergent after exclusion of any fixed set of prime factors by the local absolute convergence at $1/4$.
+
+Choose one representative with nonzero coefficient for every unit class modulo $pr$ using Lemma~\ref{support}. Exclude their prime factors and those of $pr$. Infinitely many remaining integers in some fixed class have $|a(n)|\ge1/n$. Multiplication by the chosen representatives shows that in \emph{each} unit class there are arbitrarily large $n$ with $|a(n)|\gg 1/n$. This will suffice even though only one or two local quadratic factors are currently known.
+
+\section{Detecting all inverse powers}\label{sec:word}
+
+Take $\lambda^2=-b_{A,0,1}$, choosing $\lambda\ge0$ real or $\lambda$ purely imaginary with positive imaginary part. Write $k=1+2\lambda$, $f=f_{A,\lambda}$, $g=f_{A\vv,\lambda}$. By \eqref{shift}, \eqref{D} and the reciprocal identity the first corrections for $A,A\vv$ both vanish. We show that \emph{every} correction in \eqref{formal} vanishes, for these two series and then for all the twists with this same $\lambda$.
+
+\head{A separation fact.}
+Suppose a finite sum $\sum R_i(z)H_i(z)$ has $C^l$ boundary values on each compact interval sufficiently far to the right, where the $R_i$ are linearly independent rational functions and the $H_i$ are one-periodic holomorphic functions on $\HH$. Then every $H_i$ has $C^l$ boundary values everywhere. For a real point $x$, the rows $(R_i(x+n))_i$ for sufficiently large integers $n$ span the full space, since a nonzero rational function has only finitely many zeros. Invert a nonsingular submatrix also for $z$ near $x$ and use periodicity. When the multipliers are dependent, first express them in a basis. The $n$th Fourier coefficient of any resulting periodic $C^l$ function is $O(n^{-l})$ by integration by parts. These are the original Fourier coefficients by taking the height down to zero.
+
+\head{The two expansions.}
+For each $p\in\mathcal P$ put
+\[
+          \mathcal A_p(z)=(\sqrt q\,p z)^{-k} f(w_p(z)).
+\]
+The exact expansion from \eqref{add} is
+\begin{align}
+ \mathcal A_p(z)
+  ={}&\sum_{j=0}^2 b_{p,j}p^{j\lambda+k(1-j)}
+       (\wF_{q,k} f)(p^{2-j}z)\notag\\
+     &+\frac1{p-1}\sum_{\eta\ne1}\mathfrak g(\bar\eta)
+                   (\wF_{qp^2,k} f_{A_\eta,\lambda})(z).\label{alist}
+\end{align}
+
+Use the same definition with $r$, setting $\mathcal A_1=\wF_{q,k}f$ if $r=1$. Also use $\mathcal A_{l,\lambda-j}$ to denote this construction at parameter $\lambda-j$ and weight $k-2j$. All dilation arguments on the reflected side are integral multiples of $z$ by \eqref{recovered}. By Lemma~\ref{reflect}, on positive compact intervals we have expansions
+\[
+               \mathcal A_l(z)=\sum_{i=0}^M z^{-i} V_{l,i}(z)+E(z)
+\]
+with one-periodic functions $V_{l,i}$ and $C^h$ remainder for prescribed $h$ and sufficiently large $M$. The analogous expansion of $\mathcal A_{l,\lambda-j}$ has leading periodic term $V^{(j)}_{l,0}$. Its $n$th Fourier coefficient for $(n,l)=1$ is
+\begin{equation}\label{Vlead}
+      z_l C_{A,\lambda}^+\,\bar a(n)n^{\lambda-j} e(t_l n/l)
+\end{equation}
+with $z_1=1$, $t_1=0$. Indeed the principal contribution on units comes only from dilation index two, whose weight is $b_{l,2}/l$ at every lowered parameter, and \eqref{Y} applies since $C_{J,\lambda-j}^+=C_{J,0}^+$. At order $i$ the corresponding coefficients on units are $O(|a(n)|n^{\Re\lambda-j-i})$. These assertions include $l=1$.
+
+\head{An additional pole.}
+Let $v=w_r(z+u)$, $w=Wv$, $t=1/(qp)$. By direct calculation
+\begin{equation}\label{word}
+ w=-\frac r q\,\frac{z+u}{z-t},\qquad
+ w-c=-\frac p q\,\frac z{z-t},\qquad
+              \frac{w-c}{w}=1+qcv=\frac{p z}{r(z+u)} .
+\end{equation}
+Use compact intervals of $x$ sufficiently far right that $v>0$ and $w,w-c<0$ on the boundary. With principal logarithms the difference $\mathcal A_p(z)-\mathcal A_r(z+u)$ equals
+\begin{equation}\label{wordD}
+  (\sqrt q\,r(z+u))^{-k}(\sqrt q\, w)^k
+           \left\{(\wF_{q,k}f)(w-c)-(\wF_{q,k}f)(w)\right\}.
+\end{equation}
+The branch is fixed by the positive ratio in \eqref{word} near these intervals. In the braces apply \eqref{expand}, using the same negative sign twice. By periodicity of every lowered $g$ the order zero terms cancel.
+
+Suppose the first correction for $A$ occurs at $m\ge2$. The term of order $m$ in the braces is
+\[
+     C_{A,\lambda}^- c_{A,\lambda,m}
+          \left((w-c)^{-m}-w^{-m}\right) f_{A\vv,\lambda-m}(Wv).
+\]
+Apply \eqref{expand} at $v$ to the last function, with weight $k-2m$. Since $\log(\sqrt q w)+\log(\sqrt q v)=i\pi$ and $C_{A,\lambda}^-C_{A\vv,\lambda-m}^+=e^{-i\pi k}$, the resulting leading expression including the outside factors of \eqref{wordD} is
+\[
+       c_{A,\lambda,m} R(z)\mathcal A_{r,\lambda-m}(z+u),
+\quad
+       R(z)=\left(\frac{w'}{w-c}\right)^m-\left(\frac{w'}{w}\right)^m .
+\]
+Indeed the excess weight gives $((q v^2)^{-1}(q r^2(z+u)^2)^{-1})^m=(w')^m$. In particular
+\begin{equation}\label{R}
+        R(z)=
+      \left(\frac1z-\frac1{z-t}\right)^m
+        -\left(\frac1{z+u}-\frac1{z-t}\right)^m .
+\end{equation}
+It has a pole of order $m-1$ at $t$ since $1/t$ and $1/(t+u)$ differ. This point is distinct from $0,-u$.
+
+All terms through any sufficiently high total order are rational multipliers times periodic functions after expanding the lowered $\mathcal A_r$ at $z+u$. To check the bookkeeping, an index $j$ in the braces and an index $i$ from reflection at $v$ leave $\mathcal A_{r,\lambda-j-i}(z+u)$ times the rational factors from the two index powers and the excess weights $(\sqrt q v)^{-2j}$ and $(\sqrt q\,r(z+u))^{-2j-2i}$, up to constants. The final expansion at index $l$ has total order $j+i+l$. Given $h$, expand the first step through an order $M>h+|\Re\lambda|+4$ sufficient for $C^h$ remainders. At later steps use enough terms for each preceding index separately. Discarding orders $>M$ is permitted since the corresponding lowered Fourier series then converge with $h$ derivatives. Real rational changes of variable are nonsingular on the compact intervals in use. Thus the leading periodic coefficient at order $m$ is $c_{A,\lambda,m} V^{(m)}_{r,0}(z+u)$ multiplying $R$. On $(n,pr)=1$ all higher-order periodic coefficients have $n$th Fourier coefficients $O(|a(n)| n^{\Re\lambda-m-1})$ by \eqref{Vlead} and its higher-order bound.
+
+In contrast, the direct expansions of $\mathcal A_p(z)-\mathcal A_r(z+u)$ have multipliers $1,z^{-j},(z+u)^{-j}$ only. They are independent for $1\le j\le M$ and $R$ is independent of them by its pole at $t$. Choose a basis for the difference of the two expansions beginning with these functions and $R$, completing it with higher multipliers. The separation fact makes the periodic coefficient of $R$ a $C^h$ function. On the nondecaying sequence on units supplied after Theorem~\ref{local}, its Fourier coefficients have size $\gg n^{\Re\lambda-m-1}$ by \eqref{Vlead}. This contradicts $O(n^{-h})$ when $h>m+|\Re\lambda|+2$ is chosen first and $M$ then taken large. Thus every correction vanishes for $A$ and hence also for $A\vv$ by the reciprocal identity.
+
+\section{From asymptotic series to exact sine quotients}\label{sec:sine}
+
+\begin{lemma}\normalfont\label{sine}
+If all positive-order corrections of $D_{J,\lambda}$ vanish, then
+\begin{equation}\label{exact}
+ D_{J,\lambda}(s)=\frac{S_J(s)}{\sin\pi(s+\lambda)},\qquad
+ S_J(s)=\sum_{-1\le\alpha\le1}s_{J,\alpha}e^{i\pi\alpha s},
+\end{equation}
+where the sum is finite with real frequencies and both endpoints present. Moreover $\wF_{q_J,k} f_{J,\lambda}-C_{J,\lambda}^\pm f_{J\vv,\lambda}$ extends holomorphically across the corresponding open real half-axis.
+\end{lemma}
+\begin{proof}
+The gamma reflection formula gives $D_{J,\lambda}(s)$ as
+$\prod_j\sin\pi(\ell_j s+\mu_j)/\sin\pi(s+\lambda)$ times
+\[
+   \mathcal B(w)=\omega_J\pi^{1-h}L_J^{1-2w}
+       \frac{\prod_{j=1}^h
+          \Gamma(\ell_j w+\bar\mu_j)\Gamma(\ell_j w+1-\ell_j-\mu_j)}
+              {\Gamma(w+\lambda)\Gamma(w-\lambda)},\qquad w=1-s .
+\]
+The sine quotient tends to a nonzero constant at either vertical end with exponentially small error. Stirling for $\mathcal B(w)$ gives a constant times a series in $w^{-1}$ beginning with one in closed subsectors of $|\Arg w|<\pi$. The power of $w$ cancels by $\sum\ell_j=1$ and $\tau_J=0$, and the exponential base cancels by $L_J^{1-2w}$. The assumed vertical expansion forces every positive-order coefficient to vanish. In particular $(\log \mathcal B)''$ is smaller than every inverse power on the positive ray by analytic differentiation in a smaller sector.
+
+For $w$ sufficiently far right the trigamma integral gives this derivative as the Laplace transform of
+\[
+ t\left\{
+   \sum_j\frac{\exp(-\bar\mu_j t/\ell_j)
+                +\exp(-(1-\ell_j-\mu_j)t/\ell_j)}{1-\exp(-t/\ell_j)}
+       -\frac{\exp(-\lambda t)+\exp(\lambda t)}{1-\exp(-t)}
+ \right\}.
+\]
+The kernel is analytic at zero and on the positive ray, and of at most exponential growth. Its first nonzero Taylor coefficient would give a nonzero inverse power in the transform by termwise integration near zero and a tail estimate. Hence it vanishes identically. Thus $\mathcal B$ is a constant times an exponential, and its limit makes it constant. This proves \eqref{exact} and the assertion about the endpoints. The argument is important because asymptotic equality alone would not imply equality of the original multipliers.
+
+Return to \eqref{inverse}. Subtract the model with $D_{J,\lambda}$ replaced by its limiting constant on the matched end of the contour. The difference now has exponential gain there by \eqref{exact}. The opposite end already had exponential decay near the given interval, so the residual integral is holomorphic across that interval. Any residues have the same local continuation property. This proves the last assertion.
+\end{proof}
+
+For $J=A$, the lemma gives, near any positive point $v_0$ with $1+qcv_0>0$ and $c\in\Z$, a holomorphic continuation of
+\[
+                    \Delta_c(v)=(1+qcv)^{-k} f(L_c v)-f(v).
+\]
+In fact the two arguments $Wv-c$ and $Wv$ of the reflected functions are both near negative real points. Use $Wv-c=(Wv)(1+qcv)$ with the local branch near the positive denominator and cancel the two leading terms by periodicity of $g$. Consequently for our comparison, including $r=1$, and $c,u$ as in \eqref{cusp},
+\begin{equation}\label{inf}
+     \mathcal A_p(z)-\mathcal A_r(z+u)
+         =(\sqrt q\,r(z+u))^{-k}\Delta_c(w_r(z+u))
+\end{equation}
+for $z$ in $\HH$ of sufficiently large modulus. This follows from the identity of denominators used in \eqref{compare}, with the branch fixed near $p/r>0$. In particular this difference has the form $z^{-k}$ times a convergent power series in $1/z$ near infinity and extends across every sufficiently far positive real interval.
+
+\head{The twists.}
+Apply \eqref{alist} and its counterpart at $r$ in \eqref{inf} on those intervals. The rational functions $1,z^{-j},(z+u)^{-j}$, $1\le j\le M$, are independent since $u\ne0$. The separation fact of Section~\ref{sec:word} implies that $V_{p,j}$ for fixed $j\ge1$ has $C^l$ boundary values for arbitrary $l$ on taking $M$ large. There are no terms of order $j$ from $A$. Thus its $n$th coefficient for $(n,p)=1$ equals
+\[
+    \bar a(n)n^{\lambda-j}
+       \frac1{p-1}\sum_{\eta\ne1}
+          \mathfrak g(\bar\eta)C_{A_\eta,\lambda}^+
+                         c_{A_\eta,\lambda,j}\bar\eta(n).
+\]
+On each unit class the nondecay proved in Section~\ref{sec:sign} forces the character sum to vanish. Orthogonality gives $c_{A_\eta,\lambda,j}=0$ for every $\eta$ and every $j\ge1$. Lemmas~\ref{reflect} and \ref{sine} now give \eqref{exact} for all the twists. By the two leading constants after \eqref{twC},
+\begin{equation}\label{ends}
+                  s_{A_\eta,\pm1}=m_\eta s_{A,\pm1}.
+\end{equation}
+
+\section{The exponential terms missed by Stirling's formula}\label{sec:borel}
+
+We now compare the coefficients at infinity of \eqref{inf}. A convergent transform makes the distinction between a convergent power series and a possibly divergent asymptotic one decisive.
+
+\head{The coefficients.}
+The Dirichlet series $S(1/p,s)$, and similarly $S(1/r,s)$ including $S(1,s)=A(s)$, is entire with polynomial bounds in vertical strips by \eqref{add}, \eqref{recovered} and the pole reduction. Move the Mellin line of $f(w_p(z))$ arbitrarily far left, keeping $z$ near the positive imaginary ray at infinity. The poles of $\Gamma(s+\lambda)$ give
+\begin{equation}\label{taylor}
+ \mathcal A_p(z)\sim z^{-k}\sum_{j\ge0}a_{p,j}z^{-j},\qquad
+ a_{p,j}=(\sqrt q\,p)^{-k}\frac{(-2\pi i/(qp^2))^j}{j!}
+                                S(1/p,-\lambda-j).
+\end{equation}
+The usual remainder estimate follows directly from gamma decay in a closed interior sector. These $a_{p,j}$ are coefficients at infinity only. Put
+\[
+                       \mathcal B_p(\zeta)=
+           \sum_{j\ge0}\frac{a_{p,j}}{\Gamma(k+j)}\,\zeta^j .
+\]
+The real part of $k$ is at least one. Translation $z\mapsto z+u$ before this transformation multiplies the series by $\exp(-u\zeta)$, since the coefficient acquired at increment $v$ from $(1+u/z)^{-k-j}$ is $(-u)^v\Gamma(k+j+v)/(v!\Gamma(k+j))$. By \eqref{inf} and uniqueness of the asymptotic coefficients,
+\begin{equation}\label{entdiff}
+                   \mathcal B_p(\zeta)-e^{-u\zeta}\mathcal B_r(\zeta)
+                          \quad\text{is entire}.
+\end{equation}
+Indeed the corresponding coefficients before division by $\Gamma(k+j)$ have at most geometric growth. The following computation gives actual positive radii and meromorphic continuations to both transforms separately.
+
+Write one term of \eqref{add} as $v h^{-s}J(s)$, where $h=p^l$, $v=b_{p,l}$, $0\le l\le2$, for $J=A$ and $h=1$, $v=\mathfrak g(\bar\eta)/(p-1)$ for $J=A_\eta$. Put $m=qp^2/(h q_J)$, a positive integer in $\{1,p,p^2\}$. By \eqref{exact} and the gamma reflection formula,
+\begin{equation}\label{Mexact}
+     M_J(s)=\left(\frac{q_J}{4\pi^2}\right)^{1/2-s}
+                    \frac{\Gamma(1-s+\lambda)\Gamma(1-s-\lambda)}{\pi}
+                      S_J(s).
+\end{equation}
+For $j\ge1$, substitute $s=-\lambda-j$. The two gamma values cancel $\Gamma(k+j)$ and $j!$. The contribution to $a_{p,j}/\Gamma(k+j)$ is exactly
+\begin{equation}\label{geometric}
+ \frac{v h^{-1/2}m^{-k/2}}{\pi(2\pi)^k}
+    \sum_{n\ge1}\frac{\overline{j_J(n)}}{n^{1+\lambda}}
+    \sum_\alpha s_{J,\alpha}e^{-i\pi\alpha\lambda}
+                \left(\frac{-i e^{-i\pi\alpha}}{2\pi m n}\right)^j ,
+\end{equation}
+where $j_J(n)$ denotes the coefficients of $J$. For $r=1$ the counterpart has just $J=A$, $h=v=m=1$. Absolute convergence holds since $\Re\lambda\ge0$ and $j\ge1$. Summing the geometric series from $j=1$ gives a meromorphic function with possible simple poles at
+\begin{equation}\label{rays}
+                       \zeta=2\pi i m n e^{i\pi\alpha}.
+\end{equation}
+Convergence off these points is locally normal by the extra factor $1/n$ from starting at one. The endpoint frequencies coincide at this stage, which is why we retained the two separate identities \eqref{ends}.
+
+\head{Comparing poles.}
+Fix $-1<\alpha<1$ in the union of the finite lists of frequencies in our two lists, putting missing coefficients equal to zero. At $\zeta_n=2\pi i n e^{i\pi\alpha}$ with $(n,pr)=1$ only $m=1$ contributes and there is no other angle giving this point. Apart from a common nonzero factor the residue for $p$ is $\bar a(n)Z_{p,\alpha}(n)$ with
+\begin{equation}\label{Z}
+ Z_{p,\alpha}(v)=\frac{-z_p s_{A,\alpha}+
+             \sum_{\eta\ne1}\mathfrak g(\bar\eta)
+                          s_{A_\eta,\alpha}\bar\eta(v)}{p-1}.
+\end{equation}
+The factor on the principal term uses $b_{p,2}/p$. If $r=1$ put $Z_{1,\alpha}=s_{A,\alpha}$. By \eqref{entdiff}, for $a(n)\ne0$,
+\[
+              Z_{p,\alpha}(n)=e^{-u\zeta_n}Z_{r,\alpha}(n).
+\]
+For $\alpha\ne0$ the multiplier has strictly varying modulus along the infinitely many indices in each fixed pair of unit classes, since $\Re (i e^{i\pi\alpha})\ne0$. Both sides must vanish. Character orthogonality in \eqref{Z} eliminates all these frequencies for $A$ and for all twists.
+
+At $\alpha=0$ the multiplier is $e(-u n)$. Separation on units as in \eqref{Y}, now with the reversed additive character, gives
+\[
+            Z_{p,0}(v)=z_p s_{A,0} e(-t_p v/p),\qquad
+            s_{A_\eta,0}=m_\eta\eta(-1)s_{A,0}.
+\]
+This includes a zero middle coefficient. Combining with \eqref{ends}, we have obtained the whole sine numerator and its twisted parity.
+
+\section{Archimedean alternatives}\label{sec:arch}
+
+Put $Y=e^{i\pi s}$, $X=e^{i\pi(s+\lambda)}$, $E_s=e^{i\pi(s+\lambda)/2}$ and $K=e^{i\pi k/2}$. Denote the quotient of the endpoint coefficients by $\epsilon=-e^{2\pi i\lambda} d_{A,\lambda}^-/d_{A,\lambda}^+=-e^{2\pi i\kappa_A}$ by \eqref{formal}. Its modulus is one, but we do not yet know that it is real. Hence
+\begin{equation}\label{pol}
+      S_A(s)=a_- Y^{-1}(1+B Y+\epsilon Y^2),\qquad
+      D_{A,\lambda}(s)=d_{A,\lambda}^+
+                            \frac{1+B Y+\epsilon Y^2}{1-X^2}.
+\end{equation}
+Here $a_-\ne0$. By \eqref{Mexact} and $\bar\lambda=\pm\lambda$, $S_{A\vv}(s)=\overline{S_A(\bar s)}$. The reciprocal identity gives
+\[
+        S_A(s) S_{A\vv}(1-s)=\sin\pi(s+\lambda)\sin\pi(s-\lambda).
+\]
+Comparing Laurent coefficients gives $|a_-|=1/2$, $B=\bar B$ and
+\begin{equation}\label{B}
+           B(\epsilon-\bar\epsilon)=0,\qquad
+           B^2=\epsilon+\bar\epsilon+2\cos 2\pi\lambda.
+\end{equation}
+In particular the middle coefficient after normalization for the dual is $\epsilon B$.
+
+If $B=0$, then $\lambda$ is real and $\epsilon=-e^{\pm 2\pi i\lambda}$. Choose the sign of $\lambda$ giving $\epsilon=-e^{2\pi i\lambda}=K^2$, retaining $\lambda\ge0$ in case of a tie. This is permitted because \eqref{Mexact} is symmetric in $\lambda,-\lambda$. Recompute $k=1+2\lambda$, $K,X,E_s$ and $D_{J,\lambda}$ with this choice. The weight is now either a positive integer or a real noninteger, the latter possibly negative. We will exclude the noninteger case in Section~\ref{sec:group}. Put $\delta=\delta'=0$. If $B\ne0$, then $\epsilon=\pm1$ and
+\[
+   B=-\delta(e^{i\pi\lambda}+\epsilon e^{-i\pi\lambda}),
+            \qquad\delta\in\{-1,1\},\qquad \delta'=\epsilon\delta
+\]
+by \eqref{B}. In either case set $C=d_{A,\lambda}^+/K$ and obtain
+\begin{equation}\label{ratio}
+ D_{A,\lambda}(s)
+       =C\,\frac{E_{1-s}+\delta' E_{1-s}^{-1}}{E_s^{-1}+\delta E_s}
+       =\epsilon C\,\frac{E_{1-s}^{-1}+\delta' E_{1-s}}{E_s+\delta E_s^{-1}} .
+\end{equation}
+Indeed $E_{1-s}=K/E_s$, and for $B\ne0$ the first numerator polynomial in \eqref{pol} factors as $(1-\delta X)(1-\delta'e^{-i\pi\lambda}Y)$. When $B=0$ the quotient in \eqref{pol} is one after the leading constant. For $A_\eta$ replace $C$ by $m_\eta C$ and $(\delta,\delta')$ by $\eta(-1)(\delta,\delta')$ in \eqref{ratio}. This follows from the three coefficients proved in the preceding section.
+
+The following zeros will be used without any assertion about exact multiplicity. For $j\ge0$,
+\begin{equation}\label{zeros}
+             A(-\lambda-j)=0\qquad\text{if }1+\delta(-1)^j\ne0 .
+\end{equation}
+This follows from the factorization of $S_A$ (or the zero of $1-X^2$ for $B=0$), \eqref{Mexact} and entireness of $A\vv$. In particular the two numerator gamma values are $\Gamma(k+j)$ and $\Gamma(1+j)$, both finite, also in the noninteger case. The analogous statements use $\delta'$ for the dual and the indicated modifications for the twists.
+
+\section{The Fricke identities, including the endpoints}\label{sec:fricke}
+
+For a real $2$ by $2$ matrix $g$ of positive determinant put
+\[
+  j_g(z)=\frac{c z+d}{\sqrt{\det g}}
+    \;\left(g=\mat abcd\right),\quad
+  W_Q=\mat0{-1}Q0,\quad D_h=\mat h001,\quad T_b=\mat1b01 .
+\]
+Use right actions, so $(H|g)|h=H|gh$, except that for a tentative noninteger holomorphic weight we will check the branches for each composition used. Positive scalars act trivially.
+
+\head{Holomorphic alternative.}
+For $\delta=0$ take $H=f_{A,\lambda}$, $H'=f_{A\vv,\lambda}$ and the holomorphic slash $j_g(z)^{-k}H(gz)$. The first equality below follows from \eqref{inverse} with $D_{A,\lambda}$ constant and all shifted contour residues zero by \eqref{zeros}. The same proof gives the second for the twisted functions, giving the pair of equalities
+\begin{equation}\label{Fr}
+             H|W_q=C H',\qquad H_\eta|W_{qp^2}=m_\eta C H'_{\bar\eta}.
+\end{equation}
+Here $H_\eta=f_{A_\eta,\lambda}$ and $H'_{\bar\eta}=f_{(A_\eta)\vv,\lambda}$. One may use the same integral for real nonintegral $k$ by starting and ending with lines sufficiently far right in $s+\lambda$ and $w+\lambda$ respectively. For integral $k$ the action of $-I$ is $\epsilon$. For arbitrary $k$ we consistently take principal arguments for nonzero denominators.
+
+\head{Two signs of Fourier coefficients.}
+Suppose $\delta=\pm1$ and let $\nu\in\{0,1\}$ satisfy $(-1)^\nu=\epsilon$. Now use the periodic distributions
+\begin{align*}
+ H(x)&=\sum_{n\ge1}a(n)n^\lambda(e(nx)+\delta e(-nx)),\\
+ H'(x)&=\sum_{n\ge1}\bar a(n)n^\lambda(e(nx)+\delta' e(-nx)).
+\end{align*}
+For $H_\eta,H'_{\bar\eta}$ make the same changes in the coefficients as above and multiply both signs $\delta,\delta'$ by $\eta(-1)$. These are distributions since the coefficients have polynomial growth. The action on finite real intervals away from the zero of the denominator is pullback times a smooth multiplier,
+\begin{equation}\label{slash}
+        (H|g)(x)= |j_g(x)|^{-k}\sgn(j_g(x))^\nu H(gx).
+\end{equation}
+We show \eqref{Fr} with this action, globally on the projective line. This detail prevents spurious distributions supported at a point in additive inversion.
+
+For $u=s+\lambda$ define
+\[
+     I_\pm(u)= (2\pi)^{-u}\Gamma(u)
+             (E_s^{\pm1}+\delta E_s^{\mp1})A(s).
+\]
+On the positive axis $H(\pm x)$ is the inverse Mellin distribution of $I_\pm$. Indeed for a smooth test $\phi$ compactly supported there the pairing equals the integral of $I_\pm(u)\widehat\phi(1-u)$ on $\Re u>1+\Re\lambda$ with measure $\dd u/(2\pi i)$, where $\widehat\phi(v)=\int_0^\infty\phi(x)x^{v-1}\dd x$. For each exponential first insert exponential damping $\exp(-h n x)$, $h>0$, and let $h$ decrease to zero. The gamma integral, absolute summation on that line and rapid decay of $\widehat\phi$ justify this passage. The gamma exponential cancels at most the growth of the phases. By \eqref{zeros}, poles at the nonpositive integers are canceled either by $A$ or by the two phases. Thus $I_\pm$ is entire with polynomial growth in fixed vertical strips, and the contour may be placed anywhere. Use $I'_\pm$ for the analogous expressions for $H'$.
+
+On the positive axis, \eqref{ratio} gives
+\[
+               q^{u-k/2} I_-(u)= C I'_+(k-u),
+    \qquad \epsilon q^{u-k/2} I_+(u)= C I'_-(k-u).
+\]
+These are precisely the two Mellin identities for \eqref{Fr}, since on $x>0$ the reflected function is $(\sqrt q x)^{-k}H(-1/(qx))$ and on the negative axis there is the extra factor $\epsilon$. Inversion proves the identities away from $0,\infty$. The twisted proof is identical using its own sign and scalar.
+
+\head{Extension through the endpoints.}
+For a compactly supported smooth test $\phi$ on the whole real line one has
+\begin{equation}\label{rapid}
+               \langle H(\rho\,\cdot),\phi\rangle
+                             =O_{M,\phi}(\rho^M)\qquad(\rho\downarrow0)
+\end{equation}
+for every $M$, uniformly on bounded sets of tests. In fact set $h(v)=\int_\R\phi(x)(e(vx)+\delta e(-vx))\dd x$. Mellin inversion on the positive half-line integrates $\rho^{-u}\widehat h(u) A(u-\lambda)$. The Mellin transform of the Schwartz function $h$ has possible simple poles at $-j$, with residues $h^{(j)}(0)/j!$ proportional to $1+\delta(-1)^j$. It is rapidly decreasing in fixed vertical strips away from the poles, by repeated integration by parts with sufficiently many ordinary derivatives of $h$. All poles cancel by \eqref{zeros}, proving \eqref{rapid} by shifting left. The same calculation applies to the other three distributions.
+
+Use two charts with change of coordinate $W_q$ and transition multiplier \eqref{slash}. In the chart at infinity prescribe $H|W_q=C H'$ near the finite coordinate zero, and $H'|W_q=\epsilon C^{-1} H$. This is consistent on overlaps by the preceding identities and $W_q^2=-q I$. The local representatives at infinity also satisfy \eqref{rapid}. Do likewise at the appropriate level for the twists. This construction gives distribution sections with the usual matrix action, by the chain rule for $j_g$. Property \eqref{rapid} at a point is preserved by a smooth change of coordinate fixing that point and a smooth multiplier. After rescaling, the transformed tests have bounded seminorms and common compact support. Two representatives equal off the point and both satisfying this property are equal there, since a nonzero finite combination of derivatives of a point mass cannot have it. Thus periodicity holds also at infinity. Equations \eqref{Fr} are global. The same uniqueness applies to equations of finite sums of translates or positive dilates whenever they agree on the real line, since those maps fix infinity. We use no assumption of rapid vanishing of $H$ at general rational points.
+
+\section{Additive inversion and the full group}\label{sec:group}
+
+This section works in either realization. For $p\in\mathcal P$ one has
+\begin{align}
+  \sum_{a\bmod p}^*\bar\eta(a)H|T_{a/p}&=\mathfrak g(\bar\eta)H_\eta
+                                               &&(\eta\ne1),\label{sumeta}\\
+  \sum_{a\bmod p}^* H|T_{a/p}
+             &=-H+\sqrt p\,a(p) H|D_p-z_p H|D_{p^2} .\label{principal}
+\end{align}
+The star means units. The first identity uses the factor $\eta(-1)$ on negative frequencies. For the second use the local recurrence $a(pn)=a(p)a(n)-z_p a(n/p)$, with the last term zero when $p\nmid n$. The $D_h$ multiplier is $h^{k/2}$. In the distribution case the identities hold at infinity as explained above. The dual equations have the conjugated arithmetic coefficients.
+
+For each unit $a$ let $d$ be determined modulo $p$ by $qad\equiv-1\bmod p$. Applying $W_{qp^2}$ to \eqref{sumeta} gives
+\[
+   \sum_a^* \bar\eta(a)\,H|T_{a/p} W_{qp^2}
+                  =z_p C\sum_a^*\bar\eta(a)\,H'|T_{d/p}.
+\]
+Indeed $\mathfrak g(\bar\eta)m_\eta/\mathfrak g(\eta)=z_p\eta(-q)$ and $\bar\eta(a)=\eta(-q)\eta(d)$. For the principal sum use $D_{p^j}W_{qp^2}=p^j W_q D_{p^{2-j}}$ and $a(p)=z_p\bar a(p)$ in \eqref{principal}. This gives the same equality for the trivial weight. Character inversion and \eqref{Fr} imply, for any integral choices of representatives,
+\begin{equation}\label{mat}
+      H\left|\mat{(1+qad)/p}{a}{qd}{p}\right.=z_p H .
+\end{equation}
+Indeed if the indicated matrix is $M$, then $M W_q T_{d/p}=p^{-1} T_{a/p} W_{qp^2}$. This composition respects the branch even at real noninteger weight. The denominator of $M$ at $W_q T_{d/p}z$ is $p z/(z+d/p)$, and the difference of the two upper-half-plane arguments lies in $(-\pi,\pi)$. Thus the denominator arguments add to $\Arg z$ without winding. The other compositions in the sums involve positive dilations or translations with positive constant denominators. Choose $d$ divisible by $D$ so it is integral of determinant one and has lower-left entry divisible by $N$. No choice of residues is lost because $p\nmid D$.
+
+In particular $H|M=z_p H$ for \emph{every} integral matrix $M\in\Gamma_0(N)$ with lower-right entry $p$, by reading off $a,d$ from its second column and bottom row. Write
+\[
+                  T=T_1,\qquad L=\mat10N1 .
+\]
+We also have $H|L^m=H$ for each $m\in\Z$. In the distribution case conjugate the translation by $-Dm$ with $W_q$ using \eqref{Fr} and periodicity of $H'$. For holomorphic weight, including the provisional real case, use $W(Wz-Dm)=L^m z$ and $\wF_{q,k}^2=e^{-i\pi k}$. The sum of the upper arguments of $z,Wz-Dm$ equals $\pi+\Arg(1+Nmz)$ by the product identity and the ranges of the arguments. Thus this calculation also gives scalar one for the single substitution $L^m$.
+
+\head{The primes in the theorem.}
+We make explicit the group argument related to \cite[Theorem 3.2]{BBB}. Fix the reduced class $a_0\bmod N$. Choose
+\[
+     G=\mat ab{Nc}d\in\Gamma_0(N),\qquad
+       c>0,\quad a<0,\quad d\equiv a_0\bmod N .
+\]
+For example use $c=1$, $a\equiv a_0^{-1}\bmod N$ negative and $b=(ad-1)/N$. Choose a finite generating set $\gamma_i$ for $\Gamma_1(N)$, which exists by finite index. In the finite list $G,G\gamma_i$ multiply any matrix of zero upper-left entry by $T$ on the left. Each resulting matrix $A_0=\mat AB{NC_0}{D_0}$ has $A\ne0$, $(A,C_0)=1$ and $D_0\equiv a_0\bmod N$.
+
+Require the following of a prime $p\equiv a_0\bmod N$. For each matrix in the list require a prime $\ell>|C_0|+2$ prime to $NA$ such that
+\begin{equation}\label{divisor}
+                    \ell\equiv C_0\bmod |A|,\qquad
+                    \ell\mid Ap-1 .
+\end{equation}
+For $G$ require also a prime $\ell_->c+2$ prime to $Na$ with $\ell_-\equiv-c\bmod |a|$ and $\ell_-\mid ap-1$. This defines $\mathcal G(N,a_0)$ after deleting $2$ and divisors of $N$. Each condition holds for relative density one. For a finite collection of eligible auxiliary primes for one condition, the proportion avoiding the indicated residue at all of them tends to $\prod_{\ell}(1-1/(\ell-1))$ by the prime number theorem in progressions and the Chinese remainder theorem. The product tends to zero as the collection increases, since the prime reciprocal sum diverges in a fixed reduced progression. There are only finitely many conditions. Also, by fixing distinct auxiliary primes in advance and imposing $p\equiv A^{-1}$ at each, together with the original class and oddness, we obtain an entire reduced progression of suitable primes.
+
+For \eqref{divisor} put $m=(\ell-C_0)/A$. The lower-left entry of $L^m A_0$ is $N\ell$, so its lower-right entry is congruent to $p\bmod N\ell$ by the determinant, \eqref{divisor} and the congruence modulo $N$. Right translation adjusts this entry to $p$. Thus $H|(L^m A_0)=z_p H$. Right translation creates no branch factor since the same denominator is evaluated at the translated point. For $G$ the same holds with $m_-=(-\ell_--c)/a$ and lower-left entry $-N\ell_-$.
+
+\head{Checking the winding.}
+For a tentative noninteger holomorphic weight compare the two expressions $L^{m_\pm}G$, where $m_+=(\ell-c)/a<0$ and $m_->0$. In the first case the denominator of $L^{m_+}$ at $Gz$ has negative imaginary part and that of $G$ at $z$ has positive imaginary part. The two arguments add without winding, giving $H|G=z_pH$. In the second case both arguments are positive while the product denominator has negative imaginary part. Their sum therefore differs from its principal argument by $2\pi$. Since $H|L^{m_-}=H$ and the single substitution of the product also has scalar $z_p$, the same calculation gives $H|G=e^{-2\pi i k} z_p H$. As $H\ne0$ and $z_p\ne0$, the weight must be integral. By our choice of sign it is then positive. This calculation is needed because taking the modulus of the endpoint quotient alone would not force its sign.
+
+Both realizations now have a genuine right action, with $-I$ acting by $\epsilon$. Apply the adjustment to all matrices in the list. Since $H$ is fixed by $L^m$ and $T$, it transforms by $z_p$ under $G$ and all $G\gamma_i$. We obtain
+\begin{equation}\label{g1}
+                      H|\gamma=H\qquad (\gamma\in\Gamma_1(N)).
+\end{equation}
+We have yet to show the full character law and the Euler recurrences at other primes.
+
+\head{Individual primes.}
+For $p\equiv1\bmod N$ the argument uses only that $T,L$ and the integral matrices in \eqref{mat} generate $\Gamma_1(N)$ and, in the tentative real-weight case, that two words for the same matrix have denominator arguments differing by one turn. Indeed each factor acts with scalar one, as does its inverse with the opposite argument. The winding of a word is recovered by adding the arguments at the successive transformed points. Thus both tests can also be made directly, independently of the density construction.
+
+For example at $N=11,p=23$ put
+$M(u,b)=\mat{(1+11ub)/23}{b}{11u}{23}$ for the choices giving integral entries. The winding test follows from
+\[
+ M(-21,1)^{-1} L^3 =
+ M(-20,-7)^{-1} M(7,-3)^{-1}=\mat{-10}{-1}{-99}{-10}.
+\]
+On the left both arguments are positive, on the right they have opposite signs, and the final denominator has negative imaginary part. The inverse arguments here use the principal determinations since the lower-left entries are nonzero. This identity checks the winding separately from subgroup generation.
+
+\section{A nonzero automorphic eigenfunction}\label{sec:poisson}
+
+Use the unitary weight action
+\[
+    (\Phi|_\nu g)(z)=\left(\frac{j_g(z)}{|j_g(z)|}\right)^{-\nu}\Phi(gz).
+\]
+In the holomorphic case put $\nu=k$ and $\Phi=y^{k/2}H(z)$. This intertwines the two actions and gives a nonzero function. It has polynomial growth at all cusps by the coefficient bound at small height and exponential decay at infinity. For the two-sign case keep $\nu=0$ or $1$ as before, set $\sigma=1/2-\lambda$ and use
+\begin{equation}\label{Poisson}
+  P_z(t)=\left(\frac{y}{|z-t|^2}\right)^\sigma
+                  \left(\frac{z-t}{|z-t|}\right)^{-\nu},
+                  \qquad \Phi(z)=\langle H,P_z\rangle.
+\end{equation}
+The distribution pairing is linear in the test and uses $\dd t$ in real coordinates. It is defined on the projective line. In the coordinate $t=-1/v$ the dual test is $|v|^{k-2}\sgn(v)^\nu P_z(-1/v)$, smooth through zero because $2\sigma=2-k$. Direct substitution gives
+\[
+ P_{gz}(gt)=|j_g(t)|^{2-k}\sgn(j_g(t))^\nu
+                 \left(\frac{j_g(z)}{|j_g(z)|}\right)^\nu P_z(t).
+\]
+With the Jacobian $|j_g(t)|^{-2}$ this proves intertwining with \eqref{slash}. The test and any fixed number of its derivatives in the two compact coordinate windows grow at most polynomially as $y\to\infty$ for $x$ bounded. In the second window this uses $1+vz$ in place of $z-t$ and its modulus is bounded below there for large $y$ and bounded $x$. The same estimate applies after slashing by any fixed matrix by moving that action onto the distribution. Thus $\Phi$ is smooth and of moderate growth at every cusp. Direct differentiation in either realization gives
+\begin{equation}\label{lap}
+       \big(-y^2(\partial_x^2+\partial_y^2)+i\nu y\partial_x\big)\Phi
+                              =(1/4-\lambda^2)\Phi .
+\end{equation}
+For \eqref{Poisson} differentiate $y^\sigma(z-t)^{-\sigma-\nu/2}(\bar z-t)^{-\sigma+\nu/2}$ with the consistent local branches. In particular \eqref{g1} passes to $\Phi$ with $|_\nu$.
+
+\head{Nonvanishing for the two-sign case.}
+Here is a direct check including exceptional real parameters. For large $L$ differentiate \eqref{Poisson} $L$ times in $x$. We may use ordinary real-line convolution with the periodic distribution. To justify this, first cut off at $|t|\asymp R$ by a smooth scaled cutoff. The omitted test in the other chart is supported at $|v|\ll1/R$, with bounded test seminorms after rescaling, so its pairing tends to zero by \eqref{rapid}. In real coordinates the differentiated test and each fixed number of $t$-derivatives are $O((1+|t|)^{-2})$ for large enough $L$, locally uniformly in $z$. Absolute summation over unit intervals against a finite-order periodic distribution now gives the convolution, or equivalently pairing with the periodized test.
+
+Write $P_z(t)=y^{-\sigma}h((x-t)/y)$ with
+\[
+                 h(t)=(t-i)^\nu(1+t^2)^{-\sigma-\nu/2}.
+\]
+If $\Phi$ vanished identically, its differentiated Fourier coefficients at $1$ and $-1$ would give $\widehat{h^{(L)}}(\pm y)=0$ for every $y>0$, since the two corresponding coefficients of $H$ are $1,\delta\ne0$. Here the hat denotes the Fourier transform on the real line. This follows also by integrating the periodized test over one period, which gives the factor $y^{1-\sigma-L}$ times that transform. By continuity and uniqueness of the Fourier transform of an integrable function, $h^{(L)}=0$. Thus $h$ would be polynomial. At $-i$ the first factor is nonzero, so this requires $\lambda-(1+\nu)/2$ to be a nonnegative integer, giving $B=0$ by \eqref{B}. That is excluded in this case.
+
+\section{Hecke eigenvalues from finite determination}\label{sec:Hecke}
+
+Write $\mathcal V$ for the space of smooth moderate-growth eigenfunctions with the weight and eigenvalue of \eqref{lap} invariant under $\Gamma_1(N)$, with moderate growth required at every cusp. The space is finite-dimensional. The constant terms at the finitely many cusps solve ordinary differential equations of order two. Their common kernel is cuspidal and has finite multiplicity by classical spectral theory. To recall the compactness argument, the nonconstant modes at a cusp are the decaying Whittaker solutions by moderate growth, so members of the kernel are square integrable. Indeed above a large fixed height the usual Whittaker asymptotic $W_{\alpha,\lambda}(t)\sim t^\alpha e^{-t/2}$ bounds the ratio to its value at that height by a fixed power of the height ratio times exponential decay in the frequency times the height difference. There are just two parameters $\alpha=\pm\nu/2$. See \cite[Proposition 6]{GHL} for the expansion. In a cusp integrate \eqref{lap} against the conjugate times the square of a smooth cutoff $\vartheta(y)$ vanishing at the base and high up, with $|y\vartheta'|$ uniformly bounded. Integration by parts with measure $\dd x\dd y/y^2$ and Cauchy's inequality give
+\[
+     \int\vartheta^2|\nabla\Psi|^2\dd x\dd y
+                   \ll_{\nu,\lambda}\int |\Psi|^2\dd x\dd y/y^2
+\]
+for each eigenfunction $\Psi$ in this kernel. The first-order term costs a constant times the product of the square roots of the two integrals, as does the cutoff derivative. Let the upper cutoff recede. The zero horizontal mean and the one-dimensional Poincar\'e inequality bound the squared norm beyond height $Y$ by $O(Y^{-2})$ on the unit ball. On compact sets interior elliptic estimates and compact Sobolev embedding give precompactness in $L^2$. This proves finite dimension.
+
+For $u\bmod N$ a unit write $\langle u\rangle$ for the action of a matrix in $\Gamma_0(N)$ with lower-right entry $u\bmod N$. This is well-defined by \eqref{g1}, with the group law of the units. For primes $l\nmid N$ the Hecke operator on $\mathcal V$ is
+\begin{equation}\label{hecke}
+     T_l^{\rm H}\Psi=l^{-1/2}
+       \left((\langle l\rangle\Psi)|_\nu D_l+
+                     \sum_{j=0}^{l-1}\Psi\left|_\nu\mat1j0l\right.\right).
+\end{equation}
+It preserves the space, as is seen on each character space by the usual unramified Hecke formula \cite[Section 2]{GHL}. The superscript distinguishes this operator from translation.
+
+For a nonzero integer $n$ define the normalized Fourier mode of $\Psi$ by
+\[
+       B_\Psi(n;v)=|n|^{1/2}\int_0^1 \Psi(x+i v/|n|)e(-nx)\dd x,\qquad v>0 .
+\]
+A finite number of these modes, as functions of $v$, determines an element of $\mathcal V$. Indeed if they all vanish it is a function of $y$ alone. For $\nu>0$ compare \eqref{g1} under $L$ at $x+iy$ and $-2/N-x+iy$. The transformed heights coincide while the phases raised to the weight differ for generic $x$. This forces the function to vanish for each $y$. For $\nu=0$ invariance forces a constant, since $y/|1+Nz|^2$ sweeps $(0,1/(N^2y)]$ as $x$ varies. The eigenvalue is nonzero in this case, since $\lambda=1/2$ and $\epsilon=1$ would give $B=0$ in \eqref{B}. Thus the whole collection is injective, and finitely many modes suffice by finite dimension. Choose $n_0$ so the modes with $1\le |n|\le n_0$ suffice.
+
+Our particular vector satisfies
+\begin{equation}\label{profile}
+                  B_\Phi(n;v)=a(|n|)\,V_{\sgn n}(v)
+\end{equation}
+for fixed profiles, at least one of which is nonzero. This is immediate for $y^{k/2}H$ in the holomorphic case. In \eqref{Poisson} the convolution after $L$ derivatives of Section~\ref{sec:poisson} gives the $n$th coefficient before normalization as
+\[
+  a(|n|)|n|^\lambda d_n (2\pi i n)^{-L}
+                y^{1-\sigma-L}\widehat{h^{(L)}}(ny),\qquad
+              d_n=1\ (n>0),\quad d_n=\delta\ (n<0).
+\]
+Using $y=v/|n|$ gives \eqref{profile}. Nonvanishing follows from $\Phi\ne0$ and the injectivity just proved.
+
+By \eqref{hecke} the normalized $n$th mode of $T_l^{\rm H}\Phi$ is
+\[
+            B_\Phi(ln;v)+\mathrm{1}_{l\mid n} B_{\langle l\rangle\Phi}(n/l;v).
+\]
+For $l>n_0$ and the finite determining set this is $a(l)B_\Phi(n;v)$ by coprime multiplicativity. Hence $T_l^{\rm H}\Phi=a(l)\Phi$ for every such $l\nmid N$. Next evaluate this equality at $ln$ for the same determining set of $n$. The result is
+\[
+             B_{\langle l\rangle\Phi}(n;v)
+                            =(a(l)^2-a(l^2)) B_\Phi(n;v).
+\]
+Thus $\langle l\rangle\Phi=(a(l)^2-a(l^2))\Phi$ as well. All unit classes contain arbitrarily large primes, so there is a Dirichlet character $\chi\bmod N$ with
+\begin{equation}\label{auto}
+       \Phi|_\nu\gamma=\chi(d_0)\Phi\qquad
+          \left(\gamma=\mat{a_0}{b_0}{c_0}{d_0}\in\Gamma_0(N)\right).
+\end{equation}
+In particular $\chi(-1)=\epsilon$. Finally test \eqref{hecke} on all indices of a sign with nonzero profile. For every sufficiently large prime $l$ and every $m\ge1$ we get
+\[
+           a(lm)=a(l)a(m)-\chi(l)a(m/l),
+\]
+with the usual zero convention. The factor at $l$ is therefore $(1-a(l)X+\chi(l)X^2)^{-1}$. Both parameters have modulus one by the same argument as in \eqref{unit}. We have obtained all large-prime recurrences without specifying local data there. In the next section let $\mathcal P_\infty$ denote this cofinite set of large primes.
+
+\section{Constant terms and primitive functions}\label{sec:conclude}
+
+For $g\in\SL_2(\Z)$ the function $\Phi|_\nu g$ is periodic of period $N$ in $x$. Its average over that period is a combination of $y^{1/2\pm\lambda}$, with $y^{1/2}\log y$ allowed in the repeated case, by \eqref{lap}. The average detects the ordinary constant at the cusp, since a nontrivial multiplier for a shorter period forces the average to vanish.
+
+Suppose some average is nonzero. Choose an exponent $s$ and the highest log power there having nonzero coefficient somewhere. These coefficients define a nonzero function $C(a,c)$ of the primitive first columns $(a,c)$ modulo $N$. Indeed completing an integral primitive first column changes $g$ only by a right translation, and two completions of the same unimodular column modulo $N$ differ modulo $N$ by the same type of change. Left multiplication by $\Gamma(N)$ acts trivially. Every unimodular column modulo $N$ occurs by the surjectivity of reduction on $\SL_2(\Z)$ (also obtained by elementary row operations over each prime-power ring). By \eqref{auto} we have
+\[
+       C(a+v c,c)=C(a,c),\qquad C(u^{-1}a,uc)=\chi(u)C(a,c)
+                        \quad(u\bmod N\text{ a unit}).
+\]
+
+For $p\in\mathcal P_\infty$, slash the eigenrelation \eqref{hecke} for $\Phi$ on the right by a completion $g$ and take the indicated coefficient. This gives
+\begin{equation}\label{column}
+      a(p) C(a,c)=p^{1/2-s} C(a,pc)+p^{s-1/2} C(p^{-1}a,c).
+\end{equation}
+To check the factors, start with an integral primitive column $(a,c)$. The $p+1$ new columns are $(pa,c)$ and $(a+jc,pc)$ for $0\le j<p$. Each has positive gcd $t$ equal to $1$ or $p$ and exactly one has $t=p$. After completing the divided column, the remaining matrix on the right is upper triangular with diagonal $t,p/t$. Thus the height is multiplied by $t^2/p$, and the highest log coefficient at $s$ gains $(t^2/p)^s$. This computation of the average may be taken over period $pN$ so every summand runs through integral periods. For each shear the resulting coefficient before height scaling is $C(t^{-1}a,t^{-1}pc)$ by the first column identity modulo $N$. For the diagonal term the factor $\chi(p)$ cancels the effect of $\operatorname{diag}(p,p^{-1})$. This proves \eqref{column}.
+
+The two commuting permutation actions on functions of columns, scaling $c$ by $u$ and $a$ by $u^{-1}$, are simultaneously diagonalizable. Project $C$ to one nonzero joint component. The two eigencharacters $\xi_0,\psi_0$ satisfy $\xi_0\psi_0=\chi$ and
+\[
+             a(p)=p^{1/2-s}\xi_0(p)+p^{s-1/2}\psi_0(p)
+                                  \qquad (p\in\mathcal P_\infty).
+\]
+Since $|a(p)|\le2$, $\Re s=1/2$. The product of the two corresponding primitive Dirichlet functions with opposite imaginary shifts has exactly the same large-prime factors as $A$ by Section~\ref{sec:Hecke}. Lemma~\ref{fin} gives equality everywhere.
+
+If all averages vanish, $\Phi$ is cuspidal. We use here the classical cuspidal theory of $\GL_2$ with character, in unitary normalization \cite{GHL,JL}. More explicitly, a nonzero smooth cuspidal eigenfunction of moderate growth of an integral weight, level $\Gamma_0(N)$ and character $\chi$ belongs to the cuspidal spectrum with those data. Its simultaneous eigenvalues in \eqref{hecke} at $p\in\mathcal P_\infty$ occur in a cuspidal representation $\pi$ of finite order central character. One can take any nonzero constituent of its adelic lift, or decompose into old spaces of newforms and take a nonzero component. At $p\nmid N$ the central character value is $\chi(p)$ and the Hecke operator normalized as in \eqref{hecke} supplies the trace of the standard local factor. No eigenvalue at a bad prime is required. These assertions use the cuspidal decomposition and unramified Hecke action only, including for weight one and nontrivial character.
+
+The standard primitive $L(s,\pi)$ has the dual functional equation \eqref{fe} with degree two and integral arithmetic conductor, and dual coefficients given by complex conjugation. The real parts of its gamma shifts are immaterial in Lemma~\ref{fin}. At the finitely many other finite places the standard local parameters have absolute value strictly below $p^{1/2}$, for example by the local classification and the bound towards Ramanujan \cite[Theorem 1]{BB}. Thus their Euler logarithms converge with derivatives in a neighborhood of the line of real part $1/2$. By Section~\ref{sec:Hecke}, these two series agree outside a finite set, and Lemma~\ref{fin} gives $A=L(s,\pi)$. The conductor in our convention agrees with the standard conductor by the gamma factors $\Gamma_\R(s+b)=\pi^{-(s+b)/2}\Gamma((s+b)/2)$ and the duplication formula. This applies also to the Dirichlet products. We obtain $q_F=q_A\in\N$ in all cases, completing the proposed proof of Theorem~\ref{main}. \hfill$\square$
+
+\appendix
+\section{An upper bound without twists}\label{sec:measure}
+
+This appendix proves the analytic input for Theorem~\ref{pole}. It is independent of the tests and of the group argument. We use only the axioms on $F$ at the start of Section~\ref{sec:intro}, its normalization $A$, and the elementary reflection \eqref{lower}. Here $A,B,D,E$ in affine forms are local integer variables, unrelated to the series or to the denominator of $q$.
+
+\begin{proposition}\normalfont\label{bound}
+For every degree-two $F\in\mathcal S$ with $q=N/D$ rational we have
+\begin{equation}\label{upper}
+                 \sum_{p\le X}\frac{|a(p)|^2}p\le 4\log\log X+O_F(1)
+                     \qquad(X\ge3).
+\end{equation}
+\end{proposition}
+
+If $\sum (|a(p)|-1)^2/p<\infty$, the claim follows by Cauchy--Schwarz, since the upper bound then has leading coefficient one. If the prime square mass on $(X,X^2]$ tends to zero, summing on successive intervals with endpoints $2^{2^j}$ gives $o(\log\log X)$. Hence suppose from now through Section~\ref{sec:bootstrap} that
+\begin{equation}\label{mass}
+      \limsup_{X\to\infty}\sum_{X<p\le X^C}|a(p)|^2/p>0\quad (C=2),
+      \qquad \sum_p(|a(p)|-1)^2/p=\infty .
+\end{equation}
+
+Put $b(n)=|a(n)|^2$, $\sigma=1+\epsilon$, $Z=\sum b(n)n^{-\sigma}$ and
+\[
+           \mu_\epsilon(n)= b(n)n^{-\sigma}/Z,\qquad
+ Z_p(\sigma)=\sum_{j\ge0} b(p^j)p^{-j\sigma},\quad Z_p=Z_p(1).
+\]
+These definitions make sense for $\epsilon>0$ by Ramanujan. The Euler logarithm implies multiplicativity and also that each series $\sum a(p^j)X^j$ and its inverse are analytic in a disk of radius strictly larger than $p^{-1/2}$. We use repeatedly
+\begin{equation}\label{small}
+        \sum_{j\ge2} b(p^j)p^{-j\sigma}\ll_\eta p^{-2+\eta}
+            \quad (0<\eta<1/2,\ \sigma\ge1).
+\end{equation}
+By disjoint intervals in \eqref{mass}, $\sum b(p)/p=\infty$, hence $Z\to\infty$.
+
+Under $\mu_\epsilon$ the prime valuations are independent, with weights $b(p^j)p^{-j\sigma}/Z_p(\sigma)$. On removing all prime factors from a finite set $S$, the remaining integer is independent of those valuations. Its distribution is that of $\mu_\epsilon$ restricted to integers prime to $S$ and renormalized.
+
+\head{Unit variables.}
+Denote by $\X$ the group of primitive Dirichlet characters $\rho$ such that
+\begin{equation}\label{bias}
+              \sum_p b(p)(1-\Re\rho(p))/p<\infty .
+\end{equation}
+Products are taken with passage to the primitive inducing character. This is a group since for fixed characters \eqref{bias} means that the total mass on primes outside their kernel is finite. It is a torsion group, with each finite list generating a finite subgroup. For any fixed character outside it, the expectation of the character on the integer remaining after the removal of $S$ tends to zero. Indeed the modulus of the Euler quotient is at most a fixed constant times
+\[
+ \exp\left(-\sum_{p\notin S} b(p)(1-\Re\rho(p))p^{-\sigma}\right).
+\]
+The quadratic errors and higher powers are summable by \eqref{small} and Ramanujan. Treat any finitely many small factors by boundedness. Changing to an induced character affects only finitely many places.
+
+Consequently, if $\X$ is finite, at primes outside all its conductors the remaining unit variables are jointly uniform modulo any fixed powers and independent of the remaining residue data at other fixed primes. More precisely remove the whole finite set of primes under test, then use characters on the product of unit groups. Any character nontrivial on at least one of these unrestricted components has limiting average zero. At other primes take a subsequence for the finitely many averages in each fixed test. Countably many residue tests can always be accommodated together by diagonal selection. We make no initial assumption that $\X$ is finite.
+
+\section{Removing the nonzero shifts}\label{sec:shifts}
+
+\begin{lemma}\normalfont\label{lem:shifts}
+Under \eqref{mass}, on a single sequence $\epsilon\downarrow0$, for fixed positive integers $A,D$, integers $B,E$ with $AE-DB\ne0$, and rational $v$, one has
+\begin{equation}\label{shifts}
+ \frac1Z\sum_{j\ge1}
+   a(Aj+B)\overline{a(Dj+E)}e(vj)j^{-\sigma}=o(1).
+\end{equation}
+
+Omit nonpositive arguments.
+\end{lemma}
+\begin{proof}
+
+For any one of the affine substitutions the square norm of the pullback with weight $j^{-\sigma}/Z$ is bounded by a fixed multiple of the original square norm, by injectivity and comparability. In particular, to bound \eqref{shifts} in absolute values it suffices to separate the two laws of divisibility on those affine arguments. An event with probability nearly one for the first integer and nearly zero when interpreted in terms of the second does this by splitting the sum and using Cauchy--Schwarz. Our first two cases prove absolute estimates.
+
+\head{Case 1. A nonprincipal character in $\X$.}
+Fix one such character $\rho$ of conductor $d$ and put $\mathcal P=\{p:\rho(p)\ne1\}$. With $n$ distributed by $\mu_\epsilon$, the probability of any prime divisor in $\mathcal P$ above $Y$ tends uniformly to zero as $Y\to\infty$, by \eqref{small} and \eqref{bias}. Write $H=AE-DB\ne0$. We show that $Dn+H$ has, with probability arbitrarily close to one in the limit, a prime divisor from this same set above $Y$. Avoid primes dividing $ADHd$. Since $D(Aj+B)+H=A(Dj+E)$ this proves the separation.
+
+By \eqref{mass} take disjoint blocks $(X,X^C]$ arbitrarily far out, and in each take two disjoint sets $I_1,I_2$ of primes with $\sum_{q\in I_i}b(q)/q$ between two fixed positive constants. This is possible since the individual weights tend to zero. They may avoid $\mathcal P$. In this block let
+\[
+     Y_X(n)=\#\{(q_1,q_2)\in I_1\times I_2:q_1q_2\mid n\}.
+\]
+Its limiting expectation is bounded below and the limiting second moment bounded above by positive constants independent of the block. Indeed the divisibility probabilities at $\epsilon=0$ are $b(q)/q+O_\eta(q^{-2+\eta})$ using \eqref{small} and Ramanujan, and we have independence. Counts for different blocks are independent.
+
+Fix $0<\delta<1/8$. In this block test the primes
+\[
+  \mathcal P_X=\mathcal P\cap [X^\delta,X^{1/8}],\qquad
+  S_X=\sum_{p\in\mathcal P_X}p^{-1}.
+\]
+Choose the blocks sufficiently far out for all tested primes to exceed $Y$ and avoid the fixed exceptions. By the prime number theorem in fixed progressions,
+$S_X\to(1-1/\ord(\rho))\log(1/(8\delta))$. We may make this limiting constant arbitrarily large.
+
+Consider the expectation of $Y_X$ on the event that both $n$ and $Dn+H$ avoid these primes. The cases $q_i^2\mid n$ contribute $o_{X\to\infty}(1)$ uniformly by \eqref{small} and independence. For exact first powers write $n=mq_1q_2$. Keep $m$ prime to the tested primes and drop the restrictions $(m,q_1q_2)=1$ for an upper bound, using the product weights
+\[
+       \mu_\epsilon(m)\prod_{i=1}^2 b(q_i)q_i^{-\sigma}.
+\]
+For each such $m$ let $W$ count the tested prime divisors of $Dmq_1q_2+H$. With the unnormalized weights on the two primes and their total weight $T$, we claim
+\begin{align}
+       \sum W\,\mathrm{weight}&=T S_X+o(1),\nonumber\\
+       \sum W^2\,\mathrm{weight}
+         &=T\left(S_X^2+S_X-\sum_{p\in\mathcal P_X}p^{-2}\right)+o(1).
+                                                        \label{two}
+\end{align}
+Errors are uniform in $m$ as specified and $\sigma\ge1$, for fixed $\delta$.
+
+Indeed each test modulo $p$ or $pp'$ for distinct tested primes prescribes one unit residue for $q_1q_2$. Expand by multiplicative characters. The principal term uses $1/\varphi(p)$ or $1/\varphi(pp')$, with total error $o(1)$ on replacing $\varphi(r)$ by $r$. With $S_i(\psi)=\sum_{q\in I_i} b(q)q^{-\sigma}\psi(q)$, the total absolute error from nonprincipal primitive characters is at most a constant times
+\[
+ X^{-\delta}
+ \prod_{i=1}^2\left(\sum_{r\le X^{1/4}}\frac{r}{\varphi(r)}
+                   \sum_{\psi\bmod r}^{*}|S_i(\psi)|^2\right)^{1/2}
+        \ll X^{-\delta+o(1)}.
+\]
+Here the star means primitive. Use the multiplicative large sieve \cite[Theorem 3]{LS} in dyadic pieces $Q'\le q<2Q'$ with $Q'\gg X$, $Q'\le X^C$. Its factor $O(Q'+X^{1/2})$ multiplies a squared coefficient norm $O((Q')^{-1+o(1)})$. There are $O_C(\log X)$ pieces. For a character of modulus $pp'$ induced from $p$, all the $q$ exceed $p'$. Sum $1/\varphi(p')$ first at cost $O_\delta(1)$ and use the same estimate at $p$. This proves \eqref{two} and explains the use of two independently weighted primes.
+
+Testing $(W-S_X)^2/S_X^2$ bounds the weight at $W=0$ by $O(1/S_X)+o(1)$, with the first constant independent of $\delta$. Thus the same upper bound holds for the desired restricted expectation. For $K$ sufficiently large fixed blocks, the probability that $\sum_X Y_X<cK$ is $O(1/K)$ in the limit for a $c>0$ depending only on the two mass bounds, by the variance estimate. On its complement bound the indicator of joint avoidance in all the blocks by its product with $\sum_X Y_X/(cK)$. The preceding expectation bounds now apply one block at a time. First choose $Y$ and the limiting $S_X$ large, then $K$ large and all blocks far out, and finally let $\epsilon$ tend to zero. This proves the assertion.
+
+\head{Case 2. No nonprincipal character in $\X$, with an amplitude discrepancy.}
+Suppose
+\[
+                     \sum_p (|a(p)|-1)^2/p=\infty .
+\]
+Put $H=AE-DB$. At any fixed set of primes avoiding $ADH$, put $w_p=1-1/Z_p$, $u_p=(1-w_p)/(p-1)$. For the first integer the event of divisibility by $p$ has limiting probability $w_p$. In terms of the second argument it is membership in a single nonzero residue class, of limiting probability $u_p$. Both limiting laws of the indicator vectors are products by the unit calculation in Section~\ref{sec:measure}. In using the second law we may extend the integer off its progression with the same tests, since $A,D$ are invertible modulo the primes. We have
+\[
+ \sum_p(\sqrt{w_p}-\sqrt{u_p})^2=\infty
+\]
+by the summable errors in $w_p=b(p)/p+O_\eta(p^{-2+\eta})$, $u_p=1/p+O_\eta(p^{-2+\eta})$ and $(\sqrt v-\sqrt w)^2\le |v-w|$ for nonnegative $v,w$. The sum of the square roots of the products of corresponding masses of the two laws is
+\[
+             \prod_p\left(\sqrt{w_pu_p}+\sqrt{(1-w_p)(1-u_p)}\right)
+\]
+over the finite tested set. As the set increases, this tends to zero since one minus each factor is at least $(\sqrt{w_p}-\sqrt{u_p})^2/2$. The sum of minima of corresponding masses is smaller still, giving separation by the event on which the first mass is larger. This proof also works for a finite $\X$ by avoiding its conductors.
+
+This proves Lemma~\ref{lem:shifts}.
+\end{proof}
+
+\section{An affine comparison}\label{sec:pair}
+
+Throughout this part take the weight-one action $V|g=j_g(z)^{-1}V(gz)$ and $L_c=\mat10{qc}1$. Only positive scalar multiples of a matrix act identically.
+
+For a fixed bounded interval $I$ of positive length define the squared norm
+\begin{equation}\label{norm}
+  \norm{V}_{\epsilon,I}^2=
+    \frac1{|I|c_\epsilon Z}\int_I\int_0^1 |V(x+iy)|^2 y^\epsilon\dd y\,\dd x,\qquad
+    c_\epsilon=\frac{\Gamma(1+\epsilon)}{(4\pi)^{1+\epsilon}}.
+\end{equation}
+Use pairings linear in the first variable. We take $\epsilon$ along Lemma~\ref{lem:shifts}, extracting also all residue limits in Section~\ref{sec:measure}. Write $V\sim V'$ on an open interval if the difference tends to zero in this norm on each compact subinterval. We say a squared norm or pairing has constant density if its limit is independent of every such $I$. The definition by intervals also gives the formula for continuous horizontal weights of compact support by step approximation.
+
+\begin{lemma}\normalfont\label{lem:gram}
+Fixed rational affine transforms of $U$ have pairings of constant density, equal to the diagonal computed on a common period. The same holds after finite local changes or for the dual. A common fixed right slash by a real matrix of positive determinant preserves a constant density wherever the change of variable is regular. In particular it preserves $\sim$ on the corresponding open sets.
+\end{lemma}
+
+\begin{proof}
+For $e(nz)$ the full vertical squared integral with the indicated weight is $c_\epsilon n^{-\sigma}$. For fixed rational affines and a fixed horizontal Fourier mode of a common period, the tail $y>1$ is negligible divided by $Z$. The zero mode matches equal frequencies. In a nonzero mode the indices form inequivalent integer affine progressions and the vertical weight from frequencies $u,v$ is $((u+v)/2)^{-\sigma}$. Along that progression this is a bounded scalar times $j^{-\sigma}$ up to $O(j^{-1-\sigma})$. Lemma~\ref{lem:shifts} applies with the rational phase from the translations. The summable error disappears after division by $Z$. Trigonometric approximation with the full-period square bounds gives continuous tests. Approximation above and below on the squares, followed by Cauchy--Schwarz or polarization, gives intervals. The diagonals have limits by expansion at the finitely many primes in the data, summing the tails by Cauchy--Schwarz and using the residue limits.
+
+For the change of variables put $w=gz=u+iv$. Then $y|(V|g)(z)|^2=v|V(w)|^2$. The unnormalized density can be written with $y|V|^2$ against $y^\epsilon\dd x\,\dd y/y$. At the boundary $v/y\to g'(x)>0$ and the area Jacobian tends to $g'(x)^2$. Thus the transformed horizontal weight at $u$ is the original weight at $g^{-1}u$ times $(g^{-1})'(u)$, with errors tending uniformly to zero on compact windows as the upper height tends to zero and $\epsilon\to0$. Its integral is unchanged. Any fixed height range bounded away from zero costs $o(1)$ by $Z\to\infty$. One may first work with continuous weights and use slightly enlarged windows for the error. The same proof works for bounded finite combinations with coefficients depending on $\epsilon$ when their individual pairings have constant densities. Vanishing of a difference needs only domination by a fixed multiple after the change of variables.
+\end{proof}
+
+In particular $\norm{U}_{\epsilon,I}^2\to1$. Deleting finitely many points in a proof of $\sim$ is harmless when both compared terms have bounded constant square densities on the full window. Delete intervals of small total length, then bound the error there by the sum of the two squares times two. No claim across a pole of a change of variables is implicit.
+
+Again $q=N/D$ is in lowest terms. For a rational $b$ and positive integers $A,B$ define
+\begin{equation}\label{Pdef}
+  P_b(A,B)=\lim\frac1Z
+     \sum_{\substack{t>0\\ At,Bt\in\N}} a(At)\overline{a(Bt)}e(bt)t^{-\sigma}.
+\end{equation}
+The pairing of $U|T_{b/A}D_{B/A}$ with $U$ is $(AB)^{-1/2}P_b(A,B)$ in the limit. Indeed the common frequency is $Bt$ and the extra factor $B^{-\epsilon}$ tends to one. Write $P=P_1$.
+
+\begin{lemma}\normalfont\label{lem:aff}
+For any positive integer $k>1$ and positive rational $b$ with $(k-1)/(qb)$ a positive integer, one has for all $A,B$
+\begin{equation}\label{hankel}
+                       P_b(A,Bk)=P_b(Ak,B).
+\end{equation}
+In particular this holds for $b=1$ and $k\equiv1\bmod N$.
+\end{lemma}
+
+\begin{proof}
+Put $d=(k-1)/(qb)$, $r=Bk/A$, $g=T_{b/A}D_r$. Direct multiplication gives
+\[
+                 L_{Ad}\,g\,L_{-Bd}= k T_{b/(Ak)}D_{r/k^2}.
+\]
+For $x$ sufficiently far negative, $1-Bdqx>0$ and $gL_{-Bd}x$ lies strictly between $-1/(Adq)$ and zero. For instance $1+Adq\,gL_{-Bd}x=k/(1-Bdqx)$. In the pairing of the right side with $U$, remove the left $L_{Ad}$ by \eqref{lower}. Replace the second $U$ by $U|L_{-Bd}$, again with positive denominator. Change variables in both terms by $L_{-Bd}$. The errors in \eqref{lower} have bounded squared integral on the window before division by $Z$. Lemma~\ref{lem:gram} gives equality of the two constant densities. The common prefactor is $(ABk)^{-1/2}$.
+\end{proof}
+
+\section{Bounding the prime coefficients before assuming uniformity}\label{sec:bootstrap}
+
+The unit distributions of Section~\ref{sec:measure} might initially have infinitely many exceptional conductors. This section handles this point without a prior bound on the degree of any local polynomial.
+
+Let $H$ be the subgroup of $(\Z/N\Z)^*$ generated by classes $h$ with $\sum_{p\equiv h\bmod N} b(p)/p=\infty$, where $b(p)=|a(p)|^2$. The total mass off $H$ is finite. We claim
+\begin{equation}\label{hbound}
+                      |a(p)|\le2\qquad (p\bmod N\in H).
+\end{equation}
+Fix such $p$. Take $k=pR$ with $R$ a product of distinct auxiliary primes going to infinity in the generating classes, $pR\equiv1\bmod N$. We may keep the number fixed and allow the empty product. Choose $|a(\ell)|\ge\ell^{-1/8}$ at each auxiliary prime, since the excluded weights have finite sum. For each fixed $n,m\ge0$ apply \eqref{hankel} with $A=p^n,B=p^m$. It gives, on extracting a limit $z$ of $\bar a(R)/a(R)$,
+\begin{equation}\label{Hp}
+             P(p^{n+1},p^m)=zP(p^n,p^{m+1}),\qquad |z|=1 .
+\end{equation}
+Here are details of removing $R$. In the terms of valuation zero at $\ell\mid R$, the new factor is $a(\ell)$ or its conjugate. On division by that leading term the sum of absolute local contributions at positive valuations is bounded by
+\[
+      |a(\ell)|^{-1}\sum_{j\ge1}|a(\ell^j)a(\ell^{j+1})|\ell^{-j}
+                              \ll\ell^{-7/8+o(1)}.
+\]
+The cost of reinstating the positive valuations in the unmodified sum is $O(\ell^{-1+o(1)})$. These bounds use only the modulus one of the phase, with all other local absolute sums bounded by the fixed $p,n,m$ factor and a bounded product at the other auxiliary primes. There are no negative valuations there. Thus \eqref{Hp} follows even for highly biased units.
+
+Put $a_j=a(p^j)$ and set $a_j=0$ for $j<0$. Let $\psi_j$ be the limiting expectation of $e(u/p^j)$ on the $p$-free integer $u$ after removing the $p$-powers. Set $\psi_0=1$. Expanding \eqref{Pdef} for positive and negative valuations of $t$ gives
+\begin{align*}
+ Z_p P(p^n,p^m)&=\sum_{i\ge0}a_{n+i}\bar a_{m+i}p^{-i}
+                +\sum_{j=1}^{\min(n,m)}p^j\psi_j a_{n-j}\bar a_{m-j},\\
+ C(n,m)&=Z_p\big(P(p^n,p^m)-p^{-1}P(p^{n+1},p^{m+1})\big)\\
+       &=\sum_{j=0}^{\min(n,m)}p^j(\psi_j-\psi_{j+1})a_{n-j}\bar a_{m-j}.
+\end{align*}
+Since the support at the first digit consists of units, $1-\psi_1\ne0$. The same shifted equality \eqref{Hp} holds for $C$. At $m=0$ it gives
+\[
+  a_{n+1}=z\left(\bar a_1a_n+
+              \frac{p(\psi_1-\psi_2)}{1-\psi_1}a_{n-1}\right).
+\]
+The local series is the inverse of a polynomial of degree at most two with constant term one. Its power series is analytic in the open unit disk by Ramanujan at the fixed prime. Hence the parameters in the factors $1-\alpha X$ have modulus at most one, proving \eqref{hbound}.
+
+Since the sum of $|a(p)|^2/p$ off $H$ is finite, summing \eqref{hbound} against $1/p$ and using the prime harmonic sum proves Proposition~\ref{bound}. \hfill$\square$
+
+\section{Proof of the pole theorem}\label{sec:pole}
+
+Return to $A(s)=F(s-i\tau_F/2)$ and write $s=1+it+\epsilon$ with $t=\tau_F/2$. Let $m$ be the order of the pole. For every primitive character $\xi$ consider
+\[
+  R_\xi(\epsilon)=\frac{\sum_p a(p)\bar\xi(p)p^{-1-it-\epsilon}}
+                                {\log(1/\epsilon)}.
+\]
+By \eqref{upper} and partial summation the upper limit of the squared norm of $a(p)p^{-it}$ with weights $p^{-1-\epsilon}/\log(1/\epsilon)$ is at most four. For example the tail after $X=\exp(1/\epsilon)$ is accounted for by integrating the upper bound against $\epsilon x^{-1-\epsilon}\dd x$ on the whole range. Hence we can pass to a common subsequence of convergence of $R_\xi$ for this countable family. The component for the conductor-one character has limiting real part $m$ by the Euler logarithm, since the higher powers cost $O(1)$ by $\theta<1/2$. Only finitely many limits have real part at least $m/2$. Indeed on any fixed finite list the weighted Gram matrix tends to the identity by the prime number theorem in fixed progressions, so Bessel's inequality applies in the limit. Outside the exceptional list the Euler logarithm gives
+\[
+            \left|\sum_{n\ge1} a(n)\bar\xi(n)n^{-s}\right|=o(|A(s)|).
+\]
+The same estimate holds after removing any fixed finite set of primes, whose Euler logarithms converge near this point. No assertion on analytic continuation of these twists is used.
+
+Choose $K$ divisible by $N$ and by all the primes in the conductors on that finite list. For each fixed $k_0>1$, $k_0\equiv1\bmod K$, use \eqref{lower} at $1$ with $c=(k_0-1)/q\in\Z$. It gives by Mellin integration
+\begin{equation}\label{addpole}
+       S(1/k_0,s)=k_0^{1-2s}A(s)+O_{k_0,t}(1).
+\end{equation}
+Indeed the ordinate $y$ at $1$ maps to $y/k_0^2$ at $1/k_0$ with complex displacement $O(y^2)$, and $\partial_z U$ costs $O_\delta(y^{-2-\delta})$. The resulting $O_\delta(y^{-\delta})$ error near zero is integrable against the Mellin weight. The large-height tails are bounded.
+
+Write $n=hu$ with $h$ supported at $k_0$ and $(u,k_0)=1$. Expand $e(hu/k_0)$ in characters on the units in $u$. The nonprincipal terms are $o(|A(s)|)$ because their primitive inducing characters have a prime of $k_0$ in their conductors. This remains true on summing over $h$ by absolute convergence at these finitely many primes and boundedness of the character coefficients. The principal weight is the product of unit averages at $p^e\parallel k_0$, equal to $1,-1/(p-1),0$ as $\ord_p h$ is at least $e$, equal to $e-1$, or smaller. Divide \eqref{addpole} by $A(s)$ and take the limit.
+
+For $p\nmid K$ put $x_j=a(p^j)p^{-j(1+it)}$, $x_{-1}=0$, $V=\sum_{j\ge0}x_j\ne0$ and
+\[
+     r(p^e)=\frac{\sum_{j\ge e} x_j-x_{e-1}/(p-1)}{V}
+                         \qquad (e\ge0).
+\]
+Extending multiplicatively gives $r(k_0)=k_0^{-1-2it}$ whenever $k_0\equiv1\bmod K$. Thus $k_0^{1+2it}r(k_0)$ on all integers prime to $K$ is a character $\eta\bmod K$. Multiply two representatives of any unit class by the same fresh prime in the inverse class to prove nonvanishing and equality of their values. Products of classes can then be taken with coprime representatives.
+
+Set $E=\eta(p)p^{-2it}$. For \emph{every} $e\ge0$ we have
+\[
+        p x_e-x_{e-1}=(p-1)V\big(r(p^e)-r(p^{e+1})\big)
+                     =(p-1)V(1-E/p)(E/p)^e .
+\]
+The case $e=0$ identifies the constant prefactor as $p$. Therefore
+\[
+                       a(p^e)p^{-ite}=\sum_{j=0}^e E^j .
+\]
+These are the exact factors of $\zeta(s-it)L(s+it,\psi)$ with $\psi$ the primitive inducing character of $\eta$. Lemma~\ref{fin} gives $A(s)=\zeta(s-it)L(s+it,\psi)$ globally. Undoing the shift gives Theorem~\ref{pole} with $v=2t$. If $\psi$ is principal, a nonzero $v$ gives another pole by nonvanishing of $\zeta$ on the line one. The conductor assertion follows from the Dirichlet functional equations and Lemma~\ref{fin}. \hfill$\square$
+
+\section{Status and dependencies}
+
+The appendix supplies a self-contained argument for the pole case. The finite twist result for entire inputs does not require its prime estimates. Sections~\ref{sec:normal}--\ref{sec:sign} use the separate density input of \cite{KPP} and, for the two-prime case, the classical linear forms bound \cite{BW}. The stationary phase, character arguments, recovery of the exact gamma multipliers and the group condition are given here. The last steps use standard analytic and spectral facts and the cuspidal theory specified in Sections~\ref{sec:Hecke}--\ref{sec:conclude}. The appendix uses the multiplicative large sieve and prime number theorem in fixed progressions.
+
+For independent review we particularly flag the iteration after \eqref{onestep}, the uniformity in the moving argument of \eqref{amp}, the character restrictions in \eqref{div}, the first new pole in \eqref{R}, the transformed coefficients in \eqref{geometric}, the extension through infinity in \eqref{rapid}, and the winding and Hecke arguments. For the pole case test the order of limits in \eqref{two} and the extraction of the local recurrence without a hypothesis of uniform residues. Neither formal verification of the analysis nor historical priority is claimed.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\bibitem{AK} S. Agarwal and M. Krishnamurthy, \emph{A converse theorem for $\GL(2)$ over global fields without root numbers}. \arxiv{2611.02217}.
+\bibitem{BBB} S. Bettin, J. W. Bober, A. R. Booker, B. Conrey, M. Lee, G. Molteni, T. Oliver, D. J. Platt and R. S. Steiner, \href{https://doi.org/10.1007/s11139-017-9953-y}{A conjectural extension of Hecke's converse theorem}, \emph{Ramanujan J.} \textbf{47} (2018), 659--684.
+\bibitem{Booker} A. R. Booker, \emph{A converse theorem without root numbers}. \arxiv{1703.01834}.
+\bibitem{BW} A. Baker and G. W\"ustholz, Logarithmic forms and group varieties, \emph{J. Reine Angew. Math.} \textbf{442} (1993), 19--62. See also F. Beukers, \href{https://webspace.science.uu.nl/~beuke106/diophantine/LinearForms.pdf}{Linear forms in logarithms}, Theorem 5.2.3.
+\bibitem{BB} V. Blomer and F. Brumley, \emph{On the Ramanujan conjecture over number fields}. \arxiv{1003.0559}.
+\bibitem{BLZ} A. R. Booker, M. Lee and N. Zubrilina, \emph{Towards a twistless converse theorem}. \arxiv{2611.07921}.
+\bibitem{GHL} D. Goldfeld, J. Hundley and M. Lee, \emph{Fourier expansions of $\GL(2)$ newforms at various cusps}, especially Section 2 for weight and Hecke normalizations. \arxiv{1009.0028}.
+\bibitem{JL} H. Jacquet and R. P. Langlands, \emph{Automorphic Forms on $\GL(2)$}, Lecture Notes in Mathematics \textbf{114}, Springer, 1970.
+\bibitem{KPone} J. Kaczorowski and A. Perelli, \emph{Classification of $L$-functions of degree 2 and conductor 1}. \arxiv{2009.12329}.
+\bibitem{KPP} J. Kaczorowski and A. Perelli, \emph{Twists by Dirichlet characters and polynomial Euler products of $L$-functions}. \arxiv{2303.02417}.
+\bibitem{KPI} J. Kaczorowski and A. Perelli, \emph{On the invariants of $L$-functions of degree 2, I. Twisted degree and internal shift}. \arxiv{2405.03186}.
+\bibitem{KPII} J. Kaczorowski and A. Perelli, \emph{On the invariants of $L$-functions of degree 2, II. Twisted conductor}. \arxiv{2611.21046}.
+\bibitem{KPN} J. Kaczorowski and A. Perelli, \href{https://doi.org/10.1007/s10476-026-00182-0}{On the Nebentypus character of $L$-functions of degree 2}.
+\bibitem{LS} K. S. Kedlaya, \href{https://kskedlaya.org/18.785/largesieve2.pdf}{A multiplicative large sieve inequality}, MIT 18.785 notes, Theorem 3.
+\end{thebibliography}
+\end{document}
