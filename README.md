@@ -2,7 +2,7 @@
 
 [Hexagon](https://hexagonmath.org/users/user_ee09f4e4-8e48-41d5-a96d-3b2ea597d6bc) · [ORCID](https://orcid.org/0009-0007-8783-7960) · [BibTeX](references.bib) · [Version catalogue](versions.json) · [Checksums](SHA256SUMS)
 
-**15 preprints · 18 public versions** · Mathematics and theoretical physics
+**16 preprints · 19 public versions** · Mathematics and theoretical physics
 
 Each title opens the paper's Hexagon record, including its abstract, author statements, AI disclosures and revision history. The PDF and LaTeX links open the corresponding files in this repository. An earlier version is listed where one exists.
 
@@ -23,6 +23,7 @@ Paper | Hexagon | Files | Earlier
 
 Paper | Hexagon | Files | Earlier
 :--- | :--- | :--- | :---
+[From matrices to membranes with integer multiplicity](https://hexagonmath.org/2612.09060v1) | 2612.09060v1 | [PDF](papers/2612.09060/v1/paper.pdf) · [TeX](papers/2612.09060/v1/main.tex) · [Python](papers/2612.09060/v1/anc) | —
 [A positive matrix regulator for JT gravity](https://hexagonmath.org/2612.04052v1) | 2612.04052v1 | [PDF](papers/2612.04052/v1/paper.pdf) · [TeX](papers/2612.04052/v1/main.tex) | —
 [Eleven-dimensional supervertices below sixteen derivatives](https://hexagonmath.org/2612.03281v1) | 2612.03281v1 | [PDF](papers/2612.03281/v1/paper.pdf) · [TeX](papers/2612.03281/v1/main.tex) · [Python](papers/2612.03281/v1/anc) | —
 [The bottom of the continuous spectrum of supersymmetric matrix mechanics](https://hexagonmath.org/2612.03032v2) | 2612.03032v2 | [PDF](papers/2612.03032/v2/paper.pdf) · [TeX](papers/2612.03032/v2/main.tex) | [v1 PDF](papers/2612.03032/v1/paper.pdf) · [TeX](papers/2612.03032/v1/main.tex)
@@ -39,6 +40,14 @@ Paper | Hexagon | Files | Earlier
 [First-prime uniqueness in the Selberg class](https://hexagonmath.org/2612.03047v1) | 2612.03047v1 | [PDF](papers/2612.03047/v1/paper.pdf) · [TeX](papers/2612.03047/v1/main.tex) | —
 
 ## Computational checks
+
+[From matrices to membranes with integer multiplicity](https://hexagonmath.org/2612.09060v1) includes a [sphere calculation](papers/2612.09060/v1/anc/sphere_check.py) from Section 6. With Python 3.10 or later and NumPy installed, run the following from the repository root.
+
+~~~sh
+python3 papers/2612.09060/v1/anc/sphere_check.py
+~~~
+
+The script tests the energy, orientation and probe index of finite matrix spheres, including pairs whose currents cancel.
 
 [Eleven-dimensional supervertices below sixteen derivatives](https://hexagonmath.org/2612.03281v1) includes [four Python scripts](papers/2612.03281/v1/anc). Run them from the version directory with Python 3.12 and assertions enabled. The geometry script reads the accompanying manuscript.
 

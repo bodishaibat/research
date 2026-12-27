@@ -1,0 +1,668 @@
+% From matrices to membranes with integer multiplicity. Preprint, version 1.0.
+% Standalone source. Run pdflatex main.tex three times, or tectonic main.tex.
+% The bibliography is included at the end of this file.
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[width=153mm,top=28mm,bottom=28mm,headheight=15pt,headsep=7.5mm,footskip=12mm,centering]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage{amsmath,amssymb,needspace,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={From matrices to membranes with integer multiplicity},pdfauthor={Bodi Shaibat},
+ pdfsubject={Classical matrix models and geometric measure theory. Preprint 1.0},
+ pdfkeywords={Matrix theory, membrane currents, rectifiability, Berezin-Toeplitz quantization}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\itshape Bodi Shaibat}
+\fancyhead[CO]{\small\itshape From matrices to membranes}
+\linespread{1.025}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\jot}{4pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pub}[2]{\href{https://doi.org/#1}{#2}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-3ex plus -.7ex minus -.2ex}{1.35ex plus .25ex}{\normalfont\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-2.7ex plus -.7ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\l@section}[2]{\@dottedtocline{1}{0pt}{1.75em}{#1}{#2}}
+\renewcommand{\tableofcontents}{\par\medskip\centerline{\normalsize\bfseries Contents}\smallskip\begingroup\small\@starttoc{toc}\endgroup}
+\def\@begintheorem#1#2{\trivlist\item[\hskip\labelsep\bfseries #1\ #2.]\normalfont\ignorespaces}
+\def\@opargbegintheorem#1#2#3{\trivlist\item[\hskip\labelsep\bfseries #1\ #2\ \normalfont(#3).]\normalfont\ignorespaces}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\head}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\textit{#1}\enspace\ignorespaces}
+\newcommand{\qedsymbol}{\ensuremath{\square}}
+\newcommand{\qed}{\unskip\nobreak\hfill\penalty50\hskip.4em\hbox{\qedsymbol}}
+\newenvironment{proof}[1][Proof]{\par\addvspace{.48\baselineskip}\Needspace{2.9\baselineskip}\noindent\textit{#1.}\enspace\ignorespaces}{\ifhmode\qed\else\nobreak\noindent\hfill\qedsymbol\fi\par\addvspace{.55\baselineskip}}
+\renewenvironment{abstract}{\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}\setlength{\parsep}{0pt}}\item\relax\small\textbf{Abstract.}\enspace\ignorespaces}{\end{list}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ssnorm}[1]{\|#1\|_{2,\tau}}
+\newcommand{\cur}{T}
+\newcommand{\mass}{\mathbf M}
+\newcommand{\vv}{V}
+\newcommand{\Obs}{\mathcal O}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\arx}[1]{\arxiv{#1}}
+\numberwithin{equation}{section}
+\urlstyle{same}
+% Enter the Zenodo version DOI only after reservation.
+\def\VersionDOI{10.5281/zenodo.25676308}
+\newcommand{\PreprintDate}{27 December 2026}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{From matrices to membranes with integer multiplicity}{opening}
+\begin{center}
+{\LARGE\bfseries From matrices to membranes\\[3pt]with integer multiplicity\par}
+\vspace{12pt}
+{\large Bodi Shaibat\par}
+\vspace{4pt}
+{\small Independent research \enspace$\cdot$\enspace Mathematics undergraduate, UNSW Sydney, Australia\par}
+\vspace{2pt}
+{\small \href{mailto:b.shaibat@student.unsw.edu.au}{b.shaibat@student.unsw.edu.au}
+\enspace$\cdot$\enspace \href{https://orcid.org/0009-0007-8783-7960}{ORCID 0009-0007-8783-7960}\par}
+\vspace{5pt}
+{\small\itshape Preprint, version 1.0\quad $\cdot$\quad \PreprintDate\par}
+\ifx\VersionDOI\empty\else
+\vspace{3pt}{\small \href{https://doi.org/\VersionDOI}{doi.org/\VersionDOI}\par}
+\fi
+\end{center}
+\begin{abstract}
+Which distributions of oriented membrane charge can arise from Hermitian matrices of increasing size? We propose a proof that a bound on the rescaled commutator energy forces every limiting charge to be an integral two-cycle. The position measure can have a diffuse part, and some mass may escape to infinity. For a prescribed limiting position measure $\mu$ and current $T$, the least limiting energy in our normalization is
+\[
+  V(\mu,T)=\frac{1}{8\pi^2}\int\left|\frac{dT}{d\mu}\right|^2\,d\mu .
+\]
+We construct a recovery sequence indexed by all sufficiently large ranks for every admissible pair of finite energy. The main step is strong $L^1$ convergence of the signature index of a three-matrix probe. Averaging over the probe position controls small eigenvalues without a uniform spectral gap. Applying the result to nonlinear functions of the matrices recovers integer multiplicity in any fixed dimension $d\geq 3$, including the nine transverse directions of Matrix theory. The result concerns classical configurations at one time.
+\end{abstract}
+\tableofcontents
+\vfill
+\noindent\begin{minipage}{\linewidth}
+\footnotesize
+\emph{2020 Mathematics Subject Classification.} Primary 49Q15. Secondary 49Q20, 81T30.\par
+\smallskip
+\emph{Correspondence.} I welcome questions, corrections and references to related work. I would be happy to discuss the argument \href{mailto:b.shaibat@student.unsw.edu.au}{by email}.\par
+\smallskip
+\emph{Author contribution and use of AI.} Bodi Shaibat set the research direction, designed the process for exploring and challenging alternative arguments, selected the result and reviewed parts of the proof. OpenAI Codex developed the mathematical arguments and drafted the manuscript. ChatGPT assisted with mathematical review, finite checks and editing. The text is primarily AI-generated.
+\end{minipage}
+\clearpage
+
+\section{The limit of the membrane current}\label{m:statement}
+
+Can the limiting current represent an entire sphere with multiplicity \(1/2\)?
+This question distinguishes two observables. In a block diagonal tuple,
+one block can carry half the normalized trace. Its contribution to an
+oriented surface, however, contains an \emph{unnormalized} trace.
+For the usual matrix sphere, halving the fraction of rows doubles the
+energy cost of the sphere and leaves its multiplicity equal to one.
+Section~\ref{ex:sphere} gives the calculation. The question is whether
+the same integrality survives without a prescribed block structure or
+any surface to start from.
+
+\subsection{Observations and energy}
+Let \(X=(X_1,\dots,X_d)\) be Hermitian \(N\)-by-\(N\) matrices, \(d\ge3\) fixed. The physical application has \(d=9\). Everywhere in this paper \([A,B]=AB-BA\). Put
+\begin{equation}
+  \tau=N^{-1}\Tr,\quad C_{ij}=\frac{[X_i,X_j]}{i},\quad
+  F_{ij}=N C_{ij},\qquad
+  \vv_N=\frac12\sum_{i<j}\tau F_{ij}^2
+        =\frac N2\sum_{i<j}\Tr C_{ij}^2.                        \label{m:V}
+\end{equation}
+Use \(\ssnorm{A}^2=\tau A^*A\), \(\|A\|_{\hs}^2=\Tr A^*A\) and \(\|A\|_1=\Tr|A|\). Unless stated otherwise an unmarked matrix norm is the operator norm. For the physical normalization, take unit coupling, \(P^+=N\) and the potential part of \(P^-\) to be \(\tfrac12\sum_{i<j}\Tr C_{ij}^2\) in light-cone units \cite{BFSS,Taylor}. Then \(2V_N\) is its contribution to \(2P^+P^-\).
+
+For a smooth compactly supported test write \(f(x)=\int\hat f(k)e^{ik\cdot x}\dd k\), with the factor \((2\pi)^{-d}\) in the forward transform. Use the Hermitian prescription for real \(f\)
+\[
+                \Obs_X(f)=\int\hat f(k)e^{ik\cdot X}\dd k .
+\]
+The tests of position and oriented area are
+\begin{align}
+            \mu_N(f)&=\tau\Obs_X(f),\nonumber\\
+        \cur_{N,ij}(f)&=2\pi\tau\big(\Obs_X(f) F_{ij}\big)
+                           =2\pi\Tr\big(\Obs_X(f) C_{ij}\big).
+                                                               \label{m:tests}
+\end{align}
+They are invariant under joint unitary conjugation. At finite \(N\) we treat them as distributions. Neither a positive joint law of noncommuting coordinates nor an actual surface at finite \(N\) is required. The Fourier expression uses the same commutator insertions as matrix membrane currents \cite{Taylor,TVR}. The geometric factor \(2\pi\) gives the outward sphere multiplicity one. Extend arrays of components by antisymmetry. Convergence throughout means convergence of each observation on every fixed \(C^\infty_c\) test.
+
+A two-current is tested on a form \(\sum_{i<j} f_{ij}\dd x_i\wedge\dd x_j\) by summing its \(ij\) tests. A finite-mass integral two-cycle in this paper is a current of integration over a countably two-rectifiable oriented set with integer multiplicity, finite total area counted with multiplicity, and zero distributional boundary. Rectifiable means covered up to an area-null set by countably many Lipschitz images of planar sets. The orientation is the unit simple two-vector of the approximate tangent plane, with reversal allowed. Normalize Hausdorff measure to ordinary area on planes. We use the standard current operations of \cite{FF,Fed}. Write \(\mass(T)\) for mass, \(\|T\|\) for the mass measure. In a Euclidean norm on arrays of ordered components we always sum squares over \(i<j\), so the norm of a unit simple two-vector is one. On such currents Euclidean variation and mass agree. For arbitrary arrays before rectifiability, the mass and Euclidean norms need only be equivalent.
+
+\subsection{Main results}
+
+\begin{theorem}[Compactness and integrality]\label{th:compact}
+
+Let \(N\to\infty\) and suppose \(\sup_N\vv_N<\infty\). We impose no bound on the operator norms of the \(X_i\). There is a subsequence along which the observations \eqref{m:tests} converge on all smooth compactly supported tests. For \emph{every} such limit \((\mu,\cur)\),
+\begin{enumerate}
+\item \(\mu\) is a positive measure of mass at most one. The deficit permits escape of matrix positions.
+\item \(\cur\) is a finite-mass integral two-cycle, absolutely continuous with respect to \(\mu\).
+\item Along the convergent subsequence we have
+\begin{equation}
+          \liminf\vv_N\ \ge\
+          \vv(\mu,\cur)=\frac{1}{8\pi^2}
+                    \int\left|\frac{d\cur}{d\mu}\right|^2\dd\mu .
+                                                               \label{m:liminf}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+In particular \(\mass(\cur)\le2\pi(2\liminf\vv_N)^{1/2}\). It is possible that \(\cur=0\) with arbitrary diffuse \(\mu\). Oppositely oriented coincident sheets can cancel.
+
+\begin{theorem}[Recovery]\label{th:recover}
+
+For every positive \(\mu\) of mass at most one and every finite-mass integral two-cycle \(\cur\) with finite right side of \eqref{m:liminf} (infinity unless \(\cur\ll\mu\)), there are tuples \(X^{(N)}\) for every sufficiently large integer \(N\) such that
+\[
+   (\mu_N,T_N)\longrightarrow(\mu,T),\qquad
+   V_N(X^{(N)})\longrightarrow V(\mu,T).
+\] For compact data with no loss of mass one may take uniformly bounded matrices.
+\end{theorem}
+
+Thus \eqref{m:liminf} is a sharp variational limit in the indicated weak observations, including when the current has no smooth global parameterization.
+
+Minimizing over position measures at fixed nonzero \(\cur\) gives
+\begin{equation}
+          \inf_\mu \sqrt{2\vv(\mu,\cur)}
+                        =\frac{\mass(\cur)}{2\pi},\qquad
+          \mu_{\min}=\frac{\|\cur\|}{\mass(\cur)} .             \label{m:tension}
+\end{equation}
+Indeed, if \(\sigma=\|T\|\) and \(\mu=w\sigma+\mu_s\), with
+\(\mu_s\perp\sigma\), then \(8\pi^2 V=\int w^{-1}\dd\sigma\).
+Cauchy--Schwarz gives
+\[
+  \mass(T)^2\leq \int w\dd\sigma\int w^{-1}\dd\sigma
+  \leq \int w^{-1}\dd\sigma .
+\]
+For equality, \(w\) must be constant almost everywhere for \(\sigma\),
+and the entire unit mass must lie in \(w\sigma\).
+In the matrix interpretation \(\mu\) records the normalized longitudinal
+momentum. The minimum in \eqref{m:tension} concerns the potential
+contribution alone.
+
+\subsection{Relation to earlier work and proof strategy}
+
+Matrix regularization starts with functions on a surface and replaces
+their Poisson brackets by scaled commutators
+\cite{BFSS,Hoppe,DHN}. The construction of brane charges and their
+moments gives the physical setting for \eqref{m:tests}
+\cite{Taylor,TVR,BSS}. Shimada studied how a regularization can
+encode topology \cite{Shimada}. Berenstein and Dzienkowski introduced
+a probe for three Hermitian matrices whose signature changes across
+an oriented surface \cite{BD}. Hudoba de Badyn and collaborators
+studied the resulting geometry for large matrices constructed from
+functions on a sphere \cite{Hudoba}. These constructions motivate the
+inverse problem here. We permit arbitrary tuples subject only to
+\eqref{m:V} staying bounded. A semiclassical spectral comparison in
+a sector with central charge, as in \cite{GLR}, asks a different
+question from convergence of the two static observations.
+
+The trace estimate in Section~\ref{m:current} gives a closed real
+current. This alone allows fractional multiplicity. Even integer-valued
+functions can converge weakly to \(1/2\) by alternating on finer and
+finer intervals. Theorem~\ref{th:probe} rules out such averaging for
+the signature index by estimating its large heat times in \(L^1\)
+over all probe positions. A single projection to three dimensions
+can still cancel opposite sheets. Section~\ref{m:slices} varies the
+third coordinate while fixing the other two. This recovers the
+multiplicities on individual fibers. Finally Section~\ref{m:recovery}
+constructs a recovery sequence by quantizing smooth approximations,
+keeping track of the fraction of the total rank assigned to each
+component.
+
+These observations concern configurations at a single time. They
+neither determine the matrices up to conjugation nor control the
+probability of the configurations in a quantum state.
+
+\section{Weak observables and changes of coordinates}\label{m:current}
+
+\subsection{Classical measure and energy}
+
+Write \(c_N=(\sum_{i<j}\|C_{ij}\|_{\hs}^2)^{1/2}\). Then
+\begin{equation}
+       c_N=O(N^{-1/2}),\qquad \sum_{i<j}\|C_{ij}\|_1=O(1),
+       \qquad \left(\sum_{i<j}\ssnorm{C_{ij}}^2\right)^{1/2}=O(N^{-1}).
+                                                               \label{m:scales}
+\end{equation}
+If \(K=k\cdot X\) and \(L=l\cdot X\), the error in replacing \(e^{iK}e^{iL}\) by \(e^{i(K+L)}\) is at most \(\|[K,L]\|_*/2\) in any unitarily invariant norm. Indeed differentiate the product \(e^{i(1-t)(K+L)}e^{itK}e^{itL}\) and integrate the commutator with \(e^{itK}\) once more. Consequently
+\begin{equation}
+  \|\Obs_X(f)\Obs_X(g)-\Obs_X(fg)\|_*
+      \le \tfrac12 |f|_1 |g|_1
+                       \sum_{i<j}\|C_{ij}\|_* ,
+       \qquad |f|_j=\int |k|^j |\hat f(k)|\dd k .              \label{m:almost}
+\end{equation}
+Here the \(ij\)-coefficient of the commutator of the two linear forms has modulus at most \(|k||l|\). The formula extends to Fourier measures with the indicated moments, in particular constants. Also \(\|\Obs_X(f)\|\le |f|_0\).
+
+All the observations are bounded by a constant times \(|f|_0\), so by separability and diagonal extraction they converge on a subsequence. We may extend tests to Schwartz functions. To see positivity and total mass directly, extract the bounded characteristic functions \(k\mapsto\tau e^{ik\cdot X}\) weak-star in \(L^\infty\). Equation \eqref{m:almost} gives \(\mu(|g|^2)\ge0\) for all Schwartz \(g\). This makes \(\mu\) a positive measure. For example, to test a nonnegative compactly supported smooth \(\phi\), take \(g=(\phi+\delta e^{-|x|^2})^{1/2}\), then let \(\delta\) decrease to zero. The Gaussian tests \(e^{-|x|^2/R^2}\) have Fourier norm one and increase to one, giving the mass assertion. The tests with one commutator have the same subsequential compactness by \eqref{m:scales}.
+
+Cauchy--Schwarz in the normalized matrix trace on arrays gives
+\[
+     \left|\sum_{i<j}\cur_{N,ij}(f_{ij})\right|
+          \le 2\pi\sqrt{2\vv_N}
+                   \left(\sum_{i<j}\ssnorm{\Obs_X(f_{ij})}^2\right)^{1/2}.
+\]
+The sum in parentheses converges to \(\sum_{i<j}\int |f_{ij}|^2\dd\mu\) by \eqref{m:almost}. Pass to a further subsequence attaining the lower limit of the energies. By density and Riesz representation the limiting functional on the Hilbert space of arrays is given by an array \(v\) with
+\[
+     T_{ij}=v_{ij}\mu,\qquad
+     \int\sum_{i<j}|v_{ij}|^2\dd\mu\le 8\pi^2\liminf_N V_N .
+\]
+This proves \eqref{m:liminf}. In particular \(\cur\) has finite mass. Its boundary vanishes. In fact
+\[
+                    \sum_i k_i \Tr e^{ik\cdot X} C_{ij}=0
+\]
+exactly, by cyclicity and commutation of \(k\cdot X\) with its exponential. This proves the distributional identity on one-forms. Thus already \(\cur\) is a normal current, meaning both it and its boundary have finite mass.
+
+\subsection{Pushforwards of the current}
+
+Slicing requires nonlinear tests. Let \(a=(a_1,\ldots,a_l)\) be a finite list of real smooth compactly supported functions, possibly plus constants. Write \(A_i=\Obs_X(a_i)\). The matrices are uniformly bounded and satisfy \eqref{m:scales} by the commutator estimate below. Indeed,
+\(\|[A_i,A_j]\|_*\le |a_i|_1|a_j|_1\sum_{r<s}\|C_{rs}\|_*\). For any fixed polynomial \(g\) with any fixed ordering,
+\begin{equation}
+  2\pi\Tr\,g(A)\frac{[A_i,A_j]}{i}
+       \ \longrightarrow\
+                \cur\big((g\circ a)\dd a_i\wedge\dd a_j\big).
+                                                               \label{m:change}
+\end{equation}
+The right hand side is the component of \(a_\#\cur\). If the map is constant near infinity, the derivative factors have compact support. There is no assumption of operator-norm control on the original coordinates.
+
+Here is a trace-level verification. By \eqref{m:almost} the factor \(g(A)\) may be replaced in operator norm up to \(O(c_N)\) by \(\Obs_X(g\circ a)\), with a harmless constant allowed. The commutator has bounded trace norm. For two exponentials use
+\[
+ [e^{iK},e^{iL}]
+   =-\int_0^1\int_0^1
+       e^{itK}e^{isL}[K,L]e^{i(1-s)L}e^{i(1-t)K}\dd s\dd t .
+\]
+Move all factors by cyclicity so that the single commutator comes first in the trace. Replace the subsequent product of exponentials by the exponential of their sum. The error in operator norm is at most a fixed quadratic polynomial in the frequencies times \(c_N\), by iterating \eqref{m:almost}. The trace norm of the initial commutator is bounded by a constant times \(|k||l|\). Integrating against the rapidly decaying Fourier factors gives an error tending to zero. The minus sign and frequencies give exactly the products of derivatives of the two \(a\)'s, antisymmetrized in the original indices. This proves \eqref{m:change}. Attempting an operator identity for the leading commutator without the cyclic trace would require additional control on nested commutators.
+
+We also need a particular extension of \eqref{m:change}. For a self-adjoint polynomial \(Q(A)\) with a common spectral bound, a uniformly convergent power series on the spectral interval approximates the corresponding function of \(Q(A)\) in operator norm. On the right one uses the same power series on the scalar range, enlarging the interval to include it. Bounded trace norms of the commutators control the errors. This applies in particular to the exponential of minus a sum of squares. For \(\Obs_A(g)\) with a Schwartz \(g\), truncate the Fourier integral to bounded frequencies first, then use the power series of each exponential there. This gives \eqref{m:change} in that case as well.
+
+For a uniformly bounded tuple the same conclusion holds for ordinary polynomial tests. Choose \(\chi\in C^\infty_c(\R)\) equal to one on a common interval containing the spectra. For \(f(x)=\prod_i \chi(x_i)\) the ordered product in \eqref{m:almost} gives \(\Obs_X(f)=\id+o(1)\) in operator norm. Likewise a monomial times this cutoff agrees to \(o(1)\) with the ordered monomial. The position measure has full mass on the spectral box, by using cutoffs between zero and one on arbitrarily small enlargements. Absolute continuity puts the current there too. These arguments justify all uses below of an ordered polynomial or its uniform power series for bounded outputs.
+
+\section{Strong convergence of the three-matrix index}\label{m:heat}
+
+For a triple of Hermitian matrices \(A_1,A_2,A_3\) and \(y\in\R^3\), set
+\begin{align}
+     D_y&=\sum_{j=1}^3 \sigma_j\otimes(A_j-y_j),&
+     H_y&=\id_2\otimes\sum_{j=1}^3(A_j-y_j)^2 ,\nonumber\\
+     W&=\sum_{j=1}^3\sigma_j\otimes C_j,&
+     C_1&=[A_2,A_3]/i,\quad C_2=[A_3,A_1]/i,\quad C_3=[A_1,A_2]/i.
+                                                               \label{m:pauli}
+\end{align}
+Use the Pauli convention \(\sigma_1\sigma_2=i\sigma_3\). Then
+\[
+                 D_y^2=H_y-W,\qquad
+                 I_N(y)=\tfrac12\Tr\operatorname{sign}(D_y) .
+\]
+All traces in the localizer estimates include the two spin components unless a trace on just the \(N\)-factor is displayed. In particular \(\|W\|_{\hs}^2=2\sum_j\|C_j\|_{\hs}^2\). Outside the zero set of a nonzero polynomial, \(D_y\) is invertible. It is invertible for large \(|y|\) by comparison with \(-\sigma\cdot y\), and the signature then vanishes. Since \(2N\) is even, \(I_N\) is an integer almost everywhere. This is the oriented probe of \cite{BD}, also related to Bott index and spectral localizer methods \cite{HL}. We set the sign of a zero eigenvalue to zero. The possible half-integer values on the determinant locus have no effect on integrals in \(y\).
+
+\begin{theorem}[Signature index]\label{th:probe}
+
+Suppose \(\sup_N\|A_j\|<\infty\), \(N\sum_j\|C_j\|_{\hs}^2\le K\) and the current tests against polynomials with these matrices converge to those of a compactly supported finite-mass closed two-current \(T\) in three dimensions. Write
+\[
+    b=(T_{23},T_{31},T_{12}),\qquad
+    I(y)=\frac1{4\pi}\int\frac{(x-y)\cdot db(x)}{|x-y|^3}.
+\]
+The integral defining \(I\) exists for almost every \(y\), and \(I_N\to I\) in \(L^1(\R^3)\). In particular \(I\) is integer-valued almost everywhere and \(b=-\nabla I\) in distributions.
+
+\end{theorem}
+
+Here the polynomial hypothesis uses \eqref{m:tests} on the triple \(A\) with ordinary ordered polynomials. Changing the ordering costs \(o(1)\) by \eqref{m:scales}. No lower bound is assumed on the absolute eigenvalues of \(D_y\). We work with an estimate integrated over the location of the probe. The constants in the integrated estimates depend only on \(K\). The fixed-time approximation in Section~\ref{sec:finite} also uses the common norm bound and the chosen compact set of probe positions.
+
+\subsection{An operator heat bound}
+
+For \(s>0\) the following is an inequality in the order on Hermitian matrices.
+\begin{equation}
+             \int_{\R^3} e^{-sH_y}\dd y
+                         \ \le\ (\pi/s)^{3/2}\id_{2N}.           \label{m:heataverage}
+\end{equation}
+To see it, take the product formula in the three summands of \(H_y\), in a fixed order, each time step \(s/n\), repeated \(n\) times. In one variable, with Fourier convention \(\widehat g(z)=(2\pi)^{-1}\int e^{izy}g(y)\dd y\), the transform of \(e^{-t(A-y)^2}\) is
+\((4\pi t)^{-1/2}e^{-z^2/(4t)} e^{iz A}\).
+In the ordered product, multiplication becomes ordered convolution, with unitary matrices in the integrand. One full step has a three-dimensional Gaussian density times a product of three unitaries. The norm of its \(n\)-fold convolution at zero is bounded by the scalar convolution \((4\pi s)^{-3/2}\). Restoring \((2\pi)^3\) gives the desired constant. For each fixed triple the finite product limit passes under the integral by the bound
+\(\exp(-s\sum_j(|y_j|-\|A_j\|)_+^2)\) and the finite-dimensional product formula. This proves \eqref{m:heataverage} by positivity of the limit.
+
+Consequently for any fixed matrix \(B\) independent of \(y\),
+\begin{align}
+ \int\Tr B^* e^{-sH_y} B\dd y &\le C s^{-3/2}\|B\|_{\hs}^2,\nonumber\\
+ \int\Tr B^*(H_y+r^2)^{-2}B\dd y &\le C r^{-1}\|B\|_{\hs}^2
+                                                  \qquad(r>0). \label{m:resheat}
+\end{align}
+For the second line integrate the first against \(s e^{-sr^2}\). The corresponding insertion \(H_y e^{-sH_y}\) in the first line costs at most a further \(C/s\), by scalar functional calculus. These bounds hold for noncommuting \(B,H_y\).
+
+\subsection{Near-zero modes of the Pauli operator}
+
+Use \(H=H_y,\ D=D_y\), and put \(R=(H+r^2)^{-1}\). On the intersection of the spectral subspaces \(\{D^2\le r^2\}\) and \(\{H>2r^2\}\), one has as quadratic forms
+\[
+                       W=H-D^2\ \ge\ (H+r^2)/3 .
+\]
+The dimension lost in taking this intersection is at most \(\#\{H\le 2r^2\}\). Applying \((H+r^2)^{1/2}\) to that intersection and using min--max gives
+\[
+ \#\{D^2\le r^2\}\le \#\{H\le 2r^2\}
+                     +9\|R^{1/2} W R^{1/2}\|_{\hs}^2.
+\]
+The squared norm is at most \(\Tr W^2 R^2\) by \(R_i R_j\le(R_i^2+R_j^2)/2\) in a diagonal basis for \(R\). Bound the first count by \(e^2\Tr e^{-H/r^2}\). Integrating gives
+\begin{equation}
+         \int\#\{D_y^2\le r^2\}\dd y
+              \le C(Nr^3+\|W\|_{\hs}^2/r)
+              \le C\big(Nr^3+1/(Nr)\big).                    \label{m:smallD}
+\end{equation}
+In particular, for \(0<s\le N\),
+\begin{equation}
+ \int\Tr e^{-sD_y^2}\dd y\le C N s^{-3/2},\qquad
+ \int\Tr D_y^2 e^{-sD_y^2}\dd y\le C N s^{-5/2}.              \label{m:Dbound}
+\end{equation}
+Sum the counts with \(r^2=(j+1)/s\) and weights \(e^{-j}\), \(j\ge0\). The term \(s^{1/2}/N\) is bounded by \(Ns^{-3/2}\) in this range. For the derivative use the same estimate at \(s/2\). The squared resolvent step matters. Replacing \(W\) throughout by its largest eigenvalue would in general lose the required decay.
+
+\subsection{Cutting the sign integral}
+
+By the scalar sign formula,
+\begin{equation}
+   I_N(y)=\frac1{2\sqrt\pi}
+          \int_0^\infty s^{-1/2}\Tr D_y e^{-sD_y^2}\dd s .       \label{m:sign}
+\end{equation}
+The part after \(s=N\) has absolute value bounded by \(\tfrac12\Tr e^{-ND_y^2}\) by the complementary error function bound on each eigenvalue. Its \(L^1\) norm is \(O(N^{-1/2})\). To bound the part before \(N\), use \(\Tr D e^{-sH}=0\) by spin trace and Duhamel's identity
+\begin{equation}
+     \Tr D e^{-s D^2}
+       =\int_0^s \Tr\big(D e^{-tD^2} W e^{-(s-t)H}\big)\dd t .
+                                                               \label{m:duhamel}
+\end{equation}
+For \(s/2\le t<s\) take Hilbert--Schmidt Cauchy--Schwarz in the trace and then in \(y\), between \(D e^{-tD^2}\) and \(W e^{-(s-t)H}\). By \eqref{m:Dbound} and \eqref{m:resheat} the integral in \(y\) of the absolute integrand is at most
+\[
+                     C t^{-5/4}(s-t)^{-3/4},
+\]
+using \(\sqrt N\|W\|_{\hs}\le C\). Estimates using \(2t\) here may always use \(t\) instead, so no heat time greater than \(N\) is needed in \eqref{m:Dbound}.
+
+The factor \(t^{-5/4}\) prevents us from using this bound near zero. For \(0<t\le s/2\) we argue as follows. Move \(D\) to the other end of the trace. Put \(u=s-t\). Then
+\begin{align*}
+ \int\|W e^{-uH}D\|_{\hs}^2\dd y
+     &=\int\Tr W e^{-uH}D^2 e^{-uH} W\dd y\\
+     &\le C \|W\|_{\hs}^2 u^{-5/2},
+\end{align*}
+since \(D^2\le 3H\) by applying the three-term squared norm inequality to \(D\psi\). Pairing this with \(e^{-tD^2}\) gives the bound
+\[
+            C t^{-3/4}(s-t)^{-5/4}
+\]
+on the integral in \(y\). Integrating the two halves in \(t\) proves
+\begin{equation}
+    \int|\Tr D_y e^{-sD_y^2}|\dd y
+                 \le C s^{-1}
+                                         \qquad(0<s\le N).
+                                                               \label{m:heatcancel}
+\end{equation}
+If \(I_{N,S}\) denotes the integral \eqref{m:sign} cut off at \(S\), then for \(1\le S\le N\),
+\begin{equation}
+       \|I_N-I_{N,S}\|_{L^1}\le C\big(S^{-1/2}+N^{-1/2}\big).        \label{m:tailheat}
+\end{equation}
+This is the estimate that permits the limit. The contribution past \(N\) was bounded at heat time \(N\) itself. We never extend \eqref{m:Dbound} to all heat times.
+
+\subsection{The finite heat integral}\label{sec:finite}
+
+For fixed \(S\), work on any compact set of \(y\)'s with the uniform bound on the \(A_i\)'s. Replace the first heat kernel on the right of \eqref{m:duhamel} by \(e^{-tH}\). The trace error in its integrand is at most
+\(\|D\|t\|W\|\|W\|_1\) by Duhamel between two contractions. Also \([D,H]=[D,W]\), of norm at most \(2\|D\|\|W\|\). Thus moving \(D\) past \(e^{-tH}\) costs at most twice the same bound after taking the trace. Cyclicity gives, uniformly on those compact sets,
+\begin{align*}
+       \Tr D e^{-sD^2}
+         &=s\Tr D e^{-sH} W+O_S(N^{-1/2}s^2)\\
+         &=2s\sum_{j=1}^3\Tr_{\C^N}
+            (A_j-y_j)e^{-s\sum_l(A_l-y_l)^2} C_j
+                                               +O_S(N^{-1/2}s^2).
+\end{align*}
+Here \(\|W\|_1\le\sqrt{2N}\|W\|_{\hs}\) is uniformly bounded. The second trace has a uniform power series approximation exactly as in \S\ref{m:current}, with error controlled by \(\|C_j\|_1\). Because the current tests include \(2\pi\), the two spin components give \(2/(2\pi)\) before applying the sign formula. By dominated convergence, in local \(L^1\) we obtain
+\[
+   I_{N,S}(y)\ \longrightarrow\
+   \frac1{2\pi\sqrt{\pi}}\int_0^S
+          s^{1/2}\int (x-y)\cdot db(x)\,e^{-s|x-y|^2}\dd s .
+\]
+In the limit \(S\to\infty\) the \(s\) integral gives \(\sqrt\pi/(2|x-y|^3)\). The product with \(x-y\) has locally integrable norm in dimension three uniformly after translation over bounded sets. Thus this last limit is again in local \(L^1\), by Fubini and finite mass. By \eqref{m:tailheat}, first taking \(N\to\infty\) and then \(S\to\infty\), \(I_N\to I\) there. The original \(I_N\)'s are supported in a common ball by the operator bound on \(A\), giving global \(L^1\) convergence. In particular the limit is integer almost everywhere.
+
+Finally with \(G(y)=1/(4\pi|y|)\) we have \(I=\operatorname{div}(G*b)\). Closedness of \(T\) is \(\operatorname{curl} b=0\). The distributional vector identity for the gradient of the divergence and \(-\Delta G=\delta_0\) give \(\nabla I=-b\). This sign makes \(I=+1\) inside an outward-oriented unit sphere of multiplicity one. This proves Theorem~\ref{th:probe}.\hfill\(\square\)
+
+\section{From three probes to integer multiplicity}\label{m:slices}
+
+There are two different multiplicities here. An integer function on the complement of one surface in three dimensions does not by itself give a surface in nine dimensions. We use changes of observed coordinates and a test of zero-dimensional slices.
+
+\subsection{One-dimensional variations of the index}
+
+In Theorem~\ref{th:probe} write \(y=(z,t)\), with \(z\in\R^2\). For almost all \(z\), \(I(z,\cdot)\) is a compactly supported integer-valued function of bounded variation on the line, up to null sets. The measure \(T_{12}\) disintegrates over \(dz\) into the measures \(-D_t I(z,\cdot)\). To check this, mollify \(I\) in all variables. The \(L^1\) norms of the \(t\)-derivatives are bounded by the variation of \(b_3\) since \(D_t I=-b_3\). Choose a subsequence converging in \(L^1\) on almost every line by Fubini. The variation bound follows by lower semicontinuity and Fatou. Disintegration follows by testing the distributional derivative and applying Fubini with this finite bound. Integrality holds by the ordinary almost-everywhere statement about \(I\). A bounded-variation representative on the line with integer values almost everywhere has only integer jumps and is constant between them. Its one-sided limits are integers and each nonzero jump costs at least one unit of variation. Removing finitely many jumps therefore leaves a continuous integer-valued representative. Thus these derivative measures are finite sums of Dirac masses with signed integer weights.
+
+\subsection{Recovering each signed slice}
+
+First take a compactly supported normal two-current \(T\) in \(\R^d\) for which every triple \((p_1,p_2,g)\) of two orthonormal linear coordinates and a polynomial \(g\) gives the conclusion of Theorem~\ref{th:probe} for the pushed-forward current. We claim \(T\) is integral. Fix \(p=(p_1,p_2)\). For almost every \(z\in\R^2\) the slice \(\nu_z=\langle T,p,z\rangle\) is a signed finite measure on the fiber supported in the same compact set. We use the slicing theorem for normal currents \cite{Fed,Jer}, in particular its characterization
+\[
+     \int \phi(z)\nu_z(h)\dd z
+       = T\big(h(\phi\circ p)\dd p_1\wedge\dd p_2\big)
+\]
+for smooth tests and the integrated variation bound. For \(p,g\) as above, the one-dimensional measures in the preceding paragraph are exactly \(g_\#\nu_z\), by this formula and uniqueness tested against a countable dense family. For every fixed \(p\), use just the countable set of polynomials with rational coefficients. Outside one null set of \(z\)'s, all their pushforwards of \(\nu_z\) are integral zero-currents.
+
+This implies the same for every real continuous \(g\) on the compact support. Approximate uniformly by the countable polynomials. The images have uniformly bounded variations by \(|\nu_z|(\R^d)\) and common compact support on the line. A weak limit of such integer zero-currents is integer. Expand each into signed unit points, pass to a subsequence of fixed numbers of each sign, and use compactness of each point position. In particular take \(g(x)=\dist(x,E)\) for any nonempty compact \(E\subset\R^d\). The mass of the pushforward at zero is \(\nu_z(E)\), hence an integer. By regularity the same holds for every Borel set. A finite signed measure with this property is a finite sum of integer point masses, by the positive and negative parts and the absence of a nonatomic positive measure taking only integer values. Equivalently remove all its atoms and use compact approximation of any set of variation less than one.
+
+\subsection{From real rectifiability to integer density}\label{sec:integer}
+
+For each orthogonal projection onto a two-plane the zero-dimensional slices therefore have integer multiplicity almost everywhere. The exceptional set may depend on the projection, as permitted by the rectifiable slices theorem \cite{Jer,White}. The integer-slice formulation of Jerrard already gives the conclusion. To exhibit the role of multiplicity, apply White's theorem first with real coefficients to obtain rectifiability. Here \(T\) is a real flat chain of finite mass since it is a compactly supported normal current. We spell out the further step that recovers integrality.
+
+Write \(T=\theta\,\xi\,\mathcal H^2\!\lfloor E\) with a countably
+rectifiable carrier \(E\), an oriented unit tangent \(\xi\) and a real
+density \(\theta\). For a coordinate pair \(p\), put
+\(J_p=|\langle\dd p_1\wedge\dd p_2,\xi\rangle|\).
+The area formula and the defining identity of the slice show that
+on \(\{J_p>0\}\) each point of almost every fiber has slice weight
+\(\theta\) times the sign of its oriented minor. Indeed, applying
+the area formula to the slice identity with an arbitrary test \(h\)
+identifies the signed measures on the fiber, so points of opposite
+sign at different locations do not cancel. If
+\(B=\{x\in E:\theta(x)\notin\mathbb Z\}\), then
+\[
+   \int_B J_p\,\dd\mathcal H^2
+   =\int_{\R^2}\#\big(B\cap\{J_p>0\}\cap p^{-1}(z)\big)\dd z=0.
+\]
+At least one coordinate minor is nonzero at almost every point of
+\(E\). The finite family of coordinate pairs thus gives
+\(\mathcal H^2(B)=0\). Closedness supplies the boundary condition.
+
+\subsection{No confinement assumption}
+
+Return to \(\cur\) from \S\ref{m:current}. Let \(\Phi_R:\R^d\to\R^d\) be \(x\mapsto x\chi(x/R)\), with a smooth compactly supported \(\chi\) equal to one on the unit ball. The derivatives of these maps are uniformly bounded. Then \(T_R=(\Phi_R)_\#\cur\) is a compactly supported normal cycle. For example pullbacks of positive-degree forms have compact support, so testing exactness uses ordinary closedness. For the triples \((p_1,p_2,g)\) applied to \(T_R\), use on the original matrices the three bounded functions \((p_1,p_2,g)\circ\Phi_R\), each constant at infinity. Their commutator and polynomial current limits are precisely those required in Theorem~\ref{th:probe} by \eqref{m:change}. Thus \(T_R\) is integral for every \(R\).
+
+The mass norm of \(T_R-\cur\) is bounded by a constant times the mass of \(\cur\) outside the radius-\(R\) ball, tending to zero. This even gives a direct last step without requiring compact support of \(\cur\) in a closure theorem. A countable union of the carriers of \(T_j\), \(j\in\N\), is rectifiable and carries \(\cur\). In compatible orientations on this union, the integer densities converge in \(L^1\) of Hausdorff measure by mass convergence. One may see this by restricting all arrays to the union and using Euclidean variation, with approximate tangents agreeing almost everywhere on pairwise overlaps. Taking an almost-everywhere subsequence preserves the integer property and tangency. This proves Theorem~\ref{th:compact}.\hfill\(\square\)
+
+There is no net constant two-form charge for a finite-mass closed current in Euclidean space. For the unbounded case, use exact forms \(d(\chi(x/R)x_i\dd x_j)\), whose errors on the expanding annulus are uniformly bounded and have vanishing integrals. The conclusion concerns the local membrane distribution. An infinite planar brane or a compact winding direction would require a different global limit.
+
+\section{Realizing every finite-energy pair}\label{m:recovery}
+
+The converse has to recover the cost in \eqref{m:liminf}, including its dependence on the position measure. Realizing a surface with the wrong distribution of matrix ranks would not suffice.
+
+\subsection{Smooth maps and the quantization factor}
+
+On a compact connected smooth oriented surface \(\Sigma\) without boundary let \(\omega\) be a positive smooth two-form with integral \(0<a\le1\), and let \(x:\Sigma\to\R^d\) be a smooth map. Define
+\begin{equation}
+    b_{ij}=\frac{\mathrm dx_i\wedge \mathrm dx_j}{2\pi\omega},\qquad
+    E_\Sigma=\frac12\int_\Sigma\sum_{i<j}b_{ij}^2\,\omega .
+                                                               \label{m:smoothcost}
+\end{equation}
+We claim there are Hermitian blocks of size \(n=aN+O(1)\), \(n\le aN\), contributing in the limit
+\[
+           \mu=x_\#\omega,\qquad
+           \cur=x_\#[\Sigma],\qquad
+           \lim V_N^{\mathrm{block}}= E_\Sigma .
+\]
+Normalization in these observations and in \(F\) always uses the \emph{full} \(N\). In this construction the map need not be injective, immersive, or stationary.
+
+Set \(\Omega=2\pi\omega/a\), of integral \(2\pi\). Choose a compatible complex structure on \(\Sigma\), possible for every smooth area form in two dimensions. Use a positive line bundle of degree \(l\) with curvature \(-i l\Omega\). Existence follows from the integral Chern class, adjusting a unitary connection by a one-form for the exact curvature difference. Its \((0,1)\) part is integrable in complex dimension one. Take \(l\) sufficiently large for very ampleness, for example \(l\ge 2g+1\) at genus \(g\). The \(k\)-th tensor power has \(n=kl+1-g\) holomorphic sections for \(kl>2g-2\) by Riemann--Roch. Choose the largest \(k\) with \(n\le aN\), for all sufficiently large \(N\).
+
+Use the Berezin--Toeplitz operators \(T_k(u)\) with these data. The estimates used here \cite{BMS,BT} are, for fixed smooth functions, norm boundedness by \(\|u\|_\infty\), \(T_k(1)=\id\), preservation of adjoints, and
+\begin{align}
+   \|T_k(u)T_k(v)-T_k(uv)\|&=O(k^{-1}),\nonumber\\
+   \left\|\frac{kl}{i}[T_k(u),T_k(v)]
+               -T_k\left(\frac{du\wedge dv}{\Omega}\right)\right\|
+                      &=O(k^{-1}),                             \label{m:toeplitz}\\
+   n^{-1}\Tr T_k(u)&\longrightarrow\frac1{2\pi}
+                                               \int_\Sigma u\,\Omega.\nonumber
+\end{align}
+The sign of the second line is chosen by transposing all the matrices if necessary. Transposition reverses that sign and retains the other limits by commutativity of symbols and the product estimate. The factor \(l\) accounts for the curvature \(l\Omega\), with no extra factorial in dimension one.
+
+Use \(X_i=T_k(x_i)\). In particular,
+\[
+   \frac{N}{kl}\frac{\dd x_i\wedge\dd x_j}{\Omega}
+   =\frac{aN}{kl}\,b_{ij}\longrightarrow b_{ij}.
+\]
+Thus the block of \(F_{ij}\) is \(T_k(b_{ij})+o(1)\) in operator norm.
+Replacing \(N\) by the block size \(n\) in \(F_{ij}\) would lose
+the factor \(1/a\). For any fixed smooth compact test \(f\), \(\Obs_X(f)=T_k(f\circ x)+o(1)\). Indeed first exponentiate a fixed real linear combination by uniform polynomial approximation and the product estimate, then integrate by dominated convergence in the Fourier variables. Consequently the block contributes \(a\) times normalized surface averages in the full trace. Indeed the contribution of the block to \(\tau T_k(u)\) tends to \(\int u\,\omega\). Apply this to \(u=f\circ x\), to \(u=2\pi(f\circ x)b_{ij}\) and to \(u=\tfrac12\sum b_{ij}^2\). The second limit is the current since \(2\pi b_{ij}\omega=\dd x_i\wedge\dd x_j\).
+
+Take a finite union of such surfaces by block sums, with total assigned mass at most one. Additional position mass with no current can be realized by diagonal blocks whose empirical point measures have the desired limit with the factor \(1/N\). For example approximate by finite atomic measures and round the allocated counts down on each fixed finite list before choosing a diagonal sequence. A deficit from one can be allocated to diagonal points escaping to infinity. Rounding errors of bounded rank or \(o(N)\) in this diagonal part can be placed at any fixed point. All these extra blocks have zero commutator cost.
+
+\subsection{Polyhedral cycles and parametrization}
+
+For a finite-mass integral cycle \(T\) there exist compact integral polyhedral cycles \(P_j\) tending to it weakly on forms, with \(\mass(P_j)\to\mass(T)\). First use the maps \(\Phi_R\) of \S\ref{m:slices}. The pushforwards are compact integral cycles and differ in mass norm by \(o(1)\). One may first restrict to a regular ball strictly containing the support of \(\Phi_R\). The slice on its boundary maps to a point, so its one-dimensional pushforward vanishes. Boundary zero follows by testing on forms as before. For compact \(T\), choose a closed box containing its support in the interior. Federer's integral polyhedral approximation theorem \cite[4.2.21]{Fed}, also \cite[Thm.~2.5]{IKV}, gives integral polyhedral chains tending in flat norm with
+\[
+             \mass(P_j)+\mass(\partial P_j)
+                           \le\mass(T)+o(1).
+\]
+Lower semicontinuity of mass gives \(\mass(P_j)\to\mass(T)\) and \(\mass(\partial P_j)\to0\). We can keep support in a common box by clamping each coordinate to a fixed interval enclosing the compact support. This piecewise linear contraction preserves polyhedrality after subdivision, fixes \(T\) and does not increase either mass or flat error. Subtract the cone over \(\partial P_j\) to a fixed point in the box. Its mass is at most half the box diameter times the boundary mass, and its boundary is \(\partial P_j\). These modified integral polyhedral cycles have the desired properties. Use a diagonal choice for the initial exhaustion. In particular
+\[
+                       \|P_j\|\ \longrightarrow\ \|T\|
+                           \quad\hbox{narrowly} .
+\]
+Indeed local lower semicontinuity gives the lower bound on every open set, and convergence of total masses gives tightness and the upper bound on closed sets.
+
+For each such cycle, combine overlaps, subdivide into triangles and take one oriented copy for each unit of absolute multiplicity. Since the boundary vanishes, pair each oriented edge occurrence with an opposite occurrence on the same geometric subedge, using a common subdivision. This glues a finite oriented complex with each abstract edge incident to two faces. The link at a vertex is a disjoint union of circles, since each incident face arc has exactly one other arc at either end. Split the vertex according to these circles. We obtain closed oriented surfaces and a continuous piecewise linear map \(x\) into \(\R^d\). No assertion of embedding is needed. The triangular faces cover the geometric triangles with their assigned multiplicities and no cancellation in positive area. Thus, if \(J_x\) denotes the two-dimensional area Jacobian with respect to a smooth positive reference density \(\lambda_0\) on the surfaces,
+\[
+            x_\#[\Sigma]=P_j,\qquad x_\#(J_x\lambda_0)=\|P_j\|.
+\]
+The map is Lipschitz in a smooth structure. Use the ordinary unfolded charts near edges and at each vertex a planar chart obtained by rescaling the polar angle of its finite cone to \(2\pi\). This last change is bi-Lipschitz in the length metrics, and transitions off the tip are smooth. The surfaces may have several components. All areas and measures in these formulas are added over components.
+
+\subsection{Weighting by longitudinal momentum}
+
+Let \(\sigma=\|\cur\|\) for the prescribed integral cycle. If it vanishes the diagonal construction proves Theorem~\ref{th:recover}. Otherwise decompose
+\[
+                     \mu=w\sigma+\mu_s,\qquad \mu_s\perp\sigma .
+\]
+Then \(0<w<\infty\) at \(\sigma\)-almost every point and
+\[
+            a_*=\int w\dd\sigma>0,\qquad
+                 8\pi^2\vv(\mu,\cur)=\int w^{-1}\dd\sigma .
+\]
+Choose smooth weights \(w_l\) on the ambient space bounded between strictly positive constants depending on \(l\), with \(w_l\to w\) and \(w_l^{-1}\to w^{-1}\) in \(L^1(\sigma)\). First truncate to \([1/l,l]\), then approximate in \(L^1(\sigma)\) with error \(o(l^{-2})\) by bounded smooth functions taking values in that interval. For instance, approximate simple-function pieces by continuous cutoffs and use mollification, retaining the interval by convex combinations. On this interval taking the reciprocal is \(l^2\)-Lipschitz. The reciprocal errors from truncation tend to zero by integrability.
+
+For each fixed smooth weight, use the polyhedral sequence for \(\cur\). Its weighted measures \(w_l\|P_j\|\) and reciprocal integrals converge to the corresponding ones for \(\sigma\) by narrow convergence. On each parametrization take smooth maps \(x_n\) converging uniformly to \(x\) and in \(W^{1,2}\), with uniformly bounded first derivatives for this fixed parametrization. Local mollifications and a smooth partition of unity suffice. Thus \(J_{x_n}\to J_x\) in \(L^1(\lambda_0)\), and the oriented minors converge in \(L^1\) as well, by the product estimate for two derivatives. Use smooth positive forms
+\[
+               \omega_n=w_l(x_n)\sqrt{J_{x_n}^2+n^{-2}}\,\lambda_0 .
+\]
+Here \(J_{x_n}^2\) is smooth even at critical points. Then
+\begin{align*}
+   (x_n)_\#[\Sigma]&\longrightarrow P_j,\qquad
+   (x_n)_\#\omega_n\longrightarrow w_l\|P_j\| ,\\
+          8\pi^2 E_{\Sigma,n}
+          &=\int_\Sigma
+                \frac{J_{x_n}^2}{w_l(x_n)\sqrt{J_{x_n}^2+n^{-2}}}
+                                                 \dd\lambda_0
+            \longrightarrow\int w_l^{-1}\dd\|P_j\|.
+\end{align*}
+This uses the Euclidean sum of the squared two-minors and
+\(0\le t-t^2/\sqrt{t^2+\delta^2}\le\delta\) for \(t\ge0\). Choose \(j\), then \(n\), sufficiently large at each \(l\). Scale the forms together by \(a_*/\sum\int\omega_n\) so the total assigned surface mass is exactly \(a_*\). That factor tends to one in the diagonal limit and scales the surface costs by its reciprocal. Add diagonal blocks for \(\mu_s\) and the possible deficit as above.
+
+Finally let the block quantization level grow for each of these finite smooth approximants. The approximations can be imposed on the first \(l\) of a countable dense family of compact tests in the Fourier norm \(|\cdot|_0\), as well as on all energy sums with error tending to zero. For each fixed approximant the construction works for every large enough integer \(N\), so use successive increasing rank cutoffs, holding the approximation fixed between cutoffs. The bounded limiting energies, \eqref{m:scales} and the uniform observation bounds in \S\ref{m:current} extend the convergence to all the tests. Compact data with full mass use a common ambient box for the surfaces and diagonal blocks, which gives a uniform operator bound by \eqref{m:toeplitz} and the norm bound preceding it. This proves Theorem~\ref{th:recover}.\hfill\(\square\)
+
+\clearpage
+\section{A sphere occupying a fraction of the rank}\label{ex:sphere}
+
+An example fixes the sign of the index and the distinction between
+rank and multiplicity. Let \(J_1,J_2,J_3\) be the spin-\(j\) matrices,
+\([J_1,J_2]=iJ_3\) and cyclically, with \(n=2j+1\ge2\).
+Take \(R>0\), \(c=R/\sqrt{j(j+1)}\) and
+\[
+  X_i=cJ_i\oplus 0_{N-n},\qquad n/N\longrightarrow a\in(0,1].
+\]
+Further coordinates may vanish. The nonzero block satisfies
+\(\sum X_i^2=R^2\id_n\) and \(C_{12}=cX_3\), cyclically. Hence
+\begin{equation}\label{ex:cost}
+ V_N=\frac{2NnR^4}{n^2-1}\ \longrightarrow\ \frac{2R^4}{a}.
+\end{equation}
+Its normalized trace converges to the uniform probability on the
+sphere \(S_R^2\). Indeed, by rotations the characteristic function
+at \(k\in\R^3\) is
+\(n^{-1}\sum_{m=-j}^j e^{icm|k|}\), which tends to
+\(\sin(R|k|)/(R|k|)\). The value at the origin is one. Thus
+\[
+  \mu=\frac{a}{4\pi R^2}\mathcal H^2\!\lfloor S_R^2
+        +(1-a)\delta_0,\qquad
+  T_{12}(f)=\int_{S_R^2} f(x)\frac{x_3}{R}\,\dd\mathcal H^2(x).
+\]
+For the second identity, \(2\pi nc\to4\pi R\) and the test with
+\(X_3\) follows from the polynomial approximation of
+Section~\ref{m:current}. The other components follow by cyclic
+permutation. This is precisely the outward current with multiplicity
+one. Its cost in \eqref{m:liminf} agrees with \eqref{ex:cost}.
+
+There is also a direct check on the full index in three dimensions.
+Rotate \(y\) onto the third axis and write \(r=|y|\). On the spin
+block the two unpaired eigenvalues of \(D_y\) are \(cj-r\) and \(cj+r\).
+In the basis \((|\!\uparrow,m\rangle,|\!\downarrow,m+1\rangle)\),
+\(-j\le m<j\), the remaining blocks are
+\[
+ \begin{pmatrix}
+ cm-r & c\sqrt{(j-m)(j+m+1)}\\
+ c\sqrt{(j-m)(j+m+1)} & r-c(m+1)
+ \end{pmatrix}.
+\]
+Each determinant equals
+\(-c^2j(j+1)+c(2m+1)r-r^2<0\), since \(|2m+1|\le 2j-1\).
+The complementary zero block has paired eigenvalues for \(r>0\). Consequently
+\begin{equation}\label{ex:index}
+ I_N(y)={\bf 1}_{\{r<cj\}}\quad\text{a.e.},\qquad
+ \|I_N-{\bf 1}_{B_R}\|_1=\frac{4\pi}{3}\big(R^3-(cj)^3\big).
+\end{equation}
+The index converges in \(L^1\) even though the crossing moves with
+the rank. If instead two equal blocks are used, with all matrices in
+the second block transposed, their currents cancel exactly. Indeed
+\(\Obs_{X^{\mathsf t}}(f)=\Obs_X(f)^{\mathsf t}\), whereas
+\(C_{ij}(X^{\mathsf t})=-C_{ij}(X)^{\mathsf t}\). Their energies add. This gives strict inequality in \eqref{m:liminf}
+and explains why the recovery theorem is an existence assertion.
+
+\smallskip
+\noindent\emph{Verification.} The accompanying Python example constructs the spin matrices,
+diagonalizes \(D_y\) in rotated directions and checks the energy
+and orientation under transposition. These finite checks illustrate
+\eqref{ex:cost} and \eqref{ex:index}. The proofs use no numerical
+extrapolation.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{\protect\numberline{}References}
+\begin{thebibliography}{99}
+\small
+\raggedright
+\setlength{\itemsep}{4pt}
+\bibitem{BFSS} T.~Banks, W.~Fischler, S.~H.~Shenker and L.~Susskind. \emph{M Theory as a Matrix Model: A Conjecture}. \arx{hep-th/9610043}.
+\bibitem{Taylor} W.~Taylor. \emph{M(atrix) Theory: Matrix Quantum Mechanics as a Fundamental Theory}. \arx{hep-th/0101126}.
+\bibitem{TVR} W.~Taylor and M.~Van Raamsdonk. \emph{Multiple D0-branes in Weakly Curved Backgrounds}. \arx{hep-th/9904095}.
+\bibitem{FF} H.~Federer and W.~H.~Fleming. \href{https://doi.org/10.2307/1970227}{\emph{Normal and integral currents}}. Ann.~Math.~72 (1960), 458--520.
+\bibitem{Fed} H.~Federer. \emph{Geometric Measure Theory}. Springer (1969). In particular 4.2 on flat chains, slices and polyhedral approximation.
+\bibitem{Hoppe} J.~Hoppe. \href{https://hdl.handle.net/1721.1/15717}{\emph{Quantum Theory of a Massless Relativistic Surface and a Two-Dimensional Bound State Problem}}. PhD thesis, MIT (1982).
+\bibitem{DHN} B.~de Wit, J.~Hoppe and H.~Nicolai. \href{https://doi.org/10.1016/0550-3213(88)90116-2}{\emph{On the quantum mechanics of supermembranes}}. Nucl.~Phys.~B 305 (1988), 545--581.
+\bibitem{BSS} T.~Banks, N.~Seiberg and S.~Shenker. \emph{Branes from Matrices}. \arx{hep-th/9612157}.
+\bibitem{Shimada} H.~Shimada. \emph{Membrane topology and matrix regularization}. \arx{hep-th/0307058}.
+\bibitem{BD} D.~Berenstein and E.~Dzienkowski. \emph{Matrix embeddings on flat \(\R^3\) and the geometry of membranes}. \arx{1204.2788}.
+\bibitem{Hudoba} M.~Hudoba de Badyn, J.~L.~Karczmarek, P.~Sabella-Garnier and K.~H.-C.~Yeh. \emph{Emergent geometry of membranes}. \arx{1506.02035}.
+\bibitem{GLR} M.~P.~Garc\'ia del Moral, P.~Le\'on and A.~Restuccia. \emph{On the large \(N\) convergence of matrix models}. \arx{2606.07504}.
+\bibitem{HL} M.~B.~Hastings and T.~A.~Loring. \emph{Almost Commuting Matrices, Localized Wannier Functions, and the Quantum Hall Effect}. \arx{0910.5490}.
+\bibitem{Jer} R.~L.~Jerrard. \href{https://www.numdam.org/item/ASNSP_2002_5_1_4_905_0/}{\emph{A new proof of the rectifiable slices theorem}}. Ann.~Scuola Norm.~Sup.~Pisa (5) 1 (2002), 905--924.
+\bibitem{White} B.~White. \emph{Rectifiability of flat chains}. Ann.~Math.~150 (1999), 165--184. \arx{math/9907209}.
+\bibitem{BMS} M.~Bordemann, E.~Meinrenken and M.~Schlichenmaier. \emph{Toeplitz Quantization of K\"ahler Manifolds and \(gl(N)\), \(N\to\infty\)}. \arx{hep-th/9309134}.
+\bibitem{BT} M.~Schlichenmaier. \emph{Berezin--Toeplitz Quantization for Compact K\"ahler Manifolds. A Review of Results}. \arx{1003.2523}. Especially Theorem 3.3 and Proposition 3.9.
+\bibitem{IKV} S.~Ibrahim, B.~Krishnamoorthy and K.~R.~Vixie. \emph{Flat Norm Decomposition of Integral Currents}. \arx{1411.0882}. See Theorem 2.5.
+\end{thebibliography}
+\end{document}
