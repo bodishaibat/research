@@ -1,8 +1,13 @@
 <p align="center">
-  <img src="assets/research.png" width="610" alt="Bodi Shaibat — Mathematics and Theoretical Physics. Research archive.">
+  <img src="assets/Bodi-Shaibat-Research.jpg" width="720" alt="Bodi Shaibat — Mathematics &amp; Theoretical Physics. Undergraduate at UNSW Sydney.">
 </p>
 
 <p align="center">
+  I’m an undergraduate at UNSW Sydney interested in pure mathematics and quantum gravity.
+</p>
+
+<p align="center">
+  <a href="https://bodishaibat.com/about/">About me</a> &nbsp;·&nbsp;
   <a href="CATALOGUE.md"><strong>All 19 preprints</strong></a> &nbsp;·&nbsp;
   <a href="VERIFICATION.md">Verification</a> &nbsp;·&nbsp;
   <a href="HISTORY.md">Release history</a> &nbsp;·&nbsp;
@@ -34,7 +39,7 @@ Can one relation collapse a group algebra to zero? The paper proposes a sharp se
 
 ## About this archive
 
-I’m Bodi Shaibat. This collection contains **19 preprints in 22 public versions**, with PDFs, LaTeX source and selected computational checks.
+This collection contains **19 preprints in 22 public versions**, with PDFs, LaTeX source and selected computational checks.
 
 I directed the research and used AI extensively. Codex developed mathematical arguments and drafted manuscripts. The individual records describe the contributions, the extent of human review and the status of each proposed proof. A successful calculation verifies only the step it tests.
 
