@@ -25,4 +25,4 @@ Section 6 works through the sphere example. Section 3 controls small eigenvalues
 **Authorship and review**  
 Bodi Shaibat directed the research. OpenAI Codex developed the mathematical arguments and drafted the paper. ChatGPT assisted with review and editing. The text is primarily AI-generated. Human verification is partial.
 
-[All preprints](../CATALOGUE.md) · [BibTeX](../references.bib) · [Release history](../HISTORY.md)
+[All preprints](../CATALOGUE.md) · [BibTeX](../references.bib) · [Citation and reuse](../CITATION.md) · [Corrections](../CORRECTIONS.md) · [Release history](../HISTORY.md)

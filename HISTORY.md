@@ -21,4 +21,4 @@ All four manuscripts present proposed proofs. The paper pages explain the scope 
 
 ## Revisions and corrections
 
-The [catalogue](CATALOGUE.md) links earlier files and the current edition. To report a possible error, [contact Bodi](https://bodishaibat.com/about/) with the paper identifier, version and page or equation number.
+See [corrections and errata](CORRECTIONS.md) for affected versions and the corresponding changes. The [catalogue](CATALOGUE.md) links earlier files and the current edition. To report a possible error, [contact Bodi](https://bodishaibat.com/about/) with the paper identifier, version and page or equation number.
