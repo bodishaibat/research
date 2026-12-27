@@ -1,0 +1,444 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[width=153mm,top=28mm,bottom=28mm,headheight=15pt,headsep=7.5mm,footskip=12mm,centering]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage{amsmath,amssymb,amsthm,needspace,fancyhdr,booktabs}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={What five gravitons see that four miss},pdfauthor={Bodi Shaibat},pdfsubject={Mathematical physics}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\itshape Bodi Shaibat}
+\fancyhead[CO]{\small\itshape Four and five gravitons}
+\linespread{1.025}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\jot}{4pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pub}[2]{\href{https://doi.org/#1}{#2}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-3ex plus -.7ex minus -.2ex}{1.35ex plus .25ex}{\normalfont\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-2.7ex plus -.7ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\l@section}[2]{\@dottedtocline{1}{0pt}{1.75em}{#1}{#2}}
+\renewcommand{\tableofcontents}{\par\medskip\centerline{\normalsize\bfseries Contents}\smallskip\begingroup\small\@starttoc{toc}\endgroup}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{thm}[theorem]{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{What five gravitons see that four miss}{opening}
+\begin{center}
+{\LARGE\bfseries What five gravitons see that four miss\par}
+\vspace{12pt}
+{\large Bodi Shaibat\par}
+\vspace{4pt}
+{\small Independent research \enspace$\cdot$\enspace Mathematics undergraduate, UNSW Sydney, Australia\par}
+\vspace{2pt}
+{\small \href{mailto:b.shaibat@student.unsw.edu.au}{b.shaibat@student.unsw.edu.au}
+\enspace$\cdot$\enspace \href{https://orcid.org/0009-0007-8783-7960}{ORCID 0009-0007-8783-7960}\par}
+\vspace{5pt}
+{\small\itshape Preprint, version 1.0\quad $\cdot$\quad 27 December 2026\par}
+\vspace{3pt}{\small \href{https://doi.org/10.5281/zenodo.25677588}{doi.org/10.5281/zenodo.25677588}\par}
+\end{center}
+\begin{abstract}
+Can four-graviton scattering detect the critical dimension of the superstring? We study the dimensionally continued type-II tree formulas with all external polarizations restricted to pure gravitons. For integers $D\ge 4$, we propose a proof that all positive-mass four-point residues are positive semidefinite on these states if and only if $D\le 11$. At $D=11$ a superposition of two-graviton states has zero norm at the first massive pole, yet its five-point residue against an explicit three-graviton state is nonzero. The stripped overlap is $4/9$ in our conventions. Common positive factorization of the two residues therefore requires $D\le 10$. The obstruction concerns the specified continuation of the amplitudes.
+\end{abstract}
+\tableofcontents
+\vfill
+\noindent\begin{minipage}{\linewidth}
+\footnotesize
+\emph{2020 Mathematics Subject Classification.} Primary 81T30. Secondary 81U20, 33C45.\par
+\smallskip
+\emph{Correspondence.} I welcome questions, corrections and references to related work. I would be happy to discuss the argument \href{mailto:b.shaibat@student.unsw.edu.au}{by email}.\par
+\smallskip
+\emph{Author contribution and use of AI.} Bodi Shaibat set the research direction. OpenAI Codex developed the mathematical arguments, wrote the computational checks and drafted the manuscript. ChatGPT assisted with review and editing. The text is primarily AI-generated.
+\end{minipage}
+\clearpage
+
+\section{What a fifth graviton can detect}\label{sec:input}
+
+A positive four-graviton residue gives a seminorm to superpositions of incoming pairs. If that norm is zero, any positive realization must send the superposition to the zero vector. A five-graviton residue then has to vanish on the same input, whatever three gravitons we put on the other side. In eleven dimensions these two requirements conflict for the standard continuation of the type-II tree formulas.
+
+The critical dimension of the superstring is known. The question here concerns the information retained after restricting the external particles to gravitons. Arkani-Hamed, Eberhardt, Huang and Mizera \cite{AEHM} analyse the first open pole and explain a difficulty with the closed tensor square. The same scattering axis occurs in its two factors. Moreover, positivity on pure tensors is weaker than positivity on their linear span. We test the full span of pure graviton pairs. The calculation of the mixed residue uses standard disk and sphere formulas \cite{MSS,MS,KLT}. Our proof for the higher levels adapts the recurrence method of Chen and Yin \cite{CY}.
+
+\subsection{Data and positive factorization}
+Take integer $D\ge4$, metric $(-,+,\ldots,+)$ and all momenta incoming. Write $s_{ij}=2p_i\cdot p_j$. Each graviton has a traceless symmetric polarization in the Euclidean transverse space $p^\perp/\mathbb R p$. Complex superpositions are allowed and the bra is conjugated. At a fixed timelike channel momentum, write $K$ for the physical four-point residue with a choice of positive normalization, and $L$ for the five-point residue in the same two-particle channel. The common-space requirement is that production vectors $P_2$ and $P_3$ in one positive Hilbert space obey
+\begin{equation}\label{eq:sew}
+ K(A,B)=\langle P_2 A,P_2 B\rangle,\qquad
+ L(A,C)=\langle P_2 A,P_3 C\rangle .
+\end{equation}
+Here $A,B$ are finite linear combinations of pairs and $C$ is a nonsingular triple. The proof uses only the vanishing consequence of the second identity on $\ker P_2$. No six-point residue is needed.
+
+\subsection{The continuation being tested}
+Use the massless type-II tree expressions as functions of Lorentz contractions in dimension $D$, with the same first positive squared mass $m$ in both channels. We specify the relevant conventions to make the question meaningful even when no positive theory is known. At four points the first residue is the product of the two open kernels in \eqref{eq:openfour}. At squared mass $Nm$ the extra factor, up to positive scale, is the square in Section~\ref{sec:allfour}. In the five-point formulas each polarization is expanded in left and right transverse vectors, and the result is extended by multilinearity.
+
+For the two orders $\rho,\tau$ of $2,3$, let $O^L_\rho$ and $O^R_\tau$ denote the open contributions with orders $1\rho45$, $1\tau54$. Use the Kawai--Lewellen--Tye pairing
+\begin{align}
+ G_5&=\sum_{\rho,\tau}O^L_\rho\,{\cal S}(\rho,\tau)\,O^R_\tau,\label{eq:refS}\\
+ {\cal S}(\rho,\tau)&=-
+ \prod_{i=2,3}\frac m\pi
+  \sin\left[\frac\pi m\left(s_{1i}+
+     \sum_{j<_\rho i,\ j<_\tau i}s_{ji}\right)\right].\notag
+\end{align}
+The sum inside the sine is over labels in $\{2,3\}$ preceding $i$ in both orders. An overall common phase or nonzero normalization of $G_5$ cannot affect the test. For each side the open amplitude is
+\begin{equation}\label{eq:polar}
+ O_P=Z_P\,b^{-1}Y .
+\end{equation}
+Here $Z_P$ is the row of two ordered disk integrals, $b$ its field-theory limit in the chosen bases, and $Y$ the column of ordered Yang--Mills trees. For the row carrying the pole we display the integrands, inverse matrix and tree rules in Section~\ref{sec:five}. The opposite row is regular there since 1 and 2 are nonadjacent. These formulas specify the amplitude input. Any other completion must be assessed with its own mixed residue.
+
+\section{Two incoming axes}
+\begin{thm}[First massive pole]\label{thm:critical}
+Suppose the first massive pole coefficients of just the four- and five-graviton trees agree with the formulas in Section~\ref{sec:input}, with consistent conventions for couplings and phases. Assume these coefficients factor through the same positive physical one-particle space, in the sense of \eqref{eq:sew} for two versus two and two versus three gravitons at that pole. Then $D\le10$. In $D\ge12$ the two-versus-two test already fails. In $D=11$ it has a nonzero input wave of zero norm whose mixed coefficient with three gravitons is nonzero.
+\end{thm}
+
+The hypothesis on the five-point coefficient requires neither the full six-point tensor nor an assumed count of massive states. A null vector of the two-body Gram kernel must pair to zero with every three-body production vector in a positive state space. We will need this elementary consequence of mixed sewing in the exceptional dimension. Further below we show why a first-pole test with pure gravitons at \emph{four} points alone misses precisely this dimension.
+
+\subsection{An elementary pair wave}
+
+Put $d=D-2$, $r=d+1$, and use units in which the first squared mass is $m=4$. The intermediate momentum is $(2,0)$ and each incoming momentum is $(1,\pm x)$ with $x$ a unit spatial vector in $\RR^r$. Write $e_a$ for a spatial coordinate vector and $E_{ab}=e_a e_b^t$. For each axis $x=e_i$ form the following real linear combination of two-graviton states,
+\begin{equation}\label{eq:axiswave}
+         \Xi_i=\sum_{\substack{a<b\\a,b\ne i}}
+             |x=e_i,\ H_{ab}, H_{ab}\rangle ,
+             \qquad H_{ab}=E_{aa}-E_{bb}.
+\end{equation}
+Both gravitons in each term have symmetric traceless transverse polarization. On expanding in the two chiral vector copies, the coefficient of the pair of vector labels $a,b$ on the two particles, \emph{the same labels on both copies}, is
+\begin{equation}\label{eq:axisweights}
+            w_{ab}=d\delta_{ab}-1,\qquad a,b\ne i.
+\end{equation}
+Indeed equal labels occur $d-1$ times and different ones occur once with negative sign.
+
+For use at the first pole, the open polarization kernel between $x,u,v$ and $y,w,z$, with $u,v\perp x$ and $w,z\perp y$, is
+\begin{align}
+ k={}&\big((x\cdot y)^2-1\big)(u\cdot v)(w\cdot z)
+          +2(u\cdot w)(v\cdot z)+2(u\cdot z)(v\cdot w)\notag\\
+    &+2(u\cdot v)(w\cdot x)(z\cdot x)
+          +2(w\cdot z)(u\cdot y)(v\cdot y)\notag\\
+    &+2\langle x\wedge u\wedge v,\ y\wedge w\wedge z\rangle .
+                                                        \label{eq:openfour}
+\end{align}
+We stripped a positive overall factor and chose the bra labels in reflected order. The exterior inner product is a determinant. This is the first-pole numerator of \cite[Eqs.~(2.3), (2.10)--(2.13)]{AEHM} with the reflected ordering. Equivalently, for a vector pair $A=uv^t$ set
+\begin{align}
+ \tau(A)&=\operatorname{tr} A,\quad
+ T_x(A)=A+A^t+\left(xx^t-\tfrac3r I\right)\tau(A),\quad
+ F_x(A)=x\wedge u\wedge v .\label{eq:TTF}
+\end{align}
+Then $k$ is the sum of the ordinary Frobenius pairing of the $T$'s, twice the exterior pairing of the $F$'s, and $(9/r-1)$ times the product of the traces. The closed kernel is the product of the two such kernels, with the same $x,y$ \cite[Eqs.~(2.17)--(2.21)]{AEHM}. For the diagonal polarizations above, we need only the square of \eqref{eq:openfour}.
+
+For $x=y=e_i$ the open kernel on the coordinate pairs $a,b$ and $c,l$ is $4\delta_{ac}\delta_{bl}$. Thus
+\[
+                  \langle\Xi_i,\Xi_i\rangle
+          =16\sum_{a,b\ne i}w_{ab}^2=16d^2(d-1).
+\]
+For $x=e_i$, $y=e_j$, $i\ne j$, consider the common transverse coordinate set, of size $d-1$.
+\begin{enumerate}
+\item For $a=b$ and $c=l$ the open value is
+$-1+4\delta_{ac}+2\delta_{ci}+2\delta_{aj}$. Its square is 9 in $d$ cases and 1 in all the others. The total weighted contribution is $(d-1)^2d(d+8)$.
+\item With only one equal pair the value vanishes.
+\item With both pairs unequal, either the same two common coordinates occur, in either order, or the sets of three indices in the exterior product agree, with $j$ in the first pair and $i$ in the second. Each nonzero square is 4 and the product of weights is 1. These cases contribute $8(d-1)(d-2)+16(d-1)$.
+\end{enumerate}
+Consequently
+\begin{equation}\label{eq:axisnorm}
+ \langle\Xi_i,\Xi_j\rangle=d^2(d-1)(d+7)\quad(i\ne j),\qquad
+ \|\Xi_1-\Xi_2\|^2=2d^2(d-1)(9-d).
+\end{equation}
+These computations use the regular polynomial pole coefficients, so even coincident forward directions can be reached by limits. If $D\ge12$ the sign is negative. If $D=11$, the putative positive production vectors of $\Xi_1$ and $\Xi_2$ must be equal.
+
+
+\section{The exceptional null wave at five points}\label{sec:five}
+
+Use all momenta incoming, with the three outgoing graviton momenta written with negative sign. Take incoming axis $i=1$ or $2$ and
+\begin{align}
+        p_1&=(1,e_i),\qquad p_2=(1,-e_i),\notag\\
+        p_3&=(-1/2,-e_3/2),\qquad p_4=(-2/3,-2e_4/3),\notag\\
+        p_5&=(-5/6,e_3/2+2e_4/3).
+                                                 \label{eq:critmom}
+\end{align}
+These momenta are null, sum to zero, and have no further tree poles. Give the three outgoing legs the genuine graviton polarizations
+\begin{equation}\label{eq:critpol}
+                    H_{15},\quad H_{15},\quad H_{16}.
+\end{equation}
+We calculate their overlap with the null wave. Only ordinary real momenta and real polarizations occur.
+
+Set
+\[
+ a=s_{12}/m,\quad b=s_{13}/m,\quad c=s_{23}/m,\quad
+ d'=s_{24}/m,\quad e=s_{34}/m,\quad B=b+c .
+\]
+In \eqref{eq:refS} take root 1 and spectators 4 and 5. In each list the only order with a 12 pole starts with $1,2,3$. If either side has this order its sine factor for 2 vanishes at $a=-1$. Therefore only the product of the two pole terms contributes, with a common nonzero prefactor proportional to $\sin(\pi B)$ from label 3. The relevant open amplitudes have orderings $12345$ and $12354$.
+
+Here is an explicit evaluation of the first. In \eqref{eq:polar} use Yang--Mills orders $12345,13245$, test words $12354,13254$, and let $z_1=0,z_2=u,z_3=v,z_4=1,z_5=\infty$. Up to the common factor $m^{-2}$ the two disk integrands are the entries of
+\begin{equation}
+   u^a v^b(v-u)^c(1-u)^{d'}(1-v)^e
+     \left(\frac{-1}{u(v-u)},\frac1{v(v-u)}\right)\dd u\,\dd v,
+                  \qquad 0<u<v<1 .
+\end{equation}
+The coefficient of $1/(a+1)$ is
+\begin{equation}
+          {\rm B}(B-1,e+1)
+            \left(c-1+d'\frac{B-1}{B+e},\ 1\right).
+\end{equation}
+Indeed the 12 boundary is $u=0$ at fixed $v$. The first component requires the linear term in the regular part there and the second the constant term. Integrating in $v$ gives the displayed beta function and the ratio of consecutive such functions. The extraction can first be performed with the other exponents in a convergence region, or in the coordinates $u/v,v$ where the corner is resolved, and then continued meromorphically.
+
+Multiply this row by the field inverse
+\[
+           -m^2\begin{pmatrix} a(b+c)&ab\\ ab&b(a+c)\end{pmatrix}
+\]
+at $a=-1$. The result gives the following open coefficient, omitting its common nonzero multiplier $\operatorname{B}(B-1,e+1)(B-1)/(B+e)$,
+\begin{equation}\label{eq:critR}
+       R=\big(c(B+e)+d' B\big)Y(12345)+b d' Y(13245).
+\end{equation}
+Write $R'$ for the expression with legs 4 and 5 exchanged everywhere, including in $d',e$. At \eqref{eq:critmom} one has $b=c=1/4$, $B=1/2$, $(d',e)=(1/3,-1/6)$ or $(5/12,-1/3)$ for $R$ or $R'$. Both omitted multipliers are finite and nonzero. They are independent of $i$ and of all polarizations.
+
+
+We detail the rational calculation of $R R'$ to make its sign and zero tests reproducible. Use the following common normalization of $Y$ for both entries, where a single overall nonzero factor in the field normalization is immaterial. Denote a leg by $(p,u)$, including a possibly off-shell transverse current. For $(p,u),(q,v)$ form the pair current
+\[
+          \left(p+q,\
+       \frac{(u\cdot v)(p-q)+2(q\cdot u)v-2(p\cdot v)u}{(p+q)^2}\right).
+\]
+Write $(12)$ for the corresponding current of the first two legs in the chosen order. The elementary vertices in this normalization are
+\begin{align}
+ V_3((p,u),(q,v),(k,w))
+     &=(u\cdot v)(p-q)\cdot w+(v\cdot w)(q-k)\cdot u\notag\\
+     &\quad +(w\cdot u)(k-p)\cdot v,\notag\\
+ V_4(u,v,w,z)
+     &=2(u\cdot w)(v\cdot z)-(u\cdot v)(w\cdot z)
+                         -(u\cdot z)(v\cdot w).
+\end{align}
+Use the usual sum of five cubic trees and five trees with one quartic vertex,
+\begin{equation}\label{eq:critYM}
+       Y(12345)=\sum_{\rm cyclic}
+          \left(V_3((12),(34),5)+V_4((12),3,4,5)\right),
+\end{equation}
+where $V_4$ uses only the vector entries. These are the color-ordered Yang--Mills rules, with factors at cubic vertices absorbed into the normalization. The relative coefficient of the quartic terms follows either from the commutator square in the action or by the Ward identity.
+
+For a tuple $L=(l_3,l_4,l_5)$ of outgoing vector labels write $R_{ab}(i,L)$ for \eqref{eq:critR} at incoming labels $a,b$, and similarly for $R'$. Define
+\[
+       f_i(L)=\sum_{a,b\ne i}(9\delta_{ab}-1)\,
+                              R_{ab}(i,L)R'_{ab}(i,L).
+\]
+The complete table, scaled by 324, is
+\begin{equation}\label{eq:critTab}
+\begin{array}{c|rrrrrrrr}
+     L&111&116&151&156&511&516&551&556\\ \hline
+     324f_1&121&72&45&36&40&36&36&72\\
+     324f_2&13&72&45&0&40&0&72&72 .
+\end{array}
+\end{equation}
+For example at $111$, $i=1$, the only nonzero $R_{ab}$ occur at $34,43$ with values $-11/18,11/18$. At $i=2$ the only nonzero entries are $13,31$ with $1/9$ and $14,41$ with $-1/6$. The primed values in this example are $-1/2$ times the unprimed ones. Direct substitution of \eqref{eq:critYM} gives the table. An exact enumeration is included in \texttt{anc/critical\_checks.py}.
+
+For each tuple use the sign from expanding \eqref{eq:critpol}, namely $(-1)$ to the number of entries different from 1. The signed sum of $f_1-f_2$ is
+\[
+                     \frac{108+36+36-36}{324}=\frac49 .
+\]
+The other factors in the five-point pole coefficient are common and nonzero. This contradicts the required vanishing of the mixed coefficient for $\Xi_1-\Xi_2$. The argument proves Theorem~\ref{thm:critical}. \hfill$\square$
+
+
+\section{Positivity on all pure graviton pairs}
+
+\begin{prop}\label{prop:critsharp}
+At $D=11$ the first massive four-point pole kernel is positive semidefinite on all pure graviton pairs. It is indefinite if the full massless NS--NS tensor product is allowed. For $4\le D\le10$ it is positive semidefinite on the full product.
+\end{prop}
+\begin{proof}
+Write $\gamma=9/r-1$. The last assertion follows from \eqref{eq:TTF} since $\gamma=9/r-1\ge0$. For the full-product failure at $D=11$ take the pair $\Theta_i$ on axis $i$ with both polarizations given by the transverse identity. Its weights replacing \eqref{eq:axisweights} are all one. The preceding elementary enumeration gives
+\[
+       \langle\Xi_i,\Theta_i\rangle=0,\qquad
+       \langle\Xi_j,\Theta_i\rangle=d(d+8)(d-1)-8d(d-1)=d^2(d-1)
+                      \quad (j\ne i).
+\]
+This is an inadmissible overlap of the zero-norm difference in \eqref{eq:axisnorm}.
+
+For the pure problem we prove a lower bound on every kernel norm. Use complex polarizations and the Hermitian form obtained by crossing and conjugating. It suffices to span the pair data by rank-one null polarizations $u\otimes u$, $v\otimes v$, where $u^t u=v^t v=0$ and $x^t u=x^t v=0$, since $(e_i\pm i e_j)^{\otimes2}$ span the complex traceless symmetric tensors in any transverse orthonormal basis. In each term of a linear combination of such pairs the two open factors have the same $A=uv^t$. Write $T=T_x(A)$ and $F=F_x(A)$. Use square brackets for summing the indicated expression over the terms with their \emph{linear} coefficients, possibly at different axes. By the pointwise tensor product formula the kernel norm is
+\begin{align}
+ &\gamma^2 |[\tau^2]|^2+2\gamma\|[\tau T]\|^2+
+       4\gamma\|[\tau F]\|^2\notag\\
+ &\quad +\|[T\otimes T]\|^2+4\|[F\otimes F]\|^2+
+                               4\|[T\otimes F]\|^2.        \label{eq:critlower}
+\end{align}
+All displayed norms are ordinary positive Hilbert norms on the indicated tensor spaces. The individual brackets need not vanish when the whole expression does.
+
+Let $\operatorname{tf}$ denote symmetrization and trace removal on two indices. On the indicated tensor product spaces define the contractions
+\begin{align}
+ C_2(T\otimes T')&=\operatorname{tf}(TT'),\notag\\
+ C_3(F\otimes F')&=\operatorname{tf}
+               \left(\tfrac12\sum_{a,b} F_{iab}F'_{jab}\right)_{ij},
+                                                        \label{eq:threecontr}\\
+ C_{23}(T\otimes F)&=T^{[3]} F,\notag
+\end{align}
+where $T^{[3]}$ is the sum of its actions in each of the three slots of a three-form. Put $D_0=A+A^t+\tau xx^t$, so $T=D_0-3\tau I/r$. The null and transverse conditions give $D_0^2=\tau D_0$ and $D_0$ acts by $\tau$ on $x,u,v$. Direct exterior contraction gives $\tfrac12\sum_{a,b}F_{iab} F_{jab}=-\tau(D_0)_{ij}$. Thus on these pair data the contractions are
+\begin{equation}
+ C_2(T\otimes T)=(1-6/r)\tau T,\quad
+ C_3(F\otimes F)=-\tau T,\quad
+ C_{23}(T\otimes F)=(3-9/r)\tau F .
+\end{equation}
+
+The squared operator norms of these three contractions are
+\begin{equation}\label{eq:norm23}
+     k_2=\frac{(r-2)(r+4)}{4r},\qquad
+     k_3=\frac{(r-2)(r-3)}{2},\qquad
+     k_{23}=\frac{3(r-3)(r+2)}{2r}.
+\end{equation}
+Here is a direct verification. For the first two adjoints act on a real traceless diagonal matrix of norm one with diagonal $s_i$. For $C_2^\dagger$, the squared norm on off-diagonal symmetric units is $\sum_{i<j}(s_i+s_j)^2/4=(r-2)/4$. The diagonal contribution is the squared Frobenius norm of $P\operatorname{diag}(s_i)P$, where $P$ removes the constant vector, giving $1-2/r$. For $C_3^\dagger$ it is $\sum_{i<j<k}(s_i+s_j+s_k)^2=(r-2)(r-3)/2$. Real orthogonal diagonalization and then complexification give the claims on the full spaces. For $C_{23}^\dagger$ use a coordinate three-form. The diagonal traceless matrices contribute $3-9/r$ by projection of its three-label indicator. A normalized off-diagonal symmetric unit contributes $1/2$ exactly when one index lies in the triple, adding $3(r-3)/2$. The distinct coordinate three-forms have orthogonal images by sign reflections, proving the remaining claim.
+
+Using \eqref{eq:threecontr} on the sums in \eqref{eq:critlower} gives a lower bound of
+\begin{align}
+ \gamma^2|[\tau^2]|^2
+ &+\left(2\gamma+\frac{(1-6/r)^2}{k_2}+\frac{4}{k_3}\right)\|[\tau T]\|^2\notag\\
+ &+4\left(\gamma+\frac{(3-9/r)^2}{k_{23}}\right)\|[\tau F]\|^2 .
+\end{align}
+At $r=10$ the coefficient of $\|[\tau T]\|^2$ is zero and the coefficient of $\|[\tau F]\|^2$ is one. This proves positivity on all pure pairs despite the negative open scalar coefficient.
+\end{proof}
+
+
+
+\section{Four-graviton residues at every mass level}\label{sec:allfour}
+
+A stronger question about Theorem~\ref{thm:critical} is whether the exceptional dimension already fails positivity at some \emph{other} four-point pole. We find that it passes this entire sequence of tests.
+
+\begin{thm}[The four-point bound]\label{thm:allfour}
+For the dimensionally continued massless type-II formulas at four points, with external polarizations restricted to pure gravitons, every positive-mass two-body residue is a positive semidefinite kernel if and only if $4\le D\le11$, among integer dimensions $D\ge4$. For the full massless NS--NS tensor product the upper limit is instead ten. In particular these four-point tests at every level cannot alone give the five-point conclusion of Theorem~\ref{thm:critical}.
+\end{thm}
+
+The candidate at eleven dimensions is only a four-point example for pole positivity. Its failure at the first five-point pole prevents any interpretation as a positive all-tree sector with the same formulas.
+
+\subsection{A scalar statement in dimension eleven}
+
+In the massive rest frame write $x$ for the cosine of the angle between the two pair axes. Let
+\begin{equation}\label{eq:scalarRN}
+ R_N(x)=\prod_{a=1}^{N-1}(Nx+N-2a),\qquad N=1,2,\ldots .
+\end{equation}
+Apart from nonzero constants these are the scalar open residue polynomials. By the gamma recurrence in the open four-point amplitude, and the four-point KLT formula, the closed residue at squared mass $Nm$ is the polarization kernel of the first level times $R_N(x)^2$ and a positive factor. Equivalently see \cite[Sec.~2]{AEHM}. To check the sign, interchanging the two crossed invariants on the pole replaces $x$ by $-x$, which multiplies $R_N$ by $(-1)^{N-1}$. This cancels the same relative sign in the derivative of the sine factor. The polarization numerator is homogeneous in the momenta on a rescaling of all energies. The only new angular factor is therefore this scalar square.
+
+\begin{lem}\label{lem:scalar11}
+For $\lambda=4$, the expansion of $R_N$ in $C_j^\lambda$ has nonnegative coefficients for $N\ge12$. For $N=1,\ldots,11$ the expansion of $R_N^2$ has nonnegative coefficients.
+\end{lem}
+
+Here $C_j^\lambda$ are Gegenbauer polynomials in the convention $C_0^\lambda=1$ and $C_1^\lambda=2\lambda x$. The proof uses the Bessel recurrence and finite first-exit method of Chen and Yin \cite{CY}. Their target is the open bosonic amplitude at its critical dimension. Here the superstring polynomial is being tested above its open positivity range. Different parameters give a three-step certificate for the large levels and an explicit finite set where squaring is needed.
+
+\begin{proof}
+For $N\ge1$ the residue substitution $u=e^{2z}-1$ gives
+\begin{equation}
+ \frac{R_N(x)}{(N-1)!}
+    =[z^{N-1}]\left(\frac{z}{\sinh z}\right)^N e^{Nxz}
+    =2^{N-1}\binom{N(x+1)/2-1}{N-1}.
+\end{equation}
+In the expansion of the exponential $e^{t x}$ the coefficient of $C_j^4$ is
+\[
+ \frac{6t^j}{2^j(j+3)!}
+     \sum_{k\ge0}\frac{(t^2/4)^k}{k!(j+5)_k} ,
+\]
+with the rising factorial in the denominator. This is the plane-wave expansion of \cite[Eq.~(9)]{CY}. It follows also by differentiation in $t$ and the multiplication rule
+\begin{equation}\label{eq:mul4}
+         xC_j^4=\frac{j+1}{2j+8}C_{j+1}^4+
+                    \frac{j+7}{2j+8}C_{j-1}^4,\qquad C_{-1}^4=0 .
+\end{equation}
+Only $j=N-1-2\ell\ge0$, $\ell\ge0$, need be considered. Put $c=N=j+2\ell+1$ and set
+\begin{equation}
+       h(z)=\left(\frac z{\sinh z}\right)^c
+           \sum_{k\ge0}\frac{(c^2z^2/4)^k}{k!(j+5)_k}
+               =\sum_{p\ge0} h_p z^{2p}.
+\end{equation}
+The coefficient of $C_j^4$ in $R_N$ is the positive prefactor $(N-1)!\,6N^j/(2^j(j+3)!)$ times $h_\ell$.
+
+With $\partial=z\,\dd/\dd z$ and $A=c(z\coth z-1)$, the series satisfies
+\[
+             \left[(\partial+A)(\partial+A+2j+8)-c^2 z^2\right] h=0 .
+\]
+Indeed conjugation removes the prefactor and the remaining coefficients have the displayed hypergeometric ratio. Multiply by $\sinh^2 z$. Its coefficient at $z^{2r}$ is $w_r=2^{2r-1}/(2r)!$ for $r\ge1$. Also $[z^{2r}]z\sinh z\cosh z=r w_r$. For $r\ge2$ the coefficients of $(\partial A)\sinh^2 z$ and $(A^2-c^2z^2)\sinh^2 z$ are respectively $crw_r$ and $c^2(1-2r)w_r$. At $r=1$ both are zero. Equating the coefficient at $z^{2p+2}$ for $p=\ell-d>0$ gives
+\begin{align}
+ D_d h_{\ell-d}&=\sum_{a=1}^{\ell-d} W_a M_{d,a}\,h_{\ell-d-a},
+                    & h_0&=1,\label{eq:superrec}\\
+ D_d&=4(\ell-d)(\ell-d+j+4),&
+ W_a&=\frac{2^{2a+1}}{(2a+2)!},\notag\\
+ M_{d,a}&=c^2+c\big((4d+4a-7)a-1\big)-4Q(Q+j+4),
+                    & Q&=\ell-d-a .\notag
+\end{align}
+For $d\ge1$ and $a\ge1$ the bracket multiplying $c$ is nonnegative, and
+\[
+      c^2-4Q(Q+j+4)=4Q(2d+2a-3)+(j+2d+2a+1)^2>0.
+\]
+Hence $h_0,\ldots,h_{\ell-1}$ are positive by induction. At $d=0$ the term with $a=1$ need not have the right sign.
+
+
+For $\ell=0$ the sign is immediate. For $\ell=1$ the sign is that of $(j+3)(j-1)$. For $\ell=2$, multiplying $h_2$ by $45 D_0 D_1$ gives
+\[
+                    5j^4+68j^3+278j^2+180j-675 .
+\]
+Both cases are positive for $N\ge12$.
+
+For $\ell\ge3$ expand \eqref{eq:superrec} starting at $d=0$ until the first depth $s\ge3$ is reached in each term. Factoring $W_s/(720 D_0 D_1 D_2)$ gives
+\begin{equation}
+     h_\ell=\sum_{s=3}^\ell
+                \frac{W_s\,P(s,\ell-s,j)}{720 D_0D_1D_2} h_{\ell-s},
+\end{equation}
+where in the following integer polynomial put $\ell=s+q$, $H=(2s+2)(2s+1)$ and use \eqref{eq:superrec} with this value of $\ell$ to obtain
+\begin{align}
+ P(s,q,j)={}&720D_1D_2 M_{0,s}
+         +60 H M_{0,1}D_2 M_{1,s-1}\notag\\
+   &+H(2s)(2s-1)(2M_{0,2}D_1+5M_{0,1}M_{1,1}) M_{2,s-2}.
+                                                   \label{eq:exit11}
+\end{align}
+Indeed the steps before the last one are empty, $1$, $2$, or $1,1$.
+
+We give the finite coefficient certificate. Substitute the listed triples into \eqref{eq:exit11} with $X,Y,Z$ independent and nonnegative. Expand by ordinary integer polynomial multiplication. In each row the minimum among nonzero coefficients is positive. The constant term vanishes in the first row, which causes no problem for the required weak inequality.
+\begin{equation}
+\begin{array}{c|r|r|r|r}
+ (s,q,j)&\#&\min&\text{constant}&\text{sum}\\ \hline
+ (3+X,Y,1+Z)&181&80&0&14678654400\\
+ (5+X,Y,Z)&182&80&1515591000&381810917376\\
+ (3,3+Y,Z)&26&8400&457805520&5666734080\\
+ (4,2+Y,Z)&26&11520&814730400&21459271680
+\end{array}
+\end{equation}
+The full expansion and check of every coefficient are in \texttt{anc/gegenbauer\_checks.py}. For a separate short way to reproduce it, represent a polynomial by a table indexed by triples of exponents. Initialize each variable with its unit triple and coefficient one, constants at the zero triple. Multiply by adding exponents pairwise, multiplying their coefficients and summing over equal triples. Compute $D_1,D_2$ and the six $M$ entries in \eqref{eq:exit11} from \eqref{eq:superrec}, then evaluate the three displayed terms and add. The first row covers every $j\ge1$. If $j=0$ and $N\ge12$ then $\ell\ge6$, so $s=3,4$ give $q\ge3,2$ respectively, and all $s\ge5$ are already covered. This proves the first assertion.
+
+For the finite levels start with the coefficient vector of 1. Multiply successively by $Nx+N-2a$, $1\le a<N$, using \eqref{eq:mul4}, then repeat that list of factors to square. The finite exact check in the same file gives the only negative coefficients before squaring for $N\le11$ at
+\[
+                    (N,j)=(3,0),(5,0),(6,1),(7,0),(9,0),(11,0).
+\]
+After squaring at these and all other levels through eleven, every even spin from zero to $2N-2$ has a strictly positive coefficient, and odd spins vanish. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:allfour}]
+In $D=11$ the axes lie on $S^9$ and the angular parameter is $(D-3)/2=4$. Each Gegenbauer kernel is positive semidefinite by the spherical harmonic addition theorem. Products of positive kernels are positive by taking tensor products of the corresponding feature vectors. Lemma~\ref{lem:scalar11} thus gives positivity of every scalar square on this sphere. Proposition~\ref{prop:critsharp} gives positivity of the polarization kernel for pure gravitons at the first pole. Their product is the stated higher residue up to a positive factor. Restricting the axes to a lower-dimensional subspace preserves the scalar statement. The full massless product for $D\le10$ also has positive first-level polarization kernel, so the same reasoning applies. The upper exclusions at four points are just \eqref{eq:axisnorm} and the traced pair in Proposition~\ref{prop:critsharp}.
+\end{proof}
+
+This separation uses the entire sequence of polarized massive pole tests at four points. It does not show that \emph{every} proposed four-point constraint would permit eleven dimensions, or that a different five-point completion could never meet positive sewing. It shows an obstruction for the specified five-point continuation that is invisible to all of these four-point positivity tests.
+
+
+\section{Checks and scope}
+The two programs in the accompanying source archive use Python's standard library. Run them with assertions enabled. The first evaluates the pair norms and the mixed residue using rational arithmetic and checks the sensitivity to the relative sign of the quartic vertex. The second expands the finite polynomial certificate and computes the low angular coefficients. The scripts test the stated formulas. The choice of amplitude and the passage from a sequence of inequalities to the all-level result are explained in the text.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{AEHM} N.~Arkani-Hamed, L.~Eberhardt, Y.-t.~Huang and S.~Mizera.
+\emph{On Unitarity of Tree-Level String Amplitudes}. \arxiv{2201.11575}.
+\bibitem{MSS} C.~R.~Mafra, O.~Schlotterer and S.~Stieberger.
+\emph{Complete N-Point Superstring Disk Amplitude I. Pure Spinor Computation}. \arxiv{1106.2645}.
+\bibitem{MS} C.~R.~Mafra and O.~Schlotterer.
+\emph{Tree-level amplitudes from the pure spinor superstring}. \arxiv{2210.14241}.
+\bibitem{KLT} H.~Kawai, D.~C.~Lewellen and S.-H.~H.~Tye.
+\emph{A relation between tree amplitudes of closed and open strings}. Nucl.~Phys.~B 269 (1986), 1--23.
+\bibitem{CY} Q.~Chen and Y.~Yin. \emph{Exact All-Level Positivity of the Bosonic Veneziano Amplitude}. \arxiv{2608.25183}.
+\end{thebibliography}
+\end{document}

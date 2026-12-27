@@ -1,5 +1,24 @@
 [
   {
+    "id": "2612.09089v1",
+    "title": "What five gravitons see that four miss",
+    "author": "Bodi Shaibat",
+    "pages": 11,
+    "date": "2026-12-27",
+    "latest": true,
+    "record": "https://hexagonmath.org/2612.09089v1",
+    "hexagon_license": "HEX NOAI 1.0",
+    "source": "https://hexagonmath.org/src/2612.09089v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.09089v1",
+    "folder": "papers/2612.09089/v1/",
+    "files": [
+      "main.tex",
+      "paper.pdf",
+      "anc/critical_checks.py",
+      "anc/gegenbauer_checks.py"
+    ]
+  },
+  {
     "id": "2612.09060v1",
     "title": "From matrices to membranes with integer multiplicity",
     "author": "Bodi Shaibat",
