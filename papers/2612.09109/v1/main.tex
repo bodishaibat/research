@@ -1,0 +1,3309 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[width=153mm,top=28mm,bottom=28mm,headheight=15pt,headsep=7.5mm,footskip=12mm,centering]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace,fancyhdr,booktabs}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={Which bound states survive the massless limit? The Kac-Smilga count in supersymmetric matrix quantum mechanics},pdfauthor={Bodi Shaibat},pdfsubject={Mathematical physics}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\itshape Bodi Shaibat}
+\fancyhead[CO]{\small\itshape The Kac--Smilga count}
+\linespread{1.025}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\jot}{4pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pub}[2]{\href{https://doi.org/#1}{#2}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-3ex plus -.7ex minus -.2ex}{1.35ex plus .25ex}{\normalfont\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-2.7ex plus -.7ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\l@section}[2]{\@dottedtocline{1}{0pt}{1.75em}{#1}{#2}}
+\renewcommand{\tableofcontents}{\par\medskip\centerline{\normalsize\bfseries Contents}\smallskip\begingroup\small\@starttoc{toc}\endgroup}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{thm}[theorem]{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\Lfr}{\mathfrak l}
+\newcommand{\nfr}{\mathfrak n}
+\newcommand{\tfr}{\mathfrak t}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\Spn}{\operatorname{Spin}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\|#1\|}
+\providecommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\claim}[2]{\par\needspace{4\baselineskip}\medskip\noindent\textbf{#1. #2.}\quad}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textit{#1.}\quad}
+\DeclareMathOperator{\skewp}{skew}
+\DeclareMathOperator{\sym}{sym}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{Which bound states survive the massless limit?}{opening}
+\begin{center}
+{\LARGE\bfseries Which bound states survive the massless limit?\par}
+{\large The Kac--Smilga count in supersymmetric matrix quantum mechanics\par}\vspace{12pt}
+{\large Bodi Shaibat\par}
+\vspace{4pt}
+{\small Independent research \enspace$\cdot$\enspace Mathematics undergraduate, UNSW Sydney, Australia\par}
+\vspace{2pt}
+{\small \href{mailto:b.shaibat@student.unsw.edu.au}{b.shaibat@student.unsw.edu.au}
+\enspace$\cdot$\enspace \href{https://orcid.org/0009-0007-8783-7960}{ORCID 0009-0007-8783-7960}\par}
+\vspace{5pt}
+{\small\itshape Preprint, version 1.0\quad $\cdot$\quad 27 December 2026\quad $\cdot$\quad \href{https://doi.org/10.5281/zenodo.25678328}{doi:10.5281/zenodo.25678328}\par}
+\end{center}
+\begin{abstract}
+A mass deformation traps states that can escape to infinity when the mass vanishes. How many zero-energy states remain square integrable? We propose a proof of the Kac--Smilga count for supersymmetric matrix quantum mechanics with sixteen supercharges and any fixed compact semisimple metric Lie algebra. With inner gauge invariance and the specified fermion lift, the flat kernel carries the permutation representation on conjugacy classes of $\mathfrak{su}(2)$ homomorphisms whose Lie algebra centralizer is zero. Every such state is even. We compare the massive spectrum with the motion of separated clusters and exclude loss of norm at intermediate distances. A spatial cutoff then recovers the projection onto the flat kernel in operator norm, with error $O(\sqrt m)$ at radius $m^{-1/4}$ in units of coupling one.
+\end{abstract}
+\medskip
+\noindent\textit{The test in $\mathfrak{so}(8)$.}
+The mass deformation gives twelve ground states. Which linear combinations remain near the origin as the trap weakens? Let $P_m$ project onto this ground space and let $X_R$ measure whether the configuration lies in the ball of radius $R$. The proposed limit for the twelve eigenvalues on $\operatorname{ran} P_m$ is
+\[
+ \operatorname{spec}\big(P_m X_{m^{-1/4}}P_m\big|_{\operatorname{ran}P_m}\big)
+ \ \longrightarrow\
+ \big(1,1,\underbrace{0,\ldots,0}_{10}\big)
+ \qquad(m\downarrow0),
+\]
+where eigenvalues are listed with multiplicity. The two-dimensional space selected by the large eigenvalues converges to the flat ground space. The other ten dimensions describe separated clusters. Section~\ref{sec:kscount} gives the subtraction for every diagram symmetry.
+\vfill
+\noindent\begin{minipage}{\linewidth}
+\footnotesize
+\emph{2020 Mathematics Subject Classification.} Primary 81Q10. Secondary 81T60, 17B20.\par
+\smallskip
+\emph{Correspondence.} I welcome questions, corrections and references to related work. I would be happy to discuss the argument \href{mailto:b.shaibat@student.unsw.edu.au}{by email}.\par
+\smallskip
+\emph{Author contribution and use of AI.} Bodi Shaibat set the research direction. OpenAI Codex developed the mathematical arguments, wrote the computational checks and drafted the manuscript. ChatGPT assisted with review and editing. The text is primarily AI-generated.
+\end{minipage}
+\clearpage
+
+\tableofcontents
+\vspace{2.1em}
+\noindent\textit{Guide to the argument}\par
+\smallskip
+\noindent The count rests on two descriptions of a single finite-dimensional space. At positive mass, \eqref{eq:main} describes the action of the symmetries on the ground space by their action on the wells. In the small-mass limit, \eqref{eq:kslimitker} expresses the same representation as a sum over clusters. Comparing these formulas in Section~\ref{sec:kscount} gives the proposed count.
+\medskip
+
+\noindent To examine the limiting argument, start with \eqref{eq:ksnorm}. Its proof needs both the construction of an approximate state in each channel, \eqref{eq:kslift}, and an estimate on what can remain orthogonal to those states, \eqref{eq:ksball}. The first uses a correction in the transverse oscillator. The second uses induction on rank.
+\medskip
+
+\noindent For a direct test of survival, see Corollary~\ref{cor:cutoff}. It uses the positive-mass gap and the flat local estimate. It does not require the numerical count.
+\medskip
+
+\noindent To check the discrete symmetries, compare the filled fermion line in Section~4 with the transverse line in Section~11. The triality example in Section~\ref{sec:kscount} illustrates why the signs matter.
+\clearpage
+\section{The threshold question}
+A quadratic trap can bind particles which would be free to separate in the original problem. Removing it changes the question from counting isolated minima to controlling square-integrable states at the edge of continuous spectrum. For a nonabelian gauge algebra there are several ways to separate, since a cluster may itself carry a normalizable state. Even if all candidate clusters are known, a sequence of unit vectors might spread over distances between two of the proposed scales.
+
+\begin{theorem}[Proposed equivariant threshold count]\label{thm:main}
+Fix a compact semisimple real metric Lie algebra $\g$ and use the Hamiltonian defined in \eqref{eq:D} with $h=1,m=0$ and the inner gauge condition below. Let $\mathcal E_*(\g)$ consist of the inner conjugacy classes of homomorphisms $\su(2)\to\g$ whose Lie algebra centralizer vanishes. With the exterior action on fermions specified below, the proposed isomorphism is
+\[
+ \ker_{L^2} H(1,0)\simeq \C[\mathcal E_*(\g)]
+\]
+as a representation of the metric automorphisms modulo inner automorphisms. The right side has its permutation action. Every vector is even and invariant under $\Spn(9)$.
+\end{theorem}
+
+For $\su(N)$, $N\ge2$, the prediction is one state. Orthogonal and symplectic algebras instead give partitions into distinct odd and distinct even parts of the respective defining dimensions. In the order $G_2,F_4,E_6,E_7,E_8$ one obtains $2,4,3,6,11$. Kac and Smilga gave the numerical pattern and its interpretation in terms of distinguished homomorphisms \cite{KS}. The question pursued here is whether the full normalizable kernel, with the finite group action retained, follows from the Hamiltonian. An isomorphism of representations does not pick canonical wavefunctions.
+
+\paragraph{What survives.}
+Let $P_m$ project onto $\ker H(1,m)$ in the original, unscaled coordinates. A family of massive vacua may be rotated by an arbitrary unitary inside each degenerate ground space. We therefore ask for a subspace that can be distinguished without following any particular basis. If $X_R$ is the indicator of the ball $|x|\le R$, the proposed estimate is
+\[
+ \big\|P_mX_{m^{-1/4}}P_m-P_0\big\|=O(\sqrt m)
+ \qquad (m\downarrow0).
+\]
+The large eigenvalues of the compressed position measurement select the surviving subspace. Corollary~\ref{cor:cutoff} gives the argument and the range of other radii.
+
+\paragraph{How the subtraction works.}
+The argument has three parts. First the massive calculation M1--M5 counts all homomorphism classes, including the zero map. Next the comparison at a large length $L$ identifies all the states that can escape. For a proper Levi algebra $\mathfrak l=\mathfrak z\oplus\mathfrak s$ the center $\mathfrak z$ carries an abelian oscillator, while the derived algebra $\mathfrak s$ carries its own flat kernel. The normalizer takes invariants in this product. Finally KS16--KS18 compare the resulting direct sum with a partition of the homomorphisms by centralizer type. Induction on rank cancels precisely the contributions with nonzero centralizer.
+
+The main analytic issue occurs before the subtraction. A construction of test vectors gives only one side of the comparison. KS9--KS11 treat concentration on successively smaller strata and KS14 tests compactness on arbitrary sequences of bounded rescaled energy. An omitted state at either step would affect the conclusion. The finite exceptional certificates in KS19 concern the Lie algebra calculation alone.
+
+\paragraph{Earlier work.}
+The deformation uses the plane-wave matrix model \cite{BMN,Expansion}. The massive multiplet and index questions have been studied in \cite{Protected,Super,Chang}. Sethi and Stern and Hasler and Hoppe proved the relevant spin invariance results \cite{SS,HH}. See also the asymptotic analysis for the rank-one system \cite{FG} and the work on orientifold points and continuum contributions \cite{HKR,LY,LYO}. Our strategy follows the $SU(N)$ threshold preprint \cite{T}, denoted by T below. In particular the normal oscillator, corrected lifts and exclusion of intermediate scales have direct antecedents in that work. The additional issues here concern arbitrary compact root systems, the stabilizer of each channel and the resulting finite group representations. All limits are at fixed algebra. In Sections 2--5 $H$ denotes the positive-mass Hamiltonian. From Section 6 onward an unqualified $H$ denotes the flat one.
+\section{Conventions and the closed operators}
+\label{sec:conv}
+
+Take a real compact Lie algebra $\g$ with positive invariant metric.
+Use the real bracket, which on Hermitian matrices is $(XY-YX)/i$.
+Let $K=\operatorname{Int}(\g)$,
+$L=\operatorname{Aut}_{\rm iso}(\g)$ and $\Gamma=L/K$.
+The full space is $L^2(Y)\otimes\F$, $Y=\g^9$. Physical vectors are
+$K$-invariant under simultaneous action on the argument and Clifford
+fiber. There is no further quotient here. An additional compact component
+projection can be taken at the end.
+The center is orthogonal to the derived algebra, $K$ acts trivially on
+the center, and $L$ is compact. For semisimple $\g$, $\Gamma$ is finite.
+Indeed a skew derivation normalizes $\ad\g\subset\mathfrak{so}(\g)$.
+Its component perpendicular to $\ad\g$ in the trace metric then both
+normalizes and commutes with $\ad\g$, hence is zero by the derivation
+identity and faithfulness. Thus $\operatorname{Lie}(L)=\ad\g$.
+For a center the orthogonal group of that center acts separately.
+
+Choose real symmetric $\gamma^i$ with
+$\{\gamma^i,\gamma^j\}=2\delta_{ij}$ and $\gamma^1\cdots\gamma^9=1$.
+Write $\gamma^{ij}=[\gamma^i,\gamma^j]_{\rm mat}/2$,
+$T=\gamma^1\gamma^2\gamma^3$, $s_a=2$ for $a\le3$, $s_d=-1$ for
+$d>3$. In orthonormal color coordinates the Hermitian Clifford generators
+satisfy $\{\theta^A_\alpha,\theta^B_\beta\}=\delta^{AB}\delta_{\alpha\beta}$.
+Use $\theta^A(w)=\sum_\alpha w_\alpha\theta^A_\alpha$ with complex
+linear extension and $\theta(w)\cdot y=\sum_A\theta^A(w)y^A$.
+The vacuum minimizing $i\theta^t T\theta/2$ is even. Creation vectors
+have $Tw=-iw$ because the commutator with this quadratic operator
+takes $\theta(w)$ to $i\theta(Tw)$. The fiber is the graded exterior
+algebra of this eight-dimensional complex creation space tensored
+at the one-particle level with $\g_\C$. Lift $L$ by the natural
+exterior action fixing the empty vector. This includes reflections,
+factor exchanges with the exterior sign, and every disconnected
+stabilizer. No choice of a square root of a determinant is made.
+Twisting this lift by a character of $\Gamma$ would twist the answer.
+
+The spatial group $\Spn(3)\times\Spn(6)$ preserves $T$ and acts by
+the same exterior convention. For both it and $K$ the infinitesimal
+spin operators agree with the usual Clifford quadratics. They have
+the same action on generators, and a scalar correction would give a
+Lie algebra character of a semisimple algebra. In particular a
+$2\pi$ rotation in any of the four chosen planes acts by parity.
+All results include the zero algebra with its single even state.
+
+For unit real $v$, $p_i=-i\nabla_i$, $h>0$ and $m\ge0$, put
+\begin{align}
+ C_{ij}&=[x_i,x_j],\qquad
+ V(x)=\ip{x_1}{[x_2,x_3]},\qquad |sx|^2=\sum_i s_i^2|x_i|^2,\notag\\
+ D_v&=\sum_i\theta(\gamma^i v)\cdot p_i
+ -h\sum_{i<j}\theta(\gamma^{ij}v)\cdot C_{ij}
+ +m\sum_i s_i\theta(\gamma^iTv)\cdot x_i, \label{eq:D}\\
+ Q_{h,m}[f]&=\tfrac1{16}\sum_{\nu=1}^{16}\|D_{v_\nu}f\|^2 ,
+ \qquad H=H(h,m)\text{ its physical form operator}. \notag
+\end{align}
+The $v_\nu$ form a real orthonormal basis. We use the linear
+extension in $v$ throughout, with no normalization inserted for
+complex $v$. Acting on functions, a rotation changes the argument by
+its inverse. Write
+\[
+ S(F)=\tfrac14\sum F_{ij}\gamma^i\gamma^j,\qquad
+ J(F)=p\cdot Fx+\tfrac i2\theta^t S(F)\theta,\qquad
+ R(v)_{ij}=s_j v^t\gamma^i\gamma^j T v .
+\]
+The spatial action is $\exp(-itJ(F))$.
+
+\claim{M1}{Squares, domains and confinement at positive mass}
+Take $m>0$ until the end of Section~5. The differential identities also hold at zero mass.
+On the physical smooth compact core,
+\begin{align}
+ D_v^2&=H+mJ(R(v)),\label{eq:sq}\\
+ H&=\tfrac12 p^2+U_{h,m}+\tfrac i2\theta^t
+ \left(\tfrac32 m T-h\sum_i\ad(x_i)\gamma^i\right)\theta,\label{eq:H}\\
+ 2U_{h,m}&=h^2\sum_{i<j}|C_{ij}|^2+m^2|sx|^2-12hm V(x)\notag\\
+ &=\sum_{\rm cyclic}|h C_{ab}-2mx_c|^2
+ +h^2\sum_{i<j,\ j>3}|C_{ij}|^2+m^2\sum_{d>3}|x_d|^2 .
+ \label{eq:pot}
+\end{align}
+The averaged form \eqref{eq:H} holds on the entire ungauged space too.
+The real charges are essentially self-adjoint on the compact smooth
+core. At fixed positive parameters $H$ has compact resolvent, with
+form norm locally uniformly equivalent to
+\begin{equation}
+ \|f\|+\|\nabla f\|+\||x|f\|+\||C| f\|,\qquad
+ |C|^2=\sum_{i<j}|C_{ij}|^2 . \label{eq:graph}
+\end{equation}
+
+\sub{Algebra check}
+Here is a reconstruction with the gauge term kept until cancellation.
+The ordered gamma products of degrees zero through four form the
+trace-orthogonal basis of all real $16$ by $16$ matrices. Conjugation by
+one gamma gives vanishing trace for products of one to eight distinct
+gammas, and the number of basis elements is $256$. For $\|v\|=1$,
+\begin{align*}
+ \sum_i\sym\big((\gamma^i v)(\gamma^{ij}v)^t\big)
+  &=\tfrac12(v^t\gamma^jv)\id-\tfrac12\gamma^j,\\
+ \sum_i s_i\skewp\big((\gamma^i v)(\gamma^i T v)^t\big)
+  &=-\tfrac34 T-\tfrac12 S(R(v)).
+\end{align*}
+The projections $\sym,\skewp$ include the factor $1/2$. Pair the first
+left side with a symmetric monomial $M=\gamma^I$ of rank $r=0,1,4$.
+The pairing is $\big((-1)^r(9-2r)-1\big)v^t M\gamma^jv$ by moving
+the summed gammas across $M$. For the second left side the pairing
+with a skew monomial of rank two or three is
+$-2(-1)^r(\sum_{i\in I}s_i)v^t MTv$.
+This gives $-12$ for $M=T$, $-4R_{ij}$ for $\gamma^{ij}$, $i<j$,
+and zero otherwise. In the rank-three case with one triplet index
+the coefficient sum vanishes. In the other mixed rank-three cases
+$MT$ is skew. The mixed blocks of $R$ vanish by the same transpose
+test, and $R$ is skew.
+
+The kinetic and mass squares are scalar by orthogonality of
+$\gamma^i v$ and of $\gamma^i T v$ within their respective families.
+The extra four-form in the bracket square contracts with the alternating
+part of $\ip{[x_i,x_j]}{[x_k,x_l]}$, zero by invariance and Jacobi.
+The bracket--mass term has the alternating coefficient
+$(s_i+s_j+s_k)v^t\gamma^i\gamma^j\gamma^k T v$ for a fixed ordered triple
+of distinct indices. Only $123$ contributes, with value $-6$.
+The derivative of the mass multiplier gives $-im$ times the second
+skew contraction between the two Clifford rows. Together with the
+scalar first derivative $mp\cdot R(v)x$, this gives the mass spin
+term and the full rotation in \eqref{eq:sq}.
+Finally, writing $K_j=\ad(x_j)$, differentiation of the bracket in
+color $A$ yields $(K_j)_{BA}\gamma^{ij}v$ in color $B$ after removing
+$h$. Its contraction uses the first identity above because $K_j$
+is skew. The kinetic--bracket terms are
+\[
+ -\tfrac{ih}{2}\theta^t K_j\gamma^j\theta
+ + h(v^t\gamma^j v)
+ \left(p\cdot K_j x+\tfrac i2\theta^t K_j\theta\right)
+\]
+with the $j$ sum understood. The parentheses annihilate equivariant
+fields by the infinitesimal action, evaluated pointwise with generator
+$x_j$. There is no derivative of $x_j$ left in this orbital term since
+$[x_j,x_j]=0$. Off the physical space the term drops out upon spin
+averaging. Both $R$ and $v^t\gamma^jv$ have zero spin average, proving
+the asserted ungauged formula. These computations also apply at $m=0$.
+
+\sub{Charge domains}
+The principal symbol squares to $|\xi|^2/2$.
+If $f,D_v f$ are distributionally in $L^2$, a compact cutoff removes
+the smooth potential locally and the constant-symbol Fourier identity
+gives $H^1_{\rm loc}$. Real scalar cutoffs obey
+$\|[D_v,\chi](x)\|_{\rm op}=|\nabla\chi|/\sqrt2$. Cut off at infinity
+with slope $O(1/R)$, then smooth on compact sets. This proves equality
+of maximal and minimal domains and therefore self-adjointness.
+Compact commuting groups can be averaged in the approximations,
+also with character projections. A real squared partition of unity
+has localization error $\frac12\sum |\nabla\chi|^2$ for $Q$.
+
+
+\sub{A pointwise color estimate}
+We use
+\begin{equation}
+              |V(x)|\le C_\g |C(x)|^{3/2} .                 \label{eq:class}
+\end{equation}
+First remove the center, which contributes to neither side. Induct on
+the dimension of the semisimple part, the abelian case being immediate.
+By homogeneity work on a unit annulus. Away from commuting tuples
+the estimate is automatic on compact sets. At a nonzero commuting tuple
+$q$ let $\Lfr=\bigcap_i\ker\ad q_i$, $\nfr=\Lfr^\perp$. This is a proper
+subalgebra centralizer and an invariant complement, respectively.
+In particular $[\Lfr,\nfr]\subset\nfr$.
+In $\nfr^9$ let $N$ be the orthogonal complement to
+$\{([w,q_i])_i:w\in\nfr\}$. The map
+\[
+ (t,b,z)\longmapsto e^{\ad t}(b+z),\qquad
+ t\in\nfr,\quad b\in\Lfr^9,\quad z\in N ,
+\]
+is a smooth coordinate chart near $(0,q,0)$ by its differential.
+The map $z\mapsto ([q_i,z_j]+[z_i,q_j])_{i<j}$ is injective on $N$.
+Indeed on a joint complex eigenspace of the commuting skew maps
+$\ad q_i$, with eigenvalues $ir_i$, its squared norm is
+$|r|^2|z|^2-|r\cdot z|^2$. Here $r\ne0$ and $r\cdot z=0$ on $N$.
+The $\nfr$ component of $C(b+z)$ therefore controls $|z|$ on a
+small chart by absorption of $O((|b-q|+|z|)|z|)$. The $\Lfr$ component
+gives $|C(b)|\le |C(x)|+C|z|^2$. Moreover
+$V(b+z)-V(b)=O(|z|^2)$, since terms linear in $z$ vanish.
+Apply induction on $\Lfr$ and shrink the chart if needed. Compactness
+gives \eqref{eq:class}.
+
+Thus $U_{h,m}\ge h^2 |C|^2/4 +m^2|sx|^2/2-C_\g m^4/h^2$ by Young's
+inequality. At parameters in a compact positive rectangle the spin
+multiplier is bounded by $C(1+|x|)$ in norm and can be absorbed.
+This proves \eqref{eq:graph} and its converse follows from \eqref{eq:D}.
+Truncation, smoothing and averaging give the asserted form core.
+Rellich compactness on balls and the radius term give compact
+resolvent. The constants here need not be bounded as $h\to\infty$.
+For the large coupling limit we instead use the scaled estimate in KS3.
+
+\section{Rotated squares before either coupling limit}
+
+Use the generators $E_0,E_1,E_2,E_3$ of the $12,45,67,89$ planes
+respectively with upper entry $+1$. In the spin representation
+choose $u$ a real unit vector on the plane where all four gamma
+bivectors agree. Its projector is the product of
+$(1-\gamma^{12}\gamma^{ij})/2$ for $ij=45,67,89$.
+The trace is two. Multiplying the four bivectors gives $\gamma^3$,
+hence $\gamma^3 u=u$ and $Tu=\gamma^{12}u$.
+Mixed bivectors have zero expectation against $Tu$ by orthogonality
+of weight spaces. Direct substitution gives
+\[
+             R(u)=-2E_0+E_1+E_2+E_3 .
+\]
+Let $G$ be the connected subtorus with Lie algebra
+$\{\sum t_i E_i:\sum t_i=0\}$. It fixes $u$ and commutes with $D_u$.
+Write $(j,b_1,b_2,b_3)$ for a joint eigenvalue of the four $J(E_i)$.
+All entries are integers on even states and half odd integers on odd
+states by the central $2\pi$ rotations. Write
+\[
+  q_i=j-b_i,\qquad Q_\Sigma=q_1+q_2+q_3,\qquad
+  \Delta=D_u^2=H+m(j-Q_\Sigma)
+\]
+on this full weight. The triple $q$ labels the restricted character
+and $q=0$ is the $G$-fixed space. It is essential to distinguish a
+full weight from a character. The former reduces $\Delta$, while
+$D_u$ can change $j$.
+
+\claim{M2}{Uniform gaps and the rotation-fixed space}
+On any character, $\Delta$ has compact resolvent, its form domain
+equals that of $H$ there, and
+\begin{equation}
+ H\le\tfrac32\Delta +m Q_\Sigma,\qquad \Delta\le16 H .     \label{eq:char}
+\end{equation}
+Let $s(q)=\min_{i<k}(q_i+q_k)$ and let $P_q$ be the harmonic
+projection on that character. If $s(q)\le0$, then
+\begin{equation}
+ \Delta\ge 2m(1-P_q),\qquad
+ \ker\Delta\subset\{j=0,\ {\rm even}\} .                 \label{eq:gap}
+\end{equation}
+The kernel is zero if $s(q)<0$. On the entire physical space
+\begin{equation}
+  \ker H=\ker(\Delta|_{q=0}),\qquad
+  H\ge m(1-P_0),\qquad
+  H|_{\rm odd}\ge 3m/2,                                \label{eq:fullgap}
+\end{equation}
+where $P_0$ is extended by zero. Every physical vacuum is a spatial
+singlet. In particular on $G$-fixed states
+$\|(1-P_0)f\|\le(2m)^{-1/2}\|D_u f\|$.
+
+\sub{Proof}
+The average of the squares with first sign flipped and unflipped
+is $H+m\sum b_i=3\Delta-2H+2mQ_\Sigma$. The second bound in
+\eqref{eq:char} follows by completing $u$ to a spin basis.
+On the compact core $\Delta$ as a form is invariant under the full
+torus by the square identity. The graph norm of $D_u$ is therefore
+torus invariant. Its closure retains this invariance and each full
+weight projection is contractive for the form. The core projections
+and \eqref{eq:char} extend the shift equality to closed forms and
+their operators on each full weight, proving compactness on each
+character. This argument makes no compactness assertion about the
+unrestricted real charge.
+
+Independent first-plane reversal in $SO(3)$ and even numbers of
+last-plane reversals in $SO(6)$ give eight inequalities
+\begin{equation}
+ H\ge m\left(2|j|+
+ \max_{\epsilon_1\epsilon_2\epsilon_3=1}
+             (-\epsilon_1 b_1-\epsilon_2 b_2-\epsilon_3 b_3)\right)
+ \ge m(2|j|+\max_i|b_i|) .                              \label{eq:eight}
+\end{equation}
+For the second inequality fix one favorable sign and average over
+the remaining two allowed patterns. More explicitly, comparing
+$\Delta$ with the square having the opposite first sign gives
+$\Delta\ge-4mj$. Comparing with the one having last signs $i,k$
+reversed gives
+\[
+       \Delta\ge 2m(b_i+b_k)=m(4j-2q_i-2q_k).
+\]
+Consequently $\Delta\ge4m|j|$ for $s(q)\le0$. In particular $H\le 5\Delta/4$ on $q=0$. This rules out odd
+zero modes and bounds odd $\Delta$ below by $2m$. At each positive
+eigenvalue $\lambda$ of $\Delta$ the self-adjoint operator
+$D_u/\sqrt\lambda$ is an odd unitary involution on its eigenspace,
+which proves \eqref{eq:gap}. If $s(q)<0$, even $j=0$ has a
+strict lower bound.
+Equation \eqref{eq:eight} gives \eqref{eq:fullgap} on nonzero weights.
+At zero weight $\Delta=H$ and \eqref{eq:gap} applies.
+The rotation-invariant kernel of $H$ lies entirely at zero weight,
+so every conjugate torus fixes it pointwise. This gives the singlet
+claim. All inequalities were obtained at fixed parameters, with the
+displayed gaps independent of rank and of $h$.
+
+\sub{Parameter continuity}
+For each $q$ the graph norms of $D_u$ are locally uniformly equivalent to
+\eqref{eq:graph}, and its difference at two parameter pairs is bounded
+in this norm by a constant times the parameter difference. The resolvent
+identity at $i$ thus gives norm-resolvent continuity on each character.
+In any symmetric bounded window about zero with endpoints off the
+spectrum the total projection is locally norm continuous, preserving
+parity and commuting with $\Gamma$. Nearby projections of distance
+less than one identify these finite representations by restriction
+and polar decomposition. Positive squared eigenvalues pair
+equivariantly. Hence the signed representation of $\ker\Delta$ is
+constant for each fixed $q$. For $s(q)\le0$ this is the actual
+representation by \eqref{eq:gap}. The index is the Fredholm index
+of $D_u$ from the even to the odd part, with its graph domain.
+Compact resolvent gives closed range and finite kernel and cokernel.
+
+
+\section{Every well and its stabilizer}
+
+By $y=\sqrt m\,x$, $H(h,m)$ is unitarily equivalent to
+$mH(hm^{-3/2},1)$, compatibly with the groups and the charge squared.
+Set $m=1$ until the scale is restored. Let $Z=\{U_{1,1}=0\}$.
+Its points are
+\[
+ a=(2\rho_1,2\rho_2,2\rho_3,0,\ldots,0),\qquad
+ [\rho_i,\rho_j]=\epsilon_{ijk}\rho_k \quad (i,j\le3).
+\]
+Thus $\rho$ is a homomorphism from the real $\su(2)$ with this basis.
+The zero homomorphism is included. Write $K_\rho$ and $L_\rho$ for
+the pointwise stabilizers of $\rho$ in $K$ and $L$.
+Use the complex decomposition
+\begin{equation}
+          \g_\C=\bigoplus_{\ell\in\frac12\Z_{\ge0}}
+           V_\ell\otimes E_\ell,
+     \qquad E_\ell=\operatorname{Hom}_{\su(2)}(V_\ell,\g_\C), \label{eq:cg}
+\end{equation}
+where $V_\ell$ has spin $\ell$. All sums for one $\rho$ are finite.
+This uses the integrated action of $SU(2)$ generated by $\ad\rho$.
+
+\claim{M3}{Normal oscillator and disconnected stabilizers}
+$Z/K$ is finite. At each orbit the Hessian is positive on the
+orthogonal normal space $S_a$ to the orbit. The normal Hamiltonian
+on $L^2(S_a)\otimes\F$ has one even zero line and every other energy
+is at least one. This line is trivial under $L_\rho$ and under the
+compensated spatial rotations. In particular it survives the entire
+$K_\rho$ projection.
+
+\sub{Derivation of the modes}
+The normal Hamiltonian is the Euclidean oscillator given by the
+quadratic Taylor term of $U_{1,1}$ at $a$ and the constant fermion
+operator there. On $V_\ell\otimes V_s$ write
+$B_s=\sum_{i=1}^3\ad(\rho_i)L_i^{(s)}$ with skew spin generators
+satisfying $[L_i,L_j]=\epsilon_{ijk}L_k$. The total Casimir on spin
+$k$ gives
+\[
+        B_s=\tfrac12\big(\ell(\ell+1)+s(s+1)-k(k+1)\big) .
+\]
+The spins range in unit steps from $|\ell-s|$ to $\ell+s$.
+For the triplet $L_i^{(1)}e_j=\epsilon_{ijk}e_k$.
+Differentiating the cyclic square map in \eqref{eq:pot} gives
+$2(B_1-1)$, hence frequencies $2|B_1-1|$. The spin-$\ell$
+branch is absent at $\ell=0$ and is exactly the tangent for
+$\ell>0$. Indeed $w\mapsto([w,\rho_i])_{i=1}^3$ injects each
+nontrivial copy into the null space by equivariance, with precisely
+its dimension. For the sextet, the squared frequency is
+$1+4\ell(\ell+1)$. This leaves no other zero directions.
+Since \eqref{eq:class} bounds $Z$ and $Z$ is closed, it is compact.
+Each compact orbit has a small normal tube in which Taylor expansion
+excludes all other zeros. The quotient is consequently compact
+discrete and finite.
+
+For the fermions $L_i^{(1/2)}=-T\gamma^i/2$, with the commutator
+and Casimir of spin $1/2$. The skew matrix in \eqref{eq:H} is
+$T(3/2-4 B_{1/2})$ at the well. It preserves the polarization.
+Each $T=-i$ creation spinor contributes a spin $1/2$ with multiplicity
+four before coupling to color. Its signed energy is $3/2-4 B_{1/2}$.
+Fill the negative branch and use holes thereafter. Per multiplicity
+in $E_\ell$ the counts are
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+Mode & Spatial spin & Positive cost & Number\\ \hline
+Upper triplet & $\ell+1$ & $2\ell+2$ & $2\ell+3$\\
+Lower triplet, $\ell\ge1$ & $\ell-1$ & $2\ell$ & $2\ell-1$\\
+Sextet & $\ell$ & $2\ell+1$ & $6(2\ell+1)$\\
+Upper fermion & $\ell+1/2$ & $2\ell+3/2$ & $4(2\ell+2)$\\
+Hole, $\ell>0$ & $\ell-1/2$ & $2\ell+1/2$ & $4(2\ell)$\\ \hline
+\end{tabular}
+\end{center}
+For bosons these are dimensions after complexifying the real normal
+space. For fermions they count complex occupation modes.
+The Clifford quadratic of a mode of signed energy $e$ is
+$e(n-1/2)$. This follows from its commutator with the creation operator
+and its zero trace. The bosonic zero point is $16\ell^2+16\ell+6$
+per multiplicity, canceled by the filled fermionic minimum.
+The table includes the edge cases $\ell=0,1/2$ with the indicated
+omissions. A unique product of a positive Gaussian and a filled line
+remains.
+
+\sub{Why no component character appears}
+The complex bilinear extension of the color metric is nondegenerate,
+$SU(2)$-invariant and preserved by $L_\rho$. Distinct isotypic
+summands are orthogonal because every $V_\ell$ is self-dual.
+On one summand the metric is the product of the unique invariant
+bilinear form on $V_\ell$ up to scale and a nondegenerate form on
+$E_\ell$. The latter is symmetric for integral $\ell$ and alternating
+for strictly half-integral $\ell$. Every $g\in L_\rho$ preserves
+it, so $\det(g|_{E_\ell})^2=1$. The filled determinant is
+\[
+       \prod_{\ell>0}(\det(g|_{E_\ell}))^{4(2\ell)}=1 .
+\]
+Its total degree is even. This proof covers a color reflection on a
+multiplicity space and permutations of entire isomorphic factors.
+The unique positive Gaussian transforms as a scalar with the
+ordinary Euclidean density. A triplet rotation is compensated at
+$a$ by the integrated inner $SU(2)$ of $\rho$, giving the diagonal
+spin used in the table. This action and the sextet spin group are
+connected semisimple and preserve the vacuum line, hence act trivially
+on it. Possible central ambiguities in the compensator act by
+$K_\rho$ and disappear on invariant sections. We never assume that
+$K_\rho$ is connected.
+
+\section{Localization with bounded energies}
+
+Let $H^{\rm n}_a$ denote the normal Hamiltonian above. Set
+\[
+ \HH^{\rm n}=\bigoplus_{[a]\in Z/K}
+      (L^2(S_a)\otimes\F)^{K_\rho},
+ \qquad H^{\rm n}=\bigoplus_{[a]} H^{\rm n}_a\big|_{\rm inv}.
+\]
+Group elements taking one representative to another act by transport
+and a compensating $K$ element. Different choices differ by the
+stabilizer. The transport on this sum is an honest action of $\Gamma$
+and the spatial groups. A negative determinant on a normal space
+does not change the positive volume measure.
+
+\claim{M4}{Equivariant convergence of finite bands}
+For any real $\Lambda>0$ outside the spectrum of $H^{\rm n}$, the
+physical spectral space of $H(h,1)$ below $\Lambda$ has the same
+$\Gamma$, spatial and parity representation as that of $H^{\rm n}$
+below $\Lambda$ for all sufficiently small $h>0$. The statement
+holds separately for all such fixed endpoints, with no assertion
+for a growing endpoint. The normal vacuum space lifted with a
+symmetric cutoff has projection distance $O(h)$ from the exact
+vacuum space.
+
+\sub{Tubes and form bounds}
+By the normal Hessian, compactness, and quadratic growth at infinity,
+$U_{1,1}\ge c\dist(x,Z)^2$. The exact scaling
+$U_{h,1}=h^{-2}U_{1,1}(hx)$ and
+$h|x|\le \max_Z|a|+h\,d_h$ with
+$d_h=\dist(x,h^{-1}Z)$ yield
+\[
+ Q_{h,1}[f]\ge\tfrac12\|\nabla f\|^2+c'\|d_h f\|^2-C\|f\|^2,
+                \qquad 0<h\le1 .
+\]
+Here and below constants may depend on the fixed metric algebra.
+Take $R=h^{-1/3}$. For small $h$ the orbit tubes of radii $2R$
+are disjoint. In a tube use $x=k(a/h+z)$, $z\in S_a$,
+$|z|\le2R$, with the associated identification by $K_\rho$.
+Using normalized invariant measure on the orbit, the density is
+$h^{-d_a}J_a(hz)$ relative to orbit measure times $dz$, with
+$d_a=\dim Ka$ and $J_a$ smooth positive near zero. To see this,
+use an orthogonal complement to the stabilizer in the Lie algebra
+of $K$. The tangent columns have the form
+$h^{-1}(w a+h w z)$ and the normal columns are unchanged.
+Their determinant gives the formula and its invariance. In particular
+$|\nabla_z\log J_a(hz)|\le C h$.
+A physical field in the tube is represented isometrically by
+\[
+         u(z)=h^{-d_a/2} J_a(hz)^{1/2} f(a/h+z)
+\]
+on the stabilizer-invariant slice, using the equivariant realization
+for general $L^2$ sections. This formula is independent of pointwise
+restriction to a null set by the associated-bundle integration rule.
+It intertwines the compensated rotations and normalizer transports.
+
+The ambient gradient controls the normal gradient at each fixed $k$.
+After the density change the latter becomes
+$\nabla_z u-\tfrac12(\nabla_z\log J_a(hz))u$.
+For an upper bound the extra tangential gradient is bounded by
+$C h(|u|+|z||\nabla u|+h|z||u|)$ in these norms. In fact
+differentiating along $w$ gives the bounded fiber matrix applied
+to the section. Subtract the normal derivative along the normal
+component of $wz$. The remaining tangent columns have inverse
+bounded by $C h$ on this tube. These computations can first be
+made on smooth equivariant sections and extended by approximation.
+
+The Taylor error in the potential plus the spin term is bounded
+pointwise by
+\[
+ C(h|z|^3+h^2|z|^4+h|z|)\le C hR(1+|z|^2) .
+\]
+Positive normal frequencies control $\|\nabla u\|^2+\||z|u\|^2$
+by $C(Q^{\rm n}_a[u]+\|u\|^2)$, where $Q^{\rm n}_a$ is the
+normal form. For a section supported in the tube and extended by
+zero on the normal space this proves
+\begin{equation}
+ |Q_{h,1}[f]-Q^{\rm n}_a[u]|
+   \le C hR (Q^{\rm n}_a[u]+\|u\|^2) .                    \label{eq:tube}
+\end{equation}
+One may first use supports strictly inside the tube. The estimate
+also applies to the cutoffs below by taking a slightly larger tube.
+
+
+\sub{Two injections}
+Localize with a smooth real squared partition consisting of cutoffs
+one within $R$ of each orbit and zero beyond $2R$, and an exterior
+cutoff supported where $d_h\ge R$. Sine and cosine profiles give
+derivatives $O(R^{-1})$ and preserve the symmetries. Flatten the
+interior pieces as above and project their sum to
+$\id_{[0,\Lambda)}(H^{\rm n})$. On the physical spectral subspace
+below $\Lambda$ this map is injective for small $h$. Otherwise,
+on a unit vector in its kernel all interior normal energies are
+bounded below by the next spectral value strictly above $\Lambda$
+times their squared norms. If the upper normal subspace is empty,
+the interior pieces vanish. The exterior energy is at least
+$c'R^2-C$ per squared norm. Equation \eqref{eq:tube} and the
+localization error $O(R^{-2})$ then force energy above $\Lambda$.
+All errors vanish because $hR=R^{-2}=h^{2/3}$.
+
+Conversely take the finite normal spectral space below $\Lambda$,
+multiply each section by the corresponding radial cutoff, undo the
+density and extend equivariantly. The resulting map is asymptotically
+isometric. All normal eigenvectors here are finite sums of
+polynomials times the oscillator Gaussian with constant spinors,
+so their cutoff errors vanish in the normal form norm uniformly
+on the finite unit sphere. Equation \eqref{eq:tube} gives Rayleigh
+quotients strictly below $\Lambda$ for small $h$, including all
+linear combinations. Projection to the physical spectral subspace
+below $\Lambda$ is injective. Both maps are equivariant. Finite
+dimension now gives the asserted representation equality.
+
+For the last estimate take just the normal vacua. The terms linear
+in $h$ in the Taylor errors are cubic and linear in $z$, respectively,
+and integrate to zero by reflection on the symmetric cutoff.
+The squared tangent contribution is $O(h^2)$ by the Gaussian moments.
+The normal density derivative cross term is $O(h^2)$ as well, by
+integrating $(\nabla\log J_a(hz))\cdot\nabla |u|^2$ by parts.
+The derivative of the cutoff is already included in $u$.
+All cutoff-tail errors decay exponentially in $R^2$. Thus the
+physical energy of the normalized lifted span is $O(h^2)$.
+By \eqref{eq:fullgap} its component perpendicular to the exact
+vacua is $O(h)$ in norm. Equal dimensions by the first assertion
+with $0<\Lambda<1$ give the same bound on the difference of
+orthogonal projections, by the singular values of the overlap.
+
+\claim{M5}{The equivariant index is an unsigned physical count}
+With $\mathcal R=\operatorname{Hom}(\su(2),\g)/K$, for every $h,m>0$,
+\begin{equation}
+ \ker H(h,m)\ \simeq_\Gamma\
+ \ker D_u(h,m)\big|_{q=0}\ \simeq_\Gamma\ \C[\mathcal R],
+ \qquad
+ \operatorname{ind}_\Gamma(D_u^+|_{q=0})=\C[\mathcal R].     \label{eq:main}
+\end{equation}
+The trace at $g\in\Gamma$ is the number of classes fixed by $g$.
+For small $h$ at unit mass M4 identifies the kernel with the normal
+vacua. By M3 the group permutes lines with trivial stabilizer action,
+which is exactly the permutation representation. A choice of unit
+vector in one line per $\Gamma$-orbit and transport over that orbit
+exhibits it. The positive-parameter continuity and parity argument
+of M2 now prove \eqref{eq:main}. The center carries an independent
+oscillator with its one even vacuum, fixed by the full orthogonal
+group of that center. For any extra compact group acting through
+$\Gamma$, taking its invariant part gives one state per orbit on
+$\mathcal R$. A selected isotypic sector is obtained by the ordinary
+multiplicity projection instead. The representation isomorphism
+alone does not identify individual states along an arbitrary
+evolution of a degenerate eigenspace.
+
+
+\section{The flat charge and its domain}
+\claim{G1}{Conventions at zero mass}
+Write $d=\dim\g$ and $\mathcal S_d$ for the Clifford module $\F$. From now on write $G_0=K$ for the inner group, $G$ for the metric automorphism group and $\Pi=G/G_0=\Gamma$. The symbol $L$ will be a length. Use $\theta_b(v)$ for contraction with a spin vector $b$ and a color vector $v$, equivalently $\theta_v(b)$. For an infinitesimal orthogonal color action $A$ write
+\[
+ \rho(A)=\tfrac12\sum_{a,B,C}A_{BC}\theta_{aB}\theta_{aC},
+ \qquad [\rho(A),\theta_a(v)]=\theta_a(Av).
+\]
+Write $D_u=D_u(1,0)$ and $H=H(1,0)$. With a subscript on a Clifford matrix understood as a Euclidean index, the conventions coincide with \eqref{eq:D}.
+\paragraph{Square and sign.}
+With $z_i=\gamma_i u$ and $h_i=u^t\gamma_i u$, the $z_i$ are orthonormal. A check of $|h|=1$ uses the real Clifford block model given by the eight off-diagonal blocks $A_1,\ldots,A_7,I$ and the diagonal ninth matrix $\operatorname{diag}(I,-I)$. For $u=(a,b)$, $h_9=|a|^2-|b|^2$ and the first eight entries are twice the scalar products of $a$ with $A_1 b,\ldots,A_7 b,b$. Here the $A_i$ are the real skew matrices of left multiplication by the seven imaginary octonion units. One can flip one generator to set the volume sign. These eight vectors are orthogonal and have length $|b|$. Thus $|h|^2=(|a|^2+|b|^2)^2$ including $b=0$. The projection of $u$ onto the span of the $z_i$ is therefore $u$, so $\gamma(h)u=u$. The other eight directions $\gamma(t)u$ for $t\perp h$ make up the negative eigenspace of $\gamma(h)$. Consequently
+\begin{equation}\label{eq:jspin}\begin{aligned}
+ P_z&=uu^t+\tfrac12(1-\gamma(h)),\\
+ 2\operatorname{sym}\sum_{i\ne j}z_i(\gamma_i\gamma_j u)^t
+ &= z_j u^t+u z_j^t-\{P_z,\gamma_j\}=h_j-\gamma_j .\end{aligned}
+\end{equation}
+In $i D_u^2$ the first-order coefficient from the mixed terms is $+\sum_j h_j\,\partial_{[x_j,x]}$. The differentiated bracket has
+$\partial_{iA}[x_i,x_j]=-(\ad x_j)e_A$.
+Its spin-scalar contraction contributes $-\sum h_j\rho(\ad x_j)$. The remainder is the same for every real unit $u$. In the multiplication square, terms sharing one index vanish by skewness, and terms with four distinct indices cancel by
+\[
+ ([x_i,x_j],[x_k,x_l])-([x_i,x_k],[x_j,x_l])
+                       +([x_i,x_l],[x_j,x_k])=0 .
+\]
+Thus the only label-dependent term vanishes on physical fields. The flat square has kinetic and bracket terms $-\Delta/2+\sum_{i<j}|[x_i,x_j]|^2/2$ and a linear Hermitian spin coefficient. Polarization gives $\{D_u,D_v\}=2(u,v)H$ as differential expressions on equivariants. In particular one must retain the angular term before taking a normal slice on which only a subgroup is imposed.
+
+\paragraph{Closures.}
+Each real charge has constant elliptic kinetic symbol, smooth matrix multiplication and bounded commutator with a compact radial cutoff of size $O(R^{-1})$ at radius $R$. For a deficiency vector, local ellipticity gives $H^1_{\rm loc}$. Taking the imaginary part after multiplication by the square of the cutoff proves that its norm within radius $R$ tends to zero. Compact-group averaging gives the same closure on equivariants. For the square, a weak solution of $(1+D_u^2)f=0$ in $L^2$ is $H^2_{\rm loc}$, and testing by $\chi_R^2 f$ and absorbing the first-order cross term gives
+\[
+ \|\chi_R f\|^2+\tfrac12\|\chi_R D_u f\|^2\le C R^{-2}\|f\|^2 .
+\]
+Thus the common square closes uniquely on the compact core. These facts justify using functional calculus of $D_u$ on a flat spectral band of $H$. They do not identify the graph domains of the different massive charges. A nonnormalizable local solution is always treated distributionally before applying cutoffs.
+
+\claim{G2}{Normal variables and the leading transverse operator}
+Choose a Cartan space $\mathfrak t$, $r=\dim\mathfrak t$,
+and write $\mathfrak m=\mathfrak t^\perp$,
+$D=d-r$. Here and in G3--G4 take the nonzero semisimple case. Write $T$ for the inner torus in this construction and use
+$\mathcal W=N_{G_0}(\mathfrak t)/T$. We retain the outer automorphisms as symmetries. The pointwise
+stabilizer of the Cartan is $T$ since its elements
+act by phases on all complex root lines, with the
+simple-root phases realizable by the torus and the
+others determined by brackets. This uses the standard
+compact root structure theorem. Hence $\mathcal W$
+is finite and faithful. Work on
+\[
+    B=\{q\in\mathfrak t^9:\ \alpha(q)\ne0
+       \text{ for all roots, and }
+        wq\ne q\text{ for every }1\ne w\in\mathcal W\},
+\]
+where $\alpha(q)$ is a nine-vector. The excluded union
+is finite of codimension at least nine. In particular
+$B$ is dense, connected and simply connected by general position applied to paths and filling disks. Every commuting tuple
+is conjugate into $\mathfrak t^9$, since the connected
+group generated by its entries has compact connected
+abelian closure in the inner group.
+
+For each positive root $\alpha$, use an oriented real
+two-plane with orthogonal complex structure $J_\alpha$
+so $\operatorname{ad} q_i=\alpha(q_i) J_\alpha$
+on this plane. Write $v_\alpha=\alpha(q)$,
+$\omega_\alpha=|v_\alpha|$. At $q\in B$ let
+\[
+   \mathcal N_q=\{z\in\mathfrak m^9:
+                            \sum_i[q_i,z_i]=0\}.
+\]
+This is the orthogonal complement of the Cartan
+and the orbit directions. On each root plane it is
+the tensor product of $v_\alpha^\perp$ with that plane.
+Thus there are sixteen real normal coordinates per
+positive root. Use the normal variables
+\begin{equation}
+      x=g(L q+L^{-1/2}z),\qquad
+             \eta=L^{-3/2},\qquad z\in\mathcal N_q .
+                                                        \label{eq:gtube}
+\end{equation}
+One divides the parametrization by the natural
+$N_{G_0}(\mathfrak t)$ identifications. The residual
+condition on the fields in a Cartan patch is torus
+equivariance in $z$ and spin. The orbit part is a
+smooth tube on compact interiors of $B$ for
+$\eta|z|$ small. Indeed the commuting submanifold
+is the image of $G_0\times_{N_{G_0}(\mathfrak t)} B$.
+The derivative on the orbit is injective modulo the
+torus by the root condition and is orthogonal to
+the Cartan. Uniqueness up to the normalizer follows
+from the common centralizer. The inverse is continuous
+locally by taking subsequences in the compact group
+and bounded Cartan coordinates. The tubular neighborhood
+theorem on this embedded submanifold now applies.
+One may use a positive smooth invariant tube radius
+depending on $q$, shrinking on an exhaustion and
+averaging a smooth minorant. This makes all subsequent
+identifications global on $B$ with local uniform bounds.
+
+Remove the angular Haar variable and use product measure
+$dq\,dz$ after multiplying the fields by the square
+root of the Jacobian, including a constant normalization
+for the angular volume and finite copies. In these
+coordinates the Jacobian up to that constant is
+\begin{equation}
+  L^{9r+D-4D}\, j(q)\,h_\eta(q,z),\qquad
+      j(q)=\prod_{\alpha>0}\omega_\alpha^2,\qquad
+      h_\eta=1+O(\eta |z|).
+                                                       \label{eq:gdet}
+\end{equation}
+Indeed the two orbit directions for each root have
+lengths $\omega_\alpha$ at scale one and the $8D$
+normal lengths scale by $L^{-1/2}$. The remaining
+determinant is computed below. Angular differentiation
+of the equivariance formula in direction $w\in\mathfrak m$
+acts by $\rho(\operatorname{ad}w)$ on the spin factor of G1. No derivative of the finite action occurs.
+
+\paragraph{Fast charge.}
+For a fixed real unit $u$ write
+$\Theta(v)=\sum_i\theta_{\gamma_i u}(v_i)$ on
+tuple directions. With $N_p$ a local orthonormal normal
+frame, normal coordinates $z^p$, and $z=\sum_p N_p z^p$,
+the leading term in $L D_u$ is $\eta^{-1}\mathcal Q$,
+where
+\begin{align}
+ \mathcal Q={}&-i\sum_p\Theta(N_p)\partial_{z^p}\nonumber\\
+     &-\sum_{i<j}\theta_{\gamma_i\gamma_j u}
+        \big([q_i,z_j]+[z_i,q_j]\big).                 \label{eq:gfast}
+\end{align}
+On torus-equivariant tests its square is
+\begin{equation}
+ \mathcal H_f=
+    \sum_{\alpha>0}\left\{
+       -\tfrac12\Delta_{z^\alpha}
+       +\tfrac12\omega_\alpha^2 |z^\alpha|^2
+       +b_\alpha^\dagger\gamma(v_\alpha)b_\alpha\right\}.
+                                                       \label{eq:gosc}
+\end{equation}
+Here in an oriented orthonormal root pair $e_\alpha,
+f_\alpha=J_\alpha e_\alpha$ write
+$b_{\alpha a}=(\theta_{a,e_\alpha}
+                   +i\theta_{a,f_\alpha})/\sqrt2$
+and contract the spin indices in the displayed product.
+This formula can be checked by taking the leading
+coefficient of the exact square $L^2 H$ on a compact
+patch. The normal kinetic term has identity metric
+there. For the potential the sum of the squares of
+$v_i z_j-v_j z_i$ over $i<j$ is $\omega^2|z|^2$
+on the normal plane. By G1 the linear term for one
+root is
+$i\sum_{ab}\gamma(v)_{ab}\theta_{a,e}\theta_{b,f}$,
+equal to the displayed occupation form since
+$\operatorname{tr}\gamma(v)=0$ and $\gamma(v)$ is
+real symmetric. Torus-invariant normal tests extend
+to equivariant angular fields using a patch disjoint
+from the other finite images. Thus the leading square
+identity holds on all these tests. Equivalently, the
+extra flat-space gauge terms vanish before the leading
+coefficient is read. We do not square an expression
+on unrestricted noninvariant normal spinors.
+
+\paragraph{Vacuum.}
+Use the Cartan spin module $\mathcal S_r$ as a first
+tensor factor, with the complementary Clifford
+operators carrying its grading. Each oscillator gives
+zero-point energy $8\omega_\alpha$ and $\gamma(v_\alpha)$
+has eight positive and eight negative eigenvalues
+of modulus $\omega_\alpha$. Fill all the negative
+ones. This gives the unique fast line at zero, with
+a normalized positive Gaussian and the determinant of
+the negative eigenspace in the fixed occupation basis.
+It is torus-invariant because the spin rotation of one plane
+has generator $i(\sum_a b_a^\dagger b_a-8)$ with this
+orientation, and the Gaussian is invariant. The next
+energies are at least $\min_\alpha\omega_\alpha$.
+The factor $\mathcal S_r$ is unrestricted.
+The oscillator spectral assertions follow by tensor
+Hermite functions and diagonalizing the occupation
+matrices. In particular on invariant polynomial
+Gaussians $\mathcal Q$ kills the vacuum and is invertible
+on the orthogonal complement with inverse
+$\mathcal Q\mathcal H_f^{-1}$. This follows by symmetry,
+the square identity and finite energy eigenspaces
+on the fast factors, without a choice of extension
+at a collision.
+
+Local real orthonormal frames of the negative eigenspaces
+give real normalized exterior vectors. Their determinant
+transitions are locally constant signs. As $B$ is simply
+connected, the product with the Gaussian has a global
+smooth unit frame $\chi_q$ with
+$\langle\chi_q,\partial\chi_q\rangle=0$ in every
+orthonormal normal trivialization. Indeed the Gaussian
+is real and normalized and the exterior vectors are
+real in the fixed complex occupation basis. Changes
+of normal coordinates are orthogonal and give zero
+diagonal derivative on the Gaussian. Normalizer elements
+carry the vacuum frame to itself up to constant phases
+after the Cartan spin action has been separated. For
+precision, the color lift on $\mathcal S_d$ factors as
+the two exterior lifts on Cartan and perpendicular
+copies since it preserves this splitting. The fixed
+perpendicular lift and the natural normal-coordinate
+identification preserve the vacuum connection, so
+the phase has zero differential. The torus acts
+trivially there. The Cartan lift and this phase therefore give a constant action of $\mathcal W$ on the Cartan spin factor. We denote the equivariant Cartan space by $\mathcal H_c$. We write $\mathcal H$ for the physical Hilbert space.
+\section{Projection of a charge at the inverse length scale}
+\label{sec:gproject}
+\claim{G3}{The order-one term and the orbit cancellation}
+Use the notation of G2. The isometric injection of
+the vacuum at $q$ before a tube cutoff is denoted by
+$\mathcal J f=f(q)\chi_q$ in product measure. Put
+$P_{\rm vac}=\mathcal J\mathcal J^*$ there. On smooth functions
+of compact Cartan support in $B$ times polynomial
+Gaussians the charge expansion is
+\begin{equation}
+    L D_u=\eta^{-1}\mathcal Q+\mathcal R+O(\eta),
+   \qquad \mathcal J^*\mathcal R\mathcal J=d_u,\quad
+   d_u=-i\sum_{i,h}\theta_h(\gamma_i u)\partial_{q_{ih}},
+                                                       \label{eq:gR}
+\end{equation}
+where $h$ ranges over an orthonormal Cartan basis.
+The error is in norm on each indicated test after
+a smooth tube cutoff, uniformly on compact supports
+with bounded polynomial degree and coefficient
+derivatives. The assertion about $\mathcal R$ includes
+all multiplicative terms. It is stronger than a
+vanishing physical error without the factor $L$.
+
+\paragraph{Derivative formula.}
+Take the unit tangent columns
+\[
+             T_I=v_I+[w_I,q].
+\]
+They consist of the Cartesian Cartan directions $v_I$
+with $w_I=0$ and the orbit directions with $v_I=0$,
+$w_I=e_\alpha/\omega_\alpha$ or
+$f_\alpha/\omega_\alpha$. Let $T,N$ be the isometries
+with tangent and normal columns. Use tangent vectors
+in $G_0/T$ at the representative given by
+$g\exp(tw_I)$, so $w_I$ acts on $z$ as well as on $q$.
+For the coordinate vector $\zeta=(z^p)$ of $z$, define
+the columns
+\[
+      B_I=(\partial_{v_I}N)\zeta+[w_I,z].
+\]
+The differential of $q+\eta N\zeta$ including the orbit
+has columns $T+\eta B$ and $\eta N$, in the indicated
+unit tangent frame at zero normal displacement. Thus
+$h_\eta=\det(I+\eta T^tB)$ in \eqref{eq:gdet}, positive
+inside a sufficiently small tube. For a variation $Z$
+of the scaled tuple in the moving frame, the base and
+normal coefficients of the inverse are
+\begin{align}
+ a&=(I+\eta T^t B)^{-1}T^t Z,\nonumber\\
+ \dot\zeta&=\eta^{-1}N^tZ-N^t B a .                    \label{eq:ginverse}
+\end{align}
+These are pointwise directional derivatives of a
+field. The coefficients are on the left, so no
+derivative of the chosen unit orbit columns is added.
+In a product with the group at fixed $q$, the spin
+derivative is $\rho(\operatorname{ad}w_I)$ by
+equivariance. One may compute at the identity in the
+group. At other representatives the Clifford change
+of frame is the prescribed color action.
+
+Put $h_1=\operatorname{tr}(T^tB)$, the coefficient
+linear in $\eta$ in $h_\eta$.
+In product measure \eqref{eq:ginverse} gives
+\begin{align}
+ \mathcal R={}&-i\sum_I\Theta(T_I)\left(
+    \partial_{v_I}+\rho(\operatorname{ad}w_I)
+       -(N^t B_I)\cdot\partial_\zeta
+       -\tfrac12\partial_{v_I}\log j
+      \right)\nonumber\\
+ &+\tfrac i2\sum_p\Theta(N_p)\partial_{\zeta_p}h_1
+       -\sum_{i<j}\theta_{\gamma_i\gamma_j u}([z_i,z_j]).
+                                                       \label{eq:graw}
+\end{align}
+Here a derivative in a zero direction vanishes.
+The second line comes from the derivative of the
+normal Jacobian factor and the square in the
+interaction. The terms left out of \eqref{eq:gR}
+are bounded by $\eta$ times a polynomial in
+$|\zeta|$ multiplying the test and its first
+derivatives on compact Cartan interiors. Indeed the
+inverse tangent block is uniformly bounded on the
+shrunken tube, its error from the identity is
+$O(\eta|\zeta|)$, the tangential derivatives of
+$\log h_\eta$ are of the same size and the normal
+derivative divided by $\eta$ has error
+$O(\eta|\zeta|)$ from the first determinant term.
+Choose an invariant cutoff equal to one on a smaller
+tube and supported strictly inside the tube. All
+cutoff derivative errors decay faster than every
+power on our tests since $|\zeta|\ge c/\eta$ there
+and the frequencies on the compact set have a positive
+lower bound. This proves the stated remainder estimate.
+
+\paragraph{Projection of the individual terms.}
+Every single perpendicular Clifford letter has zero
+expectation by fast fermion parity. In the last term
+of \eqref{eq:graw} the Gaussian expectation of
+$[z_i,z_j]$ vanishes because the covariance in a root pair
+is scalar in its two color directions, with no
+cross terms between roots. The normal connection
+$N^t B_I$ is a skew matrix applied to $\zeta$,
+by orthonormality for Cartan motion and skewness
+for orbital motion. Its derivative on the Gaussian
+has zero integral against the Gaussian, by divergence
+zero and reality. The other base derivative on
+the vacuum has zero diagonal by G2. Thus the
+remaining possible correction is
+\[
+ \mathcal J^*
+ \sum_{I\ {\rm orbit}}\Theta(T_I)\rho(\operatorname{ad}w_I)
+ \mathcal J
+            -\tfrac12\sum_{i,h}\theta_h(\gamma_i u)
+                                 \partial_{q_{ih}}\log j .
+\]
+
+For one root and one choice $w=e_\alpha/\omega_\alpha$
+or $f_\alpha/\omega_\alpha$, set $v=v_\alpha$,
+$\omega=\omega_\alpha$. Then
+\[
+        T_{Ii}=-v_i J_\alpha w,\qquad
+                  [w,h]=-\alpha(h)J_\alpha w .
+\]
+In $\rho$ only the part with one Cartan and one
+perpendicular letter contributes, since $\Theta(T_I)$
+is perpendicular. In the order perpendicular then
+Cartan this part is
+$\sum_{a,h}\theta_a([w,h])\theta_{a,h}$, by G1.
+The two perpendicular letters in the contraction
+have the \emph{same} unit color direction up to real
+factors. In that direction the two-point function
+is $\delta_{ab}/2$. Indeed in the fixed pair occupation
+basis the occupied projection is real symmetric, so
+the antisymmetric part for two $e_\alpha$ letters
+or two $f_\alpha$ letters vanishes. The symmetric part
+is the Clifford relation. The product of the two
+perpendicular letters is even and introduces no
+Cartan grading sign. This gives for this one $w$
+\[
+         \frac12\sum_{i,h}
+           \frac{v_i\alpha(h)}{\omega^2}\theta_h(\gamma_i u).
+\]
+Sum the two $w$'s and the roots to get exactly
+$\frac12\sum_{i,h}\theta_h(\gamma_i u)
+\partial_{q_{ih}}\log j$. This cancels the density
+term. Discarding angular motion but keeping the
+Jacobian would have given a spurious drift of
+order one in the scaled charge. This proves
+\eqref{eq:gR}.
+
+\claim{G4}{Strong transfer, with a first correction}
+On $\mathcal H_c$ the operator $d_u$ is the restriction
+of the constant Euclidean free charge, with
+$h_c=d_u^2=-\Delta_q/2$. A core consists of smooth
+compact equivariant tests supported in $B$. Indeed
+the finite group acts by constant spin changes
+intertwining the symbol and by constant multiplicity
+operations. The removed linear spaces have codimension
+at least nine, so the $H^1$ cutoff argument for a compact test has squared derivative cost $O(\varepsilon^7)$ at distance $\varepsilon$ from the excluded sets. Average the approximants over the finite group. The square is
+the ordinary free square by restriction of the
+self-adjoint operator, with no boundary condition
+added on those spaces.
+
+Define $J_L:\mathcal H_c\to\mathcal H$ by the tube
+and density convention of G2 using $\mathcal J$ and
+the cutoff of G3, between zero and one, extending
+by zero. Then $\|J_L\|\le1$ and $J_L^*J_L\to I$
+strongly by dominated convergence. On the stated
+Cartan core let
+\[
+        g_f=-(\mathcal Q\mathcal H_f^{-1})(1-P_{\rm vac})
+                                       \mathcal R\mathcal J f .
+\]
+This is a smooth polynomial Gaussian on compact
+interiors. To see this without an eigenvector choice at
+energy crossings, tensor the finite oscillator levels
+through the maximum polynomial degree in each root
+and all fast spin states. In smooth local frames this
+is a finite matrix problem. The positive inverse on
+the complement of the vacuum is smooth by adding
+the vacuum projection before inversion and subtracting
+it afterwards. Application of the linear fast charge
+adds at most one degree. Use finite multiplicity
+columns first, then the uniform bounds for the identity
+on the multiplicity. All data descend under the torus
+and the normalizer, since the coefficients are
+obtained from equivariant operators and the connection
+used in G3 is the one from the actual tube change of
+variables.
+
+Apply the tube identification to $\mathcal J f+\eta g_f$
+with the same cutoff, obtaining a vector $u_L$ in
+the domain of the physical charge. It is a smooth
+compact equivariant field on the full ambient space,
+with the stated graph approximation also for Hilbert
+multiplicities. Equations \eqref{eq:gosc} and
+\eqref{eq:gR} give
+\begin{equation}
+    \|u_L-J_L f\|+\|L D_u u_L-J_L d_u f\|=O_f(\eta).
+                                                       \label{eq:glift}
+\end{equation}
+The correction removes the perpendicular output of
+order one, which cannot be dropped in this estimate.
+
+For $s=\pm i$ this implies
+\[
+      \big((L D_u-s)^{-1}J_L-J_L(d_u-s)^{-1}\big)v
+                                \longrightarrow0
+\]
+in norm for $v=(d_u-s)f$. It follows on the whole
+space by the core property and the uniform resolvent
+bound. Products, linear combinations and uniform
+approximation now give the same intertwining for
+every continuous function vanishing at infinity
+of the scaled charges. For instance the two resolvents
+generate a self-adjoint algebra separating points
+and vanishing nowhere on the line. Applying this
+to $s\mapsto\varphi(s^2)$ yields the comparison for
+$\varphi(L^2 H)$ and $\varphi(h_c)$ with
+$\varphi\in C_0([0,\infty))$.
+
+In particular, write $P_L=\mathbf1_{[a,b]}(L^2H)$ for $0<a<b$. With $P^c=\mathbf1_{[a,b]}(h_c)$,
+\begin{equation}
+               \|(P_L J_L-J_L P^c)f\|\longrightarrow0
+                            \qquad(f\in\mathcal H_c).   \label{eq:gprojectors}
+\end{equation}
+Approximate the characteristic function by continuous
+ones with differences supported on arbitrarily short
+intervals around the endpoints. The squared errors
+on $J_L f$ are bounded by integrals of continuous
+majorants of those intervals, first passing to the
+limit for each fixed majorant. The limiting free
+measure has no atoms at the endpoints by Fourier
+transformation and the null measure of spheres.
+This proves \eqref{eq:gprojectors}, regardless of
+any discrete physical spectrum. This is strong
+transfer on the chosen channel. It does not identify
+the orthogonal complement of that channel.
+
+\section{The threshold problem for general compact algebras}
+\label{sec:ksstart}
+\claim{KS1}{Problem, scope and proof strategy}
+Let $\mathfrak g$ be a finite-dimensional compact
+semisimple Lie algebra with any invariant positive
+metric. Let $G_0$ be the inner group, $G$ the full
+metric automorphism group, and $\Pi=G/G_0$.
+In the Clifford module of G1
+take the canonical lift of the orthogonal color
+group as exterior action on eight complex copies.
+Take the polarization of the free massive theory
+described below, with the empty vector even. Use
+the full space of \emph{inner} equivariant fields
+for now, leaving $\Pi$ acting by symmetry. There
+is no gauge character. Write
+\[
+        \mathcal K(\mathfrak g)=\ker H,\qquad
+        \mathcal E(\mathfrak g)=
+         \operatorname{Hom}_{\rm Lie}(\mathfrak{su}(2),
+                                       \mathfrak g)/G_0.
+\]
+Here $H$ is the flat Hamiltonian, including its
+self-adjoint realization on this space. The maps
+in $\mathcal E$ include the zero map. Let
+$\mathcal E_*(\mathfrak g)$ be those classes with
+zero Lie algebra centralizer in $\mathfrak g$.
+Use the one-dimensional trivial even space for the
+zero algebra and the unique zero map there as
+distinguished.
+
+In this notation the proposed \emph{equivariant} Kac--Smilga count takes the form
+\begin{equation}
+   \mathcal K(\mathfrak g)\ \simeq\
+                \mathbb C[\mathcal E_*(\mathfrak g)]
+     \quad\text{as even }\Pi\text{-modules, with
+                      trivial spatial spin action}.    \label{eq:kstarget}
+\end{equation}
+Brackets on a finite set in this formula denote
+the permutation module. The target is an isomorphism
+class. Even a proof would not label individual flat
+wavefunctions by an intrinsic orthonormal basis.
+For the all-inner flat theory it implies the count
+proposed in V. Kac and A. Smilga,
+\href{https://arxiv.org/abs/hep-th/9908096}{hep-th/9908096},
+Theorems 5 and 6 and the preceding deformation argument.
+The count and its Lie-theoretic interpretation are prior
+predictions. A classical mass deformation by itself
+does not control threshold states in its removal.
+
+\paragraph{Relation to the unitary case.}
+A central source of the strategy here is the September
+2026 preprint
+\href{https://github.com/openai/math/blob/main/preprints/The-unique-threshold-bound-state-of-the-SU-N-BFSS-model-September-24-2026/paper.pdf}{OpenAI,
+\emph{The unique threshold bound state of the $SU(N)$
+BFSS model}}, abbreviated T. In particular
+T Sections 4--7 already use transverse charge lines,
+corrected lifts, estimates excluding mass on intermediate
+scales, profile exhaustion, massive tightness and a
+rotation-restricted index to count the unitary case.
+We give the proofs
+needed here without assuming the preprint's answer
+for the kernel of \emph{any} algebra. The main extra
+issues are the general stratification, the action of
+normalizers on the lines and internal spaces, and
+the character comparison. We also use a different
+weighted exterior estimate, and a direct test of
+confinement by a charge anticommutator. The normalization and operator domains are as in M1 and G1.
+
+\paragraph{Conventions.}
+For real unit spin label $u$ put
+\begin{align}
+ D_u(h,m)={}&-i\sum_i\theta_{\gamma_i u}\cdot\partial_i
+       -h\sum_{i<j}\theta_{\gamma_i\gamma_j u}([x_i,x_j])
+           +m\mathcal B_u(x),\nonumber\\
+ \mathcal B_u(x)={}&\sum_i s_i\theta_{\gamma_i T_0u}(x_i),
+ \qquad T_0=\gamma_1\gamma_2\gamma_3,
+ \quad s=(2,2,2,-1,-1,-1,-1,-1,-1).                  \label{eq:kscharge}
+\end{align}
+Write $\theta_b(v)$ for the contraction in both
+spin and color as in G1. Use real symmetric gamma
+matrices with ordered volume $+1$. Reversing a spatial
+coordinate fixes the flat convention when necessary.
+For the exterior lift use the vacuum minimizing
+$i\theta^t T_0\theta/2$ on a single color.
+A change between complex polarizations on the spin
+labels can twist a disconnected color action by a
+determinant. The choice here is part of the statement.
+At $m=0$ the label square is independent of $u$
+on inner equivariants by G1. In particular
+$D_u=D_u(1,0)$, $D_u^2=H$ and
+$\ker D_u=\mathcal K(\mathfrak g)$ for every such
+$u$. Essential self-adjointness on invariant compact
+tests holds for each real charge by the cutoff proof
+of G1, with the linear mass term also allowed.
+The closure of the average of the sixteen squared
+charge norms is the form of the massive Hamiltonian
+$H(h,m)$. We specify separately when the averaged
+form or a single charge is used.
+
+We use the physical coordinate $x$ and the large
+length $L$ as in G2. The charge under observation is
+\begin{equation}
+       \mathcal A_L(m)=L D_u + m\mathcal B_u(x/L).
+                                                        \label{eq:ksdilation}
+\end{equation}
+Equivalently in the coordinates $x/L$ it is exactly
+$D_u(L^3,m)$. This is the fixed-mass, strong-coupling
+limit in T. In physical units it is the small-mass
+test $L D_u(1,m/L^2)$. No limit in the rank or metric
+couplings is taken. First we analyze the geometry
+and the flat annular estimates, without using any
+massive index. We then specialize the same lifts to
+the real-charge comparison at $m=1$.
+
+\claim{KS2}{Levi types and the space of their centers}
+The compact root structure used here includes conjugacy
+of maximal tori, connectedness of the centralizer of a
+torus in a connected compact group, and the description
+of a Lie centralizer by roots vanishing on the torus.
+For example the connectedness assertion follows by
+moving a maximal torus inside the identity component
+of the centralizer back to a chosen one, and using that
+the Weyl elements fixing a generic torus vector form
+the reflection group generated by the vanishing roots.
+Representatives of those reflections lie in the
+connected root subgroups of the centralizer.
+
+Consider a nonzero commuting tuple. Its centralizer
+$\mathfrak l$ is the centralizer of a torus and has
+the orthogonal splitting
+\[
+  \mathfrak l=\mathfrak z\oplus\mathfrak s,\qquad
+  \mathfrak s=[\mathfrak l,\mathfrak l],\quad
+  \mathfrak m=\mathfrak l^\perp .
+\]
+Here $\mathfrak z$ is the center and has dimension
+$c\ge1$. The tuple belongs to $\mathfrak z^9$ and
+$\mathfrak l=Z_{\mathfrak g}(\mathfrak z)$. We call
+these centralizers Levis, including Cartan subalgebras
+and allowing $\mathfrak g$ itself at zero. Up to
+inner conjugacy there are finitely many possibilities,
+by the subsets of roots vanishing on the tuple in
+a chosen Cartan. The semisimple algebra $\mathfrak s$
+for a proper Levi has strictly smaller rank. A compact
+coordinate description of the nonzero strata is
+\begin{equation}
+   B_{\mathfrak l}=\{q\in\mathfrak z^9:
+                         Z_{\mathfrak g}(q)=\mathfrak l\},
+   \qquad
+   N=N_{G_0}(\mathfrak z),\quad C=Z_{G_0}(\mathfrak z),
+   \qquad W_{\mathfrak l}=N/C .                        \label{eq:kslevi}
+\end{equation}
+We use $C$ for this group only in the threshold
+discussion. It is connected, with Lie algebra
+$\mathfrak l$. The normalizer has the same Lie algebra.
+A bracket with a central element, if central in
+$\mathfrak l$, is orthogonal to $\mathfrak z$ and
+hence zero. Thus $W_{\mathfrak l}$ is finite.
+It acts freely on $B_{\mathfrak l}$, since the
+pointwise stabilizer of $q$ is a connected centralizer
+with exactly that Lie algebra, hence $C$. The complement
+is a finite union of linear spaces of codimension
+nine, given by nonzero restricted roots vanishing on
+the nine entries. In particular $B_{\mathfrak l}$
+is connected and simply connected by general position.
+No ordering of roots inside a chamber has been chosen.
+The commuting quotient is a disjoint union of
+$B_{\mathfrak l}/W_{\mathfrak l}$ and the origin.
+Two representatives of the same type can be
+conjugate only by the indicated normalizer when
+their center subspace is fixed.
+
+For $q\in B_{\mathfrak l}$ put
+\[
+     \mathcal N_q=\{z\in\mathfrak m^9:\sum_i[q_i,z_i]=0\}.
+\]
+The stratum upstairs is the embedded homogeneous
+family $G_0\times_N B_{\mathfrak l}$. Its normal
+space is $\mathfrak s^9\oplus\mathcal N_q$.
+In fact the tangent space consists of $\mathfrak z^9$
+and $[w,q]$ for $w\in\mathfrak m$, orthogonal
+independent spaces, and the local inverse is
+continuous by compactness as in G2. Therefore there
+is a tube with parametrization unique modulo $N$, given by
+\begin{equation}
+     x=g(Lq+y+L^{-1/2}z),\qquad
+     y\in\mathfrak s^9,\ z\in\mathcal N_q,\quad
+          Y=y/L,\quad \eta=L^{-3/2}.
+                                                       \label{eq:ksnormal}
+\end{equation}
+The tube is chosen for $|Y|+\eta|z|$ sufficiently
+small on compact center patches. A positive smooth
+invariant radius depending on $q$ works on the whole
+regular base, by shrinking as necessary, including
+near its missing planes. When using a spatially
+invariant tube take an invariant smaller radius,
+possible by compactness of the rotation group.
+The action on fields uses the color lift for $N$.
+Within a small patch modulo $W_{\mathfrak l}$ it
+requires $C$ equivariance on $y,z$ with spin.
+The center spin, internal spin and transverse spin
+are split by the graded tensor convention in that
+order. Exterior lifts respect this convention.
+
+
+\section{A uniform test for escape in the massive system}
+\claim{KS3}{A central component of the charge}
+We give the large-radius bound before the finer analysis
+near a stratum. It is independent of the spectral profile
+estimates and of any count of vacua. Write $Q_{h,M}$
+for the form averaging the sixteen squared charge norms
+in \eqref{eq:kscharge}.
+There are $a_0>0$, $M_0<\infty$ and $C_0<\infty$
+depending on the fixed metric algebra such that
+\begin{equation}
+   Q_{h,M}(\psi)\ge a_0 M^2\|\psi\|^2,\quad
+     1\le |x|\le4\ \text{on the support},\quad
+              M\ge M_0,\quad h/M\ge C_0 .              \label{eq:ksconf}
+\end{equation}
+We use inner-equivariant fields without a rotation
+restriction. The constants 1 and 4 can be replaced
+by any fixed strictly positive inner and finite
+outer radii.
+
+Here is a proof by contradiction. Failure gives
+$M\to\infty$, $h/M\to\infty$ and unit shell vectors
+with $Q_{h,M}=o(M^2)$. Initial computations may be
+made on compact smooth tests in a slightly larger
+fixed annulus by graph approximation and cutoffs.
+Subtract the mass term at a cost $O(M)$ in each
+charge norm. The exact flat square from G1, with
+spin potential bounded by $C h$ here, gives
+\begin{equation}
+       h^2\int \sum_{i<j}|[x_i,x_j]|^2|\psi|^2
+                                       \le C(M^2+h).   \label{eq:ksrawmass}
+\end{equation}
+The norm measures thus concentrate on commuting
+tuples. Take a point of their limiting support
+there, after subselection. Its centralizer is
+proper. Use the normal coordinates of KS2 at scale
+one, now calling the displacement in $\mathcal N_q$
+simply $z$. On a sufficiently small patch
+\begin{equation}
+                  |z|\le C\left(\sum_{i<j}
+                              |[x_i,x_j]|^2\right)^{1/2}.
+                                                       \label{eq:ksz}
+\end{equation}
+Indeed in the $\mathfrak m$ component the leading
+linear map on $z$ is
+$([q_i,z_j]+[z_i,q_j])_{i<j}$, whose squared norm
+is $\sum_{\alpha\ {\rm outside}}\omega_\alpha^2
+|z^\alpha|^2$ as in G2. The other terms are bounded
+by $C(|y|+|z|)|z|$, since brackets of two centralizer
+entries are in $\mathfrak l$. Shrink the patch to
+absorb them. This holds also at a singular commuting
+tuple of any type by taking its own centralizer.
+
+Multiply by a smooth invariant cutoff in the patch
+equal to one near that orbit. The localized vectors
+$\varphi$ have norm bounded below and all their
+massive charge norms are still $o(M)$ by the
+bounded cutoff commutator. Choose $j$ for which
+the central reference coordinate $q_j^0$ is nonzero.
+Define $w(x)=g q_j^0$ in the tube. This is well
+defined and smooth on a saturated small patch since
+$C$ fixes $q_j^0$ and the other finite images can
+be separated. Use a larger cutoff for the definition
+outside the support. On the localized support
+\[
+         (x_j,w)\ge c>0,\qquad
+        |([x_i,x_k],w)|\le C|z|^2.
+\]
+For the latter assertion the two terms involving
+one or two centralizer entries vanish when paired
+with $q_j^0$ by invariance and centrality.
+
+For each spin basis vector $v$ take the bounded odd
+test $S_v=\theta_{\gamma_j T_0 v}(w(x))$.
+Average $\{D_v(h,M),S_v\}$ over the basis.
+The first derivatives on the input vanish exactly
+since $\operatorname{tr}\gamma_i\gamma_j T_0=0$
+for all $i,j$. To see the trace statement, the
+product reduces up to sign to a nonempty gamma
+monomial of degree strictly below nine, with zero
+trace by conjugating with a suitable gamma matrix.
+The derivatives of $w$ give a matrix term bounded
+independently of $h,M$. The mass term is exactly
+$M s_j(x_j,w)$ since
+$\operatorname{tr}(\gamma_i T_0)^t\gamma_j T_0
+=16\delta_{ij}$. The remaining interaction term
+is bounded by $C h |z|^2$.
+In the expectation on $\varphi$ its size is at most
+$C(M^2/h+1)=o(M)$ by \eqref{eq:ksrawmass} and
+\eqref{eq:ksz}. The mass contribution has absolute
+value at least $c M\|\varphi\|^2$. On the other
+hand each anticommutator has expectation of size
+$o(M)$ by Cauchy--Schwarz and the bounded test.
+This contradiction proves \eqref{eq:ksconf}.
+In particular there is no need to split at
+$M\sim\sqrt h$ or to compare sixteen different
+fast projections for this estimate.
+
+\paragraph{Return to the spatial scale.}
+With base parameters $h,m>0$ dilation of the shell
+$R\le|x|\le4R$ gives parameters $hR^3,mR^2$ on
+the unit shell and multiplies the form by $R^2$.
+Hence $Q_{h,m}\ge a_0 m^2 R^2$ in the shell when
+$mR^2\ge M_0$ and $hR/m\ge C_0$. On a squared
+partition of unity into an inner ball and dyadic
+exterior shells the sum of squared cutoff gradients
+is bounded by $C/R^2$ for initial radius $R$.
+Such a partition follows by normalizing a fixed
+overlapping system of dilated smooth bumps.
+By the Clifford product rule the sum of localized
+forms equals the original form plus one half the
+integrated sum of the squared gradients. This
+holds first with finitely many intersecting supports,
+then for graph vectors by approximation and Fatou.
+Discarding the inner nonnegative form gives
+\begin{equation}
+      \int_{|x|>4R}|\psi|^2
+       \le \frac{C}{m^2R^2}
+              \left(Q_{h,m}(\psi)+R^{-2}\|\psi\|^2\right).
+                                                        \label{eq:kstight}
+\end{equation}
+This gives uniform tightness in the coordinates $x/L$
+of \eqref{eq:ksdilation} for bounded averaged form
+there and fixed $m>0$. At any fixed positive $h,m$
+it also gives ordinary compactness of the form
+embedding by interior ellipticity and Rellich
+compactness, in finite multiplicity. A separate
+inequality is needed to use this with a single
+massive charge on a rotation-restricted subspace.
+
+
+\section{A common tube at a proper Levi}
+\label{sec:kstube}
+\claim{KS4}{A charge in orthogonal normal coordinates}
+We give the estimates needed at \emph{fixed} rescaled
+mass $m$ in \eqref{eq:ksdilation}. They parallel T
+Section 4, now using the actual normal bundle of
+each stratum in place of first-axis slices. This
+choice avoids a change of gauge across separating
+axes and is covariant under spatial rotations.
+Use \eqref{eq:ksnormal}. All uniform estimates in
+this section are on compact center interiors, for
+$|Y|+\eta|z|$ sufficiently small there. Write
+$b=q+Y\in\mathfrak l^9$ in the scaled coordinates.
+We use Lebesgue measure in $q,y$ and in the normal
+fibers, separating the positive density, as in G2.
+The derivative denoted by $\partial_b$ acts as
+$\partial_q$ and $L\partial_y$ in these conventions.
+A constant Jacobian for this change is absorbed in
+the unitary coordinate map.
+
+In a local orthonormal frame $N_q$ of the normal
+space $\mathcal N_q$ write $z=N_q\zeta$. In formulas
+with matrices write $N_q^t$ for its transpose,
+distinguishing this frame from the normalizer $N$.
+Let $\mathcal O_q$ be the orbit tangent
+$J_q\mathfrak m$, where $J_b w=[w,b]$ entrywise.
+Put $\mathcal T_q=\mathfrak l^9\oplus\mathcal O_q$.
+Write $P$ with a space subscript for Euclidean projection.
+The differential of the scaled coordinates, in a
+moving color frame, is
+\begin{align*}
+ Z &= v+J_b w+\eta B_z(v,w)+\eta N_q\dot\zeta ,\\
+ B_z(v,w)&=(\partial_{v_{\mathfrak z}}N_q)\zeta+[w,z],
+\end{align*}
+where $v$ varies $b$ and $w\in\mathfrak m$ varies
+the orbit representative. In particular the angular
+spin derivative is again $\rho(\operatorname{ad}w)$.
+The pair $(v_\eta,w_\eta)$ is determined by projecting
+the equation to $\mathcal T_q$. At $\eta=0$ the
+coefficient map is block diagonal with inverse giving
+\begin{equation}
+       v_0=P_{\mathfrak l^9} Z,\qquad
+       w_0=(P_{\mathcal O_q}J_b)^{-1}P_{\mathcal O_q}Z .
+                                                       \label{eq:ksorbit}
+\end{equation}
+Here $[\mathfrak m,\mathfrak l]\subset\mathfrak m$
+and the indicated map is invertible for small $Y$.
+The true solution differs by $O(\eta|\zeta||Z|)$,
+and the remaining coefficient is
+\begin{equation}
+ \dot\zeta=\eta^{-1}N_q^t(Z-J_b w_0)
+    -N_q^t\big(B_z(v_\eta,w_\eta)
+                     +\eta^{-1}J_b(w_\eta-w_0)\big).
+                                                       \label{eq:ksfastder}
+\end{equation}
+The first term is zero for $Z\in\mathfrak l^9$.
+All coefficient estimates follow by smooth inversion
+on the compact patch in $(b,\eta\zeta)$. For example
+$(w_\eta-w_0)/\eta$ is linear in $\zeta$ with
+coefficients smooth in those variables, by integrating
+the derivative along the segment from zero normal
+displacement.
+
+Up to an overall positive constant independent of
+$b,\zeta$, the density is the absolute determinant
+of the projected tangent map just used. Thus it is
+\begin{equation}
+     j(b)\,h_\eta(b,\zeta),\qquad
+      j(b)=|\det(P_{\mathcal O_q}J_b)|,\quad
+      h_\eta=1+O(\eta|\zeta|).                          \label{eq:ksden}
+\end{equation}
+At $Y=0$, $j(q)=\prod_{\alpha>0,\ {\rm outside}}
+\omega_\alpha^2$, using the roots outside $\mathfrak l$.
+Indeed a Cartan of $\mathfrak l$ is a Cartan of the full
+algebra, and $J_q$ on each outside root plane scales
+both lengths by $\omega_\alpha$. The angular measure
+is the invariant one on $G_0/C$, since the $\mathfrak m$
+frame is orthonormal there before applying the orbit
+map. Terms from changing a local angular section by
+an element of $C$ are precisely accounted for by
+equivariance. One can check the differential at each
+representative by taking $g\exp(tw)$ with
+$w\in\mathfrak m$ there. There is no choice of
+connection imposed on a quotient wavefunction.
+
+After multiplication by the positive square root
+of \eqref{eq:ksden} and the constant factors, the
+scaled operator is
+\begin{align}
+ \mathcal A_L(m)&=\eta^{-1} Q_b + D_{\rm slow}
+                                  + R_\eta,\nonumber\\
+ D_{\rm slow}&=d_{\mathfrak z,u}(m)+L D_{\mathfrak s,u}
+                                      +m\mathcal B_u(Y),
+                                                       \label{eq:ksexp}\\
+ d_{\mathfrak z,u}(m)&=-i\sum_{i,h\in\mathfrak z}
+             \theta_h(\gamma_i u)\partial_{q_{ih}}
+                                          +m\mathcal B_u(q).\nonumber
+\end{align}
+The sum over $h$ here and below means an orthonormal
+color basis and $i$ ranges over all nine entries.
+$D_{\mathfrak s,u}$ is the ordinary \emph{flat}
+charge in $y$ with bracket of $\mathfrak s$.
+In fact the pure bracket of $b$ in scaled coordinates
+is $L^3[Y_i,Y_j]=L[y_i,y_j]$. All operators use the
+graded embeddings. The fast charge $Q_b$ is made
+only from perpendicular Clifford letters. Its kinetic
+part uses the first coefficient in \eqref{eq:ksfastder}
+without $\eta^{-1}$, contracted against $-i\Theta(Z)$
+over orthonormal tuple directions $Z$ as in G2.
+Its multiplication is
+\[
+        -\sum_{i<j}\theta_{\gamma_i\gamma_j u}
+                  \big([b_i,z_j]+[z_i,b_j]\big).
+\]
+As a fiber differential operator it is symmetric, linear
+in $(\partial_\zeta,\zeta)$ with smooth coefficients in
+$b$. It anticommutes with each slow Clifford letter.
+When regarding it on the fast space alone one removes
+the preceding slow grading. The kernel and gap of its
+square are unaffected by this convention.
+
+The remaining coefficients in $R_\eta$ are sums
+of terms with bounds of the form
+\begin{equation}
+   C(1+|\zeta|^2),\qquad
+   C|\zeta|\,\partial_\zeta,\qquad
+   C\eta|\zeta|\,\partial_b .                         \label{eq:ksrem}
+\end{equation}
+These are bounds on coefficients with derivatives to
+the right. The first includes the bounded angular
+spin terms, the derivative of the log density, the
+quadratic normal interaction and the fast mass term.
+The second comes from the second term of
+\eqref{eq:ksfastder}, and the last from $v_\eta-v_0$.
+For the density, the $\zeta$ derivative of $\log h_\eta$
+is $O(\eta)$ and the $b$ derivatives of the log density
+are bounded. The $\partial_\zeta$ coefficients have
+bounded first $\zeta$ derivatives. All estimates are
+uniform on the shrunken tube, with smooth dependence
+on $(b,\eta\zeta)$ after the displayed powers of
+$\zeta$ have been taken out. This derivation in
+particular retains the term with a slow derivative
+instead of treating the remainder as a bounded operator.
+
+At $Y=0$ the leading coefficients of $R_\eta$ at
+$\eta=0$ are exactly the multiplicative and
+normal-derivative terms of \eqref{eq:graw}, with
+$\mathfrak t$ replaced as tangent colors by
+$\mathfrak l$ and the orbit restricted to
+$\mathfrak m$. Indeed $N_q^t J_q=0$, so the last
+part in \eqref{eq:ksfastder} involving $J_q$ disappears.
+Use the frame independent of $Y$. The internal
+logarithmic derivative of $j$ at $Y=0$ is zero
+since $j$ is invariant under the connected centralizer,
+and $\mathfrak s^9$ has no invariant linear form there.
+The orbital spin cancellation in G3 now gives a vector
+in $\mathfrak l$ fixed by that centralizer, hence in
+$\mathfrak z$. Its components in $\mathfrak z$ are
+exactly the outside-root sum in G3. In particular,
+on the transverse vacuum described next, the
+compression of these limiting remainder terms is zero.
+
+
+\section{The transverse line and the normalizer}
+\claim{KS5}{A coherent untwisted vacuum}
+In \eqref{eq:ksexp} first take $Y=0$. On the space
+invariant under the connected \emph{central torus}
+of $C$, acting on the fast variables alone, the
+square of $Q_q$ is \eqref{eq:gosc} with just the
+outside roots. In the direct Clifford square the
+additional angular terms have generator
+$\operatorname{ad}(\sum_i (u,\gamma_i u)q_i)$ and
+vanish on this subspace. One way to verify this
+point about the group is to use the ambient square
+before restriction. The Gauss term in $iD_u^2$ is
+$\sum_i (u,\gamma_i u)
+ (\partial_{[x_i,x]}-\rho(\operatorname{ad}x_i))$
+by G1. At $x=q$ each $q_i$ is central in $\mathfrak l$.
+In normal coordinates its linear action preserves the
+normal space and annihilates all the slow colors.
+Using the exact square on arbitrary values of
+compact equivariant tests would require some care.
+At $Y=0$ there can be an
+additional connected stabilizer, so this argument
+must not assume all such values are available there.
+
+Here is a direct fiber calculation bypassing that
+issue. Rotate the spatial frame separately in each
+outside root plane calculation, sending its displacement
+to $\omega e_1$, and rotate $u$ and the Clifford labels
+accordingly. This is a numerical basis change.
+The charges for distinct roots anticommute. For one
+root suppress the two color indices and denote its
+complex structure by $J$. Put $a_j=\gamma_j u$,
+$b_j=\gamma_1\gamma_j u$ for $2\le j\le9$.
+Then
+\[
+ Q=\sum_{j=2}^9\big(-i\theta_{a_j}\cdot\partial_j
+                             -\omega\theta_{b_j}(J z_j)\big).
+\]
+Each list is orthonormal and
+$(a_j,b_k)=-(u,\gamma_1u)\delta_{jk}$ by the
+vanishing of real skew quadratic forms.
+Put $\lambda=(u,\gamma_1 u)$. For the differentiated
+potential the symmetric spin projection of
+$\sum_{j=2}^9 a_j b_j^t$ is
+$(\gamma_1-\lambda I)/2$ by \eqref{eq:jspin}
+with the reversed bivector order. Thus a direct
+square gives
+\[
+ Q^2=-\Delta/2+\omega^2|z|^2/2+
+       \omega b^\dagger\gamma_1 b
+       -i\omega\lambda\big(\partial_{Jz}-\rho(J)\big).
+\]
+Here $b$ without a subscript denotes the column
+of annihilators in G2. For example the derivative
+term uses $(a_j,b_k)$ and the term from $-\lambda I$
+is $+i\omega\lambda\rho(J)$ since the differentiated
+coefficient is $J_{BA}$ multiplying
+$\theta_{aA}\theta_{bB}$. On summing the roots,
+$\omega\lambda$ is the value of the root on
+$\sum_i(u,\gamma_i u)q_i$, proving the assertion.
+Neutrality under the central torus is enough. Individual
+root neutrality is not required of general tests.
+
+It follows that the normalized fast vacuum has the
+oscillator and occupation description in G2. It is
+even and is fixed under $C$. We prove this including
+the exact phases for all group transformations used
+later. Use G2's flat real determinant frames for the
+outside roots on $B_{\mathfrak l}$, with their normalized
+positive Gaussian. The invariant central-torus space
+gives a unique vacuum line, hence every metric color
+automorphism carrying one Levi to another sends the
+line to the corresponding line. The same holds under
+the natural spin rotations on all nine spatial labels.
+The chosen flat connection is intrinsic. The spin
+part uses ordinary differentiation in a fixed
+perpendicular color Clifford space and projection
+onto the line, and the normalized positive real
+Gaussian has zero diagonal derivative. Constant
+unitary color identifications and spin rotations
+preserve it. Thus the phase comparison of two parallel
+frames under any fixed such map is independent of
+the center tuple. It remains to normalize these phases
+simultaneously, including orientation-reversing color
+maps. The following is the last-six-directions
+argument of T Lemma 4.3 applied without restricting
+the maps to unitary block permutations.
+
+Take the first three spatial entries of $q$ to be
+zero and keep all outside root displacements nonzero.
+Such points exist and form a connected set because
+the removed subspaces now have codimension six.
+Let $\Omega_0$ be the empty $T_0$-polarized spin
+vector for the perpendicular colors. It is fixed
+by every color map in the chosen exterior convention,
+including maps between identified perpendicular
+spaces. The spin vacuum for one outside root pair
+has nonzero overlap with the corresponding two-color
+part of $\Omega_0$. To see this, the two real orthogonal
+complex structures specifying the pure vacua on the
+Majorana space are, up to signs, $T_0\otimes I$
+and $\gamma(v_\alpha/\omega_\alpha)\otimes J_\alpha$.
+The second follows by diagonalizing the occupation
+Hamiltonian in G2, or by taking its normalized
+skew matrix. They anticommute, since $T_0$ anticommutes
+with the last six gamma matrices. The annihilator
+space for one vacuum therefore projects isomorphically
+onto the annihilator space for the other. Indeed an
+eigenvector of one complex structure cannot be an
+eigenvector of the other, and both half dimensions
+are equal. The new annihilation equations are
+contractions plus creators in a graph over the old
+annihilators. If the lowest nonzero exterior component
+in their common solution had positive degree, its
+contractions would all vanish by taking the equations
+one degree lower, which is impossible. This also
+proves even parity, since the ground line has definite
+parity.
+
+The phase of the overlap with a parallel frame is
+constant on these last-six configurations. For each
+root plane the displacement direction varies on a
+five-sphere. The connected $\operatorname{Spin}(6)$
+acting on its spin labels transports the real
+occupied determinant frame without a sign along a
+continuous path, and fixes the empty vector. In fact
+its infinitesimal action is by real traceless skew
+matrices in the occupation basis and it preserves
+$T_0$ with zero complex trace by semisimplicity.
+The Gaussian contributes no phase. The product of
+the pair comparisons gives the assertion, even when
+the displacements of different roots are related.
+One may first treat the factors independently.
+As a result the choice of positive overlap determines
+a single parallel vacuum $\chi_q$ over each whole
+$B_{\mathfrak l}$. Every color identification mentioned
+above respects these choices on the last-six set and
+therefore everywhere. This includes $C$, the full
+normalizer, and maps between conjugacy types induced
+by outer automorphisms. The relative phase for a
+spatial rotation is constant in $q$. As a function
+of the rotation it is a continuous one-dimensional
+character of $\operatorname{Spin}(9)$, hence trivial.
+This proves the claimed covariance. Reordering
+orthogonal color factors uses the canonical graded
+tensor identifications. The fast vector is even.
+
+\claim{KS6}{A line for a nearby noncommuting internal tuple}
+Work locally in $q$ and on the central-torus invariant
+fast space. This invariant space is fixed in a
+trivialization respecting the weight planes. Such
+trivializations exist locally by choosing orthonormal
+bases in the hyperplanes $v_\alpha^\perp$ and using
+the same real basis on both color coordinates of a
+root. The operator $Q_b$ preserves this subspace since
+the central torus fixes $\mathfrak l$ pointwise.
+Closedness and domain assertions can be proved using
+the Hermite basis at a fixed reference $q^0$. On
+the invariant space $Q_{q^0}$ is symmetric with
+square the oscillator and finite spin shifts of KS5.
+The sum of its finite-energy eigenspaces is invariant,
+since the square and charge commute on polynomial
+Gaussians and the energy spaces there are finite.
+On each, the square identity gives a Hermitian
+matrix. This proves essential self-adjointness on
+their span. Its graph norm is equivalent to the
+oscillator first-order norm controlling both
+$\zeta$ and $\partial_\zeta$.
+
+The difference $Q_b-Q_{q^0}$ has relative graph bound
+$O(|q-q^0|+|Y|)$ by its explicit linear coefficients.
+The small relative bound gives self-adjointness on
+the same domain and the resolvent Neumann series
+on a small circle about zero, enclosing just the
+initial simple eigenvalue. After shrinking the patch
+the projection $P_b$ remains rank one on the fast
+space. Oddness and isolation by the symmetric circle
+force its eigenvalue to remain zero. The complementary
+gap is uniform on the compact interiors used here.
+These statements refer to one chosen unit $u$.
+There is no need for identical nearby projections
+for different charges.
+
+The projection is smooth, with bounded oscillator
+seminorms of its unit section and derivatives through
+any prescribed finite orders after shrinking.
+Here are details for the graph-level assertion.
+Use the scale of powers of $1+\mathcal H_f(q^0)$
+in half steps. The unperturbed resolvent on the
+circle gains one step, since the charge preserves
+each square eigenspace and has eigenvalues of modulus
+the square root of its energy. The difference loses
+one step with the same small factor, by the single
+raising and lowering formulas in each fixed root
+coordinate. The estimates hold on the ambient Hermite
+spaces for the differences and then on the invariant
+part. Thus on each finite list of levels the same
+resolvent expansion and its derivatives converge
+on a sufficiently small neighborhood. Apply the
+Riesz integral to a smooth reference Gaussian
+section there. Finite compact covers give the needed
+bounds. We may choose
+\begin{equation}
+     \chi_b=\frac{P_b\chi_q}{\|P_b\chi_q\|},\qquad
+       \langle\chi_q,\partial_b\chi_b|_{Y=0}\rangle=0 .
+                                                        \label{eq:ksnear}
+\end{equation}
+The zero derivative pairing in $Y$ follows from
+$P\,dP\,P=0$, and the one in $q$ follows from
+parallelism in KS5. Orthogonal changes of normal
+frame preserve the zero pairing at $Y=0$.
+The section is even and equivariant under $C$ and
+all normalizer and metric color identifications,
+by its construction. For rotations it transforms
+together with the charge label. The spaces at
+$Y=0$ are independent of that label.
+
+
+\section{Uniform projection and a test of the center charge}
+\claim{KS7}{Local graph bounds}
+Fix a center patch as in KS4--6. Suppose $\psi_L$
+has bounded norm and bounded local $\mathcal A_L(m)$
+graph norm, for fixed $m\ge0$. A local assertion means
+after multiplying by any fixed smooth invariant cutoff
+of the scaled coordinates supported in a compact
+interior of the region in question. The commutator
+cost for such cutoffs is bounded independently of $L$.
+In the following estimates we have made one such
+localization inside a tube with compact center
+projection. Use the same symbol for the field in
+product measure, extended by zero. For $P_b$ as
+in KS6, put $P_b\psi_L=\chi_b f_L$. Then
+\begin{align}
+    \|(1-P_b)\psi_L\|&\longrightarrow0,\nonumber\\
+    \|\nabla_q f_L\| + L\|D_{\mathfrak s,u} f_L\|
+                     &\le C .                          \label{eq:kslocal}
+\end{align}
+The coefficient $f_L$ has inner $\mathfrak s$
+equivariance. This estimate does not impose
+$\mathfrak s$ kernel uniqueness or a bound on the
+moments of that kernel.
+
+First subtract the mass multiplier, bounded on
+the prescribed support. Write $X=x/L$. By the
+exact flat square with coupling $L^3=\eta^{-2}$,
+\[
+  \|\nabla_X\psi_L\|+\eta^{-2}
+          \left\|\Big(\sum_{i<j}|[X_i,X_j]|^2\Big)^{1/2}
+                                          \psi_L\right\|
+                           \le C\eta^{-1}
+\]
+in the full scaled coordinates, since the spin
+potential is $O(\eta^{-2})$ on the compact support.
+This follows on localized graph vectors by the
+compact core approximation of G1. In product measure,
+\eqref{eq:ksz}, the forward tube differential and
+the density bounds give
+\begin{equation}
+    \||\zeta|\psi_L\|+\|\partial_\zeta\psi_L\|
+                         +\eta\|\partial_b\psi_L\|\le C .
+                                                       \label{eq:kskin}
+\end{equation}
+The normal derivative has the extra factor $\eta$
+in the forward map. Base columns and log derivatives
+stay bounded. One can use local angular representatives
+and integrate these bounds over the compact angular
+variables. No estimate of an unprojected second
+derivative has been used.
+
+Let $\rho_M$ cut off at $|\zeta|\le 2M$, with value
+one at $|\zeta|\le M$ and derivative bounded by $C/M$.
+The discarded norm is $O(1/M)$. In \eqref{eq:ksexp}
+the terms in $\eta R_\eta\rho_M\psi_L$ tend to zero
+for each fixed $M$ by \eqref{eq:kskin}. The commutator
+of $\eta\mathcal A_L$ with $\rho_M$ has size at most
+$C/M+o_M(1)$ as $L\to\infty$, directly from the
+coefficients. Thus
+\[
+ \limsup_{L\to\infty}
+        \|(Q_b+\eta D_{\rm slow})\rho_M\psi_L\|\le C/M .
+\]
+When squaring, all slow multiplication terms
+anticommute with $Q_b$ and the only mixed terms
+come from $\partial_b Q_b$ in the kinetic part,
+with a factor $\eta$. Their expectations tend to
+zero since the differentiated coefficients still
+multiply only $\partial_\zeta,\zeta$. More explicitly
+the differentiated operator is
+$-i\sum_{i,A\in\mathfrak l}
+\theta_A(\gamma_i u)(\partial_{b_{iA}} Q_b)$.
+The formula follows first on compact smooth fields
+in the chart and then by local first-order graph
+approximation for fixed $L,M$, with the centralizer
+symmetry obtained by averaging. The fast square
+has a uniform gap on the central-torus invariant
+complement, and $\rho_M\psi_L$ is in this invariant
+space because the torus acts trivially on the
+slow entries and their spin. Drop the other
+nonnegative square and let $M\to\infty$. This
+proves the first assertion of \eqref{eq:kslocal}.
+
+Project \eqref{eq:ksexp} on $\chi_b$. In the
+projection of $R_\eta$, put the indicated polynomial
+weights onto the bra, integrating the fast derivative
+by parts. The derivative of its coefficient is
+bounded by KS4. The slow-derivative term is bounded
+by $C\eta\|\partial_b\psi_L\|$ using the uniform
+moment of the bra. The projection of $Q_b$ vanishes.
+The fast section is even and its base derivative
+has bounded norm, so passing the slow derivative
+through the fiber pairing costs $O(1)$ in norm.
+We obtain
+\[
+        \|(d_{\mathfrak z,u}(0)+L D_{\mathfrak s,u})
+                                                  f_L\|\le C
+\]
+after removing the bounded mass on the patch. By
+the equivariance of $\chi_b$, $f_L$ is invariant
+under the connected inner group on the internal
+algebra. The graded summands anticommute on separate
+factors. The squared norm is
+$\|\nabla_q f_L\|^2/2+L^2\|D_{\mathfrak s,u} f_L\|^2$.
+This equality extends to the present fields by
+local $H^1$ approximation and compact-group averaging,
+using that $y$ is bounded for fixed $L$ on the
+support. This proves the second assertion. The
+argument estimating the remainder only \emph{after}
+projection is important since the raw bound for a
+slow derivative alone grows like $\eta^{-1}$.
+
+\claim{KS8}{Lifting a center test multiplied by an internal kernel}
+Let $\mathcal K(\mathfrak s)$ be the actual flat
+inner kernel of the internal algebra. In the argument
+by induction below it is already finite dimensional,
+and its vectors $\omega$ have
+\begin{equation}
+             \nabla_y\omega\in L^2,\qquad
+          \omega\text{ smooth on compact sets}.         \label{eq:ksomega}
+\end{equation}
+These statements will be obtained from a dyadic
+estimate before proceeding to the next rank.
+Consider the profile space
+\begin{equation}
+ \mathcal P_{\mathfrak l}
+     = L^2\big(\mathfrak z^9;\mathcal S_c\otimes
+                    \mathcal K(\mathfrak s)\big)^{W_{\mathfrak l}}.
+                                                        \label{eq:ksprof}
+\end{equation}
+Here $\mathcal S_c$ denotes the $16c$-generator
+center spin module. The finite group acts linearly
+on center coordinates and by the prescribed exterior
+lift on center spin and the induced metric
+automorphism on the internal kernel. The subgroup
+$C$ induces only inner transformations on $\mathfrak s$.
+KS5 proves that no other character enters.
+Use Lebesgue measure on the whole center space, so
+that the constant factors in the extension to the
+tube account for the finite copies. Color transport
+between different Levi representatives is by the
+same rule.
+
+Let $f$ be a smooth equivariant center test of compact
+support in $B_{\mathfrak l}$ with these coefficients,
+written as $f(q,y)$. In the tube use the leading
+product $\chi_b f$ multiplied by a smooth invariant
+tube cutoff $\lambda(q,Y,\eta z)$ equal to one
+near zero displacement. Extend by zero. Denote the
+map with this prescription by $J_{\mathfrak l,L}$,
+using the product measure convention. It is a
+contraction, with $J_{\mathfrak l,L}^*
+J_{\mathfrak l,L}\to I$ strongly by dominated
+convergence for each fixed test and then by density.
+The same holds if the leading factor is $\chi_q$
+instead, and these choices differ by a strongly
+vanishing operator. We take $\chi_q$ for $J$ when
+discussing rotations so that $J$ is covariant and
+independent of $u$. Lifts on distinct Levi types
+are asymptotically orthogonal on fixed vectors.
+Indeed compact base supports have disjoint compact
+images in the scaled quotient and the lifts concentrate
+in any fixed neighborhood of their respective
+images by dominated convergence, first on the tests.
+The assertions extend by boundedness.
+
+There exist corrected compact equivariant vectors
+$w_L$ such that
+\begin{equation}
+  \|w_L-J_{\mathfrak l,L} f\|+
+  \|\mathcal A_L(m)w_L-
+            J_{\mathfrak l,L} d_{\mathfrak z,u}(m) f\|
+                                         \longrightarrow0 .
+                                                       \label{eq:kslift}
+\end{equation}
+The charge on the right acts only on the center.
+The corrected lifts may be chosen in a tube with
+scaled norm bounded above and away from zero for
+each compact base support. The estimate is also
+valid after taking the prescribed grading projection
+and averaging over a compact group fixing the label
+and the profile, when these operations commute with
+the charge or intertwine it with the corresponding
+graded sign.
+
+\paragraph{Proof of the correction.}
+Work first on one local patch. Apply \eqref{eq:ksexp}
+to $\lambda\chi_b f$. The fast charge kills the
+section before the cutoff. The Clifford term $L D_{\mathfrak s,u}$
+kills the internal input before differentiation of
+the section and cutoff. Differentiation on the section
+gives $\partial_b\chi_b$, without a large factor
+since $\partial_y\chi_b=L^{-1}\partial_Y\chi_b$.
+Differentiation of the cutoff is bounded in the
+scaled charge and supported off zero displacement
+on the compact base support, hence tends to zero
+in norm on this input. For example the normal
+derivative has a factor $\eta$ canceling $\eta^{-1}$.
+For large $y$ one can use the $L^2$ tail of $\omega$
+alone. The corresponding estimates follow also
+by taking the cutoff as a smooth function of the
+original scaled coordinates on the fixed tube.
+
+The internal mass term $m\mathcal B_u(Y)$ is bounded
+on the tube and tends pointwise to zero at fixed $y$.
+The slow derivative in \eqref{eq:ksrem} has the
+only potentially large action on the internal
+function, bounded by $C\eta L\|\nabla_y\omega\|=o(1)$
+by \eqref{eq:ksomega}. All remaining terms beyond
+$\lambda\chi_b d_{\mathfrak z,u}(m)f$ converge in
+product-space norm to the expression at $Y=0$,
+$\eta=0$ with cutoff removed. This follows by the
+finite oscillator moment bounds for the section
+and derivatives, smoothness and dominated convergence,
+first for bounded $y,\zeta$ and then with uniform
+tails. One needs only a finite list of moment
+orders for \eqref{eq:ksrem}. The limiting extra
+term $F_f$ consists of the $\partial_b\chi_b$ terms
+and the leading remainder on $\chi_q f$. It is a
+smooth compact-base coefficient acting on the spin
+and on $f(q,y)$ without differentiating its internal
+functions. Its fast projection is zero by
+\eqref{eq:ksnear} and the cancellation at the end of
+KS4. It is a polynomial Gaussian in the normal
+variable. Indeed at $Y=0$ the derivative of the
+kernel section off the line is
+$-Q_q^{-1}(1-P_q)(\partial_b Q_b)\chi_q$ by
+differentiating the fast equation. Inversion on
+these data preserves finite Hermite expansions as
+in G4. The coefficients and their derivatives are
+smooth on compact interiors, even at fast frequency
+coincidences.
+
+Add the correction $-\eta\lambda Q_q^{-1}F_f$,
+using the inverse on the orthogonal complement
+and the full slow grading in the fast operator.
+Its contribution from the fast part converges to
+$-F_f$ by the same bounds and $b\to q$ at fixed $y$.
+The slow action tends to zero. In detail, the
+center derivatives are bounded before multiplication
+by $\eta$, and the coefficient of $D_{\mathfrak s,u}$
+after that multiplication is $\eta L=L^{-1/2}$.
+A fixed spin operator applied to a kernel vector
+need not preserve that kernel. For this estimate
+one also needs the internal bracket multiplier in
+$L^2$ on the vector. It follows together with
+\eqref{eq:ksomega} by summing the localized flat
+square estimate in KS11 below. Thus all bounded
+spin coefficients of $F_f$ and the fast inverse
+are allowed. The tube cutoff and remainder terms
+satisfy the estimates already given with the extra
+factor $\eta$. These arguments apply first on a
+local patch, extending the functions by compact
+support there. Central equivariance of the correction
+follows from the construction or by averaging the
+local formulas. Sum a finite partition on the
+center support and transport through $W_{\mathfrak l}$.
+The product rule terms in the limiting output sum
+to zero for derivatives landing on the partition.
+The leading products agree under the normal-bundle
+transitions. This proves \eqref{eq:kslift}. All
+dependence on previously known kernel estimates is
+on a \emph{strictly smaller} rank.
+
+
+\section{Profiles, annular contraction and induction on rank}
+\label{sec:ksann}
+\claim{KS9}{All the mass assigned to a proper stratum}
+We make the induction hypothesis precise. For every
+smaller-rank compact semisimple algebra $\mathfrak s$
+assume its flat kernel is finite dimensional, its
+vectors have the regularity and bracket bounds used
+in KS8, and
+\begin{equation}
+ \|\mathbf1_{|y|\le R}(1-P_{\mathfrak s})v\|
+             \le C R\|D_{\mathfrak s,u}v\|,\qquad R\ge1.
+                                                       \label{eq:ksball}
+\end{equation}
+Here $P_{\mathfrak s}$ is the orthogonal projection onto
+that kernel. These statements start with the zero
+algebra, where the left hand side vanishes. The
+inequality is unchanged with Hilbert spectators by
+squaring and integrating, or by summing in a basis.
+
+Suppose $L\to\infty$ and inner-equivariant fields
+$\psi_L$ have locally bounded norms and locally bounded
+$\mathcal A_L(m)$ graph norms on the scaled punctured
+space. The fields themselves need only belong to local
+charge domains, meaning the stated property on cutoffs.
+Pass to a subsequence with a limiting norm measure
+in the scaled quotient, against compactly supported
+continuous tests there. This is possible by a compact
+exhaustion and local boundedness on the quotient
+by a compact group. The limit is supported on the
+commuting set by the raw estimate of KS7 on compact
+sets away from zero. On each proper stratum its
+restriction is precisely
+\[
+                   \|F_{\mathfrak l}(q)\|^2\,dq
+            \quad\text{pushed forward to }B_{\mathfrak l}/W_{\mathfrak l}
+\]
+for a locally square integrable equivariant profile
+of type \eqref{eq:ksprof}. The integral convention
+is that of KS8. In particular its squared norm
+on any compact annulus is bounded by the mass there.
+There is no measure on an extra set of unresolved
+scales. For the tests of KS8,
+\begin{equation}
+      \langle J_{\mathfrak l,L}f,\psi_L\rangle
+                    \longrightarrow
+                         \langle f,F_{\mathfrak l}\rangle,
+ \qquad
+      \langle w_L,\psi_L\rangle
+                    \longrightarrow
+                         \langle f,F_{\mathfrak l}\rangle .
+                                                       \label{eq:kspair}
+\end{equation}
+Use tubes bounded above and away from zero in scaled
+radius on each compact test support. If additionally
+$\mathcal A_L(m)\psi_L\to0$ locally in norm, then
+\begin{equation}
+                d_{\mathfrak z,u}(m)F_{\mathfrak l}=0
+                     \quad\text{weakly on }B_{\mathfrak l}.
+                                                       \label{eq:ksfree}
+\end{equation}
+
+\paragraph{Proof.}
+Localize once on a fixed tube patch with a smooth
+cutoff equal to one on a smaller patch. The coefficient
+$f_L$ in KS7 on this fixed patch satisfies
+\[
+ \|\mathbf1_{|y|\le\epsilon L}(1-P_{\mathfrak s}) f_L\|
+                     \le C\epsilon\qquad(\epsilon L\ge1).
+\]
+There is no cutoff of width $\epsilon L$ in the
+differentiation that led to KS7, so the constant
+is independent of $\epsilon$. The functions
+$P_{\mathfrak s} f_L$ take values in a fixed finite
+space and have bounded local $H^1$ norm in $q$
+by \eqref{eq:kslocal}. Rellich compactness gives
+strong convergence on smaller compact patches after
+subselection. Denote that limit by $F_{\mathfrak l}$.
+Thus the leading product with this profile captures
+the norm on the stratum. To see this, first localize with a continuous
+center bump and a cutoff in $Y$ equal to one at
+zero and vanishing outside $|Y|<2\epsilon$.
+Also insert a fixed normal cutoff supported in the
+smaller patch and one near normal zero. It can be
+removed in the limit by \eqref{eq:kskin}. The first
+line of \eqref{eq:kslocal} and the unit fiber norm
+reduce the integral to the one with $f_L$ in
+product measure. Replacement by $P_{\mathfrak s} f_L$
+has error $O(\epsilon)$ in that integral by the
+preceding bound and uniform norms. For the latter
+part the integral tends to that of the center bump
+against $\|F_{\mathfrak l}\|^2$, by strong convergence
+and $y/L\to0$ on fixed internal vectors. First take
+the limit at each fixed cutoff, then decrease
+$\epsilon$ to zero. Bounded convergence on the
+limiting measure, or monotone cutoffs, gives exactly
+the restriction to the stratum, since commuting
+tuples there have no normal component by
+\eqref{eq:ksz}. Local norm limits are asserted
+on compact interiors and are then exhausted over
+the stratum.
+
+Pairing with $\lambda\chi_b f$ in KS8 selects the same
+kernel coefficient up to vanishing tails of the fixed
+test. Indeed removing the tube cutoff in the pairing
+costs $o(1)$ by concentration of the test and a fixed
+local norm bound. The fast and internal pairings
+then give the weak limit just constructed. The same
+holds for $J$ and $w_L$ by norm approximation.
+This proves \eqref{eq:kspair}. On patch overlaps
+these tests identify the same coefficient with the
+correct normalizer action. This also shows independence
+of the initial larger cutoff and allows a single
+diagonal subsequence on a countable exhaustion of
+the finitely many types. Finite lists and their
+polarized norm measures can be treated simultaneously.
+Equivariance of the leading lifts gives the same
+transport of the profiles under any fixed symmetries
+of the input. For example, this follows by transforming
+the test against the same sequence for an invariant
+input. Finally pair $\mathcal A_L(m)\psi_L$ with
+$w_L$, move the charge onto the compact test, and
+use \eqref{eq:kslift}. This proves the distributional
+identity, first on equivariant tests and then on
+all tests by finite averaging.
+
+\claim{KS10}{An exterior contraction on a finite annular window}
+We now take $m=0$. Use the actual flat charge
+$D=D_u$ at coupling one and write
+\[
+    A_j=\{2^j\le|x|<2^{j+1}\},\qquad
+    a_j=\|\psi\|_{A_j},\qquad b_j=2^j\|D\psi\|_{A_j}
+\]
+for integers $j$. For any fixed $0<\nu<7/2$ there
+are finite constants $j_0,k,C$ such that for all
+$j\ge j_0$ and all inner-equivariant local graph
+vectors
+\begin{equation}
+  a_j\le\tfrac12\max_{|i-j|\le k}2^{-\nu|i-j|}a_i
+                    +C\max_{|i-j|\le k}b_i .
+                                                       \label{eq:kscontract}
+\end{equation}
+Here and in applying the estimate one can enlarge the
+window by fixed buffers. No support restriction at
+an outside wall or boundary condition between annuli
+is imposed.
+
+Suppose the assertion fails and use $j_0,k,C$ tending
+to infinity together. Normalize $a_j=1$ on each
+counterexample, put $L=2^j$ and use scaled coordinates.
+For every fixed collection of annuli at scaled radii
+$2^l$, the norm bound is $2\cdot2^{\nu |l|}$ and the
+local norm of $L D\psi$ tends to zero. For local graph
+bounds use the bounded commutator with each fixed
+scaled cutoff. There is a subsequential limiting
+norm measure on the punctured scaled quotient,
+with mass at least one on the compact shell
+$1\le |X|\le2$ by the compact-set inequality for
+vague convergence. By KS9 it is the sum of the
+profile measures. Each center solution is a weak
+free Dirac solution, and its norm on a dyadic center
+annulus is $O(2^{\nu|l|})$. To see the latter bound
+even at annular endpoints, use a continuous cutoff
+covering the closed annulus inside three consecutive
+ones. The comparison of radii on a stratum is
+$|X|=|q|$.
+
+The free equation extends across the missing planes
+away from the origin. Indeed the $L^2$ norm on
+each compact annulus is finite by the measure bound,
+and for a fixed compact test the norm of the gradient
+of a cutoff removing a radius-$\epsilon$ neighborhood
+of those planes is $O(\epsilon^{7/2})$ there,
+by codimension nine. Take products of cutoffs for
+the finitely many planes and use the first-order
+product rule. At the origin in center dimension
+$p=9c$, the profile is locally integrable by the
+sum of the bounds $C r^{p/2-\nu}$ over shrinking
+dyadic annuli. The cutoff commutator error in a
+weak test is $O(r^{p/2-1-\nu})$, tending to zero
+because $\nu<7/2$. Thus the free equation holds
+on the whole center space. Squaring in distributions
+gives a harmonic smooth function there. The mean
+value bound on balls of radius $R$ centered at any
+fixed point is $O(R^{\nu-p/2})$ as $R\to\infty$,
+using the annular $L^2$ bounds. It forces every
+profile to vanish, contradicting the mass on the
+fixed shell. This proves \eqref{eq:kscontract}.
+The argument uses only the smaller-rank induction
+hypotheses, including when the profile with the
+largest Cartan is the only one present.
+
+\claim{KS11}{Exterior weights, inner kernel and the next rank}
+Consider first a local solution on the whole
+space with $D\psi=0$ and $a_i=O(2^{\nu i})$ for
+large $i$. For a given $j\ge j_0$ divide
+\eqref{eq:kscontract}, now centered at any index
+$i\ge j_0$, by $w_i=2^{\nu|i-j|}$.
+Because $w_l/w_i\le 2^{\nu|l-i|}$, the supremum
+of $a_i/w_i$ on $i\ge j_0-k$ is controlled by
+the finite initial strip $j_0-k\le i<j_0$.
+Indeed the supremum is finite by the growth
+assumption, and on the rest it is at most one half
+the full supremum. Enlarge $k$ to at least one.
+This gives
+\begin{equation}
+       a_j\le C 2^{-\nu j}\|\psi\|_{|x|\le 2^{j_0}},
+                            \qquad j\ge j_0 .           \label{eq:kstail}
+\end{equation}
+Hence the solution is square integrable, and belongs
+to the self-adjoint kernel by testing against the
+whole compact core. The same estimate on that kernel,
+combined with local elliptic compactness, makes
+its closed unit ball compact, hence the dimension
+finite. In particular the statement is not just
+a weighted estimate under a prior kernel count.
+With a source and finite
+$\sup_{i\ge j_0-k}a_i/w_i$ the same argument gives
+\[
+     a_j\le C2^{-\nu j}\|\psi\|_{|x|\le 2^{j_0}}
+               +C'\sup_{i\ge j_0-k}2^{-\nu|i-j|} b_i .
+\]
+The constant absorbs the fixed window factor $2^{\nu k}$.
+
+For a kernel vector apply the localized flat-square
+identity with a cutoff equal to one on each large
+annulus, supported on a fixed enlargement and with
+gradient $O(2^{-j})$. The kinetic and bracket norm
+squares there are bounded by $C(2^j+2^{-2j})$
+times the squared norm on the enlargement, since
+the spin multiplier is at most $C2^j$ there.
+Use \eqref{eq:kstail} for any $\nu>1/2$ below
+$7/2$ and sum. Local ellipticity handles the
+interior and gives smoothness. This proves
+\eqref{eq:ksomega} and the extra $L^2$ bracket
+bound required in the correction of KS8.
+It also gives $|x|^\alpha\psi\in L^2$ for every
+$0\le\alpha<7/2$ by taking $\nu>\alpha$.
+All statements for the current rank are obtained
+before using them in any higher-rank lift.
+
+\paragraph{The estimate on the orthogonal complement.}
+Take $1<\nu<7/2$, include the ball $|x|<2$ as
+index zero and use $A_i$ for $i\ge1$. We claim
+\begin{equation}
+       \sup_{i\ge0}2^{-i}a_i\le C\|D\psi\|,
+               \qquad\psi\in D(D),\
+                       \psi\perp\mathcal K(\mathfrak g). \label{eq:kshardy}
+\end{equation}
+Otherwise normalize the supremum to one with
+$\|D\psi\|\to0$. Increase $j_0$ so $j_0-k\ge1$.
+Dividing \eqref{eq:kscontract} by $2^j$ bounds
+every exterior term by $1/2+C2^k\|D\psi\|$.
+A fixed inner ball must therefore carry a nonzero
+norm along a subsequence. Local graph bounds
+and Rellich give a strong local limit, a nonzero
+weak solution with growth at most $O(2^j)$.
+Equation \eqref{eq:kstail} puts it in the kernel.
+But orthogonality passes to this limit since the
+tail pairing with any kernel vector is controlled
+by $C\sum_{i\ge J}2^{(1-\nu)i}$ using the same
+estimate on that vector. This is a contradiction.
+Squaring and summing \eqref{eq:kshardy} up to radius
+$R$ gives \eqref{eq:ksball} for the current algebra
+by applying it to the kernel complement. This closes
+the induction on rank.
+
+The proof extends the weighted argument to every
+fixed compact semisimple metric algebra, without
+a simultaneous induction on the kernel count.
+It shares the threshold-profile strategy with T
+Section 6. The exponent barrier here is the
+removability test at a nine-dimensional center
+origin. It does not assert that every physical
+profile attains that worst exponent.
+
+
+\section{Rotations and decay of flat ground states}
+\claim{KS12}{Singlets, grading and an improved weight}
+We use the Sethi--Stern rotation argument, in the
+explicit Hasler--Hoppe form also used by T Lemma 2.4.
+For a real skew spatial matrix $F$ set
+\begin{align*}
+ S(F)&=\tfrac14\sum F_{ij}\gamma_i\gamma_j,\qquad
+ J(F)=p\cdot Fx+\tfrac i2\theta^t S(F)\theta,\qquad
+                      p=-i\partial,\\
+ P_i(F)&=\tfrac1{16}\sum_j F_{ji}\gamma_j+
+                  \tfrac1{112}\sum_{jk} F_{jk}\gamma_{ijk},
+ \qquad M_v(F)=\sum_i\theta_{P_i(F)v}(x_i).
+\end{align*}
+Here $\gamma_{ijk}$ is the antisymmetrized product,
+and the spin bilinear sums colors. On smooth compact
+tests,
+\[
+                J(F)=\sum_{v}\{D_v,M_v(F)\}
+\]
+where $v$ runs over an orthonormal real spin basis.
+In fact $\operatorname{tr}(\gamma_j P_i)=F_{ji}$
+and the trace pairing of a bivector with $P_i$
+vanishes. In the differentiated term
+$\sum_i\gamma_i P_i^t=-S(F)/2$. The one-gamma term
+contributes $-S(F)/4$, and in the three-gamma term
+each distinct pair permits seven other indices with
+the minus sign of transposition. This proves the
+identity for every metric bracket here.
+
+By KS11 the flat kernel is finite dimensional
+and rotation invariant by covariance, so all
+its vectors lie in the generator domains.
+Pair the identity on two kernel vectors, inserting
+a smooth radial cutoff $\chi_R$ on the output.
+The terms with a charge on a kernel vector vanish.
+Moving a charge produces commutator errors bounded
+by a fixed constant times the product of the $L^2$
+tails in $R\le|x|\le2R$, since
+$|M_v|\le C|x|$ and $|\nabla\chi_R|\le C/R$.
+All products with the cutoff are justified by local
+smoothness. Letting $R$ grow gives zero matrix
+elements of $J(F)$ on the kernel. These generators
+preserve it, so the connected spin action is trivial.
+On the subgroup $\operatorname{Spin}(3)\times
+\operatorname{Spin}(6)$ preserving $T_0$ the spin
+action is the ordinary exterior action, since the
+infinitesimal implementers can differ only by a
+character and the groups are connected semisimple.
+The central minus one in the first factor acts as
+fermion parity. Thus every flat kernel vector is even.
+
+\paragraph{The stronger annular estimate on singlets.}
+With $\operatorname{Spin}(9)$-invariant inputs
+\eqref{eq:kscontract} holds for every $0<\nu<9/2$.
+No multiplicity hypothesis on a smaller factor is required. Indeed use KS9 on the same
+counterexample sequence. The leading vacuum is
+spin covariant by KS5 and every internal kernel
+has trivial spin as just proved. Thus each limiting
+profile is invariant under simultaneous center
+rotation and the corresponding action on the center
+spin. At $c\ge2$ the previous proof is unchanged
+since $p/2-1\ge8$. At $c=1$ it remains to rule
+out a weak free solution in nine dimensions on
+the punctured space with the stated shell bounds.
+It is harmonic there by the free square.
+
+For clarity, the single-center spin module under
+$\operatorname{Spin}(9)$ has character
+\[
+   \operatorname{Sym}_0^2(\mathbb R^9)
+             +\Lambda^3(\mathbb R^9)
+             +(\mathbb R^9-1)\otimes\mathbf{16}
+\]
+in the complex representation ring. Here $\mathbf{16}$
+is the spinor and the third term means the
+gamma-traceless part. An elementary check is as
+follows. In four torus variables $t_i$ let vector
+weights be $0,\pm e_i$, spinor weights
+$(\pm1,\pm1,\pm1,\pm1)/2$ and denote their
+characters by $V,S$. The Clifford character is
+the product of the eight factors
+$t^{w/2}+t^{-w/2}$ taking one spinor weight $w$
+per sign pair. Expanding this finite product gives
+\[
+ \tfrac12(V^2+V(t^2))-1+
+     \tfrac16\big(V^3-3V V(t^2)+2V(t^3)\big)+(V-1)S .
+\]
+For a direct enumeration start with coefficient one
+at weight zero. For each of the eight sign vectors
+beginning with $+1$, replace each coefficient by
+the sum of its two neighbors at plus and minus that
+sign vector in quarter-weight units. The same arrays
+on the right count unordered pairs and strictly
+increasing triples of the nine vector weights, then
+remove one zero weight and add the indicated signed
+tensor product. A finite exact control accompanies
+this identity. In particular there is neither a
+trivial nor a vector component. For the first two
+summands this follows directly from orthogonal
+tensor symmetry, for the third by central parity.
+
+Project the harmonic solution onto each spherical
+harmonic degree $l$ on $\mathbb R^9$. The radial
+coefficients are linear combinations of $r^l$
+and $r^{-7-l}$ by the radial Laplacian. The first
+power is excluded at infinity by $\nu<9/2$.
+The second is excluded at zero for $l\ge2$ because
+its shell norm has exponent $-5/2-l$. Degrees zero
+and one cannot give invariant fields by the preceding
+spin calculation. Thus every profile vanishes,
+the contradiction in KS10. As a consequence
+\begin{equation}
+         |x|^\beta\omega\in L^2
+     \qquad (\omega\in\mathcal K(\mathfrak g),\
+                            0\le\beta<9/2).
+                                                       \label{eq:kssintail}
+\end{equation}
+As before, this does not determine a nonzero leading
+tail or any splitting coefficient.
+
+\claim{KS13}{The massive charge and its angular shifts}
+We record the algebra needed to pass from one charge
+to the physical Hamiltonian. See also the separate
+massive calculation M1--M2 and T Proposition 2.1.
+With $\gamma$ volume $+1$, put
+\[
+           R(u)_{ij}=s_j u^t\gamma_i\gamma_j T_0 u .
+\]
+On the inner-equivariant compact core
+\begin{equation}
+             D_u(h,m)^2=H(h,m)+m J(R(u)).              \label{eq:ksang}
+\end{equation}
+To check it, G1 gives the flat terms. The mass square
+is $m^2\sum_i s_i^2 |x_i|^2/2$ and the mixed
+interaction is $-6hm([x_1,x_2],x_3)$. Indeed for
+distinct indices the Clifford coefficient is
+proportional to the cyclic sum of the $s_i$ times
+$u^t\gamma_i\gamma_j\gamma_k T_0u$. With one first-block
+index the sum vanishes, and with zero or two the
+matrix is skew. With all three the product is $-I$.
+The mixed derivative term gives the stated orbit
+generator since $R$ is skew within either block and
+zero between blocks. For its differentiated coefficient,
+put $C=\sum_i s_i\operatorname{skew}
+ ((\gamma_i u)(\gamma_i T_0 u)^t)$.
+For a skew gamma monomial $B_I$ of degree $r=2,3$
+conjugation by each $\gamma_i$ gives
+\[
+ \operatorname{tr} B_I^t C=
+       -2(-1)^r\left(\sum_{i\in I}s_i\right)u^t B_I T_0u .
+\]
+For triples only $T_0$ contributes, by $-12$,
+and for pairs the result is $-4R(u)_{ij}$.
+These matrices span the skew space and have squared
+norm sixteen. Thus $C=-3T_0/4-S(R(u))/2$.
+The term $-im\theta^t C\theta$ gives the spin part
+of the angular shift and the scalar-label mass
+potential $3im\theta^t T_0\theta/4$. Finally $R$
+averages to zero over a spin basis. This verifies
+the identity with the averaged Hamiltonian. It
+also holds on abelian center charges.
+
+For fixed positive mass the rotation group preserving
+the split is compact and commutes with $H(h,m)$.
+Choose the real unit $u$ in the plane on which
+$\gamma_{12},\gamma_{45},\gamma_{67},\gamma_{89}$
+act identically. The product of the three commuting
+projectors comparing the first complex structure
+with each other one has trace two by gamma
+orthogonality. On this plane $\gamma_3=1$ by the
+volume convention, so
+\[
+        R(u)=-2E_{12}+E_{45}+E_{67}+E_{89},
+\]
+where $E_{ij}$ has upper entry $+1$. The off-diagonal
+root components vanish by torus weights, equivalently
+by invariance of $R(u)$ under the codimension-one
+subtorus fixing $u$. No root of the spatial group
+vanishes on that whole subtorus.
+
+The operator $D_u(h,m)^2$ strongly commutes with
+these four torus rotations, even though $D_u$
+need not itself commute with them. Indeed by
+\eqref{eq:ksang} the square form $\|D_u\psi\|^2$
+is invariant on the compact core, so the unitaries
+preserve its closure. On each weight subspace
+$\tau=(j,b_1,b_2,b_3)$ the square is the self-adjoint
+Hamiltonian plus the scalar $m(-2j+\sum b_i)$.
+This follows by restricting the identity of forms,
+since torus averaging with a character preserves
+the compact core and provides a form core on each
+weight. This argument does not sum two unbounded
+operators on an unverified domain.
+
+\paragraph{A uniform gap at zero.}
+On any such weight space positivity of all rotated
+squares implies
+\[
+               H(h,m)\ \ge\ m(2|j|+\max_i |b_i|).
+\]
+The first rotation sign is free by the Weyl group
+of $\operatorname{Spin}(3)$ and the other three
+can undergo any even set of sign reversals. Average
+two choices to retain just the desired one of
+the last three with either sign. On the subtorus
+fixed space $j=b_1=b_2=b_3$ the chosen charge commutes
+with the subtorus and its square is $H+m j$.
+At $j>0$ choosing the first sign negative and
+two of the others negative gives $H\ge3mj$.
+At $j<0$ the opposite extreme gives $H\ge-5mj$.
+Thus the square is at least $4m|j|$ there.
+The orbital weights are integral and the spin weights
+are integral on even vectors and half-integral
+nonintegral on odd vectors, by the central elements
+of the spin rotations. In particular odd vectors
+on the fixed space have squared charge at least
+$2m$. Every positive part of an odd self-adjoint
+charge square pairs the two parities by its polar
+isometry, hence the same gap holds for the orthogonal
+complement of its kernel there. All zero vectors
+of $H$ are rotation singlets by the weight bound
+and invariance under the full rotation group.
+Conversely a zero of the restricted charge must
+have $j=0$ and then lies in $\ker H$. Combining
+the weight bounds with the gap on the all-zero
+weight space gives
+\begin{equation}
+      H(h,m)\ \ge\ m(I-P_{\ker H(h,m)}),
+       \qquad \ker H(h,m)=\ker D_u(h,m)
+                       \big|_{\text{subtorus fixed}} .
+                                                       \label{eq:ksgap}
+\end{equation}
+All these kernels are even. In particular the
+massive zero comparison below need not infer a
+positive gap from convergence of an index.
+The weight calculation in M2 gives this gap independently of the profiles.
+
+
+
+\needspace{10\baselineskip}
+\begin{corollary}[Selecting the surviving subspace]\label{cor:cutoff}
+In the original coordinates let $P_m$ be the ground projection of $H(1,m)$, $P=P_0$, and $X_R=\mathbf1_{\{|x|\le R\}}$. For $0<m\le1$ and $1\le R\le m^{-1/2}$,
+\begin{equation}
+ \|P_mX_RP_m-P\|\ \le\ C\big(\sqrt m+R^{-2}+m R^2\big).
+ \label{eq:select}
+\end{equation}
+If $R\to\infty$ and $\sqrt m\,R\to0$, the spectral projection of $P_mX_RP_m$ above $1/2$ converges in norm to $P$. At $R=m^{-1/4}$ both the compression and its spectral projection differ from $P$ by $O(\sqrt m)$ in norm. All estimates are at fixed algebra.
+\end{corollary}
+\begin{proof}
+Put $L=m^{-1/2}$ and $Q=P_m$. The only estimates needed are the massive gap and the flat estimates of KS11. Finite dimensionality and the moment bound there give $\||x|^2P\|<\infty$. Thus $\|(1-X_a)P\|\le C a^{-2}$ for $a\ge1$. On a flat kernel vector the only contribution to the massive charge is $m\mathcal B_u(x)$. The moment estimate justifies using this vector in the massive form by smooth radial truncation and the charge product rule. Averaging the squared norms and using \eqref{eq:ksgap} gives
+\[
+ m\|(1-Q)P\|^2\le\|H(1,m)^{1/2}P\|^2\le C m^2 .
+\]
+For the converse estimate choose a smooth radial multiplier $\eta_L$ between zero and one, equal to one on the ball of radius $L$, zero outside radius $2L$, with gradient bounded by $C/L$. Every massive charge annihilates $Q$ by the definition of the averaged form. Hence for one real unit label,
+\[
+ D_u(1,0)\eta_L Q=[D_u(1,0),\eta_L]Q-m\mathcal B_u(x)\eta_L Q,
+ \qquad \|D_u(1,0)\eta_L Q\|\le C/L .
+\]
+The product belongs to the flat charge domain by G1. On the support of $\eta_L$ the two charges differ by a bounded multiplier. Apply \eqref{eq:ksball} at the full rank, now proved in KS11. Since $X_R(1-\eta_L)=0$,
+\[
+ \|X_R(1-P)Q\|\le CR/L+\|P(1-\eta_L)\|
+                         \le C(R/L+L^{-2}).
+\]
+Insert $P+(1-P)$ on both sides of $X_R$ between the two copies of $Q$. The $P,P$ block differs from $QPQ$ by at most $C R^{-4}$. Each mixed block has norm at most $C R^{-2}$ because $PX_R(1-P)=-P(1-X_R)(1-P)$. The last block has norm $\|X_R(1-P)Q\|^2$, and $\|QPQ-P\|\le2\|(1-Q)P\|$. This proves \eqref{eq:select}.
+
+If the error is $\delta<1/2$, the spectrum of the compression lies in $[0,\delta]\cup[1-\delta,1]$ by the resolvent bound for a projection. Rounding the spectrum to zero and one costs at most $\delta$ more. The rounded projection has range in the massive kernel and commutes with the metric automorphisms. For sufficiently small error its range is equivariantly isomorphic to the flat kernel by polar decomposition. This argument selects a space without choosing a basis or assuming its dimension.
+\end{proof}
+
+\needspace{9\baselineskip}
+\section{All cluster channels in the spectral limit}
+\label{sec:kslimit}
+\claim{KS14}{The complete local comparison}
+We state the result on the full inner-equivariant
+system. Denote the physical Hamiltonian in the scaled
+charge convention by
+\[
+     H_L(m)=L^2 H(1,m/L^2)\simeq H(L^3,m).
+\]
+For every $m\ge0$ put
+\begin{align}
+   \mathcal P_*&=\mathcal K(\mathfrak g)\oplus
+             \bigoplus_{\mathfrak l\ {\rm proper}}
+                              \mathcal P_{\mathfrak l},\nonumber\\
+   H_*(m)&=0\oplus\bigoplus_{\mathfrak l\ {\rm proper}}
+                  H_{\mathfrak z}(m)\otimes I_{\mathcal K(\mathfrak s)} .
+                                                       \label{eq:ksstar}
+\end{align}
+There is one summand per inner conjugacy type. In
+each summand the finite invariance of
+\eqref{eq:ksprof} is understood. $H_{\mathfrak z}(m)$
+is the abelian Hamiltonian with the indicated mass
+on the center. The comparison map $U_L$ is the sum
+of the uncorrected $J_{\mathfrak l,L}$ of KS8 with
+the reference line $\chi_q$, and the ordinary
+inclusion of the full flat kernel in physical
+coordinates at the origin. Choose cutoff radii
+covariantly across the finite types. The maps
+are bounded uniformly in $L$ and
+\begin{equation}
+       \langle U_L f,U_L g\rangle\to\langle f,g\rangle
+                           \quad(f,g\in\mathcal P_*).
+                                                        \label{eq:ksiso}
+\end{equation}
+Indeed use KS8, observing that the fixed flat
+kernel vectors concentrate at scaled zero. The
+maps are equivariant under all $\Pi$, grading
+and spatial rotations, with internal and fast
+actions as determined above. They need not be
+isometries on moving vectors.
+
+We allow two classes of bounded spectral functions $f$.
+\begin{enumerate}
+\item A continuous function on $[0,\infty)$ vanishing at infinity.
+\item The characteristic function of a bounded interval
+whose boundary in $[0,\infty)$ has zero spectral
+projection for $H_*(m)$.
+\end{enumerate}
+Then
+\begin{equation}
+   \|( f(H_L(m))U_L-U_L f(H_*(m)))v\|\to0
+                            \quad(v\in\mathcal P_*).
+                                                        \label{eq:ksstrong}
+\end{equation}
+For $m>0$ the stronger statement is
+\begin{equation}
+       \|f(H_L(m))-U_L f(H_*(m))U_L^*\|\to0.            \label{eq:ksnorm}
+\end{equation}
+In particular this applies to the resolvent at $-1$.
+It compares operators on the same physical space
+using the given identification. At $m=0$, for
+a continuous compactly supported inner-invariant
+scalar field $B$ on the full tuple space, let $B_L$
+evaluate it at $x/L$. Put $B_*$ equal to its restrictions
+to all centers and its value at zero. Then
+\begin{equation}
+    \|B_L f(H_L(0))-U_L B_* f(H_*(0)) U_L^*\|\to0 .
+                                                       \label{eq:ksflat}
+\end{equation}
+Finite matrix-valued fields acting on an independent
+spectator are allowed, with matching tensor factors
+in the formula. The compact support condition is
+retained in the flat comparison. These are fixed-rank
+limits with a specified length and observation scale.
+They have no assertion at a single positive continuum
+energy or for a boundary with an atom.
+
+\paragraph{Strong comparison.}
+The limiting charge $D_*(m)$ has zero action on the
+first summand and is $d_{\mathfrak z,u}(m)$ on the
+others, with internal spectators. It is self-adjoint
+with a core of the finite sums of the stated tests
+and origin vectors. Indeed the abelian charges have
+the constant-symbol proof of G1 and the complement
+of $B_{\mathfrak l}$ can be removed from the compact
+core by the codimension-nine cutoffs in KS10 followed
+by finite averaging. On the origin summand the
+identity inclusion has charge error $O(m/L)$
+by \eqref{eq:kssintail}. On the other summands
+use \eqref{eq:kslift}. Thus the core graph comparison
+gives the resolvent transfer of G4 for
+$\mathcal A_L(m)$ and $D_*(m)$ and their squares.
+Here in the core argument the lift of the resolvent
+input $(D_*(m)-i)v$ is $U_L(D_*(m)-i)v$.
+The approximants on the output side can use the
+small corrected term.
+
+For $m=0$ the squares are the Hamiltonians. For
+$m>0$ use the label of KS13. Transfer the continuous
+functional calculus of the square on each torus
+weight by the constant shift in \eqref{eq:ksang},
+using any continuous extension of $f$ vanishing
+at infinity to the negative axis. The spectral
+identities on that weight have already been
+proved by closed forms, including on the origin
+where the rotation action is trivial. The leading
+maps commute with the weight projections.
+Density of finite weight sums and uniform boundedness
+give \eqref{eq:ksstrong} for continuous $f$. Approximate
+the interval indicator at its boundary as in G4.
+This proves \eqref{eq:ksstrong} in the stated classes
+without ever assigning a definite torus weight
+to a corrected vector.
+
+\paragraph{No remaining bounded-energy mass.}
+Here is a compactness form of KS9. Suppose
+$\|\psi_L\|$ and $\|H_L(m)^{1/2}\psi_L\|$ are bounded.
+Pass to a subsequence with $U_L^*\psi_L\rightharpoonup v$
+weakly and limiting scaled norm measure. The components
+of $v$ on proper strata are exactly KS9 by
+\eqref{eq:kspair}. For the origin take a fixed
+smooth cutoff on the scaled ball which is one on
+a smaller ball. Its product with $\psi_L$ has
+physical flat charge norm $O(1/L)$, by the scaled
+massive bound and boundedness of the mass term
+on that ball. Equation \eqref{eq:ksball} at the
+\emph{full} rank gives a kernel-complement norm
+on $|x|\le\epsilon L$ of at most $C\epsilon$, for
+fixed small $\epsilon$ and all large $L$. The
+projection onto the finite kernel converges in
+norm to the origin component of $v$, since testing
+against any fixed kernel vector permits removal
+of the scaled cutoff by its $L^2$ tail. As in KS9,
+first test the restricted mass by continuous cutoffs
+at each fixed $\epsilon$ and then let $\epsilon$
+decrease. The atom at zero is precisely the squared
+norm of that component. This proves full exhaustion
+on compact scaled sets, including the origin.
+
+For $m>0$ the scaled measures are tight by KS3,
+so $\|\psi_L\|^2\to\|v\|^2$. Equations
+\eqref{eq:ksiso} and the weak convergence of
+$U_L^*\psi_L$ give
+\[
+                       \|\psi_L-U_L v\|\to0 .
+\]
+For arbitrary $m$ we instead have
+\begin{equation}
+               \|B_L\psi_L-U_L B_* v\|\to0.            \label{eq:kslocalcomp}
+\end{equation}
+For a scalar field, the norm follows from the
+compactly tested measure equality with $|B|^2$.
+The cross term follows from
+$\|(B_L U_L-U_L B_*)w\|\to0$ for every fixed $w$,
+using continuity and domination in the tubes,
+and likewise for the adjoint field. For a finite
+matrix use the same argument on the polarized
+measures of the finite list of columns. Polarization
+is legitimate by simultaneous subsequences as
+in KS9. Compactness of the coefficient spaces is
+used here. One cannot simply invoke Rellich compactness
+on an unbounded multiplicity index.
+
+\paragraph{From sequences to operator norm.}
+First use interval functions, or continuous functions
+of compact spectral support. Given any unit sequence
+$z_L$, pass to a subsequence with
+$U_L^* z_L\rightharpoonup z$ and put
+$\psi_L=f(H_L(m))z_L$. The energy bound just used
+holds and by \eqref{eq:ksstrong} for the conjugate
+function the profile is $v=f(H_*(m))z$. For positive
+mass $f(H_*(m))$ is compact by the center oscillators
+and the finite kernel dimensions. For zero mass
+$B_* f(H_*(0))$ is compact by the free bounded-band
+derivative bound and Rellich on bounded balls,
+also after finite group projection. Thus replacing
+$z$ in these expressions by $U_L^*z_L$ changes
+the output by a norm tending to zero. Apply the
+previous paragraph and the uniform bound on $U_L$.
+This proves \eqref{eq:ksnorm} and \eqref{eq:ksflat}
+by contradiction on unit sequences. Uniform
+approximation removes the compact spectral support
+restriction for continuous $f$.
+
+\claim{KS15}{What the limit resolves}
+At $m>0$ every bounded interval with boundary off
+the limiting spectrum gives eventually the same
+finite dimension and the same representation of
+$\Pi$, grading and the split spatial rotation
+group as in \eqref{eq:ksstar}. Indeed let $P,P_L$
+be the model and physical projections. By
+\eqref{eq:ksiso} and \eqref{eq:ksstrong},
+$P_L U_L$ is injective on the finite range of $P$
+for large $L$. If the physical range were larger
+there would be a unit vector there killed by
+$P U_L^*$, contradicting \eqref{eq:ksnorm}.
+Taking the polar part of the intertwiner identifies
+the actions. In particular this establishes more
+than convergence of a signed trace on the invariant
+weight.
+
+At $m=0$ write $P_L$ for the scaled physical band $[a,b]$, $0<a<b$, and $P_*$ for the corresponding free sum. Then
+\begin{align}
+  &\|P_L B_L P_L-U_L P_* B_* P_* U_L^*\|\to0,\nonumber\\
+  &\|P_L B_L P_L\|\to\|P_* B_* P_*\| .                \label{eq:kscompress}
+\end{align}
+For the first assertion multiply \eqref{eq:ksflat}
+on the left by $P_L$ and use \eqref{eq:ksstrong}
+uniformly after the compact operator $B_* P_*$.
+For the second use finite-rank approximation of
+$P_* B_* P_*$, on which the Gram matrices of the
+input and output images converge to the correct
+ones by \eqref{eq:ksiso}. For Hermitian fields
+the extreme spectral values with zero included
+obey the corresponding comparison by the same
+argument. The magnitude
+in \eqref{eq:kscompress} can depend on a proper
+cluster of several coincident constituents.
+
+These statements pass to a finite multiplicity and
+finite diagram projection by covariance and restriction.
+For an arbitrary separable multiplicity and no extra
+energy, the estimates in operator norm for the
+Hamiltonian alone persist on tensoring with its
+identity and averaging the finite action. For a
+compactly supported continuous equivariant field
+valued in \emph{bounded} multiplicity operators,
+approximate it uniformly by finite sums of scalar
+fields times fixed bounded operators, using a finite
+partition of unity on the compact support and a
+slightly larger compact neighborhood. Average to
+impose the inner invariance and the finite symmetry.
+The operator-norm estimates for the sums follow
+from those on the inner system by tensoring and
+the triangle inequality. The fixed-vector strong
+and isometry comparisons give the lower norm bound
+after restriction. The comparison field on the
+model can be tested on any two fixed unit vectors,
+and for finite sums of compact spatial operators
+tensored with a bounded operator one may approximate
+these vectors by finite tensors and use spatial
+compactness. The upper bound follows by approximating
+the spatial factors by finite rank with finitely
+many symmetry translates. Thus \eqref{eq:kscompress}
+holds for these fields as well, with the corresponding
+model restricted to the same finite symmetry condition.
+No finite trace assertion is made on infinite
+multiplicities.
+
+
+\section{The equivariant threshold count}
+\label{sec:kscount}
+\claim{KS16}{What the comparison at zero says}
+Use $m=1$. The abelian center in \eqref{eq:ksstar}
+has oscillator frequencies $2,2,2,1,\ldots,1$
+per color, with zero-point energy six. The mass
+fermion term $3i\theta^t T_0\theta/4$ has ground
+energy $-6$ and excitation spacing $3/2$ per
+occupation, with eight independent occupations.
+Thus its joint ground is the single normalized
+center Gaussian times the empty vector. It is even
+and fixed by every orthogonal center map in the
+specified convention. The first nonzero energy
+of the unrestricted oscillator is one, so the
+same gap lower bound survives finite projection.
+For $[0,1/2]$ the boundary relative to the positive
+half-line misses the limiting spectrum.
+By \eqref{eq:ksgap} and KS15 the massive physical
+kernel, for all sufficiently large $L$, has precisely
+the representation
+\begin{equation}
+     \mathcal K(\mathfrak g)\ \oplus\
+       \bigoplus_{\mathfrak l\ {\rm proper}}
+                  \mathcal K(\mathfrak s)^{W_{\mathfrak l}} .
+                                                       \label{eq:kslimitker}
+\end{equation}
+Here and below the direct sum includes all inner
+types, permuted by $\Pi$ with the appropriate
+transport on stabilizers. The action on the center
+vacuum and on the transverse line contributes no
+character. If a finite stabilizer acts nontrivially
+on an internal space, invariants really are required.
+
+We now use a separate dependency. The massive
+calculation M1--M5 above gives, in the
+same lift and grading, the equivariant identity
+\begin{equation}
+             \ker H(h,1)\simeq \mathbb C[\mathcal E(\mathfrak g)]
+                     \quad(h>0).                       \label{eq:ksmassidx}
+\end{equation}
+Only its index for the rotation-fixed charge is
+needed, because KS13 makes that index equal to the
+entire positive-mass kernel. This is a substantive
+input to the count, including its stabilizer sign.
+The limit, exterior estimates and compactness above
+do not use it. A nonequivariant integer alone could
+lose the effect of diagram operations in the
+proper terms of \eqref{eq:kslimitker}.
+
+\claim{KS17}{Subtraction by the centralizer of a triple}
+Here is a compact-group proof of the orbit identity
+needed for this subtraction. It is the distinguished
+Levi description familiar from the Bala--Carter
+classification. We include the proof to keep track
+of the finite quotients and covariance.
+
+For any homomorphism $\rho$ take a maximal torus $S$
+of the identity component of its centralizer in
+$G_0$. Put $\mathfrak l=Z_{\mathfrak g}(S)$. The
+image of $\rho$ is contained in $\mathfrak l$ and
+in fact in $\mathfrak s$, since its source equals
+its own commutator algebra. The Lie algebra of $S$
+equals $\mathfrak z$. It is contained in the center
+of $\mathfrak l$ by definition, and every further
+central direction commutes with $S$ and $\rho$ and
+would enlarge the torus. Similarly the centralizer
+of $\rho$ in $\mathfrak s$ is zero. Conversely, from
+a distinguished homomorphism into $\mathfrak s$
+the central torus with Lie algebra $\mathfrak z$
+is maximal in the centralizer of $\rho$. Any
+enlargement would give a new commuting direction
+in $\mathfrak l$ outside $\mathfrak z$. The
+central torus is closed since it is the connected
+center of a compact group.
+
+All such choices of maximal torus are conjugate
+inside the connected centralizer of $\rho$.
+Therefore for a given $\mathfrak l$ the residual
+inner equivalence is by the normalizer $N$ of its center $\mathfrak z$.
+The pointwise stabilizer $C=Z_{G_0}(\mathfrak z)$ acts on $\mathfrak s$
+through the full inner group, so after the inner
+quotient this leaves $W_{\mathfrak l}$. These
+facts also apply to the zero homomorphism using a
+Cartan Levi, and to zero-dimensional center using
+$\mathfrak l=\mathfrak g$. It follows, compatibly
+with every metric automorphism, that
+\begin{equation}
+   \mathcal E(\mathfrak g)
+       \simeq \mathcal E_*(\mathfrak g)
+        \ \sqcup\!
+          \coprod_{\mathfrak l\ {\rm proper}}
+                \mathcal E_*(\mathfrak s)/W_{\mathfrak l}.
+                                                       \label{eq:ksbala}
+\end{equation}
+Finiteness follows also from the compact triple
+argument in the massive calculation or the
+finite distinguished lists below by rank induction.
+When an element of $\Pi$ carries a chosen representative
+to a conjugate representative, returning by an
+inner map is well defined on these quotients. The
+same ambiguity acts trivially on the invariant
+space in \eqref{eq:kslimitker}.
+
+Induct on rank, retaining the \emph{representation}
+statement \eqref{eq:kstarget}. At a smaller algebra
+the isomorphism can be chosen equivariant under its
+entire metric automorphism group. Use one such
+choice per isometry class and transport it. This
+is coherent because two identifications differ
+by a metric automorphism. In particular it intertwines
+the induced $W_{\mathfrak l}$ actions and all
+transport by $\Pi$. The invariant subspace of
+a finite permutation representation is the
+permutation space on its orbits, by normalized
+orbit sums. The proper terms of \eqref{eq:kslimitker}
+therefore already account for the second part of
+\eqref{eq:ksbala}. Equations \eqref{eq:ksmassidx}
+and \eqref{eq:kslimitker} identify the two full
+representations. Cancellation of the common terms
+in finite-dimensional unitary representations
+gives \eqref{eq:kstarget}. Parity and spatial spin
+are KS12. This is the claimed subtraction in Theorem~\ref{thm:main}, using the massive index and the spectral comparison above.
+There is no argument here treating one branch of
+a massive potential minimum as evolving individually
+to a specified threshold wavefunction.
+
+\claim{KS18}{Classical types and products}
+For $\mathfrak{su}(N)$, decompose the defining
+unitary space into irreducible $\mathfrak{su}(2)$
+modules with complex multiplicities $m_j$ at
+dimension $j$. The commutant in traceless skew
+matrices has dimension $\sum m_j^2-1$.
+It vanishes only for a single irreducible.
+Thus the count is one, including the trivial
+one-color convention for relative motion.
+This recovers T's claimed number by an argument
+that shares T's deformation strategy.
+
+For an orthogonal defining space, on the complexified
+space the odd-dimensional irreducibles carry a
+symmetric invariant form and the even-dimensional
+ones a skew form. This follows from symmetric
+powers of the defining symplectic doublet. To
+obtain a symmetric defining form the multiplicity
+form must have the same type. The commutant is
+a sum of orthogonal algebras on the former
+multiplicities and symplectic algebras on the
+latter. Thus its vanishing means exactly a
+partition into distinct odd dimensions. Conversely
+the corresponding real irreducibles give all these
+orthogonal homomorphisms. Each class is one orbit
+under the connected orthogonal group since a sign
+on any odd block centralizes the map and reverses
+orientation. For the symplectic defining form the
+roles reverse. The answer for compact
+$\mathfrak{sp}(r)$ on complex dimension $2r$ is
+the number of partitions of $2r$ into distinct
+even parts, equivalently of $r$ into distinct
+parts. The stated decompositions are unique up
+to isometric equivalence by the real and quaternionic
+forms of the irreducibles, or by unitary
+diagonalization on the multiplicities. No
+orientations or continuous parameters are counted.
+
+The diagram action on each of these simple
+distinguished lists is trivial. This is clear
+for type A and for the orthogonal reflection just
+discussed. For triality in $D_4$, the two possibilities
+are $7+1$ and $5+3$. They have different embedding
+norms, proportional to $\sum j(j^2-1)$ over the
+blocks by the trace of the squared Cartan element.
+The trace metric is proportional to the invariant
+Killing metric, so triality cannot exchange them.
+For a product, the distinguished set is the Cartesian
+product of the simple lists, since centralizers
+split. Permuting isometric ideals permutes the
+entries, with no exterior sign on the even kernels.
+The exceptional count and its diagram test are
+verified separately.
+
+
+
+\paragraph{A worked subtraction in type $D_4$.}
+For $\g=\mathfrak{so}(8)$ the diagram group is $S_3$. Let $\tau$ be a transposition and $\sigma$ a three-cycle. The following are characters on the three conjugacy classes. The first two rows count fixed labels. Their difference describes the flat kernel if the spectral comparison holds.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Representation & $1$ & $\tau$ & $\sigma$\\
+\midrule
+All homomorphism classes & 12 & 8 & 6\\
+Proper Levi contributions & 10 & 6 & 4\\
+\midrule
+Difference & 2 & 2 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+To obtain the first row, list partitions of eight with every even part occurring an even number of times. Each very even partition, $(4,4)$ or $(2,2,2,2)$, gives two inner classes \cite[Ch.~5]{CM}. If an odd block occurs its negative identity supplies an orientation-reversing element in the centralizer. Otherwise the centralizer in the orthogonal group is a product of connected symplectic groups and the orthogonal orbit splits. For each block of size $k$ put the weights $k-1,k-3,\ldots,1-k$ into a common list. Write its four largest entries as $a,b,c,d$ in decreasing order. The dominant labels are
+\[
+ (a-b,\ b-c,\ c-t,\ c+t),\qquad t\in\{d,-d\}.
+\]
+This is the simple-root evaluation on a Cartan element, allowing even sign changes only. Triality permutes the first, third and fourth entries. There are six fixed labels and two orbits of size three, represented by $(2,0,0,0)$ and $(2,2,0,0)$. Thus $\tau$ fixes eight labels and $\sigma$ fixes six.
+
+For the second row, the proper Levi root systems, up to inner conjugacy, are
+\[
+ \varnothing,\quad A_1,\quad A_2,\quad A_1^3,
+ \quad 3\text{ classes of }A_1^2,\quad 3\text{ classes of }A_3 .
+\]
+Indeed a pair of outer nodes gives either two roots with the same coordinate support or two disjoint supports with one of two relative sign parities. These are three distinct orbits under even signed permutations. For $A_3$ the orthogonal lines are represented by a coordinate vector and by sign vectors of the two parities. Single roots form one orbit, as do adjacent pairs, by permuting coordinates and correcting signs on an unused coordinate. The empty set and the set of three outer nodes are fixed. Every proper derived algebra here has one distinguished class by the type $A$ calculation and products. The last two families are each permuted as three letters. This proves the second row. The two remaining labels, for $7+1$ and $5+3$, are fixed. Corollary~\ref{cor:cutoff} now gives the two large and ten small eigenvalues in the opening example.
+
+A sign error could leave the dimension unchanged. Twisting the proper contribution by the sign representation would give transposition trace $8-(-6)=14$ in dimension two, impossible for an involution. The script \texttt{anc/triality.py} checks both enumerations and this negative control. It does not test the analytic comparison.
+
+\needspace{10\baselineskip}
+\section{Exceptional classes with rational certificates}
+\claim{KS19}{Exceptional verification and the diagram character}
+We supply a finite check of the last Lie-theoretic
+part of the comparison. The counts in the table
+are known. What the verification adds here is
+a procedure to check both bounds from root data,
+including explicit rational triples and the action
+on the labels, without using a table of nilpotent
+orbits as an input.
+\[
+\begin{array}{c|rrrrr}
+ &G_2&F_4&E_6&E_7&E_8\\ \hline
+\text{markings}&9&81&729&2187&6561\\
+\dim\mathfrak g_0=\dim\mathfrak g_2&2&4&3&6&11\\
+\text{triples certified}&2&4&3&6&11
+\end{array}
+\]
+Here subscripts on the algebra are grades of a
+complexified triple, and differ from the notation
+$G_0$ for the compact inner group.
+
+A complex triple gives a compact homomorphism
+up to complex inner conjugacy. Indeed restrict
+to the compact real form of its source, integrate
+from the simply connected compact group and use
+conjugacy into a maximal compact subgroup of the
+complex adjoint group. If two compact homomorphisms
+are conjugate by a complex group element, remove
+its compact factor in polar decomposition. For
+a remaining factor $\exp(i\operatorname{ad} X)$,
+$X$ compact real, reality of the image forces
+$\exp(2i\operatorname{ad} X)$ to fix each source
+image vector by compact conjugation.
+Since $i\operatorname{ad}X$ is Hermitian this
+implies the factor already fixes them. Thus compact
+inner orbits are detected exactly. Centralizers
+of compact homomorphisms complexify.
+
+Write $[h,e]=2e,[h,f]=-2f,[e,f]=h$. Choose $h$
+dominant in the real span of the coroots using
+the compact form and the Weyl group. Its simple
+root values are nonnegative integers by the
+$\mathfrak{sl}_2$ weight decomposition. A value
+larger than two means every grade-two root avoids
+that node, as positive roots have nonnegative
+simple coefficients. The same omission holds
+at grade minus two. The corresponding fundamental
+coweight would commute with $h,e,f$. For a
+distinguished triple all labels therefore lie in
+$\{0,1,2\}$. Its number of trivial adjoint summands
+equals $\dim\mathfrak g_0-\dim\mathfrak g_2$,
+and $\dim\mathfrak g_j\ge\dim\mathfrak g_{j+2}$
+for $j\ge1$, again by irreducible weight strings.
+
+For a surviving $h$ there is at most one distinguished
+orbit. At a triple,
+$\operatorname{ad} e:\mathfrak g_0\to\mathfrak g_2$
+is invertible, since only trivial summands could
+give a kernel. The vectors giving invertible maps
+form the complement of a determinant hypersurface
+in the complex vector space $\mathfrak g_2$, hence
+are connected (use the complex line through any two).
+They are a union of open orbits of the connected
+centralizer of $h$, by the infinitesimal action.
+There is only one orbit and $f$ is unique there
+by the Killing-dual invertibility of the map from
+grade $-2$ to zero. Conjugate triples have the
+same dominant $h$ by compact conjugacy and the
+unique dominant representative.
+
+\paragraph{Reproduction of the finite part.}
+The program \texttt{anc/exceptional.py} produces the transcript of the rational calculation. Use a spine
+of $n-1$ nodes in order and a final leaf attached
+to node three for $E_n$ (node two for $D_4$).
+Generate the roots by the simple reflections from
+the simple roots. In the basis of coroots and
+lexicographically sorted root vectors use the
+Cartan action, $[E_x,E_{-x}]=-h_x$ and for
+$x+y$ a root
+\[
+ [E_x,E_y]=(-1)^{\sum_i x_i y_i+
+                      \sum_{i\ {\rm black},\,j\sim i}x_i y_j}
+                 E_{x+y}
+\]
+in simple coefficients. Black means the color of
+the trivalent vertex in the bipartition of the
+diagram. Other root brackets vanish. This table
+is checked for skew symmetry by construction
+(the cocycle exponents in opposite orders differ
+by the odd root pairing when the sum is a root).
+All simple positive and negative generators act
+by derivations on every basis pair in the exact
+check. They generate the whole table, since the
+opposite simple brackets give the Cartan and new
+root brackets have a single nonzero output.
+The elements acting by derivations are closed under
+bracket by the commutator identity for derivations,
+so these tests give all Jacobi identities. A
+deliberately altered sign fails them. This realizes
+the indicated simple Lie algebra by the Cartan
+presentation, equivalently the Serre relations
+on the simple vectors and the dimension. The
+negative simple vectors are negated for that
+presentation.
+
+For $G_2$ take the fixed sums of basis vectors under
+the rotation of the three ends of $D_4$. For $F_4$
+use the reflection of the $E_6$ spine. The program
+checks every automorphism bracket and fixed-sum
+expansion. The restricted simple coefficients are
+the sums on the orbits. They give distinct nonzero
+roots with the printed Cartan matrices and dimensions
+$14$ and $52$. One may identify the algebras by the
+same Serre presentation. The simple orbit sums
+have opposite brackets equal to the negative
+summed coroot since no two members of a node
+orbit are adjacent, and the Serre vanishings
+follow from absence of the indicated higher root
+in each string. The action of the Cartan is checked
+on the entire basis.
+
+Enumerate every marking and count grades directly,
+including both signs of zero roots and the Cartan.
+For every survivor solve for $h$ in the coroot
+basis, exhibit $e$ with integral coordinates on
+the sorted grade-two list and solve $[e,f]=h$
+on the sorted grade-minus-two list. Both determinants
+and all coordinates are in the transcript. The
+choice of trial coefficients plays no role in the
+upper bound. Exact arithmetic checks all three
+brackets. For example the principal $E_8$ marking
+has $h=(92,182,270,220,168,114,58,136)$
+and both displayed determinants $24000$. The
+only nontrivial exceptional diagram symmetry
+is the reflection of $E_6$. Every accepted label
+is fixed under it. This completes the verification
+of the trivial simple diagram action in KS18
+and hence the character in products, subject for
+its physical interpretation to KS1--17 and the
+massive index.
+
+
+\paragraph{Running the checks.}
+Run \texttt{python anc/exceptional.py} with Python 3 and assertions enabled to print the rational triples and the marking counts. Running \texttt{python anc/angular.py} with NumPy checks the spin decomposition, the rotation identities and the mass signs used in KS12--KS13. The latter check includes a reversed sign. Run \texttt{python anc/triality.py} with assertions enabled for the type $D_4$ example. The analytical steps of the spectral comparison require the arguments above.
+
+\clearpage
+\needspace{10\baselineskip}
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{BMN} D.~Berenstein, J.~Maldacena and H.~Nastase.
+\emph{Strings in flat space and pp waves from $\mathcal N=4$ super Yang Mills}.
+\arx{hep-th/0202021}.
+\bibitem{Expansion} K.~Dasgupta, M.~M.~Sheikh-Jabbari and M.~Van Raamsdonk.
+\emph{Matrix perturbation theory for M-theory on a PP-wave}.
+\arx{hep-th/0205185}.
+\bibitem{Protected} K.~Dasgupta, M.~M.~Sheikh-Jabbari and M.~Van Raamsdonk.
+\emph{Protected Multiplets of M-Theory on a Plane Wave}.
+\arx{hep-th/0207050}, especially Sections 5--7.
+\bibitem{Super} N.~Kim and J.-H.~Park.
+\emph{Superalgebra for M-theory on a pp-wave}. \arx{hep-th/0207061}.
+\bibitem{Chang} C.-M.~Chang. \emph{Witten index of BMN matrix quantum mechanics}.
+\arx{2404.18442}.
+\bibitem{T} OpenAI. \emph{The unique threshold bound state of the $SU(N)$ BFSS model}.
+\href{https://github.com/openai/math/blob/main/preprints/The-unique-threshold-bound-state-of-the-SU-N-BFSS-model-September-24-2026/paper.pdf}{Preprint dated 24 September 2026}.
+\bibitem{KS} V.~G.~Kac and A.~V.~Smilga.
+\emph{Normalized Vacuum States in N = 4 Supersymmetric Yang--Mills Quantum Mechanics with Any Gauge Group}.
+\arx{hep-th/9908096}, Section 3.
+\bibitem{SS} S.~Sethi and M.~Stern. \emph{Invariance theorems for supersymmetric Yang--Mills theories}. \arx{hep-th/0001189}.
+\bibitem{HH} D.~Hasler and J.~Hoppe. \emph{Zero energy states of reduced super Yang--Mills theories in $d+1=4,6$ and $10$ dimensions are necessarily $\mathrm{Spin}(d)$ invariant}. \arx{hep-th/0211226}.
+\bibitem{FG} J.~Fr\"ohlich, G.~M.~Graf, D.~Hasler, J.~Hoppe and S.-T.~Yau. \emph{Asymptotic form of zero energy wave functions in supersymmetric matrix models}. \arx{hep-th/9904182}.
+\bibitem{CM} D.~H.~Collingwood and W.~M.~McGovern.
+\emph{Nilpotent Orbits in Semisimple Lie Algebras}. Van Nostrand Reinhold, 1993, Chapter~5.
+\bibitem{HKR} A.~Hanany, B.~Kol and A.~Rajaraman.
+\emph{Orientifold Points in M Theory}. \arx{hep-th/9909028}.
+\bibitem{LY} S.-J.~Lee and P.~Yi. \emph{Witten index for noncompact dynamics}. \arx{1602.03530}.
+\bibitem{LYO} S.-J.~Lee and P.~Yi. \emph{D-particles on orientifolds and rational invariants}. \arx{1702.01749}.
+\end{thebibliography}
+\end{document}
+

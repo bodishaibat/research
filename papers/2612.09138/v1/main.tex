@@ -1,0 +1,574 @@
+% One relation in free group algebras and their tensor products. Preprint, version 1.0.
+% Standalone source. Run pdflatex main.tex three times, or tectonic main.tex.
+% The bibliography is included at the end of this file.
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[width=153mm,top=28mm,bottom=28mm,headheight=15pt,headsep=7.5mm,footskip=12mm,centering]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage{amsmath,amssymb,needspace,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={One relation in free group algebras and their tensor products},pdfauthor={Bodi Shaibat},
+ pdfsubject={Group algebras and division rings. Preprint 1.0},
+ pdfkeywords={Free groups, group algebras, division rings, direct products, two-sided ideals}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\itshape Bodi Shaibat}
+\fancyhead[CO]{\small\itshape One relation in free group algebras}
+\linespread{1.025}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\jot}{4pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pub}[2]{\href{https://doi.org/#1}{#2}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-3ex plus -.7ex minus -.2ex}{1.35ex plus .25ex}{\normalfont\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-2.7ex plus -.7ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\l@section}[2]{\@dottedtocline{1}{0pt}{1.75em}{#1}{#2}}
+\renewcommand{\tableofcontents}{\par\medskip\centerline{\normalsize\bfseries Contents}\smallskip\begingroup\small\@starttoc{toc}\endgroup}
+\def\@begintheorem#1#2{\trivlist\item[\hskip\labelsep\bfseries #1\ #2.]\normalfont\ignorespaces}
+\def\@opargbegintheorem#1#2#3{\trivlist\item[\hskip\labelsep\bfseries #1\ #2\ \normalfont(#3).]\normalfont\ignorespaces}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\head}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\textit{#1}\enspace\ignorespaces}
+\newcommand{\qedsymbol}{\ensuremath{\square}}
+\newcommand{\qed}{\unskip\nobreak\hfill\penalty50\hskip.4em\hbox{\qedsymbol}}
+\newenvironment{proof}[1][Proof]{\par\addvspace{.48\baselineskip}\Needspace{2.9\baselineskip}\noindent\textit{#1.}\enspace\ignorespaces}{\ifhmode\qed\else\nobreak\noindent\hfill\qedsymbol\fi\par\addvspace{.55\baselineskip}}
+\renewenvironment{abstract}{\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}\setlength{\parsep}{0pt}}\item\relax\small\textbf{Abstract.}\enspace\ignorespaces}{\end{list}}
+
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathrm d}
+\numberwithin{equation}{section}
+\urlstyle{same}
+% Enter the Zenodo version DOI only after reservation.
+\def\VersionDOI{10.5281/zenodo.25679348}
+\newcommand{\PreprintDate}{27 December 2026}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{One relation in free group algebras and their tensor products}{opening}
+\begin{center}
+{\LARGE\bfseries One relation in free group algebras\\[3pt]and their tensor products\par}
+\vspace{12pt}
+{\large Bodi Shaibat\par}
+\vspace{4pt}
+{\small Independent research \enspace$\cdot$\enspace Mathematics undergraduate, UNSW Sydney, Australia\par}
+\vspace{2pt}
+{\small \href{mailto:b.shaibat@student.unsw.edu.au}{b.shaibat@student.unsw.edu.au}
+\enspace$\cdot$\enspace \href{https://orcid.org/0009-0007-8783-7960}{ORCID 0009-0007-8783-7960}\par}
+\vspace{5pt}
+{\small\itshape Preprint, version 1.0\quad $\cdot$\quad \PreprintDate\par}
+\ifx\VersionDOI\empty\else
+\vspace{3pt}{\small \href{https://doi.org/\VersionDOI}{doi.org/\VersionDOI}\par}
+\fi
+\end{center}
+\begin{abstract}
+How many terms does it take for one relation to make a group algebra zero? A single group element is a unit, so we require at least two terms. We propose a proof that no such relation suffices for the algebra \(kF\) of a free group \(F\) over a field \(k\) of characteristic zero. In fact, for each \(f\in kF\) with at least two terms we construct a unital homomorphism to a division ring that kills \(f\) and is injective on the group algebra generated by all but one member of a given free basis. The construction starts at the first degree in which the Magnus expansions of the support words differ. A central character separates the resulting classes of words, and a differential equation recovers the information lost when their coefficients cancel.
+
+For the direct product of two nonabelian free groups the answer in characteristic zero is exactly seven. The upper bound has a short proof over every field and holds for the direct product of any two nonabelian groups. In particular the right-angled Artin group on a four-cycle gives a negative answer to Bergman's Question~21.
+\end{abstract}
+\tableofcontents
+\vfill
+\noindent\begin{minipage}{\linewidth}
+\footnotesize
+\emph{2020 Mathematics Subject Classification.} Primary 16S34. Secondary 20E05, 16K40.\par
+\smallskip
+\emph{Correspondence.} I welcome questions, corrections and references to related work. I would be happy to discuss the argument \href{mailto:b.shaibat@student.unsw.edu.au}{by email}.\par
+\smallskip
+\emph{Author contribution and use of AI.} Bodi Shaibat directed the research, designed the process for exploring and challenging alternative arguments and selected the results for this paper. OpenAI Codex developed the mathematical arguments and drafted the manuscript. ChatGPT assisted with mathematical review, finite checks and editing. The text is primarily AI-generated.
+\end{minipage}
+\clearpage
+
+\section{What changes under a direct product?}\label{intro}
+
+Consider four free generators \(x,y,u,v\). Write \(a=xyx^{-1}y^{-1}\) and \(b=uvu^{-1}v^{-1}\). We will study the single relation
+\begin{equation}\label{example}
+                 (1-a)(1-b)(1+xu)=1 .
+\end{equation}
+Over a field of characteristic zero we can satisfy \eqref{example} by units of a division ring. Now require each of \(x,y\) to commute with each of \(u,v\). The same equation forces \(1=0\), even if we allow the units to belong to an arbitrary ring. In both algebras, expanding \eqref{example} and moving everything to one side gives seven terms. We will see why no example with fewer terms can have this effect.
+
+For a group \(G\) and a field \(k\), write \(kG\) for the group algebra and \((f)=kGf kG\) for the two-sided ideal generated by \(f\), with finite sums understood. The number of terms is the cardinality of the support in the group basis, after collecting coefficients. All algebra homomorphisms preserve the identity. The division rings below contain \(k\) in their centres.
+
+\begin{theorem}\label{free}
+Let \(F\) be free on a set \(X\), let \(k\) have characteristic zero, and suppose that \(f\in kF\) has at least two terms. There is a homomorphism of \(k\)-algebras
+\[
+                        \varphi:kF\longrightarrow D,\qquad \varphi(f)=0
+\]
+to a division ring \(D\). For some \(x\in X\) occurring in \(f\), the restriction of \(\varphi\) to \(k\langle X\setminus\{x\}\rangle\) is injective. If the total exponent of a specified letter \(x\) varies among the support words, one may choose that letter.
+\end{theorem}
+
+Here \(\langle S\rangle\) denotes the subgroup generated by \(S\). In particular \(kF/(f)\ne0\). The theorem makes no assertion that this whole quotient embeds in a division ring.
+
+\begin{theorem}\label{products}
+If \(G,H\) are nonabelian groups, then over every field \(k\) there is an element \(f\in k[G\times H]\) with
+\[
+                    2\le |\supp f|\le 7,\qquad (f)=k[G\times H].
+\]
+If \(G,H\) are free and \(k\) has characteristic zero, the minimum support subject to these conditions is seven.
+\end{theorem}
+
+We take tensor products over \(k\). The map \(g\otimes h\mapsto(g,h)\) identifies \(kG\otimes_k kH\) with \(k[G\times H]\).
+
+\head{The questions.}
+Bergman asked whether every nonunit in a free group algebra generates a proper two-sided ideal \cite{MO}. In his terminology a group is resistant if the ideal is proper for every field and every element with more than one term \cite[Definition~1]{B}. For free groups the binomial case over every field follows from \cite[Theorem~3 and Proposition~10]{B}. Theorem~\ref{free} addresses Question~2 of \cite{B} in characteristic zero. Question~23 asks for an intersection property for \emph{each} involved letter of a strongly reduced relation. The choice of letter in Theorem~\ref{free} is more limited. We return to this distinction in Section~\ref{faithful}.
+
+The group on the four-cycle with opposite pairs \(x,y\) and \(u,v\) has just the four commutation relations imposed after \eqref{example}. It is \(F(x,y)\times F(u,v)\). Thus the upper bound in Theorem~\ref{products} alone answers Question~21 of \cite{B} about right-angled Artin groups. The two theorems together also show failure of closure under direct products when the fields are restricted to characteristic zero. The unrestricted closure question \cite[Question~19]{B} asks for both factors to be resistant over \emph{all} fields.
+
+\head{Why a division ring?}
+Consider \(xyx^{-1}y^{-1}=2\). In size \(n>0\), taking determinants would give \(1=2^n\). Thus even a two-term relation can rule out invertible matrices of every finite size in characteristic zero. The construction below instead starts with a group of truncated power series. On the first layer distinguishing the support words, each word can be made to act by a scalar. If the resulting Laurent polynomial has at least two terms, a nonzero root solves the problem of obtaining a proper ideal.
+
+The difficulty is that a whole class of words can have coefficient sum zero. If just one class survives, the Laurent polynomial is a unit. We keep the words in the cancelled classes and evaluate them a second time, now on units close to \(1\) in a division algebra of differential symbols. The two evaluations commute. This lets us solve one equation without imposing any extra relations on its coefficients.
+
+The use of differential operators to solve equations in skew fields goes back to Makar-Limanov \cite{ML}. Yan, Shen and Yang \cite{YSY} use a related series construction and control of denominators for the normalized ranks of values of ordinary free polynomials. Here the variables must remain invertible. The argument in Section~\ref{lift} bounds all denominators in a single infinite sequence of corrections by following the multiplicity of a root along a line.
+
+\section{Seven terms suffice}\label{seven}
+
+We first prove the upper bound. Choose noncommuting \(x,y\) in \(G\) and noncommuting \(u,v\) in \(H\). Identify both groups with their images in the direct product. With \(a,b\) as in Section~\ref{intro}, put
+\[
+ A=1-a,\qquad B=1-b,\qquad C=Ax,\qquad D=Bu,\qquad W=1+xu .
+\]
+The element in question is
+\begin{equation}\label{sevenpoly}
+ f=1-ABW=a+b-ab-xu+axu+xbu-axbu .
+\end{equation}
+The first coordinate \(a\) occurs only in \(a\) and \(ab\). Indeed \(a\ne1\), \(x\ne1\), and \(x=a\) would give \(x=1\). Since \(b\ne1\), these two terms survive in every characteristic. For free generators all seven terms are distinct, as one sees by reducing the words in the two coordinates.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{products}]
+Work in the quotient by \((f)\). We have
+\begin{equation}\label{right}
+                     1=AB+CD=ABW .
+\end{equation}
+Both \(A\) and \(B\) have right inverses, since \(AB=BA\). Write \([r,s]=rs-sr\) for an additive commutator in the ring. Commuting the first equality of \eqref{right} with \(y\) gives
+\[
+                   PB+QD=0,\qquad P=[A,y],\quad Q=[C,y].
+\]
+The factors \(P,Q\) commute with the whole second group. For \(T=B,D\) apply the operation
+\[
+                 L_T(M)=TvM-MvT
+\]
+to this zero. With \(Z=BvD-DvB\) the two results are \(QZ=0\) and \(-PZ=0\). Hence
+\[
+             0=(Q-Px)Z=A(xy-yx)Z=-ZA^2yx .
+\]
+Multiply on the right by \((yx)^{-1}\) and twice by a right inverse of \(A\). This gives \(Z=0\).
+
+Applying the same two operations to \eqref{right} gives
+\[
+             [B,v]=CZ=0,\qquad [D,v]=-AZ=0.
+\]
+Subtract the first equality multiplied on the right by \(u\) from the second. We find
+\[
+                 0=B(uv-vu)=-B^2vu .
+\]
+The right inverse of \(B\) now gives \(1=0\). The proof only uses right inverses where \eqref{right} supplies them.
+\end{proof}
+
+\head{An identity over the integers.}
+There is a way to check the calculation without passing to a quotient. Keep \(f\) as in \eqref{sevenpoly}. Direct expansion gives
+\begin{align}
+ ZA^2&=\bigl(L_B([f,y])+L_D([f,y])x\bigr)x^{-1}y^{-1},\label{intone}\\
+ (AB)^2&=\bigl(A(ZA^2)W+A^2(L_B(f)u-L_D(f))\bigr)u^{-1}v^{-1},\label{inttwo}\\
+ 1&=(AB)^2 W^2+f+ABfW.\label{intthree}
+\end{align}
+For instance, \(L_B(f)u-L_D(f)=B^2vu-AZW\), which explains the order of the factors in \eqref{inttwo}. Inserting \eqref{intone} into \eqref{inttwo} and then \eqref{inttwo} into \eqref{intthree} expresses \(1\) as an integral linear combination of translates \(L f R\). Collecting the pairs \((L,R)\) in the product of two free groups gives 213 nonzero coefficients. The accompanying file \texttt{identity.txt} lists them. The program \texttt{verify.py} checks the identity by free reduction in each factor. The proof above is independent of this check.
+
+\section{Separating the support words}\label{sep}
+
+Let \(F\) be free on \(X\). We first show that a finite set of at least two words can be made scalar, after a common right translation, with at least two different scalar values. The scalars will be powers of a parameter. Throughout this section the field is arbitrary.
+
+\begin{lemma}[Magnus expansion]\label{magnus}
+The substitution \(x_i\mapsto 1+Y_i\) defines an injection of \(kF\) into the ring of formal series in noncommuting letters \(Y_i\). The same holds with integer coefficients.
+\end{lemma}
+\begin{proof}
+Expand \((1+Y_i)^{-1}\) as a geometric series. Consider a nonzero linear combination of reduced words. Express each word as a product of nonzero powers of successive distinct generators, and choose a word with as many such powers as possible. Denote its list of indices by \(i_1,\ldots,i_l\). If \(l=0\) the assertion is clear.
+
+For \(n_j>0\), the monomial \(Y_{i_1}^{n_1}\cdots Y_{i_l}^{n_l}\) can arise only from words with this very index list, taking a nonconstant term from every power. For a word with exponents \(e_1,\ldots,e_l\), the generating function of these coefficients in commuting variables is
+\[
+                    \prod_{j=1}^l\big((1+z_j)^{e_j}-1\big).
+\]
+In the Laurent variables \(1+z_j\) the monomial with exponent vector \((e_1,\ldots,e_l)\) occurs in just this product. None of its coordinates is zero. Substitution into formal series is injective on the Laurent polynomial ring, as is seen by clearing denominators. Thus these generating functions are linearly independent.
+\end{proof}
+
+\Needspace{8\baselineskip}
+Let \(S\subset F\) be finite, with \(1\in S\) and \(|S|\ge2\). Use only the finitely many letters involved. Take the Magnus expansion over \(\Z\), and let \(c\) be the least positive degree occurring among the expansions of the words in \(S\). Discard terms of degree greater than \(c\). The elements \(g_i=1+Y_i\) now generate a group \(G\) in which
+\[
+ Z=G\cap\{1+P:\ P\text{ is homogeneous of degree }c\}
+\]
+is central. We include \(P=0\). It suffices to multiply two such series to see that the group operation adds their degree-\(c\) coefficients. All cross terms of higher degree have been discarded. Every \(w(g)\), \(w\in S\), belongs to \(Z\), and at least one differs from \(1\). Choose an integer linear functional \(\ell\) on these coordinates separating the distinct images of \(S\). This excludes only finitely many proper hyperplanes. Distinct words can still have the same image in \(Z\).
+
+\begin{lemma}\label{central}
+Let \(D\) be a division \(k\)-algebra, and let \(q\) be a nonzero central element of \(D\). There is a division \(k\)-algebra containing \(D\) and a homomorphism \(\rho\) from \(G\) into its units such that \(\rho(G)\) commutes with \(D\) and
+\[
+                         \rho(z)=q^{\ell(z)}\quad(z\in Z).
+\]
+\end{lemma}
+\begin{proof}
+Write \(H=G/Z\). Truncation at degree \(c-1\) embeds \(H\) into the units of the shorter series ring. Order the coefficients lexicographically, starting with the smallest degree and fixing any order within each degree. Multiplication on either side preserves the first difference between two series with constant term one. In fact the difference of their lowest unequal homogeneous parts is unchanged. Thus \(H\) has a two-sided invariant order.
+
+The ball \(B_n\) in \(H\) for the finite generating list has polynomial growth. Indeed the coefficient of a word of degree \(j\) in a product of \(n\) generators and inverses is \(O((1+n)^j)\). At most \(j\) factors can contribute a positive degree, and only finitely many integer coordinates occur. This also covers the trivial group when \(c=1\).
+
+Take a section \(s:H\to G\) with \(s(1)=1\). On the finite sums \(\sum d_h e_h\) with \(d_h\in D\), let the \(e_h\) commute with \(D\) and put
+\[
+              e_h e_l=q^{\ell(s(h)s(l)s(hl)^{-1})}e_{hl}.
+\]
+The exponent comes from \(Z\). Associating \(s(h)s(l)s(m)\) in the two ways and using centrality proves associativity. The map \(z s(h)\mapsto q^{\ell(z)}e_h\) respects multiplication. The least term of a product of two nonzero sums comes from the unique pair of least terms, so the ring \(R\) just constructed is a domain.
+
+For \(0\ne u,v\in R\) supported on \(B_r\), let \(V_n\) be the right \(D\)-space supported on \(B_n\). The spaces \(uV_n\) and \(vV_n\) have dimension \(|B_n|\) and lie in \(V_{n+r}\). For some \(n\) we have
+\[
+                        2|B_n|>|B_{n+r}|,
+\]
+since the opposite inequalities would give exponential growth if \(r>0\). Thus every two nonzero right ideals meet nontrivially.
+
+Here is the fraction construction in this case. Consider right module maps from nonzero right ideals into \(R\), agreeing to identify maps which agree on a nonzero common subideal. A nonzero map is injective. Otherwise its kernel would meet the principal right ideal of a point having nonzero image, contradicting the domain property. Add maps on intersections and compose them on the inverse image of the next domain. For a nonzero map this inverse image is nonzero by intersection with its image, and for a zero map it is the entire domain. The same observation gives common restrictions for any finite list of operations, so the operations are well defined and satisfy the ring laws. An injective map has an inverse on its image. This gives a division ring containing \(R\) by left multiplication. The scalars in \(k\) commute with all the maps by right linearity.
+\end{proof}
+
+\Needspace{7\baselineskip}
+\begin{corollary}\label{separate}
+For \(S\) as above there is a nonzero unital \(k(t)\)-algebra and a representation of \(F\) by its units in which every \(w\in S\) acts by \(t^{n_w}\), with at least two distinct integers \(n_w\).
+\end{corollary}
+\begin{proof}
+Use Lemma~\ref{central} with \(D=k(t)\) and \(q=t\), taking \(k(t)\) as the ground field in the lemma. Assign the identity to unused generators.
+\end{proof}
+
+\head{Where the scalar argument stops.}
+Right multiply \(f\) by the inverse of a support word and continue to call the result \(f\). This does not change the ideal or the condition that a representation kill the relation. Apply the construction to \(S=\supp f\). In the \emph{original} group algebra collect words of equal integer weight,
+\[
+      f=\sum_j f_j,\qquad
+      f_j=\sum_{\ell(w(g))=j} c_w w,\qquad
+      a_j=\sum_{\ell(w(g))=j} c_w .
+\]
+Only indices with nonempty support are listed. Subtracting the smallest index from all the weights removes a common invertible scalar from an equation. We may therefore start at zero.
+
+If every \(a_j\) is zero, take \(q=1\). If two or more are nonzero, \(\sum_j a_j q^j\) has a nonzero root in a field extension, by factoring out the lowest power. In either case Lemma~\ref{central} kills \(f\) with scalar weights. We will refine these choices in Section~\ref{faithful}.
+
+Suppose exactly one \(a_j\) is nonzero. Reversing the sign of \(\ell\) before reindexing if necessary gives
+\begin{equation}\label{one}
+ f_0\ne0,\qquad a_0=0,\qquad a_b\ne0\quad(b>0),\qquad a_j=0\quad(j\ne b).
+\end{equation}
+Take \(q=t\). For units \(u_i\) of a division algebra with \(t\) central, the assignment \(x_i\mapsto\rho(g_i)u_i\) evaluates \(f\), up to the common scalar, at
+\begin{equation}\label{weighted}
+                           \sum_j t^j f_j(u).
+\end{equation}
+This follows word by word, including inverse letters, since every \(\rho(g_i)\) commutes with every \(u_l\). We want to perturb \(u_i=1\) so that \eqref{weighted} vanishes. The constant term of \(f_0\) at \(1\) vanishes, but some higher term survives by Lemma~\ref{magnus}.
+
+\section{Differential symbols}\label{symbols}
+
+From now until Section~\ref{minimum} assume that \(k\) has characteristic zero. Let \(L\) be a field containing \(k\), with commuting derivations \(\partial,\delta\) killing \(k\). Fix a positive rational number \(\alpha\). On
+\[
+            \D(L)=\bigcup_{e\ge1}L((t^{1/e}))
+\]
+keep addition and replace multiplication by
+\begin{equation}\label{star}
+       a*b=\sum_{m\ge0}\frac{t^{\alpha m}}{m!}
+                         (\partial^m a)(\delta^m b).
+\end{equation}
+The operations on the right are ordinary products and coefficientwise derivatives. Write \(\val\) for the least exponent of a nonzero series, and \(\val 0=+\infty\). An exponent grid means \(e^{-1}\Z\) for some positive integer \(e\).
+
+On a common grid containing \(\alpha\), only finitely many terms affect any given coefficient. Differentiating cannot lower valuation. Both associations of the product of \(a,b,c\) expand by Leibniz's rule into
+\[
+ \sum_{i,j,l\ge0}\frac{t^{\alpha(i+j+l)}}{i!\,j!\,l!}
+   (\partial^{i+j}a)(\delta^i\partial^l b)(\delta^{j+l}c).
+\]
+The leading coefficients multiply in \(L\). Multiplying on either side by the ordinary inverse of the leading monomial reduces inversion to a geometric series in a term of positive valuation. The two inverses agree. Thus \(\D(L)\) is a division algebra, and \(t\) and all its rational powers are central.
+
+For an indeterminate \(Y_i\), its \emph{jets} are the formal variables
+\(Y_{i,a,b}=\partial^a\delta^bY_i\) with \(a,b\ge0\). In the polynomial ring on these variables extend the two derivations by shifting the corresponding index. The ordinary degree counts jet factors, and the total derivative order counts the sum of \(a+b\) over the factors, with multiplicity.
+
+\begin{lemma}\label{detect}
+Let \(P\) be a nonzero polynomial over \(k\) in freely noncommuting variables. Its value on independent differential indeterminates, with multiplication \eqref{star}, is nonzero. In the coefficient of \(h^m\), where \(h=t^\alpha\), each monomial in the jets has total derivative order \(2m\).
+\end{lemma}
+\begin{proof}
+Each additional power of \(h\) differentiates once in each direction in \eqref{star}. This proves the order assertion by induction. Suppose all the coefficients vanish. Substitute arbitrary polynomials in \(x,p\) for the variables, with \(\partial=\partial_p\) and \(\delta=\partial_x\). The products are now polynomials in \(h\), so we may put \(h=1\). Under
+\[
+                  x^a p^b\longmapsto x^a(\dd/\dd x)^b
+\]
+the product becomes composition of polynomial differential operators, by the ordinary product rule.
+
+To see directly that these operators satisfy no such identity, take the space on the words of length at most \(\deg P\). Let each letter act by prepending it, giving zero beyond the length bound. Evaluating \(P\) on the empty word detects every coefficient. If this space has dimension \(N\), identify its basis with \(1,x,\ldots,x^{N-1}\). Every matrix unit on this space is the restriction of a polynomial differential operator preserving it. In fact the operator sending \(x^r\) to \(x^s\) and killing the other basis elements is
+\[
+       x^s\frac{(\dd/\dd x)^r}{r!}
+          \prod_{\substack{0\le i<N\\i\ne r}}
+                 \frac{x(\dd/\dd x)-i}{r-i}.
+\]
+The product on the right first projects onto \(x^r\). Consequently the prepending operators can all be realized at once, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{jets}
+A nonconstant polynomial over \(L\) in finitely many jets has a zero in a differential field extension of \(L\) with the two derivations still commuting.
+\end{lemma}
+\begin{proof}
+Choose a nonconstant irreducible factor \(R\). Order the jets of the finitely many variables first by total derivative order, then by variable index, then by the first derivative index. Each jet has finitely many predecessors. Applying the same pair of shifts to two jets preserves their order. Let \(U\) be the largest jet in \(R\). The ordinary polynomial derivative \(S=\partial R/\partial U\) is nonzero modulo \(R\), by irreducibility and characteristic zero.
+
+In the polynomial ring on all the jets invert \(S\) and impose \(R\) and all its derivatives. We check that the resulting ring is a nonzero domain. Adjoin the jets below \(U\) freely. Impose \(R\) on adjoining \(U\) and invert \(S\). This is a domain, since \(R\) is irreducible in a polynomial ring over a field. For \(a+b>0\), the next equations have the form
+\[
+             \partial^a\delta^bR=S\,\partial^a\delta^bU+
+                                    \text{a polynomial in lower jets}.
+\]
+Indeed only the term in which the full derivative falls on a copy of \(U\) can reach this highest jet. Each shifted leader occurs as highest jet in exactly one equation, since the derivations commute. Proceeding in order, solve for that jet by division by \(S\), and adjoin each jet that is not a leader freely. This accounts for every equation. The localized ideal is stable under both derivations. Passing to the fraction field gives the asserted extension, taking the images of the order-zero variables as the solution.
+\end{proof}
+
+\section{Lifting a zero at a multiple root}\label{lift}
+
+The problem in using successive corrections is that their orders may acquire larger and larger denominators. A strictly increasing sequence of rational orders need not tend to infinity. We give the denominator argument separately so that the convergence of the construction can be checked independently of its application to words.
+
+Let \(A\) be an expression in a finite tuple of series. At a trial tuple \(y\), write its expansion in independent jet increments \(Y\) as
+\[
+                 A(y+Y)=\sum_{n\ge0} A_n^y(Y).
+\]
+Here \(A_n^y\) is homogeneous of ordinary jet degree \(n\). Each coefficient of \(t\) in it is a polynomial in finitely many jets. Put
+\[
+                  c_n(y)=\val A_n^y,\qquad c_0(y)=\val A(y).
+\]
+For \(n>0\) the valuation is taken before substituting values for the increments. We use the following two hypotheses, also after differential field extension.
+
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item The exponents in every degree are bounded below by a common constant independent of the trial. They lie in a fixed initial grid enlarged by the exponents used in the corrections so far.
+\item The expansions translate by increments of positive valuation. After \(Y\) is replaced by \(t^\gamma Y\), \(\gamma>0\) rational, only finitely many degrees contribute below any given order. We may substitute tuples with nonnegative valuations for these rescaled variables and reexpand about the new trial.
+\end{enumerate}
+We verify these facts for the two expressions used below. A tuple has positive valuation if every entry does.
+
+\begin{lemma}\label{newton}
+Suppose \(A(y)\ne0\) and \(c_n(y)<c_0(y)\) for some \(n>0\). Under the preceding hypotheses there is a zero obtained by corrections of strictly increasing positive rational orders in a differential field extension. All correction orders lie on a single grid.
+\end{lemma}
+
+\begin{proof}
+Put \(C=c_0(y)\) and
+\begin{equation}\label{bal}
+                \gamma=\max_{n\ge1}\frac{C-c_n(y)}{n},
+\end{equation}
+ignoring infinite \(c_n\). Some value is positive. The lower bound on the \(c_n\) shows that only finitely many values can be as large as that one. Thus the maximum exists and is a positive rational number.
+
+No exponent below \(C\) occurs in \(A(y+t^\gamma Y)\). The coefficient of \(t^C\) is a polynomial \(P(Y)\) with nonzero constant term and degree
+\[
+                  d=\max\{n\ge1:c_n(y)+n\gamma=C\}.
+\]
+Terms of different degrees cannot cancel identically. By Lemma~\ref{jets} choose \(z\) with \(P(z)=0\) and put \(y'=y+t^\gamma z\). The coefficient at the same order in \(A(y'+t^\gamma Y)\) is now \(P(z+Y)\). This polynomial has zero constant term and unchanged degree \(d\). Thus
+\begin{equation}\label{newscale}
+        c_0(y')>C,\qquad c_n(y')+n\gamma\ge C,\qquad
+        c_d(y')+d\gamma=C .
+\end{equation}
+If \(A(y')\ne0\), the term of degree \(d\) forces the next scale in \eqref{bal} above \(\gamma\).
+
+\head{Bounding the denominators.}
+Suppose the grid before this correction is \(e^{-1}\Z\). Let \(r\) be the least positive integer for which \(er\gamma\in\Z\). Every degree \(n\) satisfying \(c_n(y)+n\gamma=C\) is a multiple of \(r\), since \(eC\) and \(ec_n(y)\) are integers. In particular \(r\mid d\).
+
+Adjoin one indeterminate \(u\) constant for both derivations and restrict the polynomial to the line \(uz\). All jets of \(z\) scale by \(u\), so
+\[
+                  P(uz)=Q(u^r),\qquad \deg Q\le d/r.
+\]
+The left side is nonzero at \(u=0\) and zero at \(u=1\). Since \(u^r-1\) has a simple zero at \(1\) in characteristic zero, the multiplicity of this root of \(P(uz)\) is at most \(d/r\). Substituting \(Y=(u-1)z\) in \(P(z+Y)\) now shows that some homogeneous term of degree \(j\), \(1\le j\le d/r\), is nonzero there. In particular \(c_j(y')+j\gamma=C\).
+
+At any \(\gamma'>\gamma\) and for \(n>j\), \eqref{newscale} gives
+\[
+ c_n(y')+n\gamma'\ \ge\ C+n(\gamma'-\gamma)
+          \ >\ C+j(\gamma'-\gamma)=c_j(y')+j\gamma'.
+\]
+At the next maximum no such \(n\) can tie for the least order. Hence the next degree \(d'\) is at most \(d/r\). This bounds the product of all the successive refinement factors by the first degree \(d\), including the final factor if the procedure stops. In an infinite sequence only finitely many of the factors can exceed one.
+
+\head{Taking the limit.}
+Take the union of the successive differential fields. The correction orders and the nonzero residual orders increase strictly on a common discrete grid. If the construction has not already stopped, both tend to infinity. The corrections therefore sum to a tuple in the series algebra over that union. If the remaining tail has order \(T>0\), every term of positive variation degree in its substitution has order at least \(T\) plus the common lower bound in hypothesis~1. Thus each coefficient at the limit equals its eventual value along the trials, namely zero.
+\end{proof}
+
+\section{Solving the relation}\label{solve}
+
+We return to \eqref{one}. For a group-algebra element \(g\), write \(g^*(u)\) for its evaluation on a tuple of units using \eqref{star} and the inverses for that product. Consider
+\begin{equation}\label{A}
+                   A(Y)=\sum_{j\ge0}t^j f_j^*(1+Y).
+\end{equation}
+We claim that \(\alpha\) can be chosen so that \(A\) has a zero of positive valuation. The crucial point is that the entire element \(f_0\) enters \eqref{A}, although its coefficient sum is zero.
+
+\head{Finding a term below the constant.}
+At \(Y=0\) the value of \eqref{A} is \(a_b t^b\). By Lemma~\ref{magnus}, the expansion of \(f_0\) has some nonzero homogeneous part of degree \(n\ge1\). That part is an ordinary free polynomial. Lemma~\ref{detect} gives a nonzero jet coefficient at some order \(m\) in \(h\). Now choose \(\alpha>0\) rational with \(m\alpha<1\). The order \(m\alpha\) lies below the first possible contribution of any \(f_j\) with \(j>0\). Thus \(c_n(0)\le m\alpha<b=c_0(0)\).
+
+\head{Checking the expansion.}
+For a letter with increment \(Y_i\), the inverse of \(1+Y_i\) is the series \(\sum_{l\ge0}(-Y_i)^{*l}\), formally in degree and also at every substitution of positive valuation. Thus the homogeneous parts in \eqref{A} are precisely the Magnus parts evaluated by \eqref{star}. At a trial \(y\) with entries of valuation at least \(\eps>0\), a term from \(f_j\) of original degree \(l\) and symbol order \(m\) contributes to variation degree \(n\le l\) only at orders at least
+\begin{equation}\label{bound}
+                       j+(l-n)\eps+m\alpha .
+\end{equation}
+Indeed \(l-n\) factors are jets of the trial entries. Coefficientwise derivatives do not lower their valuations. At the zero trial only \(l=n\) contributes. For fixed \(n\) this bounds \(l,m\) below any output cutoff, with a common lower bound zero for the valuations. Replacing the increments by \(t^\gamma Y\) adds \(n\gamma\) to \eqref{bound}, bounding \(n\) as well. Translation and substitution can therefore be checked on finite sums at each order. Initially all exponents lie in the grid generated by \(1\) and \(\alpha\). This verifies both hypotheses of Lemma~\ref{newton}.
+
+\begin{proof}[Proof of the existence assertion in Theorem~\ref{free}]
+In the two scalar cases of Section~\ref{sep} the character already gives a solution. In case \eqref{one} apply Lemma~\ref{newton} to \eqref{A} at zero. Let \(y\) be the resulting tuple of positive valuation, over a differential field \(L\). In Lemma~\ref{central} take \(D=\D(L)\) and \(q=t\). In the larger division algebra send
+\[
+                     x_i\longmapsto \rho(g_i)(1+y_i).
+\]
+All images are units. By \eqref{weighted}, the value of the translated relation is a common power of \(t\) times \(A(y)=0\). Undo the right translation by a word. Unused generators can for now be sent to \(1\). This proves existence and hence properness of \((f)\).
+\end{proof}
+
+\begin{example}\label{singular}
+Let \(c=xyx^{-1}y^{-1}\) and take \(f=(c-1)^r+w^M\) in the free group algebra on \(x,y,w\), with \(r\ge2\) and \(M\ge1\). Using the exponent of \(w\) as weight, the scalar evaluation leaves the single term \(t^M\). The cancelled part has first Magnus term
+\[
+                    (Y_xY_y-Y_yY_x)^r .
+\]
+Its first nonzero symbol coefficient is at order \(h^r\) and equals
+\[
+      \big((\partial Y_x)(\delta Y_y)-(\partial Y_y)(\delta Y_x)\big)^r.
+\]
+Indeed each commutator starts at order \(h\), and the leading coefficients multiply ordinarily. Choosing \(\alpha<1/r\) puts this coefficient below order \(1\). In this example all variations of the cancelled part of degrees \(1,\ldots,2r-1\) vanish at the initial trial. The first correction in Lemma~\ref{newton} does not require a linear term.
+\end{example}
+
+\head{The opening equation.}
+For \eqref{example} in the free group take the exponent of \(x\) with sign reversed. This is already a homomorphism to \(\Z\), so no preliminary translation is needed. After shifting the weights, the expression to be killed is
+\[
+          -(1-a)(1-b)xu+t\big(1-(1-a)(1-b)\big).
+\]
+The four letters are still free at this stage. In particular we have kept \(xu\) on the right. The first summand has coefficient sum zero and Magnus term of degree four
+\[
+             -(Y_xY_y-Y_yY_x)(Y_uY_v-Y_vY_u).
+\]
+This term starts at symbol order two by the same calculation as in Example~\ref{singular}. Thus the choice \(\alpha<1/2\) suffices. In the direct product the commutations between the two factors allow the eliminations in Section~\ref{seven}.
+
+\section{Keeping a free subgroup algebra faithful}\label{faithful}
+
+We now prove the two assertions about the omitted generator in Theorem~\ref{free}. In the first argument the leading differential equation selects a letter. In the second we choose the letter in advance and use its total exponent to obtain a different leading equation.
+
+\subsection{A letter selected by the equation}
+
+In case \eqref{one}, retain the scale \(\gamma\) and the polynomial \(P\) from the first step of Lemma~\ref{newton} applied to \eqref{A}. Stop before choosing a zero. In the scalar cases, take \(q\ne0\) as in Section~\ref{sep}, enlarging the constant field if necessary. Now take \(\alpha=1\) and use
+\[
+                         A(Y)=\sum_j q^j f_j^*(1+Y).
+\]
+The constant vanishes. The weighted group-algebra element is nonzero because the supports of the \(f_j\) are disjoint and the weights are nonzero. For any positive rational \(\gamma\), \(A(t^\gamma Y)\) has a first nonzero coefficient \(P\). Indeed Lemmas~\ref{magnus} and \ref{detect} detect some homogeneous part and different jet degrees cannot cancel one another. The bounds in Section~\ref{solve} apply with the shifts \(j\) replaced by zero.
+
+In either case \(P\) is nonconstant. Choose a letter \(x\) whose jets occur in \(P\). Assign to every other letter an independent differential indeterminate \(z_i\) over the constant field. In other words we adjoin all their jets as algebraically independent variables, with the shifting derivations. The polynomial in the jets of the remaining letter \(x\) is still nonconstant. By Lemma~\ref{jets} choose \(z_x\) making it zero.
+
+Start the tuple at \(y_i=t^\gamma z_i\), and allow only the entry for \(x\) to change further. Let \(C\) be the order at which \(P\) occurred. At that order the polynomial in new increments for the chosen entry, scaled by \(t^\gamma\), is the translate of the polynomial just solved. Its constant is zero and its highest homogeneous part in those increments is unchanged. Thus the residual has order greater than \(C\) while some term of degree \(j>0\) has coefficient valuation \(C-j\gamma\). If the residual is nonzero, Lemma~\ref{newton} applies to this one entry with first correction order strictly greater than \(\gamma\).
+
+\head{Why the other letters remain free.}
+Use the representation in Section~\ref{solve}, now with the chosen \(q\) in the scalar cases. For any unused letter take its group component to be \(1\) and give it a fresh independent symbol \(1+t^\gamma z_i\). Every retained letter has precisely this symbol component, with no further corrections.
+
+Let \(g\) be a nonzero finite linear combination of words in the retained letters. In the ring from Lemma~\ref{central} collect its image by basis elements \(e_h\). Choose one label reached by the support. For this label each word has a weight that is a power of \(t\) in case \eqref{one}, or a nonzero constant in the scalar cases. In the latter cases absorb the constants into the coefficients. Within a fixed weight \(t^a\) the words still form a nonzero group-algebra element before evaluation.
+
+By Lemmas~\ref{magnus} and \ref{detect}, its evaluation has a nonzero component of some ordinary jet degree \(l\) and total derivative order \(2m\). With the weight included, this component occurs at exponent
+\[
+                              a+l\gamma+m\alpha .
+\]
+No different weight can have both those degrees at the same exponent. The retained jets are still algebraically independent over the initial constants, since all later changes were field extensions. The component therefore survives. This argument works for every \(g\) in the same representation, even when \(X\) is infinite.
+
+\subsection{A specified letter of varying exponent}\label{prescribed}
+
+Fix \(x\in X\) whose total exponent takes two or more values on the support of \(f\). We give a separate proof for this choice of letter. Set \(\alpha=1\) and initially assign independent differential indeterminates of valuation zero to \emph{all} the letters. Denote the indeterminate for \(x\) by \(v\).
+
+\begin{lemma}\label{generic}
+The evaluation on these generic units is injective on the group algebra. Each coefficient of a word is a rational function of the jets whose denominator can be taken to be a monomial in the undifferentiated letters.
+\end{lemma}
+\begin{proof}
+For a generic letter \(z\), solve \(z*V=1\) in increasing powers of \(t\). The initial term of \(V\) is \(z^{-1}\). At each subsequent order the unknown coefficient is multiplied by \(z\) and all other terms are already known. Differentiation and division by \(z\) preserve the assertion on denominators. Products now give the claim for words.
+
+If a nonzero combination vanished identically, substitute \(1+uY_i\) for each generic letter, with \(u\) a new differential constant. All denominators are units as series in \(u\). In the formal series ring in \(u,t\) the inverse of each letter is unique, so expansion in \(u\) gives precisely the Magnus expansion evaluated using \eqref{star}. Some coefficient of \(u\) must be nonzero by Lemmas~\ref{magnus} and \ref{detect}, a contradiction.
+\end{proof}
+
+Group \(f\) by the total exponent \(j\) of \(x\), and let \(R_j(v)\) be the generic evaluation of the nonempty group of terms at exponent \(j\). By Lemma~\ref{generic} each \(a_j=\val R_j(v)\) is finite. Here the indices \(j\) may be negative. Giving \(x\) the value \(t^\beta v\) yields
+\[
+                            \sum_j t^{\beta j}R_j(v).
+\]
+The least of the finitely many affine functions \(a_j+\beta j\) is attained at two or more indices for some rational \(\beta\). Indeed its slope at one extreme of the real line differs from its slope at the other. Fix such a \(\beta\) and denote the minimum by \(\rho\).
+
+Let \(H(v)\) be the coefficient of \(t^\rho\) in this sum. Under \(v\mapsto uv\) with \(u\) a fresh differential constant, the contributing terms scale by distinct powers \(u^j\). Each is nonzero. Therefore \(H\) is nonzero and cannot be a single power of \(v\) times a coefficient from the field of the other jets. Over that field clear its denominator, a power of \(v\), and remove all remaining factors of \(v\). The result is a nonconstant polynomial. Take a nonconstant irreducible factor and solve it by Lemma~\ref{jets}. Its solution \(c\) can be taken nonzero. If the factor involves a proper derivative, \(v\) is below the leader and remains transcendental in the proof of the lemma. Otherwise the factor has nonzero constant term.
+
+At \(v=c\) the residual order exceeds \(\rho\). The coefficient at order \(\rho\) for a variation in \(v\) is the Taylor expansion of \(H(c+Y)\) in independent jet increments. It is nonzero since translation is invertible and the denominator has nonzero constant term. Its constant vanishes, so some positive variation degree has coefficient valuation \(\rho\).
+
+For any further trial \(V\) with the same residue \(c\), the inverse expands in variation degree as
+\[
+             (V+Y)^{*-1}
+                =\sum_{l\ge0}(-V^{*-1}*Y)^{*l}*V^{*-1}.
+\]
+Both \(V\) and its inverse have order zero. The valuations in each variation degree are at least \(\min_j\beta j\). At fixed variation degree there are only finitely many choices of factors in a given word expansion, and the powers of \(t\) in \eqref{star} bound the derivative orders below any cutoff. A positive scaling of \(Y\) bounds the variation degrees as well. These bounds verify the hypotheses of Lemma~\ref{newton}, which gives a unit \(V\) solving the equation. Send \(x\) to \(t^\beta V\). The other letters keep their generic values throughout, so Lemma~\ref{generic} proves faithfulness on their group algebra. This completes Theorem~\ref{free}.
+
+\head{A limitation on prescribing a letter.}
+In a division ring the equation \((1+y)x(1-y)=0\) with \(x\) a unit forces \(y=1\) or \(y=-1\). Thus one cannot always prescribe \(x\) while keeping the Laurent algebra on \(y\) faithful. The ideal-intersection question in \cite[Definition~22 and Question~23]{B} allows other target rings. Here one can see the difference explicitly. Take an indeterminate \(s\) over \(k\) and a \(k(s)\)-vector space with basis \((e_i)_{i\in\Z}\). Define invertible operators by
+\[
+     x e_i=e_{i+1},\qquad
+     y e_i=
+     \begin{cases}
+        e_i & i<0,\\
+        s e_i & i=0,\\
+        -e_i & i>0 .
+     \end{cases}
+\]
+On negative indices \(1-y\) vanishes. On the remaining indices \(x\) shifts the image of \(1-y\) to the region where \(1+y\) vanishes. Hence the relation holds. A Laurent polynomial in \(y\) acts on \(e_0\) by its value at \(s\), so the Laurent algebra embeds in this quotient.
+
+\clearpage
+\section{Why six terms do not suffice}\label{minimum}
+
+We finish the proof of Theorem~\ref{products}. The support count can be made in any characteristic if we keep track of possible obstructions in the individual groups. For \(p=0\) or a prime, let \(\mu_p(G)\) be the least support size greater than one of an element generating the whole group algebra as a two-sided ideal over \emph{some} field of characteristic \(p\). Use \(+\infty\) when no such element exists. Taking the minimum over fields permits extension of the ground field in the proof.
+
+\begin{proposition}\label{minimumprop}
+For nonabelian free groups \(F_1,F_2\) one has
+\begin{equation}\label{minformula}
+        \mu_p(F_1\times F_2)=\min\{7,\mu_p(F_1),\mu_p(F_2)\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The upper bound follows from Section~\ref{seven} and the two inclusions of the factors. For the reverse bound suppose a relation \(f\) of support \(m\ge2\) smaller than the right side generates the whole algebra over \(k\) of characteristic \(p\). Write
+\[
+                    f=\sum_{i,j}c_{ij}a_i b_j
+\]
+with \(a_i\) distinct in \(F_1\), \(b_j\) distinct in \(F_2\), and no empty row or column. Right multiplication by a word in each factor puts \(1\) on each list. A single row or column would give an obstruction in one factor by applying augmentation to the other. Thus both lists have at least two entries.
+
+\head{The row and column counts.}
+Apply Corollary~\ref{separate} to the rows. In a nonzero \(k(t)\)-algebra the row words act by \(t^{n_i}\) with at least two distinct \(n_i\). Consider
+\[
+                 g=\sum_j\Big(\sum_i c_{ij}t^{n_i}\Big)b_j
+                         \ \in k(t)F_2.
+\]
+Exactly one column survives. Indeed, if \(g=0\) or if \(g\) has at least two terms, then \(k(t)F_2/(g)\) is nonzero by the choice of \(m\). Tensor this quotient with the row algebra over \(k(t)\). The result is a nonzero unital algebra, and the two commuting representations there kill \(f\). This contradicts \(1\in(f)\).
+
+Every column except one consequently has at least two entries, with coefficients summing to zero within each class of equal exponents. For \(l\) columns this gives \(2l-1\le m\le6\), so \(l\le3\). Interchanging factors gives the same bound on the rows. Two rows would have distinct exponents, so no nonempty column could cancel. The same argument excludes two columns.
+
+\Needspace{20\baselineskip}
+\head{The remaining rectangle.}
+There are three rows and three columns. The row exponents split the rows into a pair and a singleton. Each of the two cancelling columns consists exactly of that pair, with opposite coefficients. The singleton row occurs only in the exceptional column. A row with one entry cannot cancel in the reversed argument, so it is the exceptional row there. The other two rows must each use precisely the same pair of columns with opposite coefficients, since the column exponents also split as a pair and a singleton. After permuting the lists, the coefficient matrix is therefore
+\[
+               \begin{pmatrix}
+                   d&-d&0\\ -d&d&0\\0&0&e
+               \end{pmatrix},\qquad de\ne0 .
+\]
+In particular \(m=5\). Normalize the singleton term to \(1\) by a scalar and a right translation. The relation becomes
+\[
+                   1+\lambda(a'_1-a'_2)(b'_1-b'_2),
+                   \qquad \lambda\ne0 ,
+\]
+with two distinct nonidentity words in each list. In the first factor impose \(a'_1-a'_2=1\), and in the second impose \(b'_1-b'_2=-\lambda^{-1}\). Each relation has three terms and therefore gives a nonzero quotient by the single-factor bounds. Their tensor product over \(k\) kills \(f\) and is nonzero. This is the final contradiction.
+\end{proof}
+
+By Theorem~\ref{free}, \(\mu_0(F_i)=+\infty\). Thus no field of characteristic zero admits an example on fewer than seven terms, and \eqref{sevenpoly} works over each such field. In positive characteristic \eqref{minformula} leaves the corresponding single-factor problem open. The multiplicity argument in Section~\ref{lift} uses the fact that \(1\) is a simple root of \(u^r-1\). This fails if \(p\mid r\).
+
+\Needspace{11\baselineskip}
+\phantomsection
+\addcontentsline{toc}{section}{\protect\numberline{}References}
+\begin{thebibliography}{9}
+\small
+\raggedright
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\bibitem{B} G.~M.~Bergman. \href{https://doi.org/10.1080/00927872.2021.1905825}{\emph{Which group algebras cannot be made zero by imposing a single non-monomial relation?}} Comm.~Algebra 49 (2021), 3760--3776. \arxiv{1905.12704v5}.
+\bibitem{ML} L.~Makar-Limanov. \href{https://doi.org/10.1016/0021-8693(85)90177-2}{\emph{Algebraically closed skew fields}}. J.~Algebra 93 (1985), 117--135.
+\bibitem{MO} D.~Witte Morris, on behalf of G.~M.~Bergman. \href{https://mathoverflow.net/q/198298}{\emph{Must nonunit in group algebra of free group generate proper two-sided ideal?}} MathOverflow, question 198298, 23 February 2015.
+\bibitem{YSY} S.~Yan, H.~Shen and J.~Yang. \emph{On the asymptotic Makar-Limanov rank conjecture}. \arxiv{2610.06800} (2026).
+\end{thebibliography}
+\end{document}

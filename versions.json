@@ -1,5 +1,42 @@
 [
   {
+    "id": "2612.09138v1",
+    "title": "One relation in free group algebras and their tensor products",
+    "author": "Bodi Shaibat",
+    "pages": 15,
+    "date": "2026-12-27",
+    "latest": true,
+    "record": "https://hexagonmath.org/2612.09138v1",
+    "hexagon_license": "HEX NOAI 1.0",
+    "source": "https://hexagonmath.org/src/2612.09138v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.09138v1",
+    "folder": "papers/2612.09138/v1/",
+    "files": [
+      "main.tex",
+      "paper.pdf"
+    ]
+  },
+  {
+    "id": "2612.09109v1",
+    "title": "Which bound states survive the massless limit? The Kac–Smilga count in supersymmetric matrix quantum mechanics",
+    "author": "Bodi Shaibat",
+    "pages": 42,
+    "date": "2026-12-27",
+    "latest": true,
+    "record": "https://hexagonmath.org/2612.09109v1",
+    "hexagon_license": "HEX NOAI 1.0",
+    "source": "https://hexagonmath.org/src/2612.09109v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.09109v1",
+    "folder": "papers/2612.09109/v1/",
+    "files": [
+      "main.tex",
+      "paper.pdf",
+      "anc/angular.py",
+      "anc/exceptional.py",
+      "anc/triality.py"
+    ]
+  },
+  {
     "id": "2612.09089v1",
     "title": "What five gravitons see that four miss",
     "author": "Bodi Shaibat",

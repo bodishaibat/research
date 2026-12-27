@@ -1,0 +1,74 @@
+[Bodi Shaibat](README.md) / Research archive
+
+# Verification
+
+The checks below cover specific finite calculations. The full analytical arguments remain subject to mathematical review. See the individual [records](CATALOGUE.md) for authorship, AI use and the extent of human checking.
+
+## File integrity
+
+The [version catalogue](versions.json) records the original Hexagon PDF and source URLs. [SHA256SUMS](SHA256SUMS) covers all 54 files in the paper directories. From the root of a checkout with the original line endings, run
+
+```sh
+sha256sum -c SHA256SUMS
+```
+
+A match confirms that the local files agree with the archived bytes.
+
+## Kac-Smilga
+
+[Which bound states survive the massless limit?](preprints/kac-smilga.md) includes three programs. Run them from the repository root with Python 3.12, NumPy and assertions enabled.
+
+```sh
+python3 papers/2612.09109/v1/anc/angular.py
+python3 papers/2612.09109/v1/anc/exceptional.py
+python3 papers/2612.09109/v1/anc/triality.py
+```
+
+All three completed with Python 3.12.14 and NumPy 2.3.5. The following values help compare runs.
+
+| Program | Check | Selected output |
+| --- | --- | --- |
+| [angular.py](papers/2612.09109/v1/anc/angular.py) | Spin decomposition and rotation identities | Dimensions 44, 84 and 128 |
+| [exceptional.py](papers/2612.09109/v1/anc/exceptional.py) | Distinguished triples for G₂, F₄, E₆, E₇ and E₈ | Counts 2, 4, 3, 6 and 11 |
+| [triality.py](papers/2612.09109/v1/anc/triality.py) | Residual character at the identity, a transposition and a three-cycle | Traces 2, 2 and 2 |
+
+These calculations leave the spectral limit and the control of escaping states to the proof.
+
+## Free group algebras
+
+[One relation in free group algebras and their tensor products](preprints/free-group-algebras.md) has a [companion deposit](https://doi.org/10.5281/zenodo.25679348) with a proof outline, an integer certificate and verification scripts. The certificate tests the identity in the seven-term construction. It does not settle the minimum support size or the division-ring theorem.
+
+## Five gravitons
+
+[What five gravitons see that four miss](preprints/five-gravitons.md) includes [two Python scripts](papers/2612.09089/v1/anc). Run both with Python 3.12 and assertions enabled from the repository root.
+
+~~~sh
+python3 papers/2612.09089/v1/anc/critical_checks.py
+python3 papers/2612.09089/v1/anc/gegenbauer_checks.py
+~~~
+
+The first script reproduces the first massive pole calculation and the stripped overlap of 4/9. The second checks the finite Gegenbauer coefficient calculations.
+
+## Matrices and membranes
+
+[From matrices to membranes with integer multiplicity](preprints/matrices-to-membranes.md) includes a [sphere calculation](papers/2612.09060/v1/anc/sphere_check.py) from Section 6. With Python 3.10 or later and NumPy installed, run the following from the repository root.
+
+~~~sh
+python3 papers/2612.09060/v1/anc/sphere_check.py
+~~~
+
+The script tests the energy, orientation and probe index of finite matrix spheres, including pairs whose currents cancel.
+
+## Eleven-dimensional supervertices
+
+[Eleven-dimensional supervertices below sixteen derivatives](https://hexagonmath.org/2612.03281v1) includes [four Python scripts](papers/2612.03281/v1/anc). Run them from the version directory with Python 3.12 and assertions enabled. The geometry script reads the accompanying manuscript.
+
+~~~sh
+cd papers/2612.03281/v1
+python3 anc/certificates.py
+python3 anc/characters.py
+python3 anc/geometry.py
+python3 anc/weights.py
+~~~
+
+The scripts check specific finite calculations. See the paper for their role in the argument.
