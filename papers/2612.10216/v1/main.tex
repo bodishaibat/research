@@ -1,0 +1,600 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[width=153mm,top=28mm,bottom=28mm,headheight=15pt,headsep=7.5mm,footskip=12mm,centering]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage{amsmath,amssymb,needspace,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={A uniform Kakeya maximal inequality for planes over finite fields},pdfauthor={Bodi Shaibat},
+ pdfsubject={Finite-field Kakeya maximal estimates. Version 1.0. 10.5281/zenodo.25712158},
+ pdfkeywords={Kakeya maximal operator, finite fields, Grassmannians, Lean}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\itshape Bodi Shaibat}
+\fancyhead[CO]{\small\itshape A uniform Kakeya maximal inequality}
+\linespread{1.025}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\jot}{4pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pub}[2]{\href{https://doi.org/#1}{#2}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-3ex plus -.7ex minus -.2ex}{1.35ex plus .25ex}{\normalfont\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-2.7ex plus -.7ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\l@section}[2]{\@dottedtocline{1}{0pt}{1.75em}{#1}{#2}}
+\renewcommand{\tableofcontents}{\par\medskip\centerline{\normalsize\bfseries Contents}\smallskip\begingroup\small\@starttoc{toc}\endgroup}
+\def\@begintheorem#1#2{\trivlist\item[\hskip\labelsep\bfseries #1\ #2.]\normalfont\ignorespaces}
+\def\@opargbegintheorem#1#2#3{\trivlist\item[\hskip\labelsep\bfseries #1\ #2\ \normalfont(#3).]\normalfont\ignorespaces}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\head}[1]{\par\addvspace{.6\baselineskip}\Needspace{3\baselineskip}\noindent\textit{#1}\enspace\ignorespaces}
+\newcommand{\qedsymbol}{\ensuremath{\square}}
+\newcommand{\qed}{\unskip\nobreak\hfill\penalty50\hskip.4em\hbox{\qedsymbol}}
+\newenvironment{proof}[1][Proof]{\par\addvspace{.48\baselineskip}\Needspace{2.9\baselineskip}\noindent\textit{#1.}\enspace\ignorespaces}{\ifhmode\qed\else\nobreak\noindent\hfill\qedsymbol\fi\par\addvspace{.55\baselineskip}}
+\renewenvironment{abstract}{\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}\setlength{\parsep}{0pt}}\item\relax\small\textbf{Abstract.}\enspace\ignorespaces}{\end{list}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Lin}{\operatorname{Lin}}
+\newcommand{\T}{T_{n,k}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{A uniform Kakeya maximal inequality for planes over finite fields}{opening}
+\begin{center}
+{\LARGE\bfseries A uniform Kakeya maximal inequality\\[3pt]for planes over finite fields\par}
+\vspace{12pt}
+{\large Bodi Shaibat\par}
+\vspace{5pt}
+{\small\itshape Preprint, version 1.0\quad $\cdot$\quad 28 December 2026\par}
+\vspace{3pt}
+{\small\href{https://doi.org/10.5281/zenodo.25712158}{doi:10.5281/zenodo.25712158}\par}
+\end{center}
+
+\begin{abstract}
+In each direction of a $k$-plane in $\mathbb F_q^n$, choose the translate on which
+the sum of $|f|$ is largest. We prove that the $n$th power mean of these
+sums is bounded by $5e$ times the counting $\ell^{n/k}$ norm of $f$.
+The constant is independent of the field, the dimension and the rank.
+This proves Conjecture~4.13 of Ellenberg, Oberlin and Tao throughout
+its exponent range. The main step assigns a weight to each $(k-1)$-plane
+by counting affinely independent tuples. These weights work for
+every way of assembling the slices into a $k$-plane. We also determine
+the sharp moment constant for lines with directions $(1,y)$, and give a
+Lean~4 formalization of both estimates.
+\end{abstract}
+\tableofcontents
+
+\section{A maximum in each direction}\label{intro}
+A plane can carry a large sum because its points all have comparable
+weights, or because most of the weight lies on a much smaller flat.
+This distinction matters when the plane is allowed to move. For each
+direction one may translate it to capture whichever concentration
+is most favourable.
+
+Let $K=\mathbb F_q$ be a finite field and let $V$ have dimension $n$ over $K$.
+Write $\Gr_k(V)$ for the set of $k$-dimensional linear subspaces, with
+uniform probability measure. For $f:V\to\R$ set
+\[
+   \T f(U)=\max_{a\in V}\sum_{u\in U}|f(a+u)|,
+   \qquad U\in\Gr_k(V).
+\]
+Thus both the sum along a plane and the input norm use counting measure.
+The maximum is taken separately for each $U$.
+
+For instance, on $K^2$ give the origin weight $q$, the other points
+on the axis $t=0$ weight zero, and all remaining points weight one.
+Every nonvertical direction has a line of mass $2q-1$ through the
+origin. All vertical lines have mass $q$. In Theorem~\ref{line}
+this difference between directions will explain the role of a
+coordinate chart in the sharp constant.
+
+\vfill
+\noindent\begin{minipage}{\linewidth}
+\footnotesize
+\emph{2020 Mathematics Subject Classification.} Primary 42B25. Secondary 05B25.\par
+\smallskip
+\emph{Author contributions and use of AI.} Bodi Shaibat directed the research.
+OpenAI Codex developed the mathematical arguments, wrote the Lean formalization
+and drafted the manuscript. ChatGPT assisted with mathematical review and editing.
+\end{minipage}
+\clearpage
+\begin{theorem}\label{main}
+Let $1\le k<n$, $1\le p\le n/k$ and $0<s<\infty$. If
+$s(p-1)\le (n-k)p$, then
+\begin{equation}\label{eq:main}
+   \big(\E_{U\in\Gr_k(V)}(\T f(U))^s\big)^{1/s}
+       \le 5e\Big(\sum_{v\in V}|f(v)|^p\Big)^{1/p}.
+\end{equation}
+For $p=1$ the same estimate holds with the supremum over directions
+and constant one.
+\end{theorem}
+
+When $k=n$ there is just one direction and every translate is $V$.
+For the admissible input exponent $p=1$ the estimate is an equality with
+constant one. For $k<n$ the main assertion is the endpoint
+\begin{equation}\label{eq:endpoint}
+   \E_U(\T f(U))^n
+      \le k\,2^{n-1}\min(k,2e)^n
+             \Big(\sum_{v\in V}|f(v)|^{n/k}\Big)^k .
+\end{equation}
+We shall prove it first on the set of graphs of all linear maps from a
+fixed $k$-space to a fixed complement, with uniform measure on these
+graphs. We call this set a graph chart.
+
+\head{The conjecture.}
+Ellenberg, Oberlin and Tao~\cite[Conjecture~4.13]{eot} allow a
+constant depending on $n$ and $k$. Their output uses counting measure
+with the factor $|\Gr_k(V)|^{1/s}$ on the right. Dividing by this
+factor gives our convention. Their line theorem settles $k=1$, and
+their Theorem~4.15 treats higher-dimensional planes with a mixed norm.
+Koh and Kwak~\cite[Theorem~1.2]{kk} take a norm over affine planes.
+Here a single exceptional translate can determine the entire contribution
+of a direction.
+
+The exponent restrictions can be read from two tests. The constant
+function one gives $q^k\le Cq^{n/p}$. For the indicator of a fixed
+$k$-plane the left side is at least $q^k|\Gr_k(V)|^{-1/s}$.
+Counting ordered bases gives
+\[
+  |\Gr_k(V)|=\prod_{i=0}^{k-1}\frac{q^n-q^i}{q^k-q^i}
+               \asymp_{n,k}q^{k(n-k)} .
+\]
+Letting $q$ grow gives $s(p-1)\le(n-k)p$.
+
+\head{From sets to weights.}
+A set with at least $M$ points on a translate in each direction
+has cardinality at least $(M/(5e))^{n/k}$ by~\eqref{eq:main}.
+For this question see Ellenberg and Erman~\cite{ee} and Dhar, Dvir
+and Lund~\cite{ddl}. In particular, the latter use a reduction to
+lines. Our purpose is to allow the mass on the chosen translate to
+vary with the direction and to sum its full $n$th power. The main
+difficulty is to do so without losing a factor for each possible
+scale of concentration.
+
+\head{The line estimate.}
+The reduction uses an inequality in dimension $d+1$, where $d=n-k$.
+The individual lines have first coordinate running through $K$.
+This restriction to a chart is important for the equality statement.
+
+\begin{theorem}\label{line}
+Let $d\ge1$ and $g:K\times K^d\to[0,\infty)$. For arbitrary
+$b_y\in K^d$ indexed by $y\in K^d$,
+\begin{equation}\label{eq:line}
+ \E_{y\in K^d}\Big(\sum_{t\in K}g(t,b_y+ty)\Big)^{d+1}
+ \le (2-1/q)^d\sum_{t,z}g(t,z)^{d+1}.
+\end{equation}
+For each $q$ and $d$ the displayed constant is best possible.
+\end{theorem}
+
+For indicators of sets containing a full line of each chart direction,
+\eqref{eq:line} recovers the almost Kakeya set bound of Bukh and
+Chao~\cite[Theorem~10]{bc}. Dhar~\cite[Theorem~1.10]{dhar} proves a
+weighted estimate over all line directions with moment factor $2^{d+1}$.
+The proof here uses polynomial multiplicities, following the line of
+work initiated by Dvir~\cite{dvir} and developed in~\cite{dkss,bc,dhar}.
+We keep track of the drop in degree when extracting a transverse
+coefficient. That drop determines the factor $2q-1$.
+
+\section{Counting the slices of a plane}\label{reduction}
+Suppose for the moment that $k\ge2$. Put
+\[
+ m=k-1,\qquad d=n-k,\qquad D=d+1,\qquad P=n/k .
+\]
+In particular $m+D=n$. Choose coordinates
+$V=X\times Z$, where $X=K^m$, $Y=K^d$ and $Z=K\times Y$.
+By homogeneity take $f\ge0$ and $\sum_V f^P=1$. The zero function
+is immediate.
+
+For $B\in\Lin(X,Z)$ and $w\in Z$ put
+\[
+  A(B,w)=\{(x,Bx+w):x\in X\},\qquad
+  S(A)=\sum_{v\in A} f(v),\qquad \mu(A)=\sum_{v\in A} f(v)^P .
+\]
+For fixed $B$, the sets $A(B,w)$ partition $V$. A line in the
+$w$-space therefore indexes $q$ disjoint slices whose union is a
+$k$-plane. The line estimate requires us to assign the weights of all the
+slices before choosing the line.
+
+\subsection{A weight independent of the line}
+For each slice define $h(A)\ge0$ by
+\begin{equation}\label{eq:weight}
+  h(A)^D=\sum_{r=0}^{m}q^{rD}
+        \sum_{(v_0,\ldots,v_r)\in\mathcal I_r(A)}
+                       \prod_{j=0}^r f(v_j)^P .
+\end{equation}
+Here $\mathcal I_r(A)$ consists of the ordered affinely independent
+tuples of length $r+1$ in $A$. At $r=0$ the term is $\mu(A)$.
+The factor $q^{rD}$ compensates for the probability that the tuple
+lies in a slice of the chosen direction.
+
+\begin{lemma}\label{average}
+For uniform $B\in\Lin(X,Z)$ one has
+\[
+              \E_B\sum_{w\in Z} h(A(B,w))^D\le k .
+\]
+\end{lemma}
+\begin{proof}
+Fix an ordered tuple $v_i=(x_i,z_i)$. If it contributes for any $B,w$,
+its projections $x_i$ are affinely independent, since projection
+is an affine isomorphism on the slice. In that case the equations
+\[
+                   B(x_i-x_0)=z_i-z_0,\qquad 1\le i\le r,
+\]
+hold with probability $q^{-rD}$. Indeed, extend the $r$ independent
+differences to a basis of $X$ and prescribe $B$ on that basis.
+There is then just one choice $w=z_0-Bx_0$.
+After cancellation with $q^{rD}$ the contribution at this $r$ is
+bounded by the sum over all tuples, namely $(\sum_V f^P)^{r+1}=1$.
+There are $m+1=k$ possible values of $r$.
+\end{proof}
+
+\begin{lemma}\label{slice}
+With $c_k=\min(k,2e)$, every slice satisfies
+\begin{equation}\label{eq:slice}
+       S(A)^n\le c_k^n h(A)^D\big(\mu(A)+q^{-1}\big)^m .
+\end{equation}
+\end{lemma}
+
+We prove Lemma~\ref{slice} in Section~\ref{local}. Its last factor
+accounts for the mass on a slice and includes a reserve of $q^{-1}$.
+Over the $q$ slices of a plane these reserves sum to one.
+
+\subsection{Assembling the slices}
+\begin{proposition}\label{chart}
+Assume Lemma~\ref{slice} and Theorem~\ref{line}. Then
+\eqref{eq:endpoint} holds on the graph chart of $k$-planes.
+\end{proposition}
+\begin{proof}
+For each linear map $L:X\to Y$ and each $y\in Y$, choose an intercept
+$b=b(L,y)$ maximizing the mass of the plane
+\begin{equation}\label{eq:plane}
+          \{(x,t',Lx+b+t'y):x\in X,\ t'\in K\}.
+\end{equation}
+These are all translates of the graph direction indexed by $(L,y)$,
+since translation in $(x,t')$ can be absorbed into $b$. Denote the
+maximum by $M(L,y)$.
+
+Write $B=(B_1,B_2)$ with values in $K\times Y$. For fixed $B,y$ use
+\[
+      Lx=B_2x-(B_1x)y,\qquad w_t=(t,b(L,y)+ty).
+\]
+In the slice $A(B,w_t)$ the second coordinate is $t'=B_1x+t$.
+Substitution gives exactly~\eqref{eq:plane} as $t$ runs over $K$.
+Write $A_t=A(B,w_t)$. Taking $n$th roots in~\eqref{eq:slice} and
+using H\"older with exponents $n/D$ and $n/m$ gives
+\begin{align*}
+ M(L,y)^n
+  &=\Big(\sum_t S(A_t)\Big)^n\\
+  &\le c_k^n\Big(\sum_t h(A_t)\Big)^D
+                \Big(\sum_t\mu(A_t)+1\Big)^m
+   \le c_k^n 2^m \Big(\sum_t h(A_t)\Big)^D.
+\end{align*}
+The last step uses disjointness and $\sum_V f^P=1$.
+
+For fixed $B$ apply~\eqref{eq:line} to $w\mapsto h(A(B,w))$.
+Although $L$ varies with $y$, the theorem allows the chosen intercept
+to vary with it. Conditional on $B_1,y$, a uniform $B_2$ makes $L$
+uniform, since the displayed change of variables is a translation
+in $\Lin(X,Y)$. Averaging in $B,y$ and using Lemma~\ref{average}
+now gives
+\[
+  \E_{L,y} M(L,y)^n
+     \le c_k^n 2^m(2-1/q)^d\,\E_B\sum_w h(A(B,w))^D
+     \le c_k^n 2^{n-1} k .
+\]
+This is the asserted estimate.
+\end{proof}
+
+\section{How much mass remains after each choice?}\label{local}
+The tuple count in~\eqref{eq:weight} gives very little at large $r$
+if $f$ is concentrated on a small flat. The proof chooses $r$ from the
+distribution of mass on the slice. It only needs the sizes of the
+sets on which that mass is concentrated.
+
+\begin{proof}[Proof of Lemma~\ref{slice}]
+Write $S=S(A)>0$ and $\mu=\mu(A)$. The result is immediate for $S=0$.
+For $0\le i\le m$ let
+\[
+   s_i=S^{-1}\max_{\substack{W\subseteq A\\ |W|=q^i}}
+                \sum_{v\in W} f(v).
+\]
+Here $s_m=1$. Given an index $r$, choose a maximizing set $W$ of
+size $q^r$. Suppose it has mass at least $aS$ and that after deleting
+any $q^i$ points, $0\le i<r$, the remaining mass is at least $a_iS$.
+We take all these lower bounds nonnegative.
+
+\head{The successive choices.}
+Set $L=S^P q^{-r(P-1)}$. On any subset of $W$ of mass at least $bS$,
+H\"older gives a sum of $f^P$ at least $Lb^P$. In particular,
+$\mu\ge La^P$. For the first point of a tuple we have the full
+choice in $W$. Once $i+1$ affinely independent points have been
+chosen, their affine span has exactly $q^i$ points. At most that
+many points of $W$ are excluded at the next choice.
+The lower bound for the remaining sum holds for every prefix.
+Summing from the last choice back to the first gives
+\[
+ h(A)^D\ge q^{rD} L^{r+1}
+            \Big(a\prod_{i=0}^{r-1}a_i\Big)^P .
+\]
+This includes $r=0$ with an empty product. Multiply by
+$(\mu+q^{-1})^m\ge q^{-r}\mu^{m-r}$. Since $D-1=d$ and
+$k(P-1)=d$, we have $q^{r(D-1)}L^k=S^n$. It follows that
+\begin{equation}\label{eq:stop}
+   h(A)^D(\mu+q^{-1})^m\ge
+       S^n \Big(a^{k-r}\prod_{i=0}^{r-1}a_i\Big)^P .
+\end{equation}
+
+\head{A bound for small $k$.}
+Take the least $r$ with $s_r\ge(r+1)/k$. Such an index exists.
+For $i<r$ the mass that can be removed is at most $s_i S$,
+so $s_r-s_i\ge1/k$. We may take $a=a_i=1/k$.
+The factor multiplying $S^n$ in~\eqref{eq:stop} is then $k^{-n}$.
+
+\head{A bound independent of $k$.}
+Now take the least $r$ with
+\[
+                        s_r\ge\frac{k+r}{2k}.
+\]
+We may take $a=1/2$ and $a_i=(r-i)/(2k)$, since the threshold for
+$i$ was missed. Earlier choices thus have more available mass. Their
+product gives
+\[
+   a^{k-r}\prod_{i<r}a_i
+    =\frac{r!\,k^{k-r}}{(2k)^k}
+    \ge\frac{k!}{(2k)^k}\ge(2e)^{-k}.
+\]
+The first inequality uses $j\le k$ for $r<j\le k$. For the last one,
+compare $\sum_{j=1}^k\log j$ with $\int_1^k\log x\,dx$.
+Inserting the two bounds separately in~\eqref{eq:stop} proves the
+lemma, since $kP=n$.
+\end{proof}
+
+\head{Example.}
+If all the weight lies at one point then $s_0=1$ and $r=0$.
+No second point is needed. In contrast, for constant weight on
+the slice, $s_i=q^{i-m}\le1/2$ for $i<m$. With the second threshold
+we reach $r=m$, except for a possible equality at $i=0$ when
+$q^m=2$. The lemma handles both extremes with the same function $h$.
+
+\section{The exact line constant on a graph chart}\label{sharp}
+We prove Theorem~\ref{line}. Retain $D=d+1$ and put $A=2q-1$ in this
+section. We use polynomial coefficients in independent variables
+throughout, so the proof also applies in small characteristic.
+
+\subsection{Independent conditions along lines}
+Let $\nu:K^D\to\N$ prescribe nonnegative integer multiplicities.
+At a point $P_0$ we record from a polynomial its coefficients about
+$P_0$ of total order strictly less than $\nu(P_0)$. Put
+\[
+   N_D(u)=\#\{\gamma\in\N^D:|\gamma|<u\}
+         =\binom{u+D-1}{D},\qquad N_D(0)=0,
+\]
+where $\N$ includes zero and $|\gamma|$ is the sum of the coordinates of $\gamma$.
+The count follows by introducing one slack variable for $u>0$.
+There are $\sum_{P_0}N_D(\nu(P_0))$ entries in the record.
+
+Fix the intercepts $b_y$ and let $\sigma_y=\sum_t\nu(t,b_y+ty)$.
+For $\alpha\in\N^d$, $y\in K^d$ form
+\[
+ H_{y,\alpha}(Y)=
+ \prod_{j=1}^d\left((Y_j-y_j)^{\alpha_j}
+          \prod_{c\in K\setminus\{y_j\}}(Y_j-c)^{\alpha_j+1}\right).
+\]
+The degree is $q|\alpha|+(q-1)d$. For $z\in K^d$ the coefficient of
+$V^\beta$ in $H_{y,\alpha}(z+V)$ vanishes unless $\beta_j\ge\alpha_j$
+for each $j$, with strict inequality when $z_j\ne y_j$.
+At $(z,\beta)=(y,\alpha)$ the coefficient is nonzero.
+
+\begin{lemma}\label{indep}
+The coefficient records of the homogeneous polynomials
+\[
+       T^\ell H_{y,\alpha}(Y/T),\qquad
+       q|\alpha|+(q-1)d\le\ell<\sigma_y-(q-1)|\alpha|,
+\]
+are linearly independent over $K$.
+\end{lemma}
+\begin{proof}
+Suppose a nontrivial linear combination $F(T,Y)$ of the indicated
+polynomials has zero record. Choose the largest degree $\ell$ with
+an active term. Among the active terms of that degree choose
+$(y,\alpha)$ with $|\alpha|$ smallest. Consider
+\[
+                  R(T)=[V^\alpha]F(T,b_y+Ty+V).
+\]
+Its degree is at most $\ell-|\alpha|$. We claim the coefficient of
+that power of $T$ is nonzero. Any appearance of a component of $b_y$
+lowers the total degree in $(T,V)$, so it cannot enter this coefficient.
+A top-degree term indexed by $(z,\beta)$ contributes its scalar times
+$[V^\alpha]H_{z,\beta}(y+V)$. This vanishes unless $\beta\le\alpha$
+coordinatewise. By minimality we then have $\beta=\alpha$, which also
+forces $z=y$ for a nonzero contribution. The chosen term survives.
+
+At a point $(t,b_y+ty)$ the polynomial
+$F(t+U,b_y+ty+Uy+V)$ has no term in $(U,V)$ of total degree below
+$\nu(t,b_y+ty)$. This follows by a linear substitution in its
+expansion at that point. Hence the multiplicity of $t$ as a root
+of $R$ is at least $\max\{\nu(t,b_y+ty)-|\alpha|,0\}$. Summing gives
+at least $\sigma_y-q|\alpha|>\ell-|\alpha|$ roots with multiplicity.
+This contradicts the degree of the nonzero univariate polynomial $R$.
+\end{proof}
+
+\subsection{Counting the degrees}
+\begin{proof}[Proof of Theorem~\ref{line}]
+First let $g$ be nonnegative and integer valued. Write
+$s_y=\sum_t g(t,b_y+ty)$. For each positive integer $M$ take
+\[
+               \nu(P_0)=\big(AM+(q-1)d\big)g(P_0).
+\]
+To count a subset of the independent columns of Lemma~\ref{indep},
+choose
+\[
+  j\in\N,\quad \alpha\in\N^d,\quad j+|\alpha|<Ms_y,\qquad
+  0\le i<A,\qquad
+  \ell=(q-1)d+q|\alpha|+Aj+i ,
+\]
+where $i$ is integral. For fixed $y,\alpha$ the last formula recovers
+$j,i$ by division with remainder. Its lower degree bound is immediate.
+The upper bound follows from
+\[
+ \ell+(q-1)|\alpha|
+   =(q-1)d+A(j+|\alpha|)+i
+   <(q-1)d+AMs_y\le \sigma_y .
+\]
+The last inequality uses $s_y\ge1$ whenever there is a column to count.
+This is where the degree drop $|\alpha|$ in the preceding lemma
+has combined with $q|\alpha|$ to give $A=2q-1$.
+
+Counting columns and rows yields
+\begin{equation}\label{eq:simplex}
+             A\sum_y N_D(Ms_y)\le\sum_{P_0}N_D(\nu(P_0)).
+\end{equation}
+The product formula for the binomial coefficient gives
+$u^D\le D!\,N_D(u)\le(u+D-1)^D$. For $g(P_0)>0$ we have
+$\nu(P_0)+D-1\le(AM+qd)g(P_0)$, and zero weights have no rows.
+Consequently
+\[
+              AM^D\sum_y s_y^D\le(AM+qd)^D\sum_{P_0}g(P_0)^D .
+\]
+Divide by $AM^D$ and let $M$ tend to infinity. Division by the $q^d$
+slopes gives~\eqref{eq:line}, since $D-1=d$. Homogeneity handles
+nonnegative rational weights and continuity handles real ones.
+
+For equality take $g(0,0)=q$, $g(0,z)=0$ for $z\ne0$ and $g(t,z)=1$
+for $t\ne0$. With $b_y=0$ every line has mass $2q-1$, while
+\[
+              \sum_{t,z}g(t,z)^D=q^{d+1}+(q-1)q^d=q^d(2q-1).
+\]
+The ratio is $(2-1/q)^d$, as claimed.
+\end{proof}
+
+\section{All directions and all exponents}\label{finish}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $k\ge2$, Proposition~\ref{chart}, Lemma~\ref{slice} and
+Theorem~\ref{line} prove the endpoint on one chart. For $k=1$ the
+chart estimate follows directly from Theorem~\ref{line}, by choosing
+the best intercept for each slope and using $(2-1/q)^{n-1}\le2^{n-1}$.
+
+Fix an identification of $V$ with $K^n$ and let $\mathcal C$ denote
+the chart. Apply the estimate to $f\circ G$ for a uniformly chosen
+$G\in\operatorname{GL}(V)$. For each $U\in\mathcal C$ we have
+$\T(f\circ G)(U)=\T f(GU)$, since $a\mapsto Ga$ permutes all
+translation parameters. Also $GU$ is uniform on $\Gr_k(V)$ by
+transitivity. Thus
+\[
+ \E_{G}\E_{U\in\mathcal C}(\T(f\circ G)(U))^n
+       =\E_{W\in\Gr_k(V)}(\T f(W))^n .
+\]
+The input sum is unchanged, proving~\eqref{eq:endpoint}.
+
+Write $B^n=k\,2^{n-1}\min(k,2e)^n$. The elementary inequality
+$k\le2(5/4)^k$ holds by inspection up to four and then by induction
+using $k+1\le 5k/4$. Hence $B^n\le (5e)^n$.
+
+When $p=1$ the sum on any translate is at most $\sum_V|f|$.
+For $1<p\le n/k$, assume $f\ge0$ with $\sum_V f^p=1$ and put
+\[
+            \theta=\frac{n(p-1)}{(n-k)p},\qquad r=\frac{pk}{n}.
+\]
+Then $0<\theta\le1$, $r\theta+p(1-\theta)=1$ and $s\theta\le n$.
+Choose a maximizing translate $F_U$ for $f$ in direction $U$.
+H\"older's inequality on that translate gives
+\[
+  \T f(U)\le
+      \Big(\sum_{F_U} f^r\Big)^\theta
+      \Big(\sum_{F_U} f^p\Big)^{1-\theta}
+            \le \big(\T(f^r)(U)\big)^\theta .
+\]
+For $\theta=1$ use $r=1$ directly. Since direction measure is a
+probability measure and $rn/k=p$, we obtain
+\[
+  \big(\E_U(\T f(U))^s\big)^{1/s}
+        \le\big(\E_U(\T(f^r)(U))^n\big)^{\theta/n}
+        \le B^\theta\le5e .
+\]
+Rescaling proves~\eqref{eq:main}. The zero function satisfies it directly.
+\end{proof}
+
+For lines, the same averaging argument preserves the upper bound
+$(2-1/q)^{n-1}$ on the $n$th moment. The example from Section~\ref{sharp}
+has smaller sums in directions excluded by the chart. It therefore
+leaves the optimal all-direction constant undetermined. We make no
+optimality claim for the uniform norm bound $5e$.
+
+\section{Reading the formal statements}\label{formal}
+The accompanying Lean~4 source uses counting sums. For a direct
+comparison, begin with \code{expanded_estimate} in \code{Statement.lean}.
+It expands the set of directions as the subtype of submodules of rank
+$k$, and takes a supremum over the full ambient space. Its two sides
+are those of~\eqref{eq:main} with $p=n/k$ and $s=n$, raised to the
+$n$th power and multiplied by $|\Gr_k(V)|$.
+
+\head{The plane theorem.}
+In the namespace \code{FiniteKakeya}, \code{finite_eot} gives the more precise
+bound~\eqref{eq:endpoint}. The definition of \code{chartConstant}
+in \code{FieldGraph.lean} uses $m=k-1$ and $d=n-k$.
+The declarations \code{finite_eot_range} and \code{finite_eot_infty}
+in \code{Range.lean} give the finite exponents and the pointwise
+$\ell^1$ estimate. The formal range $1\le k<n$ excludes the elementary
+identity for $k=n$.
+
+\head{The line theorem.}
+The declaration \code{line_constant_iff} in \code{Equality.lean}
+characterizes the admissible constants in~\eqref{eq:line}.
+There $K^d$ is represented by functions on an index set of cardinality
+$d$. The definition of \code{LineBound} sums over slopes and multiplies
+the right side by their number. Thus \code{sharpFactor} multiplies
+the moment. The sharp norm factor is $(2-1/q)^{d/(d+1)}$.
+
+\head{Reproduction.}
+The source package includes the Lean~4.34.1 toolchain specification,
+the pinned Mathlib revision and instructions for a clean build and
+kernel replay. The proof imports no Euclidean Kakeya estimate.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\small\raggedright
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\bibitem{bc} B.~Bukh and T.-W.~Chao, \emph{Sharp density bounds on the finite field
+Kakeya problem}, \pub{10.19086/da.30707}{Discrete Analysis (2021), Paper No.~26}.
+\arxiv{2108.00074}.
+\bibitem{dhar} M.~Dhar, \emph{Maximal and $(m,\epsilon)$-Kakeya bounds over
+$\mathbb Z/N\mathbb Z$ for general $N$}. \arxiv{2209.11443}.
+\bibitem{ddl} M.~Dhar, Z.~Dvir and B.~Lund, \emph{Simple proofs for Furstenberg
+sets over finite fields}, Discrete Analysis (2021), Paper No.~22.
+\arxiv{1909.03180}.
+\bibitem{dvir} Z.~Dvir, \emph{On the size of Kakeya sets in finite fields}.
+\arxiv{0803.2336}.
+\bibitem{dkss} Z.~Dvir, S.~Kopparty, S.~Saraf and M.~Sudan, \emph{Extensions
+to the method of multiplicities, with applications to Kakeya sets and mergers}.
+\arxiv{0901.2529}.
+\bibitem{ee} J.~S.~Ellenberg and D.~Erman, \emph{Furstenberg sets and Furstenberg
+schemes over finite fields}, \pub{10.2140/ant.2016.10.1415}{Algebra Number Theory
+\textbf{10} (2016), 1415--1436}. \arxiv{1502.03736}.
+\bibitem{eot} J.~S.~Ellenberg, R.~Oberlin and T.~Tao, \emph{The Kakeya set and
+maximal conjectures for algebraic varieties over finite fields},
+\pub{10.1112/S0025579309000400}{Mathematika \textbf{56} (2010), 1--25}.
+\arxiv{0903.1879}.
+\bibitem{kk} D.~Koh and D.~Kwak, \emph{Sharp $L^p$ to $L^r$ estimates for
+$k$-plane transforms in finite fields}. \arxiv{1609.00168}.
+\end{thebibliography}
+\end{document}

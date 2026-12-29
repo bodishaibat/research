@@ -8,13 +8,18 @@
 
 <p align="center">
   <a href="https://bodishaibat.com/about/">About me</a> &nbsp;·&nbsp;
-  <a href="CATALOGUE.md"><strong>All 19 preprints</strong></a> &nbsp;·&nbsp;
+  <a href="CATALOGUE.md"><strong>All 20 preprints</strong></a> &nbsp;·&nbsp;
   <a href="VERIFICATION.md">Verification</a> &nbsp;·&nbsp;
   <a href="CORRECTIONS.md">Corrections</a> &nbsp;·&nbsp;
   <a href="CITATION.md">Citation and reuse</a>
 </p>
 
 ## Latest preprints
+
+28 December 2026
+
+**[A uniform Kakeya maximal inequality for planes over finite fields](preprints/finite-field-kakeya.md)**  
+How large can the sum of a function’s absolute values be on a plane if we choose a different translate in every direction? The same bound works across all finite fields and dimensions. [PDF](papers/2612.10216/v1/paper.pdf) · [Lean 4](https://github.com/bodishaibat/finite-field-kakeya)
 
 27 December 2026
 
@@ -41,7 +46,7 @@ Can one relation collapse a group algebra to zero? The paper proposes a sharp se
 
 ## About this archive
 
-This collection contains **19 preprints in 22 public versions**, with PDFs, LaTeX source and selected computational checks.
+This collection contains **20 preprints in 23 public versions**, with PDFs, LaTeX source and selected computational checks.
 
 I directed the research and used AI extensively. Codex developed mathematical arguments and drafted manuscripts. The individual records describe the contributions, the extent of human review and the status of each proposed proof. A successful calculation verifies only the step it tests.
 

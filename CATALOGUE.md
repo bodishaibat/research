@@ -2,7 +2,7 @@
 
 # Preprint catalogue
 
-19 papers · 22 versions · [BibTeX](references.bib) · [Version data](versions.json)
+20 papers · 23 versions · [BibTeX](references.bib) · [Version data](versions.json)
 
 [Matrix models and gravity](#matrix-models-and-gravity) · [Conformal field theory](#conformal-field-theory) · [Algebra](#algebra) · [Analysis and number theory](#analysis-and-number-theory)
 
@@ -41,6 +41,7 @@ Select a title for the result, its scope and a reading guide. Each identifier op
 
 | Paper | Record | Files | Earlier |
 | --- | --- | --- | --- |
+| [A uniform Kakeya maximal inequality for planes over finite fields](preprints/finite-field-kakeya.md) | [2612.10216v1](https://hexagonmath.org/2612.10216v1) | [PDF](papers/2612.10216/v1/paper.pdf) · [TeX](papers/2612.10216/v1/main.tex) · [Lean 4](https://github.com/bodishaibat/finite-field-kakeya) | — |
 | [Global real solutions of the Painlevé II hierarchy](preprints/painleve-ii.md) | [2612.04038v1](https://hexagonmath.org/2612.04038v1) | [PDF](papers/2612.04038/v1/paper.pdf) · [TeX](papers/2612.04038/v1/main.tex) | — |
 | [Real degrees in the Selberg class](preprints/real-selberg-degrees.md) | [2612.03803v1](https://hexagonmath.org/2612.03803v1) | [PDF](papers/2612.03803/v1/paper.pdf) · [TeX](papers/2612.03803/v1/main.tex) | — |
 | [A converse theorem in degree two from one or two prime moduli](preprints/degree-two-converse.md) | [2612.03062v1](https://hexagonmath.org/2612.03062v1) | [PDF](papers/2612.03062/v1/paper.pdf) · [TeX](papers/2612.03062/v1/main.tex) | — |

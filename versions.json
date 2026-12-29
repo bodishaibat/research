@@ -1,5 +1,22 @@
 [
   {
+    "id": "2612.10216v1",
+    "title": "A uniform Kakeya maximal inequality for planes over finite fields",
+    "author": "Bodi Shaibat",
+    "pages": 8,
+    "date": "2026-12-28",
+    "latest": true,
+    "record": "https://hexagonmath.org/2612.10216v1",
+    "hexagon_license": "HEX NOAI 1.0",
+    "source": "https://hexagonmath.org/src/2612.10216v1",
+    "pdf": "https://hexagonmath.org/pdf/2612.10216v1",
+    "folder": "papers/2612.10216/v1/",
+    "files": [
+      "main.tex",
+      "paper.pdf"
+    ]
+  },
+  {
     "id": "2612.09138v1",
     "title": "One relation in free group algebras and their tensor products",
     "author": "Bodi Shaibat",

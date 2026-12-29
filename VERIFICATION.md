@@ -2,17 +2,21 @@
 
 # Verification
 
-The checks below cover specific finite calculations. The full analytical arguments remain subject to mathematical review. See the individual [records](CATALOGUE.md) for authorship, AI use and the extent of human checking.
+This page covers Lean proofs and selected finite calculations. The full analytical arguments remain subject to mathematical review. See the individual [records](CATALOGUE.md) for authorship, AI use and the extent of human checking.
 
 ## File integrity
 
-The [version catalogue](versions.json) records the original Hexagon PDF and source URLs. [SHA256SUMS](SHA256SUMS) covers all 54 files in the paper directories. From the root of a checkout with the original line endings, run
+The [version catalogue](versions.json) records the original Hexagon PDF and source URLs. [SHA256SUMS](SHA256SUMS) covers all 56 files in the paper directories. From the root of a checkout with the original line endings, run
 
 ```sh
 sha256sum -c SHA256SUMS
 ```
 
 A match confirms that the local files agree with the archived bytes.
+
+## Finite-field Kakeya
+
+[A uniform Kakeya maximal inequality for planes over finite fields](preprints/finite-field-kakeya.md) includes a Lean 4 formalisation of the plane estimates and the sharp line-chart moment bound. The archived PDF is the [Zenodo edition](https://doi.org/10.5281/zenodo.25712158), which also supplies the original Lean project. The [dedicated repository](https://github.com/bodishaibat/finite-field-kakeya) gives build instructions for the separate GitHub port. See the [four formal statements](https://github.com/bodishaibat/finite-field-kakeya/blob/32e38ac60baee882b04c189103e373fc077ea873/Challenge.lean) and the [mechanical verification run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52279654516).
 
 ## Kac-Smilga
 
