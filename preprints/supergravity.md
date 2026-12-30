@@ -2,7 +2,7 @@
 
 # Eleven-dimensional supergravity with more than 24 Killing spinors
 
-**[Read the paper](../papers/zenodo-25785906/v1/paper.pdf)** · [Zenodo](https://doi.org/10.5281/zenodo.25785906) · [LaTeX](../papers/zenodo-25785906/v1/main.tex) · [Checks](../papers/zenodo-25785906/v1/checks) · [Reproduction instructions](../papers/zenodo-25785906/v1/README.txt)
+**[Read the paper](../papers/zenodo-25785906/v1/paper.pdf)** · [Hexagon](https://hexagonmath.org/2612.12146v1) · [Zenodo](https://doi.org/10.5281/zenodo.25785906) · [LaTeX](../papers/zenodo-25785906/v1/main.tex) · [Checks](../papers/zenodo-25785906/v1/checks) · [Reproduction instructions](../papers/zenodo-25785906/v1/README.txt)
 
 Preprint · Version 1.0 · 36 pages
 
