@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/Bodi-Shaibat-Research.jpg" width="720" alt="Bodi Shaibat — Mathematics &amp; Theoretical Physics. Undergraduate at UNSW Sydney.">
+  <img src="assets/Bodi-Shaibat-Theoretical-Physics.png" width="720" alt="Bodi Shaibat — Theoretical Physics. Undergraduate at UNSW Sydney.">
 </p>
 
 <p align="center">
-  I’m an undergraduate at UNSW Sydney interested in pure mathematics and quantum gravity.
+  My main interests are M-theory, quantum gravity and quantum field theory.
 </p>
 
 <p align="center">
@@ -42,10 +42,7 @@ Can one relation collapse a group algebra to zero? The paper proposes a sharp se
 
 ## Browse by subject
 
-| Theoretical physics | Mathematics |
-| --- | --- |
-| [Matrix models and gravity](CATALOGUE.md#matrix-models-and-gravity) | [Algebra](CATALOGUE.md#algebra) |
-| [Conformal field theory](CATALOGUE.md#conformal-field-theory) | [Analysis and number theory](CATALOGUE.md#analysis-and-number-theory) |
+[Matrix models and gravity](CATALOGUE.md#matrix-models-and-gravity) · [Conformal field theory](CATALOGUE.md#conformal-field-theory) · [Algebra](CATALOGUE.md#algebra) · [Analysis and number theory](CATALOGUE.md#analysis-and-number-theory)
 
 [Release history](HISTORY.md) · [BibTeX](references.bib) · [Version data](versions.json)
 
