@@ -1,18 +1,9 @@
-<p align="center">
-  <img src="assets/Bodi-Shaibat-Theoretical-Physics.png" width="720" alt="Bodi Shaibat — Theoretical Physics. Undergraduate at UNSW Sydney.">
-</p>
+# Bodi Shaibat
 
-<p align="center">
-  My main interests are M-theory, quantum gravity and quantum field theory.
-</p>
+Theoretical Physics  
+Undergraduate at UNSW Sydney
 
-<p align="center">
-  <a href="https://bodishaibat.com/about/">About me</a> &nbsp;·&nbsp;
-  <a href="CATALOGUE.md"><strong>All 21 preprints</strong></a> &nbsp;·&nbsp;
-  <a href="VERIFICATION.md">Verification</a> &nbsp;·&nbsp;
-  <a href="CORRECTIONS.md">Corrections</a> &nbsp;·&nbsp;
-  <a href="CITATION.md">Citation and reuse</a>
-</p>
+[About me](https://bodishaibat.com/about/) · [All 21 preprints](CATALOGUE.md) · [Verification](VERIFICATION.md) · [Corrections](CORRECTIONS.md) · [Citation and reuse](CITATION.md)
 
 ## Latest preprints
 
