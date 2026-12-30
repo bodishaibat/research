@@ -1,0 +1,5 @@
+screen chart (40) and null partner change, general 330-term tensor
+quaternionic identities, contraction norm 15, G wedge G coefficient 30
+direct spacetime restriction confirms (50), omitted mixed term fails 3 tests
+Lorentz Killing current and bivector curvature, coordinate simple blades 18150
+Majorana differential identity (41), all 4-blades and 3-frame choices [(0, 11550), (1, 27720), (2, 13860), (3, 1320)]

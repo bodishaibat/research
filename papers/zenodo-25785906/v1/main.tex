@@ -1,0 +1,3775 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[width=153mm,top=28mm,bottom=28mm,headheight=15pt,headsep=7.5mm,footskip=12mm,centering]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace,fancyhdr,booktabs,microtype}
+\usepackage[unicode,hypertexnames=false,hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={Eleven-dimensional supergravity with more than 24 Killing spinors},pdfauthor={Bodi Shaibat},pdfsubject={Mathematical physics}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\itshape Bodi Shaibat}
+\fancyhead[CO]{\small\itshape Eleven-dimensional supergravity above 24 supersymmetries}
+\linespread{1.025}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\jot}{4pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\newcommand{\pub}[2]{\href{https://doi.org/#1}{#2}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-3ex plus -.7ex minus -.2ex}{1.35ex plus .25ex}{\normalfont\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-2.7ex plus -.7ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\raggedright}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\l@section}[2]{\@dottedtocline{1}{0pt}{1.75em}{#1}{#2}}
+\renewcommand{\tableofcontents}{\par\medskip\centerline{\normalsize\bfseries Contents}\smallskip\begingroup\small\@starttoc{toc}\endgroup}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Spin}{\operatorname{Spin}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sub}[1]{\par\smallskip\needspace{3\baselineskip}\noindent\textit{#1.}\quad}
+\newcommand{\claim}[2]{\subsection{#2}\label{sec:#1}}
+\newcommand{\sect}[1]{\S\ref{sec:#1}}
+\newcommand{\eqn}[1]{\hyperref[eq:#1]{(#1)}}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{Local classification above 24 supersymmetries}{opening}
+\begin{center}
+{\LARGE\bfseries Eleven-dimensional supergravity with\\[3pt] more than 24 Killing spinors\par}
+\vspace{11pt}
+{\large Bodi Shaibat\par}
+\vspace{4pt}
+{\small Independent research \enspace$\cdot$\enspace Undergraduate student, UNSW Sydney, Australia\par}
+\vspace{2pt}
+{\small \href{mailto:b.shaibat@student.unsw.edu.au}{b.shaibat@student.unsw.edu.au}
+\enspace$\cdot$\enspace \href{https://orcid.org/0009-0007-8783-7960}{ORCID 0009-0007-8783-7960}\par}
+\vspace{5pt}
+{\small\itshape Version 1.0\quad $\cdot$\quad 30 December 2026\par}
+\end{center}
+\begin{abstract}
+Michelson's plane wave has 26 independent real Killing spinors. Can a nonmaximal solution have more? Is the wave unique at 26? We propose a local classification of smooth bosonic solutions of classical source-free eleven-dimensional supergravity with more than 24 Killing spinors. The only possibilities are the maximally supersymmetric backgrounds and Michelson's wave. We analyse spinor transport on plane waves with rotating flux, then use Penrose limits in every null direction to constrain the spacetime four-form. At 26 the pointwise constraints admit a quaternionic four-form. The flux equation rules it out. A triality argument rules out exactly 25 spinors.
+\end{abstract}
+\noindent{\small\textit{Keywords.} Eleven-dimensional supergravity, Killing spinors, plane waves, Penrose limits.\\
+\textit{2020 Mathematics Subject Classification.} 83E50, 53C50, 53C27.}\par
+\tableofcontents
+\section{Introduction}
+\label{sec:intro}
+
+Gran, Gutowski and Papadopoulos \cite[p.~17]{GGP} asked whether a nonmaximal background can have more supersymmetries than Michelson's wave \cite{Michelson} and whether that wave is unique at 26. Uniqueness must concern both the metric and the flux. Even a symmetric plane wave can carry nonparallel flux, as \eqn{56} illustrates.
+
+We work on a smooth oriented and time-oriented Lorentzian spin manifold of dimension eleven. We impose the classical bosonic equations without sources, in the conventions of \eqn{5} and \eqn{6}. Let $N$ be the real dimension of the space of germs of Killing spinors at a point. Evaluation there is injective, so $N\le 32$.
+
+\needspace{5\baselineskip}
+\begin{theorem}[Local classification]\label{thm:main}
+If $N>24$, then either $N=32$ or $N=26$. In the latter case a local isometry identifies the metric and four-form with those of Michelson's wave given by \eqn{4} and \eqn{42}, up to choice of frame and rescaling of the null coordinate.
+\end{theorem}
+
+The maximal solutions are flat spacetime, $\mathrm{AdS}_4\times S^7$, $\mathrm{AdS}_7\times S^4$ and the maximally supersymmetric plane wave, with their standard fluxes and allowed scales \cite{Max}. The strict gap admits a separate proof under weaker hypotheses.
+
+\needspace{5\baselineskip}
+\begin{theorem}[Strict gap]\label{thm:gap}
+For the Killing equation \eqn{6} with a closed real four-form, more than 26 independent real local solutions imply that the supercovariant connection is locally flat.
+\end{theorem}
+
+\subsection{Previous results}
+The exclusion of 31 supersymmetries \cite{GGPR} was followed by the result of Gran, Gutowski and Papadopoulos for more than 29 \cite{GGP}. Di Bella, de Graaf and Santi \cite[Theorem~1.2]{DGS} proved rigidity above 26 when the flux has Euclidean support and rank at most six. Theorem~\ref{thm:main} imposes no restriction on the rank or causal type of the support. The flux may vary.
+
+The earlier plane wave analyses of Gauntlett and Hull \cite{GH} and Michelson \cite{Michelson} give important examples. Michelson's search in commuting families already singled out the 26-spinor wave. The unrestricted problem requires an argument for arbitrary transverse three-forms. Blau, Meessen and O'Loughlin \cite{BMO} studied enhanced supersymmetry with time-dependent profiles. Ohta and Sakaguchi \cite{OS} start with a pp-wave and consider nonharmonic extra spinors. Here the existence of a plane wave description in Section~2 follows from a hypothesis on the Ricci tensor at a single point. Philip \cite[\S6.2]{Philip} obtained symmetry of the plane wave metric above 24. We treat the profile and the flux together and derive the transport restrictions used here directly.
+
+Local homogeneity above 24 was proved in \cite{FMP} and above 16 in \cite{FH}. A general algebraic approach uses Killing superalgebras \cite{FS,Santi}. We use spinor currents to control the geometry and then work with the vector spaces of spinors preserved along null geodesics. The direction of the argument matters because supersymmetry can increase in a limit \cite{BFP}.
+
+\subsection{How the proof works}
+A plane wave has sixteen standard spinors. Its remaining spinors give a subspace $W$ of a real sixteen-dimensional module $\Sigma$. One extra spinor already determines a rotation of the transverse flux and tidal matrix. If several extra spinors survive, all of them must generate the same two curves. The differences between the resulting rotations are therefore symmetries of both curves. It is this simultaneous requirement, including transport in time, that restricts the possible moving solutions.
+
+The three thresholds enter at different points. For $N>26$ we have $\dim W\ge11$. Compression of the spinor equations to $W$ and a stabiliser calculation exclude moving flux. The constant case then reduces to a frequency count. At $N=26$ the compressed inequality can be an equality. A ten-dimensional exceptional subspace and four additional frequency patterns must be considered. At $N=25$ one has only nine dimensions in $W$. Here triality supplies the missing algebraic constraint.
+
+For the passage back to spacetime, fix a null vector $k$. Its \emph{screen} is the Euclidean space $k^\perp/\R k$. The Penrose limit determines on this screen the restriction of the contraction of the four-form with $k$. Above 26 the restrictions are all decomposable or zero. We prove that the four-form itself is then decomposable or zero, and use the original Killing equation to conclude flatness. At the boundary the screen may also be of Michelson type. The obstruction in \eqn{47} explains why the field equation matters there.
+
+The plane wave calculation in \sect{NW7} also gives a short way to see the importance of transport. In \eqn{55} four extra spinors pass the algebraic test at a single time, which would give 20 in total. Exactly two survive the differential equation. The resulting count is 18.
+
+
+\section{Pure radiation and the plane wave equations}
+
+\claim{NW1}{From pure radiation to a marked plane wave}
+
+We begin with a weaker supersymmetry bound and a curvature condition. Assume the field equations of Section~\ref{sec:intro}, suppose $N>16$ and require that at one point
+\[
+                    {\rm Ric}=\ell\otimes\ell,\qquad
+                 \ell\ne0,\quad g^{-1}(\ell,\ell)=0 .         \tag{1}\label{eq:1}
+\]
+We do not posit the existence of a wave
+coordinate, a flat transverse metric,
+a homogeneous three-form, or a Killing
+spinor of a prescribed causal type.
+We use the classical field equations
+and supersymmetry as given physical input.
+
+Use a real Euclidean nine-space $V$ with
+spin space $\Sigma=\R^{16}$, symmetric
+Clifford generators $\gamma_i$ satisfying
+$\{\gamma_i,\gamma_j\}=2\delta_{ij}$,
+volume $\gamma_1\cdots\gamma_9=I$, and
+the ordinary invariant spin inner product.
+For a spatial three-form $F$, define
+\[
+ \begin{split}
+ T&=\gamma(F)=\sum_{i<j<k} F_{ijk}\gamma_i\gamma_j\gamma_k,
+       \qquad S(L)=\tfrac14\sum_{ij}L_{ij}\gamma_i\gamma_j
+                                    \quad(L^t=-L),\\
+ E_i(\eta)&=\gamma_i\eta,\qquad
+ B_i(F,\eta)=b_i(F)\eta,\qquad
+                 b_i(F)=\tfrac12(\gamma_i T+3T\gamma_i).
+ \end{split}                                                 \tag{2}\label{eq:2}
+\]
+Here $E,B$ are matrices with nine columns
+in $\Sigma$. The spatial matrix convention
+is $[S(L),\gamma(x)]=\gamma(Lx)$.
+
+Choose \emph{any} nonzero three-form $F_0$
+and any real unit spinor $\eta_0$. At the
+initial point put
+\[
+    R=E^t B,\quad M_0=B^tB,\qquad
+    O(u)=e^{uR},\quad
+    F(u)=O(u)\cdot F_0,\quad M(u)=O(u) M_0 O(u)^t ,           \tag{3}\label{eq:3}
+\]
+where $E,B$ use $(F_0,\eta_0)$ and the
+three-form transformation rotates every
+index using the Euclidean metric. In
+particular $R$ is skew. The conclusion is
+\[
+ \boxed{\begin{aligned}
+   g&=2\,du\,dv+|dy|^2-y^t M(u)y\,du^2,\\
+   \mathcal F&=6\,du\wedge F(u),\qquad
+                   \eta(u)=e^{u S(R)}\eta_0 .
+ \end{aligned}}                                                \tag{4}\label{eq:4}
+\]
+Here $\mathcal F$ is the spacetime four-form
+and $\eta$ is the extra spinor modulo the
+sixteen standard spinors, in a parallel
+transverse frame along the central ray.
+Every such pair in \eqn{4} is a solution with at least
+seventeen spinors. Conversely all the
+specified solutions have this form locally.
+The entire construction uses ordinary
+matrix operations on $F_0,\eta_0$, with
+no algebraic conditions on this pair
+besides those just stated. Redundancies
+of the data and the exact spin count
+are addressed below. There are solutions
+with \emph{exactly} seventeen, and that is
+the generic count in these marked data.
+The statement of genericity is not about
+all supergravity solutions or all forms
+of matter in a given plane-wave metric.
+
+The analytic and algebraic arguments are
+separated below. \S\S\ref{sec:NW2}--\ref{sec:NW3} establish the
+geometric reduction, \sect{NW4} gives the
+parallel spinor equations, \S\S\ref{sec:NW5}--\ref{sec:NW6} solve
+the arbitrary-flux problem, and \S\S\ref{sec:NW7}--\ref{sec:NW8}
+give exact count tests and a concrete
+example. These claims concern local
+backgrounds and their universal wave
+extensions. Spin structures and
+identifications on further quotients
+can reduce the global count. No conclusion
+about quantisation of these backgrounds
+or the validity of supergravity as a
+microscopic theory is assumed or implied.
+
+\sub{Field equations and conventions}
+
+Use the Einstein equation
+\[
+  {\rm Ric}(X,Y)
+      =\tfrac12\langle\iota_X\mathcal F,
+                              \iota_Y\mathcal F\rangle
+        -\tfrac16|\mathcal F|^2 g(X,Y)                        \tag{5}\label{eq:5}
+\]
+with the form inner product including the
+inverse factorial. Impose $d\mathcal F=0$
+and the ordinary four-form equation
+$d{*}\mathcal F+\mathcal F\wedge\mathcal F/2=0$,
+where reversal of the Chern--Simons sign
+will not affect the null case. The Killing
+equation in the convention used for the
+wave is
+\[
+       \nabla_X\epsilon=\Omega_X\epsilon,\qquad
+  \Omega_X=\tfrac1{288}
+     (\Gamma_X{}^{ABCD}-8 X^A\Gamma^{BCD})\mathcal F_{ABCD}, \tag{6}\label{eq:6}
+\]
+where the first Clifford tensor is
+antisymmetrised on all five slots, with
+the metric on the contracted $X$ slot.
+Equivalently this is
+$\Gamma(X)\Gamma(\mathcal F)/12-
+\Gamma(\iota_X\mathcal F)/4$.
+These are the classical supergravity
+inputs. Compare the equations of
+Blau, Meessen and O'Loughlin~\cite[eqs.~(3.15)--(3.20)]{BMO}, and
+Ohta and Sakaguchi~\cite[eqs.~(2.5)--(2.16)]{OS}. We keep the sign of the
+flux and the spatial Clifford volume
+together. We use the ordinary Majorana
+current identity and homogeneity above
+half supersymmetry. For context see
+Gauntlett and Pakis~\cite{GP}
+and
+Figueroa-O'Farrill and Hustler~\cite{FH}.
+We recall the parts of these facts that
+enter the reduction. We do not use a
+classification catalogue as input.
+
+\claim{NW2}{Pure radiation becomes a parallel null direction}
+
+The Majorana pairing is skew and Clifford
+multiplication by a vector is skew for
+this pairing. Write the real symmetric
+current as $g(K,X)=\bar\epsilon\Gamma(X)\epsilon$.
+For a spinor solving \eqn{6} this is a Killing
+field. In fact the adjoint of a Clifford
+$p$-blade for this pairing has sign
+$(-1)^{p(p+1)/2}$. The grade five and
+three terms of \eqn{6} are
+$\Gamma(X^\flat\wedge\mathcal F)/12$ and
+$-\Gamma(\iota_X\mathcal F)/6$.
+In the derivative of the current, with
+both slots $X$, the first gives the
+commutator with $\Gamma(X)$ proportional
+to the repeated wedge, the second gives
+the anticommutator proportional to the
+repeated contraction. Both vanish.
+
+These real squares span the tangent space
+at each point if the solution space of
+\eqn{6} has dimension greater than sixteen.
+Evaluation is injective since the equation
+is parallel transport for a linear connection.
+If a nonzero $X$ annihilates all squares,
+the evaluated spinors are a totally
+isotropic subspace for the symmetric
+bilinear form with matrix $C\Gamma(X)$.
+For non-null $X$ the form is nondegenerate
+on 32 dimensions, so such a subspace has
+dimension at most sixteen. For null $X$
+the form is semidefinite of rank sixteen,
+as follows immediately from the null
+frame below, again a contradiction.
+This is the required homogeneity argument.
+Thus the algebraic type \eqn{1} at one point
+holds locally by the flows of a spanning
+set of isometries. It propagates on a
+connected region with these spinors. One
+can choose $\ell$ smoothly locally, with
+only the sign to fix.
+
+Choose null covectors $\ell,n$ with
+$\ell\cdot n=1$, let $k=\ell^\sharp$,
+$p=n^\sharp$, and use the orthogonal
+Euclidean screen of dimension nine.
+Decompose
+\[
+ \mathcal F=\ell\wedge n\wedge a
+        +\ell\wedge b+n\wedge c+d_4
+\]
+with Euclidean forms on that screen.
+By \eqn{5},
+$0={\rm Ric}(k,k)=|c|^2/2$.
+Then
+\[
+   0={\rm Ric}(k,p)=-|a|^2/3-|d_4|^2/6 .
+\]
+It follows that $\mathcal F=\ell\wedge b$
+and $|b|^2=2$ for this normalisation of
+$\ell$. Conversely any nonzero pure
+null flux of this form up to scaling
+gives \eqn{1}. The vanishing of the Lorentzian
+scalar $\mathcal F^2$ alone is a weaker
+condition. The same decomposition shows
+that starting with a parallel nonzero
+null vector in an on-shell solution also
+forces pure null flux or zero flux by
+${\rm Ric}(k,\cdot)=0$. If the Ricci
+tensor vanishes anywhere in the highly
+supersymmetric case it vanishes locally
+by homogeneity, and the same calculation
+gives zero flux. The current frame is then
+parallel, giving flat space.
+
+Here is the additional step when only
+\eqn{1} is assumed. For every current
+\[
+                      \ell(\nabla_X K)=0                     \tag{7}\label{eq:7}
+\]
+at the given point, without taking any
+derivative of $\ell$. To check it use
+\[
+   N=\Gamma(\ell)=\begin{pmatrix}0&I\\0&0\end{pmatrix},
+   \qquad \bar N=\Gamma(n)=\begin{pmatrix}0&0\\2I&0\end{pmatrix},
+   \qquad
+   \Gamma_i=\begin{pmatrix}\gamma_i&0\\0&-\gamma_i\end{pmatrix}.
+\]
+A Majorana matrix is
+$C=\left(\begin{smallmatrix}0&-I\\I&0\end{smallmatrix}\right)$,
+up to sign and scale. This rational
+choice of null blocks has
+$N\bar N+\bar N N=2I$. Thus $C N$ pairs
+just the lower components with the
+Euclidean spin inner product. For
+$\mathcal F=\ell\wedge b$, \eqn{6} is upper
+block triangular, with lower diagonal
+block $\ell(X)\gamma(b)/12$, which is
+skew. Equivalently, for a null coframe
+$e^-,e^+,e^i$ with
+$\mathcal F=e^-\wedge b$ and $N=\Gamma(e^-)$,
+the connection right hand sides on the
+dual frame vectors are
+\[
+     \Omega_+=0,\quad
+     \Omega_-=-\tfrac1{12}\Gamma(b)(N\bar N+1),\quad
+     \Omega_i=\tfrac1{24}(3\Gamma(b)\Gamma_i+
+                                    \Gamma_i\Gamma(b))N .    \tag{8}\label{eq:8}
+\]
+These follow by the Clifford product rule
+in \eqn{6}. They give \eqn{7} by differentiating
+the current with a parallel test vector
+at the point. Signs for the current or
+a constant null-frame rescaling do not
+affect the result.
+
+Because $K$ is Killing, it preserves the
+Ricci tensor. The nonzero rank-one
+factorisation implies $\mathcal L_K\ell=0$.
+Using \eqn{7},
+\[
+             0=(\mathcal L_K\ell)(X)
+                 =(\nabla_K\ell)(X)+\ell(\nabla_X K)
+                 =(\nabla_K\ell)(X).
+\]
+Spanning by the currents proves
+$\nabla\ell=0$. It is important here that
+the Ricci tensor fixes the scale of the
+null covector. A recurrent line alone
+would not supply this argument.
+
+\claim{NW3}{The transverse metric and connection are forced}
+
+Locally choose a coordinate $u$ with
+$du$ a constant multiple of $\ell$,
+$v$ along $(du)^\sharp$ and transverse
+coordinates $x^i$ constant along that
+parallel vector field. The metric and
+flux have the form
+\[
+ \begin{split}
+  g&=2du(dv+A_i\,dx^i+H\,du/2)+h_{ij}\,dx^i dx^j,\\
+  \mathcal F&=6\,du\wedge F(u,x).
+ \end{split}                                                 \tag{9}\label{eq:9}
+\]
+Here $h$ is positive definite, the metric
+coefficients are independent of $v$ by
+parallelism, and the same independence
+for the spatial representative $F$
+follows by closure. Keep the freedom of
+constant rescaling of $u$ to express the
+solutions of \sect{NW1}. In particular $|F|_h$
+is constant by the fixed Ricci scale.
+
+To analyse the screen use an adapted null
+coframe with $e^-=du$, a spatial orthonormal
+frame for $h$ and $e^+$ the indicated
+parenthesis in \eqn{9}. The Levi-Civita
+connection fixes $du$ and takes values
+in the Lie algebra of spatial rotations
+and null translations. In the blocks of
+\sect{NW2} the latter act by upper triangular
+matrices with zero diagonal (linear
+combinations of $\Gamma_i N$). On the
+upper submodule $\ker N$ and on its
+quotient the remaining action is the
+ordinary spin action of the orthogonal
+screen connection on
+$(du)^\sharp{}^\perp/\R(du)^\sharp$.
+By \eqn{8} both the submodule and quotient
+inherit connections also for the Killing
+equation. The extra diagonal terms are
+constant multiples of $du\,\gamma(F)$,
+with respective factors $-3/2,1/2$
+on the right side.
+
+Let $a$ be the number of independent
+solutions taking values in $\ker N$ and
+$b$ the dimension of the image of all
+solutions in the quotient. The projected
+solutions are parallel for their induced
+connection and remain independent upon
+evaluation. Hence $a+b>16$ and one of
+the two screen spinor connections has
+at least nine independent parallel
+spinors. A nonzero element of
+$\mathfrak{so}(9)$ in the spin
+representation cannot kill that many.
+Indeed put it into four real rotation
+blocks and a zero direction. The sixteen
+complex spin weights have values
+$i(\pm\omega_1\pm\omega_2\pm\omega_3
+\pm\omega_4)/2$, once with each choice
+of signs. Pair the signs differing on
+a nonzero frequency. At most one in
+each pair gives zero. This proves the
+same real kernel bound. On purely spatial
+pairs the extra diagonal connection
+terms contribute no curvature, so the
+screen curvature there is zero.
+The spatial screen connection is exactly
+the Levi-Civita connection of $h(u,\cdot)$,
+by the metric formula. Thus $h$ is flat
+on each slice. We may choose local
+$u$-dependent Euclidean coordinates,
+for instance by parallel frames based
+on a smooth transverse section followed
+by integration of the coframe. The
+change of coordinates is absorbed into
+$A_i,H$.
+
+With $h_{ij}=\delta_{ij}$, closure and
+the Maxwell equation give
+$d_x F=0$ and $d_x{*}_9 F=0$. Indeed the
+spacetime star of $du\wedge F$ is, up
+to a fixed sign, $du\wedge{*}_9 F$
+in the adapted coframe, and the
+Chern--Simons term is zero. Each spatial
+coefficient of $F$ is harmonic and its
+combined norm is constant. The Euclidean
+Laplacian of this norm squared is twice
+the sum of the squared spatial gradients.
+Thus $F$ depends only on $u$.
+
+In these Euclidean coordinates the screen
+connection on the coordinate spatial frame
+is zero in spatial directions. Along
+$\partial_u$ its matrix is
+\[
+        C^i{}_j=\tfrac12(\partial_j A_i-\partial_i A_j).
+\]
+This follows by projecting the ordinary
+Christoffel symbol onto the screen.
+The mixed curvature of each of the two
+spin connections just used is now
+$S(\partial_i C)$ up to the order of
+the two arguments, since $\partial_i F=0$.
+The same nine-spinor test forces $C$
+to depend only on $u$. Locally
+$A=C(u)x+\nabla_x f$ by the Poincaré
+lemma. Replace $v$ by $v+f$ to remove the
+gradient, updating $H$. A rotation
+$x=O(u)y$ with $O'=-C O$ removes the
+remaining cross term, again changing
+$H$ and rotating $F$ by a function of
+$u$ only. This obtains a flat screen
+with zero cross term. Up to here we have
+not assumed $H$ quadratic or prescribed
+any evolution of the three-form.
+
+\claim{NW4}{From the extra spinor to an orthonormal frame equation}
+
+We now have
+\[
+ g=2du\,dv+|dy|^2+H(u,y)du^2,\qquad
+               \mathcal F=6du\wedge F(u).
+\]
+Use \eqn{8} in the rational null frame with
+$e^+=dv+Hdu/2$. Write the spinor as
+$(\psi,\eta)$ in the two 16-component
+blocks. The spin connection along $u$
+has additional term
+$-\sum_i(\partial_i H)\Gamma_i N/4$,
+with no such term in the other directions.
+This follows by differentiating $e^+$,
+or by (2.4)--(2.8) of Ohta and Sakaguchi.
+Equation \eqn{6} is independent of $v$ on
+solutions and gives
+\[
+ \begin{split}
+       \partial_i\eta&=0,\qquad \dot\eta=T\eta/2,\\
+       \partial_i\psi&=B_i/2,\qquad
+       \dot\psi=-3T\psi/2+
+                 \tfrac14\sum_i(\partial_i H)\gamma_i\eta .
+ \end{split}                                                 \tag{10}\label{eq:10}
+\]
+Indeed $N$ takes the lower spinor to
+an upper one with factor one. With
+$\eta=0$ these are sixteen independent
+standard solutions for every $H,F$ of this
+form. Above half supersymmetry choose
+a solution with $\eta\ne0$ and normalise
+$|\eta|=1$, possible since $T$ is skew.
+The columns $E_i=\gamma_i\eta$ are
+orthonormal by the Clifford relation.
+Integration in $y$ gives
+$\psi=\chi(u)+\sum_i y_i B_i/2$.
+The last equation now says that
+$\sum_i\partial_i H E_i$ is affine in
+the transverse variables. Hence so is
+each $\partial_i H$.
+
+Write $H=-y^t M(u)y+2c(u)\cdot y+d(u)$
+with $M$ symmetric. The affine terms
+can be eliminated locally. Substitute
+$y=z+a(u)$ and
+$v=w-a'(u)\cdot z+b(u)$. The linear term
+vanishes if $a''+M a=c$, and the scalar
+term can then be canceled by $2b'$.
+These ordinary differential equations
+are locally soluble. The spatial flux
+in $du\wedge F$ is unchanged, and the
+spinor quotient is unaffected by a null
+translation of the frame. Use the new
+variables and restore the letters $y,v$.
+The equation of $\chi$ is just the
+standard upper transport in \eqn{10}.
+After setting
+\[
+                         D=\partial_u+3T/2,
+\]
+the exact remaining system is
+\[
+             \dot\eta=T\eta/2,\qquad
+                        D E=B,\qquad D B=-E M .              \tag{11}\label{eq:11}
+\]
+The middle equation follows from the
+first and the definition of $B$. The
+last one is exactly the coefficient of
+$y$ in \eqn{10}. Conversely these equations
+produce an extra spinor by the same
+affine formula. The metric field equation
+is $\tr M=18|F|^2$ in this normalisation,
+since ${\rm Ric}_{uu}=-\Delta_y H/2$.
+The remaining bosonic equations hold
+automatically for smooth $F(u)$.
+
+In particular $E^t B=R$ is skew, by
+differentiating $E^tE=I$ with the metric
+derivative $D$. A second differentiation
+gives
+\[
+               R'=B^tB-M,\qquad
+               R'=0,\quad M=B^t B.                           \tag{12}\label{eq:12}
+\]
+The two sides of the first equality are
+skew and symmetric, respectively. Thus
+the full restoring matrix of any such
+wave is positive semidefinite at each
+time. The trace identity is algebraic:
+\[
+                   \sum_i b_i(F)^t b_i(F)
+                                    =18 |F|^2 I .            \tag{13}\label{eq:13}
+\]
+Here is a direct check. Define
+$\mathcal C(A)=\sum_i\gamma_i A\gamma_i$,
+now a Clifford contraction. On a pure
+$p$-blade it acts by $(-1)^p(9-2p)$.
+The square $T^2$ has only scalar and
+four-blade components, since distinct
+coordinate triples contribute to the
+symmetrised cross term only when sharing
+one index. Its scalar part is $-|F|^2$.
+Expanding the left side of \eqn{13} times
+four gives
+$-9T^2-3T\mathcal C(T)-3\mathcal C(T)T
+-9\mathcal C(T^2)=9(T^2-\mathcal C(T^2))$,
+using $\mathcal C(T)=-3T$.
+This proves \eqn{13}. In particular
+$F\mapsto B(F,\eta)$ is injective for
+every fixed unit $\eta$.
+
+\claim{NW5}{Two spin identities for arbitrary initial flux}
+
+We next work entirely at one point.
+For $E,B,R$ of \eqn{2}--\eqn{3} put
+$P=\eta\eta^t$, $P_E=EE^t$ and
+$Q=I-P_E$. For every $F,\eta$ as above,
+\[
+ \boxed{\displaystyle
+      S(R)\eta=T\eta/2,\qquad
+             Q\big(S(R)+3T/2\big)Q=0 .}                      \tag{14}\label{eq:14}
+\]
+In these identities $R$ is already skew
+for arbitrary input. Indeed
+$E^t B=E^t E(T\eta)/2+3 E^t T E/2$
+where $E(w)_i=\gamma_i w$. The symmetric
+part of $E^t E(w)$ is
+$\langle\eta,w\rangle I$, here zero.
+
+\sub{The spinor projection}
+
+Let $n_i=\eta^t\gamma_i\eta$.
+Then $|n|=1$ and $\gamma(n)\eta=\eta$.
+To see this, split $\eta=\eta_++\eta_-$
+under $\gamma_9$. The two eigenspaces
+have dimension eight by anticommutation.
+For nonzero $\eta_+$, the eight vectors
+$\gamma_i\eta_+$ for $i<9$ are orthogonal
+of norm $|\eta_+|$ and fill the negative
+space. Hence $\sum_{i<9} n_i^2
+=4|\eta_+|^2|\eta_-|^2$, valid also when
+$\eta_+=0$, and
+$n_9=|\eta_+|^2-|\eta_-|^2$. The unit
+length follows. The expectation of the
+symmetric involution $\gamma(n)$ is then
+one. Applying $\gamma(x)$ for $x\perp n$
+to $\eta$ fills its negative eigenspace.
+We obtain
+\[
+         \mathcal C(P)=P_E=P+\tfrac12(I-\gamma(n)),\qquad
+         \mathcal C^2(P)=P+5I+3\gamma(n).                    \tag{15}\label{eq:15}
+\]
+
+For direct computation of $S(R)\eta$
+use the identities
+\[
+ \begin{split}
+    \sum_{ij}\gamma_i\gamma_j P\gamma_i\gamma_j
+                              &=18P-\mathcal C^2(P),\\
+    \sum_{ij}\gamma_i\gamma_j P\gamma_i T\gamma_j
+                              &=2P\mathcal C(T)
+                                  -\mathcal C(\mathcal C(P)T).
+ \end{split}
+\]
+Both follow by a single anticommutation.
+Insert $R_{ij}=\eta^t\gamma_i b_j(F)\eta$
+in the spin representation. Since
+$P T\eta=0$,
+\[
+       8 S(R)\eta=-\mathcal C^2(P)T\eta
+                                 -3\mathcal C(P_E T)\eta .
+\]
+Now $\mathcal C(P T)\eta=-P_E T\eta$
+by skewness of $T$, and
+$\mathcal C(\gamma(n)T)=2T\gamma(n)-
+\gamma(n)\mathcal C(T)$. Using \eqn{15},
+\[
+             \mathcal C(P_E T)\eta
+                             =-(3I+\gamma(n))T\eta .
+\]
+Thus the right side of the preceding
+spin formula is $4T\eta$, giving the
+first equation of \eqn{14}.
+
+\sub{The remaining seven-dimensional block}
+
+Let $L$ vary over all real skew spatial
+matrices with $S(L)\eta=0$. Then
+$S(L)E=E L$ by the spin commutator.
+The full Frobenius pairing satisfies
+$\langle S(L),S(K)\rangle=2\langle L,K\rangle$
+by orthogonality of the two-blades.
+The block on $E(V)$ has squared norm
+$\|L\|^2$, so the skew block on the
+seven-space $Q\Sigma$ has that same
+squared norm. It is therefore faithful.
+Since the kernel of $L\mapsto S(L)\eta$
+has dimension at least $36-15=21$ and
+$\dim\mathfrak{so}(7)=21$, these blocks
+span every skew endomorphism there.
+
+Put $Z=S(R)+3T/2$. The first equation of
+\eqn{14} and rotation covariance give
+\[
+                          Z E=B+E R.                         \tag{16}\label{eq:16}
+\]
+Consequently $E^t Z E=2R$. The full
+pairing of $Z$ with $S(L)$ for the
+above $L$ is $2\langle R,L\rangle$,
+since three-blades and two-blades are
+trace orthogonal. This is already the
+pairing of the two $E(V)$ blocks. There
+are no mixed blocks of $S(L)$. It follows
+that $Q Z Q$ is orthogonal to every skew
+endomorphism of $Q\Sigma$, which proves
+the second equation of \eqn{14}. This proof
+uses neither a matrix-model square nor
+a choice of commuting Clifford monomials
+for $F$.
+
+\claim{NW6}{Construction, uniqueness and rotations of the marked data}
+
+Use \eqn{3}, set $U(u)=e^{uS(R)}$ and take
+$\eta(u)=U(u)\eta_0$. Then
+$T(u)=U(u)T(0)U(u)^{-1}$, and by \eqn{14}
+$\dot\eta=T(u)\eta/2$. Both $E$ and $B$
+transform by $U$ on the left and $O^t$
+on the right. Thus the derivative $D$
+of either moving matrix, transported back
+to its initial frame, is the action
+$C\mapsto Z C-C R$ with $Z$ at the
+initial point. By \eqn{16} this gives
+$D E=B$. Also
+\[
+    E^t(Z B-B R)=-B^t B,\qquad
+           Q(Z B-B R)=Q Z Q B=0 .                            \tag{17}\label{eq:17}
+\]
+Indeed $E^t Z=-B^t+R E^t$, and
+$Q Z E=Q B$. These identities prove the
+last equation of \eqn{11} with exactly the
+matrix $M(u)$ of \eqn{3}. By \eqn{13} all the
+bosonic equations hold. This proves
+existence for unrestricted initial data.
+
+For the converse, once the frame of
+\sect{NW4} has been reached the remaining functions
+are determined pointwise. The first
+equation of \eqn{11} determines $\dot\eta$,
+\eqn{12} determines $M$, and the last
+equation of \eqn{11} then determines
+$b_i(\dot F)\eta$ for every $i$.
+By \eqn{13} there is at most one such
+$\dot F$. We have just constructed the
+solution through every pair of initial
+values with $\dot F=R\cdot F$, where the
+dot on the right means the infinitesimal
+tensor rotation. Hence that identity
+holds at each point of every solution.
+As $R$ is constant by \eqn{12}, integration
+gives \eqn{3}--\eqn{4}, including the stated
+spinor. This is a local converse, with
+the smooth coefficients extending to
+all real $u$ in this gauge. With $u$
+affine along a geodesic the transverse
+equation is a linear system with smooth
+bounded coefficients, and the remaining
+coordinate is obtained by integration.
+For constant $u$ the geodesic equations
+are affine in the transverse and null
+coordinates. This gives a complete
+wave extension on $\R^{11}$, with no
+assertion that an arbitrary given patch
+or discrete quotient is that extension.
+
+\sub{What has been parametrised}
+
+Fix an origin for $u$, a central ray,
+the scale and sign of $du$, and an
+oriented parallel transverse frame there.
+Mark an extra spinor through its unit
+quotient value, identifying additions
+of a standard spinor. In this convention
+the data are exactly $F_0,\eta_0$, up to
+the spin-frame convention. The tensors
+in the form and the first spinor value
+recover the data, and \eqn{17} proves
+sufficiency. Allowing simultaneous constant
+spin rotations gives the orbit problem of
+a three-form under the stabiliser of a unit
+spinor. Transitivity follows already from
+\sect{NW5}. The stabiliser Lie algebra has dimension
+21, so the orbit has dimension fifteen,
+is open on the sphere and is compact.
+The stabiliser is the usual $\Spin(7)$.
+For example it fixes $n$ of \eqn{15} and
+within $\Spin(8)$ it fixes a unit chiral
+spinor. The chiral orthogonal action
+has surjective Lie algebra map to
+$\mathfrak{so}(8)$ by simplicity and
+dimension, hence is a universal double
+cover. The preimage of the vector
+stabiliser $SO(7)$ is $\Spin(7)$ by
+the isomorphism on fundamental groups
+of these two orthogonal groups.
+
+Shifting $u$ rotates both data, already
+included above. A positive rescaling
+$u=c\,\tilde u,\ v=\tilde v/c$ multiplies
+$F_0$ by $c$, $M_0$ by $c^2$ and $R$ by
+$c$. A quotient spinor can be renormalised
+after the corresponding boost. The
+identification of signs, disconnected
+isometries and orientation reversals is
+not built into this marked convention.
+On solutions with more spinors, different
+markings can give the very same metric
+and flux. A finite test for the entire
+space of possible markings follows.
+The parametrisation does not assert an
+irredundant normal form for the general
+unmarked orbit.
+
+\claim{NW7}{Counting extra supersymmetries, including the time constraint}
+
+Take any prescribed homogeneous data
+$F(u)=e^{uR}\cdot F_0$,
+$M(u)=e^{uR}M_0 e^{-uR}$ with $R$ skew
+and $M_0$ symmetric. Here $R$ need not
+be recovered from a particular spinor.
+Use \eqn{2} at zero, and let
+\[
+ \begin{split}
+      W &= T-2S(R),\\
+      L_i &= 2b_i(R\cdot F_0)+b_i(F_0)T
+                  +3T b_i(F_0)+2\sum_j (M_0)_{ji}\gamma_j .
+ \end{split}                                                 \tag{18}\label{eq:18}
+\]
+Then the exact real count is
+\[
+         16+\dim\bigcap_{\substack{1\le i\le9\\0\le a<16}}
+                                 \ker(L_i W^a).              \tag{19}\label{eq:19}
+\]
+Indeed, evaluating $2(D B+E M)$ from
+\eqn{11} on an arbitrary $\eta$ obeying the
+time equation gives $L_i\eta$ at zero.
+The nine equations at time $u$ are
+transported by the same spin and vector
+rotations. The quotient spinor in the
+rotating frame is $e^{uW/2}\eta(0)$.
+Vanishing throughout an open interval
+is equivalent to vanishing of all Taylor
+coefficients at the origin by analyticity
+in this frame. Cayley--Hamilton reduces
+the list to \eqn{19}. One may not generally
+replace \eqn{19} by the instantaneous kernel
+without checking its evolution.
+
+For \eqn{3} the marked input lies in the
+kernel of every $L_i$ and of $W$.
+Furthermore, an example with joint
+instantaneous kernel dimension one
+proves genericity of exactly seventeen
+in this parameter space. Indeed
+the entries of the stack of $L_i$ are
+polynomial in $F_0,\eta_0$ and a nonzero
+minor of order fifteen has a zero set
+with empty interior and measure zero
+on the connected real analytic parameter
+manifold. Outside that zero set the
+kernel is one-dimensional and preserved
+since it contains the marked spinor.
+The same argument at a fixed marked
+spinor follows by transitivity. The
+example below supplies this minor also
+for \eqn{3}: it suffices either to check
+\eqn{3} on the example or to observe that
+the instantaneous equations of a given
+parallel wave use only $F,\dot F,M$ at
+the point, which are unchanged by
+reconstructing any of its markings in
+\sect{NW6}.
+
+\claim{NW8}{A nonsymmetric wave with exactly seventeen real supercharges}
+
+Take, in the parallel frame conventions
+of \eqn{18},
+\[
+ \begin{split}
+       F_0&=-e^{379}+e^{578},\\
+       R_{15}&=-1,\quad R_{26}=1,\quad
+           R_{37}=-2,\quad R_{48}=1,\quad R_{69}=1,\\
+       M_0&=\diag(2,2,5,2,5,2,8,5,5)
+                           -3(e_2 e_9^t+e_9 e_2^t).
+ \end{split}                                                 \tag{20}\label{eq:20}
+\]
+The listed rotation entries determine
+the skew matrix, all unlisted independent
+entries zero. Use \eqn{4} with the tensors
+rotated by $e^{uR}$. Here $\tr M_0=36$
+as required by \eqn{13}. In fact $M_0$ is
+positive definite, as the nontrivial
+block has determinant one and positive
+trace. Since $[R,M_0]\ne0$, the derivative
+of the null tidal curvature along the
+central affinely parametrised geodesic
+in the parallel frame is nonzero. This
+is not a locally symmetric metric.
+
+There is a short, representation-independent
+count certificate. Put
+\[
+       A=\gamma_{1234},\quad B=\gamma_{1256},\quad
+       C=\gamma_{2358},\qquad D=\gamma_9 .
+\]
+These letters refer only to this count.
+They are commuting symmetric involutions,
+with $ABC=-\gamma_{2468}$. The only
+scalar term in the product
+\[
+                  P_*=(I-D)(I-A)(I-B)(I-C)/16
+\]
+is $I/16$. Every other term has zero
+trace since it is a proper nonempty
+Clifford monomial. Hence this is a rank
+one projection, independent of the
+chosen real spin basis. For the $L_i,W$
+of \eqn{18} one finds
+\[
+ \begin{split}
+   \tfrac1{144}\sum_i L_i^t L_i
+          &=8I+4D+A+B+C+ABC,\\
+         W&=\gamma_{15}-\gamma_{26}+2\gamma_{37}
+               -\gamma_{48}-\gamma_{69}
+                            -\gamma_{379}+\gamma_{578},\\
+         W P_*&=0 .
+ \end{split}                                                 \tag{21}\label{eq:21}
+\]
+The first line is positive, with zero
+possible only for all four signs negative.
+Thus \eqn{19} gives exactly one extra real
+spinor, also after imposing transport.
+The two identities involving the projector
+or the Gram matrix can be checked using
+the following finite product rules.
+They are supplied to make the certificate
+reproducible without constructing
+a $32$-dimensional spin representation.
+
+For an increasing index list $I$ denote
+the corresponding blade by $e_I$. Multiply
+by
+\[
+ e_I e_J=(-1)^{\#\{(i,j)\in I\times J:i>j\}}
+                                   e_{I\triangle J},\qquad
+ e_I^t=(-1)^{|I|(|I|-1)/2}e_I .
+\]
+Reduce lengths above four by
+$e_1\cdots e_9=I_{16}$. Start with
+$T=-e_{379}+e_{578}$ and $\phi=W-T$.
+To form each row of \eqn{18} set
+\[
+ \begin{split}
+    b_i&=(e_i T+3T e_i)/2,\qquad
+    d_i=-\big(e_i[\phi,T]+3[\phi,T] e_i\big)/2,\\
+    L_i&=d_i+b_i T+3T b_i+2\sum_j(M_0)_{ji}e_j .
+ \end{split}
+\]
+Here $d_i=2b_i(R\cdot F_0)$ since
+$S(R)=-\phi/2$. Multiply and collect as
+above. As a check on signs, for
+$G_*=\sum L_i^t L_i/576$ the traces of
+powers one through five are
+$32,84,248,780,2552$. The eigenvalues
+$0,1,2,3,4$ have multiplicities
+$1,6,2,6,1$. These also follow by
+enumerating the four independent signs.
+The Clifford coefficient computation,
+the projector and negative controls
+are supplied in the companion
+\texttt{killing\_clifford.py}.
+The test uses arbitrary-size integers and
+rational numbers. It does not round a
+small singular value to zero.
+
+In the notation of Blau, Meessen and O'Loughlin~\cite{BMO},
+$f=-R$, $A_{\rm stat}=-M_0-f^2$,
+$\xi=6F_0$. The stationary variable
+is $x=e^{u f}y$, which cancels the
+mixed term in (3.12) there.
+This distinction fixes the signs in
+the parallel transport derivative.
+
+\sub{A criterion in terms of the Ricci tensor}
+
+In Lorentzian signature an
+on-shell solution has
+$\mathrm{Ric}_{ab}\mathrm{Ric}^{ab}=0$
+if and only if its Ricci tensor is zero
+or of the form \eqn{1}. Indeed the null
+energy condition follows from \eqn{5}, since
+the norm of a form contracted with a
+null vector is nonnegative in its
+annihilator. For a real symmetric tensor
+with this condition write its time-time
+entry as $\rho$, mixed entries as a
+spatial vector of length $j$ rotated to
+axis one, and spatial block as $S$.
+The two null tests give
+$\rho+S_{11}\ge2j$. Its Lorentzian
+squared contraction is at least
+\[
+      \rho^2-2j^2+S_{11}^2
+        \ \ge\ \tfrac12(\rho+S_{11})^2-2j^2
+        \ \ge\ 0 .
+\]
+Equality requires all other spatial
+entries zero and $\rho=S_{11}=j$.
+This proves the assertion and supplies
+a scalar test for the whole branch. To
+avoid confusion, a zero scalar curvature
+alone would not be this test.
+
+\section{The strict gap above 26}
+
+\claim{SG1}{The gap theorem and the extra spinor space}
+
+In the physical setting of \sect{NW1} drop
+the Ricci-type hypothesis altogether.
+Let $N$ count the dimension of the full
+space of real local solution germs of
+the Killing equation. The assertion of Theorem~\ref{thm:gap} is
+\[
+             \boxed{\qquad N>26\ \Longrightarrow\ N=32.\qquad}      \tag{22}\label{eq:22}
+\]
+Equivalently the supercovariant connection
+is flat on a sufficiently small patch.
+A known solution has $N=26$. Thus the bound is sharp. We postpone the classification at equality to Section~\ref{sec:boundary}.
+The statement concerns the classical
+equations, with no higher derivative
+or quantum correction. The conclusion
+is local even if the hypothesis is
+supplied by global spinors. The claim
+does not count parallel sections on a
+nontrivial quotient or establish a gap
+for that global count.
+
+In fact the argument uses the Killing
+equation \eqn{6} with a closed real four-form
+and does not need to impose the rest
+of the field equations separately. Use
+spacetime Clifford square $+g$, the
+convention of \sect{NW2} for the Majorana
+pairing, and write $G$ for the spacetime
+four-form in this argument. In operator
+products \eqn{6} reads
+\[
+        \Omega_X=\frac{3\Gamma(G)\Gamma(X)-
+                       \Gamma(X)\Gamma(G)}{24}.
+\]
+The opposite convention is obtained by
+$G\mapsto-G$, preserving closure and
+all ranks used below. The opposite sign
+of the irreducible Clifford volume also
+causes no change to the argument. One
+can reverse the sign of all vector
+generators and of $G$ together. No
+choice of a timelike or null orbit
+of a Killing spinor is made.
+
+\sub{Reduction to plane waves}
+
+Prove the assertion first for general
+smooth plane waves with a null four-form
+whose coefficients can vary along the ray.
+This part starts directly at \eqn{8}, \eqn{10}--\eqn{12}
+and the algebra of \S\S\ref{sec:NW4}--\ref{sec:NW7}. It requires
+neither \eqn{1} as an assumption on the
+original spacetime nor the geometric
+reduction in \S\S\ref{sec:NW2}--\ref{sec:NW3}. The projection
+calculation of \sect{NW5} and uniqueness in \sect{NW6}
+are important for keeping the rotating
+profiles in the proof. \sect{NW8} is a check
+outside the range in \eqn{22}.
+
+\S\S\ref{sec:SG2}--\ref{sec:SG3} establish two rigidity statements
+for large spinor subspaces, including
+the time-independent flux branch.
+\S\S\ref{sec:SG4}--\ref{sec:SG5} rule out a fixed spatial direction
+for the rotations arising from differences
+of markings. \S\S\ref{sec:SG6}--\ref{sec:SG9} deal with the remaining
+possible moving flux by decomposing the
+nine spatial dimensions under commuting
+rotations. \S\S\ref{sec:SG10}--\ref{sec:SG12} use every null direction
+to pass back to arbitrary geometries.
+The last step detects a \emph{simple}
+four-form, meaning an exterior product
+of four real one-forms, or zero. It does
+not infer maximality from a count in a
+single limiting geometry.
+
+\claim{SG2}{The compressed spinor equations}
+
+For the moment take a wave in the form
+\eqn{4}, initially with arbitrary smooth
+$F(u)$ and symmetric $M(u)$ in place
+of the orbits. From now on $W=W(u)$
+denotes the real space of all values of
+the lower components of solutions at
+time $u$, superseding the matrix letter
+in \eqn{18}. Let
+\[
+     r=\dim W=N-16\ge11,\quad
+     U=W^\perp,\quad k=\dim U\le5,\quad
+     P=\operatorname{proj}_W .
+\]
+By \eqn{10}--\eqn{11} the dimension is constant,
+and $W(u)$ moves by $\eta'=T\eta/2$.
+In a small common interval the $r$
+independent initial data extend by that
+equation. For any nonzero quotient solution
+\sect{NW6} already gives an analytic orbit,
+so extension of the simultaneous
+linear constraints to a connected
+interval is unambiguous. At a fixed
+time let $T=\gamma(F)$, $\Delta=\dot T$.
+Twice the operator $L_i$ of \eqn{18} is
+\[
+ {\cal L}_i=
+ 9T^2\gamma_i+6T\gamma_i T+\gamma_i T^2+
+       2\gamma_i\Delta+6\Delta\gamma_i+4\sum_j M_{ji}\gamma_j .
+                                                               \tag{23}\label{eq:23}
+\]
+Here the dot is in the parallel frame,
+and the formula also follows by direct
+differentiation of \eqn{11}. In particular
+${\cal L}_i P=0$. We use the entire
+space of initial data, without asserting
+that the common kernel of \eqn{23} at one
+time is invariant.
+
+\sub{Symmetric compressions}
+
+If $Y:W\to\Sigma$ and every form
+$\langle\gamma_i w,Yv\rangle$ is
+symmetric on $W$, then $Y$ is a scalar
+multiple of the inclusion. Subtract
+a scalar inclusion and extend by zero
+on $U$ to give a traceless $Z=ZP$.
+By hypothesis $P\gamma_i Z$ is
+symmetric. Using the Frobenius norm,
+\[
+  (9-k)\|Z\|^2\ \le\
+  \sum_i\|P\gamma_i Z\|^2
+       =\sum_i\tr(\gamma_i Z\gamma_i Z)
+       \ \le\ 3\|Z\|^2 .                                      \tag{24}\label{eq:24}
+\]
+For the first inequality, for each
+column $z$ of $Z$ the nine $\gamma_i z$
+are orthogonal of norm $|z|$. Projection
+onto $U$ removes total squared length
+at most $k|z|^2$. The equality uses
+symmetry, cyclic trace and $ZP=Z$.
+For the last inequality the real
+Clifford monomials of degrees zero to
+four form an orthogonal basis of the
+256-dimensional endomorphism space.
+Distinct products have zero trace by
+conjugation with one generator. The
+eigenvalues for the trace form relative
+to the Frobenius form, on the four
+nonscalar degrees in order, are
+$-7,-5,3,1$ by multiplying the contraction
+eigenvalue in \sect{NW4} by the transpose sign.
+Since $9-k\ge4$, $Z=0$.
+
+The skew difference of \eqn{23} with its
+transpose is $8((T^2+\Delta)\gamma_i-
+\gamma_i(T^2-\Delta))$. Its compression
+vanishes. Apply \eqn{24} to
+$Y=(T^2-\Delta)|_W$. Taking the
+symmetric and skew parts on $W$ gives
+\[
+  \boxed{\ (T^2-\Delta)w=-a^2w,\quad
+         \langle Tw,Tv\rangle=a^2\langle w,v\rangle,\quad
+               P\Delta P=0\quad(w,v\in W)\ }                 \tag{25}\label{eq:25}
+\]
+for some $a\ge0$. The first identity
+takes values in $\Sigma$, with no left
+projection. This distinction matters
+when the flux moves.
+
+\sub{Positivity at nonzero flux}
+
+If $Tw=0$ for any nonzero $w\in W$,
+\eqn{25} gives $a=0$, $TW=\Delta W=0$.
+Diagonalise $M$ at the point, with
+entries $p_i$. By \eqn{23},
+\[
+       (9T^2+6\Delta)\gamma_i v=-4p_i\gamma_i v
+                                      \qquad(v\in W).
+\]
+The $\gamma_i W$ meet pairwise by
+dimension and span $\Sigma$. A nonzero
+vector perpendicular to their span
+would have nine orthogonal nonzero
+Clifford images in $U$. Thus the $p_i$
+are all equal and the operator on the
+left is scalar. Its skew part vanishes,
+and $T^2$ is scalar, hence zero since
+$TW=0$. Thus $T=0$, $M=0$. The orbit
+equation then gives the flat wave.
+
+By \eqn{12} $M$ is positive semidefinite.
+If a unit $v$ has zero quadratic value,
+$b_v=(\gamma_v T+3T\gamma_v)/2$ kills $W$.
+Hence the skew operator
+$K_v=\gamma_v b_v=(T+3\gamma_v T\gamma_v)/2$
+has rank at most four, by even rank and
+$k\le5$. Inverting the linear combination,
+$T=(-K_v+3\gamma_v K_v\gamma_v)/4$ has
+rank at most eight and kills a nonzero
+member of $W$. This is the preceding flat
+case. We may assume $F\ne0$, $a>0$
+and $M>0$ in the rest of the wave proof.
+
+\claim{SG3}{Static flux, including arbitrary spatial three-forms}
+
+Suppose $F$ is constant in the parallel
+frame. Then $M$ is constant. Indeed
+$W(u)$ and $W(v)$ meet nontrivially
+for any two times. A common unit member
+computes the same $B^tB$ at both times.
+The time-independent equation now makes
+$W$ invariant under $T$. For instance,
+\eqn{23} on $e^{uT/2}w$ is equivalent to
+vanishing of ${\cal L}_iT^j w$ for
+all $j\ge0$. Thus $T^2=-a^2 I$ on
+$W$, and $r$ is even in the nonflat
+case. In particular $k\le4$.
+
+Diagonalise $M$ with entries $p_i$.
+Use the complexification, and take
+$w\in W_{\C}$ with $Tw=iaw$. By \eqn{23}
+\[
+             ((3T+iaI)^2+4p_i I)\gamma_i w=0 .              \tag{26}\label{eq:26}
+\]
+A nonzero projection of $\gamma_i w$
+to a $T$-eigenspace of frequency $\sigma$,
+meaning eigenvalue $i\sigma$, requires
+$(3\sigma+a)^2=4p_i$. Use conjugation
+for initial frequency $-a$. For every
+$i$, $\gamma_i W$ meets $W$ nontrivially.
+There must therefore be a transition
+between frequencies of absolute value
+$a$. This gives $p_i=a^2$ or $4a^2$.
+The two lists of allowed absolute
+frequencies of the images are, respectively,
+$\{a,a/3\}$ and $\{a,5a/3\}$. Since the
+images span, these exhaust $\Sigma$.
+
+Let $s$ be the number of entries
+$4a^2$, and $n_1,n_5$ the real
+multiplicities of the exceptional
+absolute frequencies $a/3,5a/3$.
+They are even with $n_1+n_5\le4$.
+Taking traces of $-T^2$ and of $M$
+using \eqn{13} gives
+\[
+  (9+3s)a^2=18 |F|^2
+     =\frac{18a^2}{16}
+            \left(16-\frac89 n_1+\frac{16}9 n_5\right),
+  \qquad 3s=9-n_1+2n_5 .                                     \tag{27}\label{eq:27}
+\]
+The allowed nonzero pairs
+$(2,0),(4,0),(0,2),(0,4),(2,2)$
+all violate divisibility by three.
+Thus $s=3$ and $T^2=-a^2 I$ everywhere.
+
+For each of the six low axes \eqn{26}
+now sends a spinor of frequency $a$
+to one of frequency $-a$, and conversely.
+Thus $\{\gamma_i,T\}=2\gamma(\iota_iF)$
+kills $W$. A nonzero bivector kills
+at most eight spinors by the independent
+spin-weight signs in \sect{NW3}. All those
+contractions vanish, so $F$ is a volume
+multiple on the three high axes.
+Conversely for that simple flux and the
+indicated $M$, $T$ commutes with the
+three high generators and anticommutes
+with the six others. Substitution makes
+every operator \eqn{23} zero, so all sixteen
+quotient spinors occur. This proves
+maximality in the static branch with no
+choice of commuting triples in the input.
+
+\sub{An alternative to \eqn{24} in this branch}
+
+The compression
+lemma in \sect{SG2} is needed in the moving-flux
+proof below. For an independent check of
+the static step, first use the $T$-invariance
+of $W$ and the transition formula without
+assuming a single absolute frequency on
+$W$. Between two frequencies $\sigma,\tau$
+in $W$ the rule gives
+$(3\sigma+\tau)^2=(3\tau+\sigma)^2$
+whenever a Clifford matrix element is
+nonzero, by self-adjointness. Thus
+different real absolute-frequency blocks
+pair to zero under every $\gamma_i$.
+If unit $v,w$ lie in different blocks,
+\eqn{15} says $\gamma(n_v)w=w$, hence
+$n_w=n_v$. In the presence of two or
+more blocks, compare each vector in
+one block to a fixed vector in another.
+They all belong to the same eight-space,
+impossible by dimension. Thus there is
+only one absolute frequency on $W$.
+The zero case uses the direct intersection
+argument of \sect{SG2} with $\Delta=0$.
+
+\claim{SG4}{Rotations common to the full solution}
+
+We turn to the possible moving flux.
+All unlabelled spinor spaces and
+operators are evaluated at zero. Retain
+$r\ge11$ and $F\ne0$. For arbitrary
+$w\in W$ use the homogeneous quadratic
+matrix
+\[
+       R(w)_{ij}=\langle\gamma_i w,b_j w\rangle,
+             \qquad R_0=\text{mean of }R(w)
+                       \text{ over the unit sphere of }W .
+\]
+The same curve $F(u),M(u)$ is generated
+by every $R(w)$ for unit $w$. This
+follows from \sect{NW6} for each marking of
+the given solution. In particular each
+difference of such rotations belongs to
+the compact Lie algebra
+\[
+ \mathfrak h=\{L\in\mathfrak{so}(9):
+        L\cdot F(u)=0,\ [L,M(u)]=0
+                         \text{ for every }u\}.               \tag{28}\label{eq:28}
+\]
+Indeed differentiate the two orbit
+formulas at every time, using the
+constant generators. Every element
+of this algebra preserves $W$ in the
+spin representation, since its constant
+rotation preserves the whole system \eqn{11}.
+A stabiliser just at the origin would
+not justify this step. Equivariance
+of $R$ and invariance of the unit sphere
+under this action give
+\[
+ \begin{split}
+   [R_0,\mathfrak h]&=0,\qquad
+     q(w)=R(w)-\langle w,w\rangle R_0\in\mathfrak h,\\
+   S(q(w))w&=\langle w,w\rangle
+                        \big(T/2-S(R_0)\big)w,\qquad
+                    \dot F(u)=R_0\cdot F(u).
+ \end{split}                                                  \tag{29}\label{eq:29}
+\]
+Use \eqn{14} for the second line. Only the
+identity on $W$ is required. The polynomial
+identity extends to $W_\C$ with bilinear
+inner product. Equations \eqn{28}--\eqn{29}
+are the relevant form of the isotropy
+constraint.
+
+\sub{A second rigidity property of large spinor spaces}
+
+Let $A:W\to\Sigma$ be real linear. Then
+\[
+       \langle\gamma_x w,A w\rangle=0
+          \quad(x\in V,\ w\in W)
+            \quad\Longrightarrow\quad A=0 .                   \tag{30}\label{eq:30}
+\]
+Here is a proof by the two half-spin
+spaces. Choose a unit $n\in V$ for
+which neither $n$ nor $-n$ is a
+vector $n_z$ of \eqn{15} for any unit
+$z\in U$. This is possible since the
+smooth image of a sphere of dimension
+at most four has zero eight-dimensional
+measure, and is immediate for $U=0$.
+Write $\Sigma=S_+\oplus S_-$ for the
+eigenspaces of $\gamma_n$. Then $W$
+projects onto both eight-spaces, since a
+missing direction would belong to $U$
+and have vector $n$ or $-n$. The two
+intersections $W\cap S_\pm$ each have
+dimension at least three.
+
+On either intersection $A$ takes values
+in the same half. Indeed for nonzero $x$
+in one half, $\gamma_y x$ for $y\perp n$
+fills the opposite half. Hence $A$
+descends to two linear maps
+$A_\pm:S_\pm\to S_\pm$ with
+$A(x,y)=(A_+x,A_-y)$ on $W$. For
+$x\in S_+$ define $L_x:S_-\to n^\perp$
+by
+\[
+                  \langle L_x y,v\rangle
+                          =\langle\gamma_v x,y\rangle .
+\]
+For unit $x$ this is an isometry by
+the same basis property. Polarise
+\eqn{30} between a unit $(x,0)\in W$
+and arbitrary $(x',y)\in W$, using
+surjectivity of the second projection.
+This gives
+\[
+             -A_-=L_x^t L_{A_+ x},\qquad x\perp A_+x .        \tag{31}\label{eq:31}
+\]
+The last orthogonality uses $\gamma_n$.
+
+The symmetric off-diagonal matrices with
+blocks $L_x,L_x^t$ are a Clifford action
+of $S_+$ on $S_-\oplus n^\perp$, by
+the isometry identity and polarisation.
+On $S_-$ the map from two-blades
+$x\wedge x'$ to the antisymmetrised
+$L_x^t L_{x'}$ is injective. This is
+one half-spin action of $\mathfrak{so}(8)$,
+nonzero and faithful by simplicity.
+Equivalently, in an orthonormal basis
+the 28 such products are orthogonal
+by trace, conjugating a nonscalar even
+product of degree at most four by an
+even Clifford word reversing its sign.
+Consequently the fixed matrix in \eqn{31}
+corresponds to the same two-blade
+$x\wedge A_+x$ for every such unit $x$.
+A nonzero simple two-blade cannot contain
+three independent vectors in its support.
+Thus $A_-=0$ and the exchanged argument
+gives $A_+=0$. This proves \eqn{30}. 
+
+In particular if $v$ is fixed by
+$\mathfrak h$, then $R(w)v=R_0v$
+for every unit $w$ and hence
+\[
+                  b_v|_W=\gamma_{R_0 v}|_W .                  \tag{32}\label{eq:32}
+\]
+Apply \eqn{30} to the difference, using
+$\langle\gamma_x w,\gamma_y w\rangle
+=\langle x,y\rangle |w|^2$.
+If $q$ in \eqn{29} vanishes identically,
+the same assertion applies to every
+$v$ whether fixed or not. In that
+case the kernel of the odd-dimensional
+skew matrix $R_0$ immediately contradicts
+positivity of $M$.
+
+\claim{SG5}{The stabiliser cannot fix a spatial direction}
+
+Let $V^{\mathfrak h}$ be the space
+of vectors fixed by \eqn{28}. It is
+$R_0$-invariant by \eqn{29}. By \eqn{32} and
+positivity of $M$, $R_0$ has no kernel
+there. If this space were nonzero it
+would contain an orthonormal pair
+$e_1,e_2$ with $R_0 e_1=\rho e_2$ and
+$R_0 e_2=-\rho e_1$, $\rho>0$.
+Rescale the initial $T,R_0$ by $1/\rho$
+and $M$ by $1/\rho^2$, preserving the
+relations used below, and use $\rho=1$.
+
+Write $J=\gamma_1\gamma_2$.
+By \eqn{32}, both
+\[
+              K_j-J,\qquad K_j=\gamma_j b_j
+                    \quad (j=1,2)
+\]
+are skew and kill $W$, hence have
+image in $U$. For clarity decompose
+$T=T_0+T_{[1]}+T_{[2]}+T_2$ according
+as the blade contains neither index
+of this pair, just the named one, or
+both. On each triple $K_j$ multiplies the
+coefficient by $2$ if that triple
+contains $j$, and by $-1$ otherwise.
+Write $T_1=T_{[1]}+T_{[2]}$. Thus
+\[
+ \begin{split}
+ K&=(K_1+K_2)/2-J=C+\tfrac12 T_1,\quad
+                      C=-T_0+2T_2-J,\\
+ B&=(K_1-K_2)/3=T_{[1]}-T_{[2]}
+                            =\gamma_1 T_1\gamma_1 .
+ \end{split}                                                  \tag{33}\label{eq:33}
+\]
+$C$ commutes with $J$ while $B,T_1$
+anticommute. The $T_1/2$ term is
+essential. Indeed $K_1$ and $K_2$ have multipliers $2$ and $-1$
+on $T_{[1]}$, in the opposite order on $T_{[2]}$.
+Their mean has multiplier $1/2$ on both.
+Both $K$ and $B$ are supported on $U$,
+meaning they vanish on $W$ and take
+values in $U$ by skewness. This does
+\emph{not} initially follow for $C$ or
+$T_1$ individually.
+
+\sub{The constraint from a single spinor}
+
+The argument works whenever $r>8$ and both \eqn{25} and \eqn{32} hold.
+Choose a real unit $z\in W$ with
+$\gamma_1 z=z$, possible by dimension.
+Since $Bz=0$, \eqn{33} gives $T_1 z=0$.
+Then $Kz=0$ says
+$(-T_0+2T_2-J)z=0$. Of these three
+terms only $T_2$ commutes with
+$\gamma_1$, and the other two
+anticommute. Taking the positive
+component gives $T_2 z=0$.
+But $T_2=J\gamma_v$ for a transverse
+vector $v$, so $T_2=0$.
+
+The mean on $W$ now yields
+\[
+           T w=-Jw+\tfrac32 T_1 w,\qquad
+      |Tw|^2=|w|^2+\tfrac94|T_1 w|^2
+            \qquad(w\in W).
+\]
+The cross term vanishes because $J$
+and $T_1$ are skew and anticommute.
+At $z$ this gives $a=1$ in \eqn{25}, so
+$T_1 W=0$. Combining with $B W=0$
+forces both $T_{[1]}$ and $T_{[2]}$
+to kill $W$. Each is a Clifford unit
+times a bivector. By the eight-kernel
+bound both are zero. This gives
+$T=T_0$ with $Tw=-Jw$ on $W$.
+
+Use complex coordinates identifying
+$J=i$ and $\gamma_1$ with complex
+conjugation. Indeed $\gamma_1$ is
+an orthogonal antilinear involution,
+so its fixed real space supplies an
+orthonormal basis. Then $\gamma_2=\gamma_1J$,
+and for $j\ge3$ the generators are
+$\gamma_j=i\tau_j$, with real
+skew $\tau_j$ satisfying
+$\tau_j\tau_k+\tau_k\tau_j=-2\delta_{jk}$.
+This follows by commuting with $J$,
+anticommuting with $\gamma_1$ and
+taking adjoints. In particular $T_0=iH$
+with $H$ real symmetric traceless.
+Its trace is zero since a transverse
+triple of the $\tau_j$ changes sign
+by conjugation with a remaining
+generator.
+
+We have proved $T=iH$ with $H=-I$
+on $W$. For any $j\ge3$ take a unit
+$w\in W$ with $\gamma_j w\in W$,
+possible by dimension. Since $\gamma_j$
+commutes with $J$, $b_j w=-2J\gamma_j w$.
+Hence $M_{jj}=4$ by \eqn{12}, whereas
+$M_{11}=M_{22}=1$ by \eqn{32}. The trace
+identities give
+\[
+      \tr_{\C}H^2=8|F|^2=8\cdot30/18=40/3 .
+\]
+But $H$ is traceless and at least six
+of its eight eigenvalues are $-1$,
+since $W$ has real dimension at least
+eleven. The remaining two eigenvalues
+must sum to six even if one of them
+also equals $-1$, giving
+$\tr H^2\ge6+36/2=24$. This contradiction
+proves $V^{\mathfrak h}=0$.
+
+\sub{The antilinear block}
+
+Here is a separate check under the original
+hypothesis $r\ge11$, starting back at \eqn{33}
+before using any of the vanishing results.
+The map $B$ has the form $v\mapsto D\bar v$
+with $D$ a complex linear combination
+of the skew $\tau_j\tau_k$, $3\le j<k\le9$.
+Its complex image $L$ lies in
+$U_c=U\cap JU$ and therefore has
+dimension at most two. If nonzero,
+it has dimension two by skewness of
+$D$, and is totally isotropic for the
+complex \emph{bilinear} form $x^t y$.
+Indeed if $x\in L$ has $x^t x\ne0$,
+the rank-two skew matrix can be written
+$D=xy^t-yx^t$ for some $y$ independent
+of $x$, by the two-blade description.
+Trace orthogonality to every $\tau_j$
+says $y$ is orthogonal to the seven
+$\tau_j x$. Those span $x^\perp$
+since their Gram matrix is $(x^t x)I$,
+a contradiction. Polarisation proves
+total isotropy. Thus $L$ is orthogonal
+to $\bar L$ in the Hermitian sense.
+By \eqn{33} the image of $T_1$ is $\bar L$.
+
+If $L\ne0$, compress the real skew
+operator $K$ to the Hermitian complement
+of $L$. This is its real orthogonal
+complement as $L$ is complex. The
+compression is supported in
+$U\cap L^\perp$, of real dimension
+$k-4\le1$, so vanishes. On the other
+hand the projection commutes with
+$J$, so the antilinear part of this
+compression is the compression of
+$T_1/2$. It is all of $T_1/2$ on
+$L^\perp$, as $T_1$ is skew with
+image $\bar L\subset L^\perp$.
+This is a contradiction. Thus
+$B=T_1=0$.
+
+The mean $K=C$ is now complex linear
+and has image in $U_c$, of complex
+dimension at most two. Its real
+matrix part $2T_2= -2\tau_v$ has real rank at
+most four, whereas a nonzero $\tau_v$
+is invertible. Thus $T_2=0$.
+
+\claim{SG6}{A short list for a moving invariant three-form}
+
+Here $V$ is Euclidean of dimension nine,
+$\mathfrak h\subset\mathfrak{so}(V)$
+has no common fixed vector,
+$F$ is $\mathfrak h$-invariant, $R_0$
+commutes with $\mathfrak h$, and
+$R_0\cdot F\ne0$. The following list
+uses just these hypotheses. Identify
+modules up to orthogonal equivalence
+and use Lie algebras, ignoring discrete
+ineffective factors.
+
+\begin{enumerate}
+\item[(a)] For an orthogonal splitting
+$V=X^3\oplus Y^6$, $F$ is the sum
+of a real multiple of the volume on
+$X$ and the real part of a complex
+volume on $Y$ for some orthogonal
+complex structure, the latter nonzero.
+The superscripts denote dimensions.
+\item[(b)] The algebra is
+$\mathfrak{su}(2)\oplus\mathfrak u(1)$.
+It acts by the adjoint on a three-space,
+the complex doublet on a complex
+two-space and a character on a complex
+line. The central charges on these
+last two are $1,2$ up to scaling
+and conjugating the line.
+\item[(c)] A single $\mathfrak{so}(3)$
+acts by its vector on each of three
+copies of $\R^3$.
+\item[(d)] Two independent copies of
+$\mathfrak{so}(3)$ act, the first on
+one vector copy, the second on the
+other two simultaneously.
+\end{enumerate}
+
+In (b)--(d) only the action is specified.
+We need no parametrisation of all its
+invariant three-forms. To prove the list
+let $\mathfrak t$ be the real span of
+$R_0$ and the centre of $\mathfrak h$.
+These are commuting skew matrices.
+Simultaneous diagonalisation gives
+\[
+ V_\C = X_\C\oplus Y\oplus\bar Y,\qquad
+ X=\ker\mathfrak t,\quad
+       \dim_{\R}X=9-2m,\quad m=\dim_{\C} Y .                  \tag{34}\label{eq:34}
+\]
+For each pair of opposite nonzero
+weights choose one for $Y$. Its weight
+space is invariant under $\mathfrak h$.
+Resolve such spaces further into complex
+irreducibles, keeping their weights.
+Real $X$ has odd dimension. A single
+line would be fixed, so $1\le m\le3$.
+The lower bound uses the assumption
+of actual motion. The centre acts
+trivially on $X$, hence the semisimple
+part has no fixed vector there.
+A complex one-dimensional constituent
+of $Y$ has a nonzero character on the
+centre, since otherwise its real plane
+would be fixed. We look for invariant
+three-blades or their linear combinations
+with some nonzero $\mathfrak t$ weight.
+All tensors may be treated contravariantly
+by the metric. Weight zero terms must
+also be retained in the full $F$.
+
+\sub{The smaller moving spaces}
+
+For $m=1$ the mixed terms using one
+complex character or its conjugate
+are forbidden by the centre. Two
+such slots cannot pair with $X$
+because they are trivial for the
+semisimple part. There is no moving
+term. For $m=2$, $X$ is an irreducible
+real five-space. Indeed the semisimple
+part permits neither a nontrivial
+orthogonal two-dimensional representation
+nor a line without a fixed vector. If
+$Y$ is a sum of characters, one outside
+slot is forbidden by the centre.
+Two cannot pair with $X$ since they
+are semisimple singlets. A triple
+on the two real planes is
+their volume on one plane times a
+vector on the other, so it is not
+invariant.
+
+If instead $Y$ is an irreducible complex
+doublet, a simple ideal acts on it as
+$\mathfrak{su}(2)$, since every proper
+Lie subalgebra of $\mathfrak{su}(2)$
+is abelian. The element $-1$ in the
+simply connected group of this ideal
+acts by a scalar on $X$ because it is
+a central involution on an irreducible
+real module. It acts trivially on
+$\Lambda^2 X$ and by $-1$ on $Y,\bar Y$.
+This excludes a single such slot or
+three. The only moving two-slot terms
+are in the determinant and its conjugate,
+trivial for the semisimple part and
+unable to pair with $X$. This proves
+$m=3$ is necessary.
+
+\sub{The fixed three-space of the commuting family}
+
+Now $\dim X=3$, so the image of the
+semisimple part there is
+$\mathfrak{so}(3)$. Denote the simple
+ideal acting on it by $\mathfrak s$.
+The other ideals kill $X$. We consider
+the three partitions of $m=3$.
+
+\emph{Three characters.} There are no
+mixed terms because $X$ and $\Lambda^2 X$
+are nontrivial irreducibles of
+$\mathfrak s$. A triple on the complex
+lines and their conjugates cannot use
+a conjugate pair as the remaining
+character is nonzero on the centre.
+For the three characters $\chi_j$
+one needs $\sum_j\epsilon_j\chi_j=0$
+with $\epsilon_j=\pm1$. Two such choices
+differing by more than simultaneous
+sign reversal would, after overall sign
+choice, differ in just one slot and
+force a zero character. Thus only a
+complex volume and its conjugate are
+available. Conjugate the relevant
+lines to get (a), retaining a possible
+volume on $X$.
+
+\emph{A doublet and a line.} Write
+$Y=D\oplus L$ with central characters
+$\chi,\lambda$, where $\lambda\ne0$.
+Let $\mathfrak s'$ be the ideal acting
+on $D$ as the defining doublet.
+No single slot can match $\Lambda^2 X$.
+For two slots the only possible match
+to $X$ is the adjoint in $D\otimes\bar D$,
+requiring $\mathfrak s'=\mathfrak s$.
+Indeed the other pairs are singlets or
+doublets for $\mathfrak s'$, with no
+other nontrivial semisimple action.
+This adjoint has zero $\mathfrak t$
+weight. A triple entirely outside $X$
+must have an even number of doublet
+slots by the central involution of
+the doublet ideal, so precisely two.
+A conjugate pair is excluded by $\lambda$.
+A determinant and line require
+$2\chi=\pm\lambda$. The resulting term
+and its conjugate give a complex volume.
+There is no other pure triple there.
+If the mixed adjoint term is absent
+we get (a). If present the two ideals
+coincide, and faithfulness inside
+$\mathfrak{so}(9)$, together with the
+charge relation, gives exactly (b).
+
+\emph{An irreducible complex three-space.}
+The centre acts on $Y$ by one character.
+If nonzero, one or three outside slots
+are forbidden by it. Two must be in
+$Y\otimes\bar Y$, of zero weight.
+Thus the centre acts trivially and the
+faithful algebra is semisimple. If
+$\mathfrak s$ acts nontrivially on $Y$,
+it acts by the complexified vector
+representation. Indeed the restriction
+to this ideal is isotypic as the other
+ideals commute, and three is prime.
+The only complex irreducible of
+$\mathfrak{su}(2)$ of dimension three
+is the adjoint. The other ideals act
+trivially by Schur's lemma, so this is
+(c).
+
+If $\mathfrak s$ acts trivially on
+$Y$, no mixed term is possible.
+Besides the two complex volumes the
+only candidate is in
+$\Lambda^2Y\otimes\bar Y$ or its
+conjugate. Since $\Lambda^2Y=Y^*$
+by the invariant determinant and
+$\bar Y\simeq Y^*$ by compactness,
+this needs a nonzero invariant bilinear
+form on $Y$. Without it we get (a).
+With it the form is nondegenerate
+symmetric by irreducibility and odd
+dimension. In an orthonormal complex
+basis the compact image preserves a
+real form of dimension three. For
+example, combine the symmetric form
+with the Hermitian metric to obtain
+an equivariant antilinear map. Its
+positive square is scalar by Schur's
+lemma, and rescaling gives a real
+structure. The image on that real
+space must be the full $\mathfrak{so}(3)$
+by irreducibility. This gives (d).
+This exhausts \eqn{34}, including zero
+or coincident frequencies of $R_0$
+on different summands. The list uses
+no classification of three-form
+orbits in dimension nine.
+
+\claim{SG7}{A rank-four flux perturbation is detectable}
+
+Case (a) of \sect{SG6} is impossible. Write
+$F=F_*+H$ with $F_*$ the volume multiple
+on the three-space and $H$ the nonzero
+real part on the six-space. Then
+$\gamma(H)$ has real rank four on
+$\Sigma$. To check this choose three
+orthonormal pairs on the six-space
+and absorb the complex phase of the
+volume in a pair rotation. In complexified
+spinors let $J_j$ denote the product
+of the generators in pair $j$. The
+$J_j$ commute and have all independent
+signs of eigenvalues $\pm i$, with
+multiplicity two, by the trace of each
+nonempty product. A factor
+$\gamma_{2j-1}+i\gamma_{2j}$ in these
+coordinates annihilates one sign and
+interchanges the other with that sign
+by an isomorphism up to a constant,
+by factoring out $\gamma_{2j-1}$.
+The product of three such factors
+therefore maps just one simultaneous
+sign space to the opposite one.
+The conjugate product acts in reverse.
+Their real combination in $H$ has
+rank four, as asserted.
+
+For each coordinate unit $x$ in a
+basis adapted to the splitting, choose
+a unit $w\in W$ with
+$\gamma(H)w=\gamma(H)\gamma_x w=0$.
+Two codimension-four conditions suffice,
+and the choice may depend on the axis.
+Then $|b_x(F)w|^2=|b_x(F_*)w|^2$.
+The latter equals $4|F_*|^2$ on the
+three axes and $|F_*|^2$ on the other
+six by Clifford multiplication. Each
+value gives $M_{xx}$ by \eqn{12}, so
+$\tr M=18|F_*|^2$. But \eqn{13} gives
+$\tr M=18(|F_*|^2+|H|^2)$, a
+contradiction. In fact the argument
+allows any orthogonal perturbation of
+spin rank at most four.
+
+\claim{SG8}{The quadric of complex spinors}
+
+We give a dimension test covering
+(b)--(d). Consider
+\[
+ \mathcal N=\{w\in W_\C:\langle w,w\rangle=0\},
+ \qquad
+ \mathcal I=\{([A],w)\in
+       \mathbb P(\mathfrak h_\C)\times W_\C:S(A)w=0\}.
+                                                               \tag{35}\label{eq:35}
+\]
+Dimensions in this test are complex
+and $w$ is \emph{not} projectivised.
+If $\dim\mathcal I<r-1$, a dense open
+part of the irreducible quadric
+$\mathcal N$ has zero infinitesimal
+stabiliser. This uses the usual dimension
+bound for the projection of an algebraic
+set. Equivalently, stratify the projective
+parameters by matrix rank, solve the
+kernel equations on a nonvanishing
+minor and add the number of free vector
+coordinates. On $\mathcal N$, \eqn{29}
+gives $S(q(w))w=0$. Consequently $q$
+vanishes on a dense subset and then
+on the quadric. A quadratic form
+vanishing there is a multiple of the
+norm polynomial. This can be checked
+by evaluating on each $e_i\pm i e_j$
+for an orthonormal basis of $W$.
+Since $q$ has mean zero on the unit
+sphere, $q=0$, contrary to \sect{SG4}.
+
+For the estimates we recall elementary
+spin and $\mathfrak{sl}_2$ facts.
+For four spatial rotation frequencies
+$\lambda_j$ the spin frequencies are
+$(\sum\epsilon_j\lambda_j)/2$ for the
+sixteen independent signs as in \sect{NW3}.
+We use the complexified formula also
+for semisimple elements of the algebras
+in the list, conjugating into their
+complexified Cartan. For a single
+$\mathfrak{sl}_2$ the $d$-dimensional
+complex irreducible has weights
+$d-1,d-3,\ldots,1-d$ for the usual
+diagonal element. A nonzero nilpotent
+has a one-dimensional kernel there.
+Thus in any direct sum its kernel has
+dimension equal to the sum of the
+multiplicities of weights zero and one.
+These assertions follow from the
+monomial basis of $\Sym^{d-1}\C^2$
+and complete reducibility. A nonzero
+nilpotent direction in $\mathfrak{sl}_2$
+ranges over a projective conic of
+dimension one.
+
+\sub{Case (b)}
+
+Write the doublet eigenvalues as
+$\pm x$ and the central frequency as
+$y$ in the chosen scaling. On the real
+spatial module the four rotation
+frequencies are
+\[
+                  x+y,\quad x-y,\quad 2x,\quad 2y .
+\]
+For semisimple elements, twice a spin
+frequency is therefore
+\[
+    (\epsilon_1+\epsilon_2+2\epsilon_3)x+
+    (\epsilon_1-\epsilon_2+2\epsilon_4)y .
+\]
+For $(x,y)\ne(0,0)$ at most four sign
+choices give zero. Indeed the ratios
+of the first coefficient to the second
+are $0,\infty$ each four times and
+$2,-2,1/2,-1/2$ each twice, with no
+zero pair. Thus the kernel has dimension
+at most four over a parameter space of
+dimension at most three. The same bound
+holds when the simple part is nilpotent
+and $y\ne0$ by restriction to the central
+weight spaces, since adding a commuting
+nilpotent to a nonzero scalar does not
+produce a kernel. For a nonzero pure
+nilpotent set $y=0$ in the \emph{weight}
+calculation. The weights $0,1$ have
+multiplicity four each, hence the
+kernel has dimension eight on $\Sigma_\C$
+over a one-dimensional projective family.
+The incidence dimension is at most
+$\max(4+3,8+1)=9$.
+
+\sub{Case (c)}
+
+The four frequencies may be taken
+as $2x,2x,2x,0$. No nonzero semisimple
+element kills any spinor. The weights
+$3,1,-1,-3$ have multiplicities
+$2,6,6,2$. Thus the projective nilpotents
+give incidence dimension at most
+$1+6=7$.
+
+\sub{Case (d)}
+
+Here the frequencies are $2x,2y,2y,0$.
+The complex spin module is
+\[
+                 2(\mathbf 2,\mathbf 1)
+                      \oplus 2(\mathbf 2,\mathbf 3),          \tag{36}\label{eq:36}
+\]
+by the weights. Both displayed types
+are quaternionic. In detail the defining
+doublet of compact $\mathfrak{su}(2)$
+has an equivariant antilinear structure
+squaring to $-I$ and the odd-dimensional
+types here have real structures.
+An invariant real submodule has even
+complex multiplicity of each quaternionic
+type. Indeed its real involution on
+that type has to combine the antilinear
+structure with a multiplicity map
+whose matrix $B$ satisfies $B\bar B=-I$,
+implying even dimension by determinant.
+If $W=\Sigma$, \eqn{25} gives $\Delta=0$
+directly, inconsistent with a moving
+flux. Otherwise $r\ge11$ and invariance
+force $W_\C=2(\mathbf 2,\mathbf 3)$.
+
+For a nonzero semisimple pair the
+weights on this last space are
+$\pm x+2j y$, $j=-1,0,1$, each
+twice before coincident values are
+combined. At most four are zero.
+The same bound holds with a nonzero
+semisimple part and an additional
+commuting nilpotent. The projective
+parameter dimension is at most five.
+If both parts are nilpotent, including
+zero but excluding the zero pair, the
+projective dimension is at most three.
+The kernel dimension is at most six.
+For one nonzero factor this follows
+from the tensor dimensions. For two
+nonzero nilpotents conjugate them
+separately to raising operators. Their
+sum is then a diagonal raising operator
+on each $\mathbf 2\otimes\mathbf 3
+=\mathbf 4\oplus\mathbf 2$, of nullity
+two per copy. Hence $\dim\mathcal I
+\le\max(4+5,6+3)=9$.
+
+\claim{SG9}{Conclusion for plane waves}
+
+Since $r-1\ge10$, \sect{SG8} excludes all
+three actions. If the flux were moving,
+take a time where $R_0\cdot F\ne0$.
+\S\S\ref{sec:SG4}--\ref{sec:SG5} put us under exactly the
+hypotheses of \sect{SG6}, and \S\S\ref{sec:SG7}--\ref{sec:SG8} have
+exhausted the list. Thus $\dot F=0$.
+By \S\S\ref{sec:SG2}--\ref{sec:SG3} the plane wave is flat or has
+simple flux on the high three-plane,
+and in either case the full local count
+is 32. In particular its spacetime
+four-form is simple or zero. This proof
+does not assume that extra spinors
+come in pairs or that a rotating
+homogeneous metric is locally symmetric.
+
+\claim{SG10}{Taking all null limits}
+
+Return to an arbitrary smooth
+Lorentzian spin solution of \eqn{6} with
+$dG=0$, $N>26$. Fix a point and a
+nonzero null vector $k$ there. Let
+\[
+                 C_k=(\iota_kG)|_{k^\perp/\R k} .             \tag{37}\label{eq:37}
+\]
+Alternation makes the restriction to
+the quotient well defined. We prove
+that every such three-form is simple
+or zero.
+
+Use the affinely parametrised local
+null geodesic with that initial vector.
+Take a parallel null frame along it
+and null Fermi coordinates $u,v,y$,
+with $u$ its affine parameter,
+$\partial_v$ the null partner and
+$\partial_{y_i}$ a parallel screen
+frame on the ray. For completeness,
+exponentiate from each point of the
+ray in the direction given by the
+$v,y$ coordinates in the remaining ten
+frame vectors. The resulting coordinates
+are regular after shrinking the patch.
+Along the ray the metric is the constant
+null-frame metric, and the connection
+coefficients vanish. Those with a $u$
+slot vanish by parallelism and absence
+of torsion. Those with both slots in
+the other ten directions vanish by
+the geodesic equation for the radial
+lines at their starting points and
+polarisation. Thus all first metric
+derivatives vanish along the ray.
+
+For $\epsilon>0$ set
+\[
+ \begin{split}
+   \Phi_\epsilon(u,v,y)&=(u,\epsilon^2v,\epsilon y),\\
+   g_\epsilon&=\epsilon^{-2}\Phi_\epsilon^*g,\qquad
+   G_\epsilon=\epsilon^{-3}\Phi_\epsilon^*G .
+ \end{split}                                                  \tag{38}\label{eq:38}
+\]
+Taylor expansion with smooth remainder
+gives local smooth convergence on a
+common smaller patch to
+\[
+  g_0=2du\,dv+|dy|^2-y^tM(u)y\,du^2,\qquad
+  G_0=du\wedge C(u).
+\]
+Only the two transverse derivatives of
+$g_{uu}$ survive beyond the constant
+metric, and only the slots $uijk$
+of $G$ survive, with their values on
+the ray. In particular $C(0)=C_k$,
+so $F=C/6$ in the wave conventions.
+The smooth limit may be taken through
+every finite order by the integral
+Taylor formula in $v,y$. No uniform
+control on all geodesics at once is
+needed.
+
+The spinor count cannot decrease.
+This hereditary property goes back
+to Blau,
+Figueroa-O'Farrill and Papadopoulos~\cite{BFP},
+especially section 3.6. Here is an
+explicit justification avoiding a
+choice of singular spinor normalisation.
+For positive $\epsilon$ the pullback
+and constant homothety preserve the
+Killing equation. Under $g\mapsto c^2g$
+and $G\mapsto c^3G$, the Levi-Civita
+connection in corresponding frames is
+unchanged and the two Clifford terms
+have total scale one. Choose smooth
+orthonormal frames for the new metrics
+regular all the way to $\epsilon=0$,
+possible locally since the limiting
+metric is nondegenerate. In their spin
+frames the connections converge smoothly.
+At the base point choose bases of the
+$N$-planes of initial data orthonormal for
+an auxiliary positive inner product.
+A subsequence converges to an independent
+frame of size $N$. Parallel transport
+along coordinate radial segments in
+a star-shaped patch depends smoothly
+on the coefficients and the initial
+data by the linear ordinary differential
+equation. The transported fields converge
+with first derivatives on smaller compact
+sets. Since they are solutions in every
+direction before the limit, so are their
+limits. This proves the asserted lower
+bound without choosing a convergent
+family of the original physical spinors
+in a diverging boost frame.
+
+Apply \sect{SG9} in this limit for each null
+$k$. We have proved the assertion about
+\eqn{37}. We next use the whole family of
+directions. A single maximally
+supersymmetric limit would give no
+such converse.
+
+\claim{SG11}{Detecting a decomposable four-form on null screens}
+
+In a real Lorentzian eleven-space let
+$G$ be any four-form. Then
+\[
+    \text{$C_k$ is simple or zero for every null $k$}
+        \quad\Longleftrightarrow\quad
+    \text{$G$ is simple or zero}.                              \tag{39}\label{eq:39}
+\]
+Contraction, restriction and passage to
+the quotient preserve simplicity or zero,
+giving the reverse implication. For the
+nontrivial direction choose null vectors
+$k,n$ with $g(k,n)=1$, put $K=k^\flat$,
+$N_0=n^\flat$ and let $E$ be their
+joint Euclidean complement. Decompose
+\[
+       G=K\wedge N_0\wedge A+K\wedge B+N_0\wedge C+D
+\]
+with all other forms on $E$, so $C=C_k$.
+Change the null direction, identifying
+the new screen by
+\[
+  k(x)=k+x-\tfrac12|x|^2 n,\qquad
+                v(x)=v-\langle x,v\rangle n,\quad x,v\in E .
+\]
+Direct evaluation gives
+\[
+ C(x)=C+\iota_xD+x^\flat\wedge A+
+                  x^\flat\wedge\iota_x B-\tfrac12 |x|^2 B.    \tag{40}\label{eq:40}
+\]
+In particular $N_0(k(x))=1$,
+$K(k(x))=-|x|^2/2$, $N_0(v(x))=0$
+and $K(v(x))=-\langle x,v\rangle$.
+If all screens vanish then $C=B=0$
+by testing the two poles, and the two
+linear terms of \eqn{40} vanish separately
+by orthogonality for each $x$. Thus
+$G=0$.
+
+Otherwise choose $C\ne0$. Let
+$E=X\oplus Y$ with $X$ the three-plane
+supporting this simple form. Count
+$X,Y$ indices in that order. The tangent
+space to the cone of simple triples at
+$C$ consists of bidegrees $(3,0),(2,1)$.
+One sees this by varying its scale and
+the graph of its plane over $X$.
+The derivative of \eqn{40} belongs to this
+space. Take $x\in Y$. The forbidden
+bidegrees $(0,3),(1,2)$ of $\iota_xD$
+and $x^\flat\wedge A$ vanish separately,
+since in each degree one has no $x$
+slot and the other carries $x$.
+Varying $x$ gives
+$D_{04}=D_{13}=A_{02}=A_{11}=0$.
+Take $x\in X$ to eliminate $D_{22}$
+in degree $(1,2)$. Only $A_{20},D_{31}$
+remain among the linear data.
+
+Change the null partner with $k$ fixed,
+taking $n'=n+z-|z|^2 k/2$ and
+$v'=v-\langle z,v\rangle k$ for $z\in E$.
+This preserves $C$ under the screen
+identification, and gives
+\[
+            A'=A-\iota_z C,\qquad D'=D-z^\flat\wedge C .
+\]
+For instance evaluate $G(n',k,v',w')$
+for the first formula and on four
+primed screen vectors for the second.
+The $X$ and $Y$ parts of $z$ set these
+two terms to zero independently by
+the nonzero volume on $X$.
+
+Use \eqn{40} again in that gauge. At each
+$x$ its quadratic part belongs to the
+tangent space since replacing $x$ by
+$\sqrt t x$ traces a straight line in
+the cone for $t\ge0$. For any adapted
+unit basis vector $x$ the operator
+$x^\flat\wedge\iota_x-I/2$ acts on
+every coordinate blade by $1/2$ or
+$-1/2$, and preserves bidegrees. Thus
+$B$ has only degrees $(3,0),(2,1)$.
+Polarising between $x\in X$ and
+$y\in Y$ gives the forbidden component
+$y^\flat\wedge\iota_x B_{21}=0$.
+Varying $y$ and $x$ forces $B_{21}=0$.
+We obtain $B=bC$ and
+$G=(N_0+bK)\wedge C$, proving \eqn{39}.
+The parameter $b$ can have either
+sign or vanish. No assumption on the
+causal type of the support has entered.
+
+\claim{SG12}{Simple flux and spanning currents force flat spinor transport}
+
+By \S\S\ref{sec:SG10}--\ref{sec:SG11} the original flux is
+simple or zero at every point. We
+give the remaining argument in a
+form needing only more than sixteen
+spinors once this hypothesis holds.
+The real symmetric vector squares
+$K$ are Killing and span at each
+point as proved in \sect{NW2}. They also
+preserve $G$. To recall the sign and
+the use of closure, let
+$\omega(Y,Z)=\bar\epsilon
+\Gamma(Y^\flat\wedge Z^\flat)\epsilon$.
+In the convention \eqn{6}
+\[
+                         d\omega=-\iota_K G .                 \tag{41}\label{eq:41}
+\]
+One verification works by linearity at
+a point with a coordinate four-blade
+of nondegenerate support $D$ in a
+pseudo-orthonormal frame. For this
+blade the Killing connection term is
+\[
+  \Omega_X=
+  \begin{cases}
+       -\Gamma(X)\Gamma(G)/6 & X\in D,\\
+        \phantom{-}\Gamma(X)\Gamma(G)/12 & X\in D^\perp .
+  \end{cases}
+\]
+These have Majorana adjoint signs
+$+,-$ by grades three and five. Take
+three distinct frame vectors $X,Y,Z$
+and let $s$ be their number in $D$.
+In the derivative of $\omega(Y,Z)$
+along $X$, the Clifford expression
+$\Omega_X^\dagger\Gamma_{YZ}+
+\Gamma_{YZ}\Omega_X$ is zero for
+even $s$, since $\Gamma(G)$ changes
+sign through exactly the factors
+in $D$. For odd $s$ the coefficient
+of $\Gamma_{XYZ}\Gamma(G)$ is
+$-1/3$ for $X\in D$, $1/6$ otherwise.
+The cyclic sum vanishes for $s=1$
+and for $s=3$ gives
+\[
+ -\bar\epsilon\Gamma_{XYZ}\Gamma(G)\epsilon
+       =\bar\epsilon\Gamma(\iota_Z\iota_Y\iota_XG)\epsilon
+       =G(X,Y,Z,K).
+\]
+This proves \eqn{41} for all four-forms,
+independently of derivatives of the
+flux. Since $dG=0$, Cartan's formula
+gives $\mathcal L_K G=0$.
+
+For a simple $G$ of nondegenerate
+support $D$, $X\in D$, $Y\perp D$,
+one has
+\[
+       g(\nabla_X K,Y)
+        =-\bar\epsilon\{\Gamma(Y),
+                   \Gamma(\iota_XG)\}\epsilon/6=0
+\]
+by disjoint supports. Since $K$ is
+Killing, the skew endomorphism
+$X\mapsto\nabla_X K$ preserves the
+orthogonal splitting and therefore
+the volume multiple $G$. This last
+infinitesimal invariance is a polynomial
+identity in $G,\epsilon$ after
+substitution of \eqn{6}. It extends to
+simple null $G$ by approximation by
+simple nondegenerate forms, keeping
+the spinor fixed at the point. This
+uses only an algebraic limit, with
+no need to vary a physical solution.
+The statement is immediate at $G=0$.
+Now $\mathcal L_K G=\nabla_K G$,
+so spanning gives $\nabla G=0$.
+
+The curvature of the connection
+$\nabla-\Omega$ is therefore the
+Levi-Civita spin curvature plus
+$[\Omega_X,\Omega_Y]$. For simple
+nondegenerate $G$, $\Gamma(G)^2$ is
+scalar, and $\Gamma(G)$ anticommutes
+with vectors in $D$ and commutes with
+those in $D^\perp$. By the two cases
+of the formula above this commutator
+is a bivector within each summand and
+zero for mixed arguments. Membership in
+the bivector subspace extends to every
+simple null form by the same polynomial
+argument. Thus the whole curvature
+takes values in the spin Lie algebra.
+It kills every Killing spinor.
+Equivariance of the current now implies
+that the corresponding skew tangent
+endomorphism kills each vector square.
+Spanning forces this endomorphism,
+hence the curvature itself, to vanish.
+
+Flatness gives thirty-two local parallel
+sections in a simply connected patch.
+This proves Theorem~\ref{thm:gap}, or equivalently \eqn{22}. In particular no limiting argument
+has inferred flatness of the original
+connection from flatness of limiting
+connections. It is the algebraic
+four-form information from \emph{all}
+null directions followed by \eqn{41}
+and the spanning property that gives
+the conclusion.
+
+\sub{Identification at maximal supersymmetry}
+
+For solutions of the field equations the classification of
+Figueroa-O'Farrill and Papadopoulos~\cite{Max} now gives the four maximal
+backgrounds listed after Theorem~\ref{thm:main}. The proof of \eqn{22}
+is independent of that classification.
+The wave part relies on the precise
+relative coefficients in \eqn{6}, visible
+in \eqn{23}--\eqn{27}. 
+
+\section{The unique local solution at 26}\label{sec:boundary}
+
+\claim{MB1}{The Michelson wave}
+
+Return to \emph{on-shell} smooth local
+source-free eleven-dimensional supergravity.
+The assertion at equality is that
+when $N=26$ there is just one local
+geometry with flux, up to the conventional
+scale of the null coordinate and a frame
+choice. In the conventions \eqn{2}--\eqn{4}
+it is
+\[
+ \begin{aligned}
+       F&=-3e^{123}+e^{145}-e^{167}-e^{246}
+                    -e^{257}-e^{347}+e^{356},\\
+       M&=\diag(36,36,36,36,36,36,36,9,9),
+                 \qquad \dot F=\dot M=0 .                     
+ \end{aligned}\tag{42}\label{eq:42}
+\]
+This is the known wave of
+Michelson~\cite[eq.~(3.1)]{Michelson} with $\mu=6$. We must show uniqueness among moving waves and among spacetimes without a prescribed null direction.
+The 2002 analysis already reported
+uniqueness for waves from a computer
+search in commuting families. Counting
+all triples by these families would
+not suffice here. At most seven real
+parameters and 36 rotation directions
+cannot parametrise the 84-dimensional
+space of transverse triples.
+
+For this count the wave proof of \sect{SG1}
+has three pitfalls. Inequality \eqn{24} is
+no longer strict. A nonzero map in
+\eqn{30} actually exists on certain
+ten-planes. And the static frequency
+count admits four additional patterns.
+There is also a genuine four-form
+obstruction to an argument from null
+screens alone. We address these issues
+in turn, using the on-shell flux
+equation for the last one. None of the
+steps specific to the boundary is
+needed for the strict gap \eqn{22}.
+
+\claim{MB2}{Equality in the compression bound}
+
+Work first on a plane wave, using
+$r=\dim W=10$, $k=6$. If a nonzero
+tracefree $Z$ gives equality in \eqn{24},
+the last bound forces pure degree
+three, hence skewness. Since $Z=ZP$
+its range lies in $W$. For every unit
+$z$ in that range, equality in the
+first bound requires
+\[
+              U\subset\operatorname{span}\{\gamma_i z\}.
+\]
+Indeed take any one input direction
+with nonzero image, beginning an
+orthonormal basis with that direction.
+The projected lengths on $U$ sum to
+$k$ after normalisation only when
+all of $U$ belongs to the indicated
+span. Since $U\perp z$, \eqn{15} puts
+$U$ in the negative eigenspace of
+$\gamma(n_z)$. A fixed unit $u\in U$
+then has $n_u=-n_z$. Thus the image of
+$Z$ belongs to a single positive half
+for a fixed $n=n_z$, and by skewness
+$Z$ annihilates the negative half.
+It commutes with $\gamma_n$, hence as
+a pure triple is $\gamma_n\gamma(\alpha)$
+for a transverse bivector $\alpha$.
+Such bivectors act faithfully on either
+half. Their squared Frobenius norms
+on the halves agree since
+$\tr(\gamma_n\gamma(\alpha)^2)=0$.
+This forces $Z=0$, a contradiction.
+Thus \eqn{25} still holds.
+
+The argument when $Tw=0$ for a
+nonzero $w\in W$ in \sect{SG2} still works.
+For positivity of $M$ use a replacement
+for the rank-four argument. If
+$b_v W=0$ with $|v|=1$, choose nonzero
+$w\in W$ with $\gamma_v w\in W$ by
+dimension. On both vectors
+$T\gamma_v=-\gamma_v T/3$ in the sense
+of evaluation. Applying the relation
+twice gives $Tw=Tw/9=0$. Thus $M>0$
+also at the nonflat boundary.
+
+\claim{MB3}{The exceptional ten-plane in the vertical equation}
+
+Suppose that a nonzero $A$ satisfies
+the hypothesis of \eqn{30} with $r=10$.
+Use the generic $n$ and the notation
+of \eqn{31}. Write
+\[
+   X=W\cap S_+,\quad Y=W\cap S_-,\quad
+   A(x,y)=(P_+ x,P_- y),\qquad N_y x=L_x y .
+\]
+Here $X,Y$ have dimension two. The
+same argument proves that each of
+$P_\pm$ is skew and a scalar times
+an isometry, by \eqn{31} and its exchanged
+version. The scalars have equal
+absolute value. Neither map can vanish
+as it would force the other zero.
+The two-blade in \eqn{31} contains $X$
+so it has exactly this support. Thus
+$P_+$ preserves $X$, and $P_-$ similarly
+preserves $Y$. Normalise the common
+scale to one. For unit $x_0\in X$,
+$y_0\in Y$ put $x_1=P_+x_0$,
+$y_1=P_-y_0$, and
+\[
+             a=L_{x_0}y_0,\qquad b=L_{x_1}y_0 .
+\]
+They are orthonormal in $n^\perp$.
+The polarised equations give
+$L_{x_0}y_1=-b$, $L_{x_1}y_1=a$,
+\[
+ \begin{aligned}
+   \gamma_a(x_0,x_1)&=(y_0,y_1),&
+   \gamma_b(x_0,x_1)&=(-y_1,y_0),\\
+    P_+&=N_{y_1}^t N_{y_0},&
+    P_-&=L_{x_1}^t L_{x_0}.
+ \end{aligned}                                                  \tag{43}\label{eq:43}
+\]
+The actions on pairs are entrywise.
+For unit $x\in S_+\ominus X$ one has
+\[
+  \ker\big(L_{P_+ x}+L_x P_-\big)
+       =Y\oplus\operatorname{span}\{\gamma_a x,\gamma_b x\}.
+                                                               \tag{44}\label{eq:44}
+\]
+To see the dimension, multiply by
+$L_x^t$. This equates the actions of
+$x\wedge P_+x$ and $x_0\wedge x_1$
+on the opposite eight in \eqn{31}.
+They are orthogonal two-planes, their
+actions commute and square to $-I$,
+and the product has zero trace by
+Clifford conjugation. Thus the kernel
+has dimension four. Polarisation
+places $Y$ inside. To check the other
+two vectors write $x=\gamma_c y_0$ for
+a unit $c\perp n,a,b$. Formula \eqn{43}
+gives $P_+x=\gamma_c y_1$ and
+$P_-\gamma_a x=-\gamma_c x_1=\gamma_a P_+x$.
+Then
+\[
+       L_{P_+x}\gamma_a x + L_x\gamma_a P_+x
+                       =2\langle P_+x,x\rangle a=0
+\]
+by polarisation of $L_x L_x^t=|x|^2 I$.
+Use $(-y_1,y_0)$ in place of $(y_0,y_1)$
+to obtain the assertion for $b$.
+The two vectors are orthonormal and
+perpendicular to $Y$, proving \eqn{44}.
+
+After removing $X\oplus Y$, $W$ is
+the graph of an isomorphism between
+the remaining six-spaces. By \eqn{44}
+its map $K$ satisfies
+$\gamma_a Kx\in\operatorname{span}
+\{x,\gamma_a\gamma_b x\}$ for every $x$.
+The complex structure $\gamma_a\gamma_b$
+preserves that six-space by \eqn{43}.
+A real linear map preserving each
+complex line on a complex three-space
+is a single complex scalar, by applying
+linearity to independent vectors and
+their sum. Hence $K=\gamma_c$ for a
+fixed $c\in\operatorname{span}\{a,b\}$,
+using a new $c$. Since $\gamma_c X\subset Y$
+the graph over the entire eight is in
+$W$. Direct Clifford multiplication
+identifies this graph with the positive
+half of
+\[
+        \gamma_m,\qquad m=\frac{(1-|c|^2)n+2c}{1+|c|^2}.
+\]
+Thus $S_m^+\subset W$. The failure of
+\eqn{30} on such planes is real. If
+$W=S_m^+\oplus\langle y_0,y_1\rangle$
+for orthonormal negative spinors, a
+quarter turn $y_0\mapsto y_1$ on that
+pair and $N_{y_1}^tN_{y_0}$ on the
+positive half give a nonzero map
+satisfying \eqn{30}'s hypothesis, by
+polarising the isometry formula.
+
+\sub{Why the exception cannot sustain moving flux}
+
+$U\subset S_m^-$ is nonzero and
+$\mathfrak h$-invariant. Every unit
+member has Hopf vector $-m$. Thus
+$\mathfrak h$ fixes $m$, and $R(w)m$
+is independent of unit $w\in W$.
+Write $T=\gamma_m\gamma(\alpha)+
+\gamma(\beta)$ for transverse forms
+of degree two and three. For unit
+$w\in S_m^+$ and $i\perp m$,
+\[
+             \langle e_i,R(w)m\rangle
+                      =\langle\gamma_i w,\gamma(\beta)w\rangle .
+\]
+Indeed $b_m w=2\gamma(\alpha)w+
+\gamma(\beta)w$. This quadratic form
+has zero trace on that half by tracing
+$(1+\gamma_m)\gamma_i\gamma(\beta)/2$.
+Since it is constant on the unit
+sphere, the constant is zero. For
+each such $w$ the eight $\gamma_i w$
+span the negative half, so
+$\gamma(\beta)w=0$. This skew
+off-diagonal operator then vanishes
+on both halves. Hence $R_0m=0$ and
+$F=m^\flat\wedge\alpha$. Its derivative
+$R_0\cdot F$ also has an $m$ leg.
+By \eqn{25} its Clifford action compresses
+to zero on the positive half, so the
+transverse bivector action there
+vanishes, forcing $\dot F=0$ as in \sect{MB2}.
+Equation \eqn{29} gives static flux over
+the whole orbit.
+
+\claim{MB4}{No rotating flux at 26}
+
+Suppose there is motion at $r=10$.
+By \sect{MB3}, the implication \eqn{30} must hold
+for this particular $W$ because its
+failure would already force static flux.
+Thus \sect{SG4} applies. If a direction is
+fixed by $\mathfrak h$, the single-spinor argument
+in \sect{SG5} applies verbatim since it needs
+only $r>8$ once \eqn{25} and \eqn{32} hold.
+As in \sect{SG5}, $T=iH$, $H$ has trace zero
+and $\tr H^2=40/3$, with at least five
+eigenvalues $-1$. The minimum squared
+trace norm consistent with these five
+is $5+25/3=40/3$. Thus the remaining
+three eigenvalues are $5/3$. In
+particular $W$ is exactly the entire
+complex $-1$ eigenspace viewed as real,
+and $\Delta W=0$ by \eqn{25}.
+Since $R_0$ preserves the chosen
+two-plane, $S(R_0)$ commutes with $J$.
+Then $\Delta=[S(R_0),T]$ has zero
+diagonal blocks for $W\oplus U$,
+as $T$ acts by scalar multiples of
+$J$ on the two blocks. Its first
+column block is zero and it is skew.
+Hence $\Delta=0$, again impossible
+for moving flux generated by $R_0$.
+
+In the absence of a fixed vector,
+\S\S\ref{sec:SG6}--\ref{sec:SG7} apply unchanged. Cases (c)
+and (d) have only even real submodule
+dimensions divisible by four, excluding
+ten. In (c) the complex types of dimensions
+two and four are both quaternionic
+(the odd symmetric powers of the doublet),
+and (d) was checked in \sect{SG8}. In (b)
+only the pure nilpotent bound needs
+sharpening. The complex invariant
+$W_\C$ has a nonzero invariant complement
+by compactness of the real action.
+A nilpotent of the simple factor has
+at least a one-dimensional kernel on
+that complement, so it kills at most
+seven on $W_\C$. Hence \eqn{35} has
+dimension at most eight, strictly
+less than $r-1=9$. This again forces
+$q=0$, a contradiction. All cases
+of motion have been eliminated.
+
+\sub{Alternative block check for the fixed plane}
+
+For a second check repeat \sect{SG5}
+through \eqn{33}, with
+$K=C+T_1/2$. Here $\dim_{\C} U_c\le3$.
+The skew complex matrix for $B$ still
+has rank zero or two. Thus its image
+$L$ is zero or a totally isotropic
+two-plane, and $T_1$ has image $\bar L$.
+The one-dimensional real compression
+bound of \sect{SG5} is no longer available.
+
+Instead $C(W+JW)\subset\bar L$ since
+$K W=0$ and $C$ is complex linear.
+Use Hermitian orthogonal complements,
+so $W+JW=U_c^\perp$. The complex space
+$Z=(U_c+\bar U_c)^\perp$ is invariant
+under conjugation, of complex dimension
+at least two. As $Z$ is orthogonal to
+$\bar L$, skewness implies
+$C(Z)\subset U_c$, and hence
+\[
+                     C(Z)\subset U_c\cap\bar L .
+\]
+If this intersection is zero, the
+real matrix part $2T_2$ has a nonzero
+kernel on the real form of $Z$.
+Otherwise $U_c$ consists of $L$
+and one complex line in $\bar L$,
+since $L\perp\bar L$ and
+$\dim_\C U_c\le3$. Then
+$U_c+\bar U_c=L+\bar L$ has complex
+dimension four. The real form of $Z$
+has dimension four, but $C$ maps it
+into a complex line, so $2T_2$ again
+has nonzero kernel. In either case
+$T_2=0$ by the invertibility test of
+\sect{SG5}.
+
+Now \eqn{33} gives $Tw=-Jw+3T_1w/2$ on
+$W$. For unit $w\in W$, skewness and
+anticommutation with $J$ give
+\[
+         a^2=|Tw|^2=1+\tfrac94|T_1w|^2 .
+\]
+By \eqn{25} this is constant on the unit
+sphere, whereas $T_1$ has real rank
+at most four. Thus $a=1$, $T_1 W=0$.
+Both $L$ and $\bar L$ would then lie in
+$U_c$, impossible for a nonzero $L$
+since their sum would have complex
+dimension four. Hence $T_1=0$.
+
+\claim{MB5}{The four remaining static spectra}
+
+We now reexamine \eqn{26}--\eqn{27} with
+$r=10$. Normalise $a=1$ by a constant
+change of the affine parameter. All
+multiplicities are still even. If
+$n_1=n_5=0$ the wave is maximal as
+before. For a proper wave the only
+possibilities for the number $s$ of
+high axes and exceptional multiplicities
+are
+\[
+      (s,n_5,n_1)=(1,0,6),(3,2,4),(5,4,2),(7,6,0).
+                                                               \tag{45}\label{eq:45}
+\]
+Thus $U=U_5\oplus U_1$ consists entirely
+of the absolute frequencies $5/3,1/3$.
+On the real spin module define the
+orthogonal complex structure
+\[
+     J|_W=T,\qquad J|_{U_5}=-3T/5,\qquad J|_{U_1}=-3T .
+\]
+For any unit high axis $x$, \eqn{26} maps
+a $+i$ spinor in $W_\C$ into frequencies
+$1,-5/3$ under $\gamma_x$. For a low
+axis the frequencies are $-1,1/3$.
+Consequently
+\[
+   \gamma_x J\gamma_x w=\epsilon_x Jw\quad(w\in W),
+       \qquad \epsilon_x=+1\text{ high},\quad -1\text{ low}.
+\]
+Decompose $J=J_2+J_3$ in its two
+possible skew grades. Summing gives
+$(5J_2-3J_3)w=(2s-9)Jw$, so
+\[
+                     J_2 w=\frac{s-3}4 Jw
+                                      \qquad(w\in W).         \tag{46}\label{eq:46}
+\]
+This is a restriction on a single
+bivector, even for originally
+noncommuting flux components.
+
+\sub{An elementary weight count}
+
+An absolute frequency $\lambda>0$
+of a bivector with multiplicity at
+least ten requires either one rotation
+coefficient of size $\lambda$, or
+three of that same size, in a Clifford
+normal form $\sum a_j\gamma_{2j-1,2j}$
+with $a_j>0$ on $m\le4$ planes.
+Indeed the positive frequency
+corresponds to subsets of negative
+signs having a common weight strictly
+below half the total. Each such subset
+counts $2^{4-m}$ times. The subsets
+form an antichain, with no complementary
+pair. For four planes one needs at
+least five subsets. A triple below
+half leaves only itself at that weight.
+Without triples, $k$ singletons leave
+at most $\min(3,\binom{4-k}{2})$ pairs,
+giving at most four in total. The
+empty subset could only occur alone.
+For three planes at least three subsets
+are needed, forcing the three singletons
+by the same argument. For two planes
+the two equal singletons would be
+exactly half. This proves the claim.
+A bivector vanishing on ten spinors is
+zero by the earlier bound.
+
+\sub{One or five high axes}
+
+In either case $|\langle J_2|_W,T|_W
+\rangle|=5$ in the Frobenius pairing.
+Since $T$ has pure degree three, the
+pairing on $U$ must cancel this.
+For $s=1$, its square is at most
+$(16-10/4)(6/9)=9$, using
+$\|J_2\|^2\le\|J\|^2=16$.
+For $s=5$ and a single blade of size
+$1/2$, the upper bound is
+$(6/4)(4\cdot25+2)/9=17$. Both are
+too small.
+
+The last $s=5$ possibility is
+$J_2=(\gamma_{12}+\gamma_{34}+
+\gamma_{56})/2$ in suitable axes.
+It satisfies
+$\|J_2\|^2=12=\tr|J_2|$ by the sign
+sums. Since $\langle J_2,J\rangle=
+\|J_2\|^2$ and $J$ is orthogonal, $J$
+equals the orthogonal polar factor of
+$J_2$. Indeed equality is required
+on every right singular vector, with
+all singular values positive. The
+majority sign of three signs gives
+\[
+     J=\tfrac12(\gamma_{12}+\gamma_{34}+
+                       \gamma_{56}+\gamma_{12}\gamma_{34}\gamma_{56}).
+\]
+The low four-space meets the indicated
+six-space. Rotate a unit vector of the
+intersection to $e_1$ by a unitary
+rotation preserving $J_2$. Then
+$\{\gamma_1,J\}=\gamma_1(\gamma_{34}+
+\gamma_{56})$ kills $W$, impossible
+since its kernel has dimension eight.
+
+\sub{Three high axes}
+
+Now \eqn{46} forces $J_2=0$.
+For every low $x$, $\{\gamma_x,J\}$
+is a bivector killing $W$, hence zero.
+Thus $J$ is an oriented unit volume
+on the high three-space. Use $J=i$
+on the whole spin module, now complex
+eight-dimensional. The three high
+generators act as the Pauli matrices
+on the first factor of $\C^2\otimes\C^4$.
+Indeed the eigenspaces of one high
+generator are exchanged by a second,
+and their product determines the third.
+
+$T$ commutes with $J$ and therefore
+contains only the high volume and terms
+with one high and two low slots. This
+follows by conjugation by the high
+volume, which negates the low axes.
+The operator $L=I+JT$ is Hermitian
+with eigenvalues $0,8/3,4/3$ on
+$W,U_5,U_1$ of complex dimensions
+five, one and two. Its partial trace
+over the first factor is scalar. Indeed
+a two-low product commutes with all
+Pauli matrices and acts only on the
+second factor. The one-high factor
+is traceless on the first. The scalar
+is $4/3$ from the full trace.
+For a unit generator of $U_5$, let
+$E\subset\C^4$ span its two components.
+Then
+\[
+    \tfrac83\le\tr[(I\otimes P_E)L]
+                      =\tfrac43\dim E\le\tfrac83 .
+\]
+Positivity gives $U_1\subset
+\C^2\otimes E^\perp$. By \eqn{26} each
+high generator maps $U_1$ into $U$
+by orthogonality to its image of $W$.
+It preserves the tensor support just
+found, so preserves $U_1$. The full
+two-by-two matrix algebra then gives
+$U_1=\C^2\otimes\ell$ for a complex
+line $\ell\subset E^\perp$. On the
+line orthogonal to $E+\ell$ the partial
+trace would be zero, impossible.
+
+\sub{Seven high axes}
+
+The weight count leaves one unit blade
+for $J_2$, since three have squared
+norm 48. Thus $J=J_2$ by equality of
+the squared norms. On a high $x$ the
+commutator $[\gamma_x,J]$ kills $W$,
+so $x$ is orthogonal to that blade
+since a nonzero real Clifford vector
+is invertible. The low plane is exactly
+the plane of $J$. Let $J=\gamma_8\gamma_9$.
+Then $\gamma_8$ is complex conjugation
+in appropriate coordinates. It preserves
+$W$ because \eqn{26} on a low axis now
+reaches only absolute frequency one.
+Thus $W,U$ are complexifications of
+real spaces of dimensions five and
+three in the fixed space of $\gamma_8$.
+They determine $T$ completely by
+$T|_W=J$, $T|_U=-5J/3$.
+
+On this real eight the maps
+$\tau_j=-J\gamma_j$, $1\le j\le7$,
+are real skew generators of square
+$-1$. The high spin rotations span
+the 21 pair products, whose orthogonal
+complement among skew matrices is
+the span of the seven $\tau_j$ by
+trace orthogonality. Every nonzero
+member of this complement is invertible.
+At a real three-plane the Grassmannian
+tangent consists of maps to its
+orthogonal complement. A tangent
+orthogonal to the spin orbit gives
+a skew matrix orthogonal to the 21
+products, by filling in the negative
+transpose and zero diagonal blocks.
+Its rank is at most six so it vanishes.
+Thus every such orbit is open and
+closed by compactness. Connectedness
+of the real Grassmannian gives one
+orbit. This proves uniqueness up to
+the indicated frame and scale.
+
+For existence one can substitute \eqn{42}
+directly in \eqn{18} with $R=0$.
+For spatial Clifford volume $+I$ the
+rank-ten projection $P=(25I+T^2)/16$
+obeys $TP=-3\gamma_8\gamma_9 P$,
+and $T(I-P)=5\gamma_8\gamma_9(I-P)$.
+The Gram $\sum L_i^tL_i$ is
+$55296(I-P)$. In particular the
+time equation preserves the kernel.
+The companion exact checks multiply
+these words and test a trace-preserving
+sign change of the flux. This is
+the known example, used here also
+as a check on constants and signs.
+
+\claim{MB6}{A real obstruction to a converse using only null screens}
+
+For an arbitrary spacetime with at
+least 26 spinors, \sect{SG10} and \S\S\ref{sec:MB2}--\ref{sec:MB5}
+restrict each screen \eqn{37} to a simple
+form, a scaled orthogonal copy of \eqn{42},
+or zero. We call the second possibility
+the Michelson type. One might expect
+that if one such screen is Michelson
+then the whole flux must have a null
+factor with that triple. This expectation
+is \emph{false as an algebraic assertion}.
+Here we give a counterexample and then
+recover the physical conclusion with
+the field equation.
+
+Work on an orthogonal Euclidean
+eight-plane in the spacetime. Number
+its axes $0,\ldots,7$, all spacelike.
+On the four-space of axes $4,\ldots,7$
+write
+\[
+     \omega_1=e^{45}-e^{67},\qquad
+     \omega_2=-e^{46}-e^{57},\qquad
+     \omega_3=-e^{47}+e^{56}.
+\]
+The triple \eqn{42}, here denoted $C$,
+equals $-3e^{123}+\sum e^i\wedge\omega_i$.
+Take the three two-forms and the
+quaternionic four-form
+\[
+ \Omega_i=e^{0i}-e^{jk}+\omega_i
+       \quad ((i,j,k)\text{ cyclic in }1,2,3),\qquad
+                  G_*=\tfrac12\sum_i\Omega_i\wedge\Omega_i .
+                                                               \tag{47}\label{eq:47}
+\]
+They extend by zero outside the
+eight-plane. Then $\iota_{e_0}G_*=C$.
+For $I_i$ given by
+$\langle I_i x,y\rangle=\Omega_i(x,y)$,
+checking on the two four-spaces gives
+$I_i^2=-I$, $I_i I_j=-I_k$ cyclically.
+Every unit vector $x$ in the eight-plane
+belongs to an orthonormal quadruple
+$x,I_1x,I_2x,I_3x$, whose complement
+is invariant under the three operators.
+Repeating there shows that a simultaneous
+orthogonal symmetry of all $\Omega_i$
+takes $e_0$ to $x$. Hence all unit
+contractions are of type $C$.
+For an arbitrary null vector let $z$
+be its projection to the eight-plane.
+If $z=0$ the screen is zero. Otherwise
+the seven-space $z^\perp$ within that
+plane embeds isometrically in the
+screen, and $\iota_z G_*$ uses only
+that seven-space. Thus all the null
+screen tests hold. Nevertheless
+$G_*\wedge G_*$ has absolute coefficient
+30 on the eight-plane. A null factor
+would force zero. The failure is closely
+tied to the ability to vary the support
+of the screen as the direction changes.
+
+\claim{MB7}{Recovering the possible spacetime forms}
+
+We now suppose one screen has Michelson
+type. Use the frame of \sect{SG11}, scaling
+and choosing axes so that $C$ there
+is exactly \eqn{42}. Write its Euclidean
+screen $E=U^7\oplus Q^2$, where $U$
+is the support of $C$. These letters
+are spatial, unrelated to the spinor
+complement of \sect{SG2}. The contraction
+Gram of $C$, namely the matrix of
+$|\iota_x C|^2$, is
+\[
+                \diag(11,11,11,3,3,3,3,0,0) .               \tag{48}\label{eq:48}
+\]
+Indeed the coordinate triples pairwise
+share at most one axis. In particular
+$\iota_x C\ne0$ for $0\ne x\in U$.
+The scaled orthogonal orbit near $C$
+is a smooth submanifold. Its normalisation
+is compact and disjoint from the compact
+unit simple orbit by support dimension,
+so the nearby screens stay in that
+scaled orbit.
+
+Let $\mathcal I_C=\{\iota_x C:x\in U\}$.
+If a three-form $\Psi$ on $U$ has every
+contraction in $\mathcal I_C$, then
+$\Psi$ is a scalar multiple of $C$.
+Indeed write $\iota_x\Psi=\iota_{Lx}C$
+with $L$ linear by \eqn{48}.
+Then $\iota_x\iota_{Lx}C=0$ says $Lx$
+is proportional to $x$ wherever
+$\iota_x C$ has rank six on $U$.
+This holds on a dense open set, as
+seen by taking $x=e_1$, so
+$x\wedge Lx=0$ identically, proving
+the assertion.
+
+A tangent vector to the scaled orbit
+is $d C+L\cdot C$ for $d\in\R$,
+$L\in\mathfrak{so}(E)$. It has no
+two-$Q$ slots, and its one-$Q$
+component belongs to $Q^*\wedge
+\mathcal I_C$. As in \sect{SG11} use bidegrees
+for $U,Q$. From the linear term of
+\eqn{40} for $x\in U$ the two-$Q$ slots
+force $D_{22}=A_{02}=0$, by
+orthogonality of the two contributions.
+For $y\in Q$ the same test gives
+$A_{11}=0$, and the one-$Q$ component
+gives $A_{20}\in\mathcal I_C$.
+From $x\in U$ the one-$Q$ condition
+says the three-forms multiplying
+$Q$ directions in $D_{31}$ have
+all contractions in $\mathcal I_C$.
+Thus $D_{31}=q^\flat\wedge C$.
+Changing the null partner as in
+\sect{SG11} removes $A$ and $D_{31}$,
+leaving just $D\in\Lambda^4 U^*$.
+
+For $y\in Q$ the first variation
+is now zero. Therefore the quadratic
+term $R_y B=y^\flat\wedge\iota_y B-
+|y|^2B/2$ is tangent. A unit $y$
+gives $B_{12}=0$ by its eigenvalue
+$1/2$ on two-$Q$ blades. The mixed
+variation between $x\in U,y\in Q$,
+\[
+                  x^\flat\wedge\iota_y B+
+                            y^\flat\wedge\iota_x B,
+\]
+is tangent as well. For example the
+derivative in direction $y$ at $t x$
+is $t$ times this expression. Divide
+by $t$ and use continuity of the
+tangent spaces. The two-$Q$ part
+forces $B_{21}=0$ as $y$ varies.
+The one-$Q$ part requires all
+contractions of $B_{30}$ to be in
+$\mathcal I_C$. We have proved
+\[
+               G=(N_0+bK)\wedge C+D,\qquad
+               D\in\Lambda^4 U^*,\quad b\in\R .              \tag{49}\label{eq:49}
+\]
+
+\sub{Null or timelike first factor}
+
+On $x\in U$, \eqn{40} now reads
+$C(x)=C+\iota_xD+b R_x C$ and
+$\iota_x C(x)=(1+b|x|^2/2)\iota_x C$.
+For $b<0$ take $|x|^2=-2/b$. Along
+$t x$, $0\le t<1$ the screen stays
+nonzero Michelson. At the endpoint
+its support is in $U\cap x^\perp$,
+so by compactness of the normalised
+orbit it must vanish. The same
+argument at $-x$, followed by addition,
+gives $C=|x|^{-2}x^\flat\wedge\iota_x C$
+for every such $x$, impossible.
+
+For $b=0$ the line $C+t\iota_x D$
+for $0\ne x\in U$ is nonvanishing
+for all real $t$ by contracting with
+$x$. Hence its normalisation remains
+in the unit Michelson orbit.
+If $\iota_x D\ne0$, the limit as
+$t\to+\infty$ would have support of
+dimension at most six, impossible.
+Thus $D=0$ and $G=N_0\wedge C$ is
+pure null flux.
+
+\sub{Why a screen comparison alone fails}
+
+Take $y\in Q$, $x\in U$ and $c_y=1-b|y|^2/2\ne0$.
+The normalised expansion of \eqn{40} is
+\[
+ c_y^{-1} C(y+c_y t x)=C+t\big(\iota_xD+
+           b y^\flat\wedge\iota_x C\big)+b c_y t^2 R_x C .
+                                                               \tag{50}\label{eq:50}
+\]
+The term $b y^\flat\wedge\iota_x C$ changes the first
+derivative as $y$ varies. Comparing second derivatives as if the first
+derivatives agreed would therefore give no valid constraint on $b$.
+The example \eqn{47} shows that the field equation is needed.
+The strict gap uses \eqn{40} only with
+simple screens, where the linear
+data are all removed and the quadratic
+test in \sect{SG11} applies.
+
+\claim{MB8}{The eight-dimensional obstruction is removed by the flux equation}
+
+It remains to handle $b>0$. The
+support in \eqn{49} is then Euclidean
+eight-dimensional. Divide by the
+positive length of $N_0+bK$ to make
+$G=e^0\wedge C+D$ on the eight-space,
+rescaling the remaining $D$ accordingly.
+This normalisation at the point is
+only for checking a nonvanishing wedge.
+Every unit contraction within the
+eight-space is a screen up to its two
+zero axes, by adjoining a unit timelike
+vector in the orthogonal complement.
+It is nonzero since contraction by
+$x_0 e_0+u$ gives a component with
+$e^0$ determined by $\iota_u C$ and
+otherwise gives $x_0 C$ when $u=0$.
+By connectedness all unit contractions
+are Michelson.
+
+The quadratic form $Q_G(x,x)=|\iota_xG|^2$
+on this eight-space is scalar.
+At a unit maximum $x$ each of the
+three high directions $y$ of
+$\iota_xG$ is also a maximum, since
+\[
+     \tfrac{11}{15} Q_G(x,x)
+       =|\iota_y\iota_x G|^2
+       =|\iota_x\iota_y G|^2
+       \le\tfrac{11}{15} Q_G(y,y)
+\]
+for unit such $y$, by \eqn{48}. At a unit
+minimum the four low directions give
+the reversed comparison with $3/15$.
+Distinct extreme eigenvalues would
+therefore have multiplicities at least
+four and five in dimension eight.
+Thus $Q_G(x,x)=15|x|^2$ by $e_0$.
+
+For $i=1,2,3$ the triple
+$C_i=\iota_{e_i}G$ has $e_0$ as a
+high axis, since the contraction has
+squared norm eleven. In any triple
+of this type contraction by a unit high
+axis has singular value three precisely
+on the remaining two high axes and
+one on the four low axes. Indeed in
+\eqn{42} its high part is the three-volume
+term contracted, and the low part is
+a unit combination of the $\omega_i$,
+an orthogonal complex structure by
+\eqn{47}. Since $\iota_{e_0}C_i=-\iota_{e_i}C$,
+its high three-plane is exactly
+$\langle e_0,e_j,e_k\rangle$ with
+$(i,j,k)$ cyclic. The form of \eqn{42}
+in these planes now requires
+\[
+          D=\sum_{(i,j,k)\ {\rm cyclic}}
+               e^{jk}\wedge L_i+\lambda e^{4567},
+             \qquad |L_i|^2=2 ,                                \tag{51}\label{eq:51}
+\]
+where the $L_i$ are two-forms on the
+last four axes acting as orthogonal
+complex structures there. In detail,
+terms in $D$ with one of the first
+three indices would give a pure
+low triple in some $C_i$. Those with
+three would give a forbidden two-high,
+one-low term. With two such indices
+they give the low two-form coefficient
+of a high unit axis of some $C_i$,
+as stated. For a unit low vector in
+the last four axes, $Q_G=3+3+\lambda^2$
+from the three $\omega_i$, the three
+$L_i$ and the last volume. Thus
+$|\lambda|=3$. In $G\wedge G/2$
+the two volume terms pair with
+magnitude nine and the remaining
+three pairs have combined magnitude
+at most six by Cauchy--Schwarz.
+Consequently $G\wedge G\ne0$.
+
+The original flux has a smooth
+Euclidean support bundle of the
+same rank on a neighbourhood if this
+case occurs. Indeed the currents span
+and preserve the metric and flux by
+\sect{NW2} and \eqn{41}, so their local flows
+preserve this algebraic type. In a
+local adapted orthonormal coframe,
+$*G$ has three covector factors on
+the orthogonal complement of this
+eight-space. Differentiation of
+each wedge term leaves at least two
+such factors, even for nonintegrable
+distributions. Thus $d{*}G$ vanishes
+on eight vectors of the support.
+The on-shell flux equation with
+nonzero Chern--Simons coefficient
+contradicts the nonvanishing of
+$G\wedge G$ there. This argument
+needs no choice of sign of that
+coefficient. It is distinct from a
+rank condition on screen contractions.
+
+\claim{MB9}{Conclusion at the boundary}
+
+If all screens are simple or zero
+at every point, apply \S\S\ref{sec:SG11}--\ref{sec:SG12}. If
+any is Michelson, \S\S\ref{sec:MB7}--\ref{sec:MB8} give pure
+null flux there. The Einstein equation
+then gives pure radiation Ricci and
+\S\S\ref{sec:NW2}--\ref{sec:NW4} put the original solution
+locally in plane-wave form. \S\S\ref{sec:MB2}--\ref{sec:MB5}
+classify it with all time constraints
+included. Thus the local list
+at $N\ge26$ consists of the maximal
+solutions and \eqn{42}, and \eqn{42} has
+exactly 26. The argument invokes both
+the Einstein equation and the flux
+equation in this version of the
+boundary classification. It makes
+no assertion about extensions with
+sources or modified field equations.
+
+\section{Exclusion of exactly 25 Killing spinors}
+
+\claim{NE1}{A triality criterion for symmetric compressions}
+
+We now treat the last possible count above 24.
+It is enough to rule out exactly 25
+for the plane waves. If so, every
+Penrose limit of a solution with
+$N>24$ has at least 26 spinors.
+\S\S\ref{sec:SG10}--\ref{sec:SG12} and \S\S\ref{sec:MB6}--\ref{sec:MB9} then yield
+maximality or \eqn{42} for the original
+on-shell solution.
+
+Here is a proof of the symmetric
+compression result of \sect{SG2} on every
+real nine-plane $W\subset\Sigma$.
+In particular applying it on all such
+subplanes would recover the statement
+on every larger plane independently
+of the norm proof \eqn{24}. It is a
+different argument from the vertical
+condition \eqn{30}. Suppose $A:W\to\Sigma$
+and all the forms
+$\langle\gamma_i w,A v\rangle$ are
+symmetric on $W$. Choose unit
+$u\in W^\perp$ and axis $n=-n_u$.
+With $S_+,S_-$ the halves of $\gamma_n$,
+put $X=W\cap S_+$, $Y=W\cap S_-$.
+Since $u\in S_-$, the negative projection
+misses $u$, so $\dim X\ge2$.
+Always $\dim Y\ge1$. Write
+$A(x,y)=(r,s)$ on $W$, without
+assuming the components are separate.
+Use $L_x y=N_y x$ as in \sect{SG4} and \sect{MB3}.
+
+For $x_j\in X$ put
+$A(x_j,0)=(a_j,b_j)$.
+The compression of $x_j\mapsto a_j$
+to $X$ is symmetric by the $n$
+equation. In its orthonormal eigenbasis
+write $a_j=\lambda_j x_j+z_j$,
+$z_j\perp X$. Choose a pair $x_0,x_1$
+and set $L_j=L_{x_j}$, $b=b_0$.
+For arbitrary $(x,y)\in W$ the transverse
+equations against $x_j$ give
+\[
+           L_j s=L_x b_j+L_{a_j}y,\qquad b_1=L_0^tL_1 b .
+\]
+Eliminate $s$ to obtain
+\[
+    (L_1^t L_x L_0^t L_1-L_0^t L_x)b
+       =((\lambda_0-\lambda_1)I+
+                      L_0^t L_{z_0}-L_1^t L_{z_1})y.          \tag{52}\label{eq:52}
+\]
+Identify the output space with $S_-$
+by $L_0$, making $L_0$ the identity.
+The remaining unit $L_j$ for an
+orthonormal basis anticommute, are
+skew and square to $-I$ by the
+polarisation of the isometry identity.
+The left hand side of \eqn{52} has norm
+$2|b|\,|x^\perp|$ where $x^\perp$ is
+the component off the chosen pair.
+Indeed the operator vanishes on the
+two coefficients of the pair and is
+$-2 L_{x^\perp}$ on the rest in these
+coordinates.
+
+The operator on the right has kernel
+containing $Y$, forcing equal scalars
+by skewness of the other terms. Its
+skew part is the action of
+$x_0\wedge z_0-x_1\wedge z_1$
+in the triality Clifford system of
+\sect{SG4}. The two possible rotation sizes
+are the singular values of the two
+columns $z_0,-z_1$, by the off-diagonal
+form of this bivector. Its half-spin
+kernel is zero unless these two sizes
+are equal. If equal and positive,
+the kernel has dimension four, since
+the two unit blade actions commute,
+square to $-I$ and their product has
+zero trace. Thus for every pair
+$\lambda_0=\lambda_1$ and $z_0,z_1$
+are orthogonal of equal length, possibly
+both zero. The right operator has
+rank zero or four.
+
+\sub{Dimension cases in \eqn{52}}
+
+If $\dim X\ge3$, all $b_j=0$.
+For any orthonormal triple in $X$
+the equalities $L_0 b_j=L_j b_0$
+for $j=1,2$ and $L_1 b_2=L_2 b_1$
+give this by anticommutation in the
+coordinates $L_0=I$. This observation
+applies with the two halves exchanged
+also.
+
+Whenever $\dim X\ge2$ and all $b_j=0$,
+the right side of \eqn{52} vanishes on
+the whole negative projection of $W$.
+If $\dim X\le4$ that projection has
+dimension at least five, ruling out
+rank four, so all $z_j=0$. For
+$\dim X\ge5$ it is impossible to fit
+that many orthogonal equal-length
+nonzero $z_j$ into the complement in
+$S_+$, giving the same result.
+Thus $a_j=\lambda x_j$ and
+$s=\lambda y$ for all inputs.
+Subtract the scalar inclusion.
+The remaining map $(r,0)$ vanishes on
+$X$, so $r$ depends only on the
+negative projection. The transverse
+equations say $N_y r'=N_{y'}r$.
+If this projection has dimension
+at least three, the same triple
+argument forces $r=0$. Otherwise
+the $n$ equation against $X$ says
+$r\perp X$. Projection dimension one
+means $\dim X=8$, so $r=0$.
+For projection dimension two,
+$\dim X=7$, hence all $r$ lie in
+one line. The two $N$ images of
+a generator of the line under
+independent negative spinors are
+independent, again forcing $r=0$.
+
+Finally if $\dim X=2$ and $b\ne0$,
+the left side of \eqn{52} as a function on
+$W$ has rank $9-\dim Y-2$ by its
+norm formula. Thus $\dim Y\ge3$ by
+the right side. The preceding two
+steps with halves exchanged apply.
+This proves the assertion and hence
+\eqn{25} at $r=9$.
+
+\claim{NE2}{Embedding a vertical exception in a ten-plane}
+
+Assume $r=9$ and use a generic axis
+as in \eqn{30}, with both projections
+onto the eights. If a nonzero $A$
+satisfies the vanishing hypothesis of
+\eqn{30}, the proof of \eqn{31} and its exchanged
+version still gives $A(x,y)=(P_+x,P_-y)$
+on $W$ with scaled orthogonal skew
+maps of the same nonzero scale.
+Only a single unit vector in each
+intersection is required for these
+formulas. Normalise to scale one.
+For unit $w\in W$, \eqn{15} and \eqn{30}
+give $n_{Aw}=n_w$. By polarisation,
+$\langle\gamma_i Aw,A v\rangle
+=\langle\gamma_i w,v\rangle$ for all
+$w,v\in W$. The skew compression of
+$A$ on the odd space has a unit
+kernel vector $w_0$.
+Then $u=A w_0$ is a unit in $W^\perp$.
+Extend $A$ to $W+\R u$ by $Au=-w_0$.
+The just derived identity proves all
+cross terms of \eqn{30}, and the diagonal
+term on $u$ follows from \eqn{30} at $w_0$.
+\sect{MB3} puts this enlarged space in the
+split form. Consequently $W$ meets
+a positive half $S_m^+$ in dimension
+at least seven. This axis $m$ is
+unique, as two such intersections
+would overlap in $W$, whereas
+$\gamma_m-\gamma_{m'}$ is invertible
+for distinct axes. Thus $\mathfrak h$
+fixes $m$ and $R(w)m=c$ is constant
+for unit $w\in W$.
+
+Put $X=W\cap S_m^+$ and take nonzero
+$y\in W\cap S_m^-$. Write
+$T=\gamma_m\gamma(\alpha)+\gamma(\beta)$
+with transverse forms of degrees two
+and three. Apply \eqn{30}'s hypothesis to
+the particular map $b_m-\gamma_c$
+on $W$, for which it holds by the
+common rotation value. Its diagonal
+blocks are $2\gamma(\alpha)$.
+Polarising between $x\in X$ and $y$
+in the transverse equations gives
+\[
+          \langle x,[\gamma_i,\gamma(\alpha)]y\rangle=0
+                                          \quad(i\perp m).
+\]
+The commutator is twice the Clifford
+vector of $\iota_i\alpha$. The map
+$v\mapsto\gamma_v y$ on $m^\perp$
+is a scaled isometry onto $S_m^+$.
+Thus the skew matrix of $\alpha$ has
+rank at most $8-\dim X\le1$, so vanishes.
+For the positive-to-negative block
+$B$ of $\gamma(\beta)$, the transverse
+equation on $X$ gives $B|_X=\gamma_c|_X$,
+since each nonzero $x\in X$ has
+Clifford images filling the negative
+half. We have $\tr(\gamma_v^t B)=0$
+for every transverse $v$ by the
+trace calculation of \sect{MB3}, with
+$\gamma_v$ here restricted to that
+same block. If $\dim X=8$ this
+gives $c=B=0$. Otherwise let $x_0$
+be a unit spanning the complement
+of $X$ in $S_m^+$. Write
+$B-\gamma_c=z x_0^t$. The trace test
+gives $\langle\gamma_v x_0,z\rangle
+=-8\langle v,c\rangle$, so
+\[
+                B=\gamma_c(I-8x_0x_0^t).
+\]
+In particular $T^2=-|c|^2 I$ on $X$.
+By \eqn{25} $a^2=|c|^2$ and $\Delta X=0$.
+
+A Clifford three-form killing seven
+dimensions of a chiral eight vanishes.
+Its positive diagonal block is skew
+of rank at most one, hence zero and
+the bivector action there is faithful.
+The off-diagonal block has rank at
+most one and vanishing vector traces,
+which forces zero by the preceding
+$x_0$ argument with $c=0$.
+Thus $\Delta=0$ and the orbit is
+static. No vertical exception is
+possible for moving flux.
+
+\claim{NE3}{There is no local count 25}
+
+Suppose a plane wave has exactly
+nine extra spinors. the zero case of \sect{SG2}
+and \sect{MB2}'s positivity proof use only
+$r>8$ given \eqn{25}. In particular
+$a>0$. With static flux the matrices
+$M$ are constant by intersection, so
+$W$ would be $T$-invariant and
+$T/a$ an orthogonal complex structure
+on a real odd space. This rules out
+static flux.
+
+In the moving case \sect{NE2} gives \eqn{30}.
+If a spatial direction is fixed, use
+the direct argument of \sect{SG5}.
+The trace calculation gives
+$T=iH$ with $\tr H=0$ and
+$\tr H^2=40/3$ as in \sect{MB4}. The
+$-1$ complex eigenspace contains
+$W+JW$, of complex dimension at
+least five. Equality in the same norm
+bound makes it exactly five with
+complement of eigenvalue $5/3$.
+By \eqn{25}, $\Delta W=0$, and $\Delta$
+commutes with $J$ by \eqn{29} and the
+invariant plane. Hence $\Delta$
+vanishes on the full $-1$ eigenspace.
+As in \sect{MB4} its other diagonal block
+is zero and skewness gives
+$\Delta=0$.
+
+If there is no fixed direction, use
+\S\S\ref{sec:SG6}--\ref{sec:SG7}. The rank-four test uses only
+$r>8$. In (b)--(d) a generic torus
+element acts invertibly on $\Sigma$.
+In case (b) the two coefficients of
+the spin weight in \sect{SG8} cannot vanish
+simultaneously, in (c) an odd sum of
+three signs is nonzero, and in (d)
+the coefficient of the first frequency
+is nonzero. This contradicts preservation
+of the odd-dimensional $W$ by a skew
+invertible operator. All cases have
+been eliminated.
+
+The proof for arbitrary on-shell
+solutions follows the reduction in \sect{NE1}.
+Combining the three cases gives
+\[
+ \boxed{\quad N>24 \quad\Longrightarrow\quad
+          N=32\ \text{or the local wave (42) with } N=26 .\quad}     \tag{53}\label{eq:53}
+\]
+This uses the boundary argument with
+its field equation. It does not follow
+by an assumption of evenness. Indeed
+the odd wave \eqn{20} shows why such an
+assumption in general would be false.
+
+\section{Exact spinor counts and the role of transport}
+
+\claim{QC1}{Odd counts and a failed instantaneous test}
+
+For all the following examples $f=-R$
+and the profiles rotate by $e^{-u f}$.
+A blank independent entry means zero.
+The sign convention for $L_i$ is \eqn{18}.
+For an example with nineteen Killing spinors, take
+\[
+ \begin{aligned}
+ F_0&=e^{125}-e^{138}+e^{147}-e^{237}-e^{248}
+                           +2e^{345}-e^{358}-e^{367},\\
+ f_{69}&=3,\qquad
+ \diag M_0=(36,36,9,9,45,18,18,18,9),\\
+ (M_0)_{15}&=(M_0)_{26}=-18,\qquad
+                 (M_0)_{37}=-9,\quad (M_0)_{48}=9 .
+ \end{aligned}                                                \tag{54}\label{eq:54}
+\]
+Here $\tr M_0=198$. Let $G_L=\sum L_i^t L_i$
+and $W_{\rm rot}=T-2S(R)$.
+In \eqn{54} $G_L$ and
+$G_L+W_{\rm rot}^t W_{\rm rot}$
+both have nullity three. All three
+additional directions are therefore
+preserved, giving $N=19$.
+
+For an example in which the initial kernel shrinks, take
+\[
+ \begin{aligned}
+ F_0&=e^{123}+e^{125}+e^{478},\qquad
+                      f_{39}=f_{49}=f_{69}=1,\\
+ \diag M_0&=(9,9,6,6,6,3,6,6,3),\\
+ (M_0)_{18}&=(M_0)_{35}=3,\qquad
+        (M_0)_{27}=(M_0)_{34}=(M_0)_{45}=-3 .
+ \end{aligned}                                                \tag{55}\label{eq:55}
+\]
+Use $G_0=G_L$,
+$G_{j+1}=G_L+W_{\rm rot}^t G_j W_{\rm rot}$.
+The nullities through order two are
+$4,2,2$. Thus only two of the four
+initial directions are transported,
+giving $N=18$. Equality of consecutive
+nullities is sufficient because the
+kernels decrease, and equality means
+that the earlier kernel is invariant.
+For the Michelson example \eqn{42} the
+same normalisation gives
+$G_L=55296(I-P)$ with the projector
+of \sect{MB5}. Flipping the sign of just
+the large triple preserves the trace
+but reduces the count to sixteen.
+
+\claim{QC2}{Nonparallel flux at exactly three quarters}
+
+The following family shows where the strict inequality
+in Theorem~\ref{thm:main} enters. For real $t,b$ take
+\[
+ \begin{aligned}
+ F(u)&=t e^{345}+b(\cos(tu)e^1+\sin(tu)e^2)
+                                    \wedge(e^{67}+e^{89}),\\
+ M&=\diag(t^2 I_2,4t^2 I_3,(t^2+9b^2)I_4),\qquad f_{12}=t .
+ \end{aligned}                                                \tag{56}\label{eq:56}
+\]
+The metric is symmetric, and the
+four-form is nonparallel if $tb\ne0$.
+The squared speed of the transverse
+triple is $2t^2 b^2$. Thus symmetric
+metric and parallel flux are genuinely
+different requirements. With
+$\Theta=\gamma_{6789}$,
+\[
+        G_L=576(t^2b^2+2b^4)(I-\Theta),\qquad
+                W_{\rm rot}(I+\Theta)=0 .                    \tag{57}\label{eq:57}
+\]
+Since $\Theta$ is a symmetric tracefree
+involution the count is exactly 24
+for $b\ne0$. At $b=0$ one has a simple
+volume wave or the flat solution,
+with 32 spinors. Reversing the rotation
+alone gives sixteen for $tb\ne0$.
+The family precludes extending the
+static-flux claim of \sect{MB4} to 24.
+It does not show that a variable
+metric profile is possible at 24.
+
+\sub{Exact arithmetic method}
+
+For \eqn{54}--\eqn{57} calculate $L_i,W_{\rm rot}$
+by the blade rule of \sect{NW8} with
+$\phi=W_{\rm rot}-T=-2S(R)$.
+The degree of $G_L$ in each of
+$t,b$ in \eqn{57} is at most four.
+Hence testing all pairs from
+$\{-2,-1,0,1,2\}$ by exact arithmetic
+certifies \eqn{57} by interpolation.
+For the fixed examples one can count
+the nullity of each real symmetric
+Gram by its characteristic polynomial.
+If $p_0=1$ and
+$p_j=-\sum_{i=1}^j p_{j-i}\tr(G^i)/j$,
+then it is $16-\max\{j:p_j\ne0\}$.
+All of these calculations use the
+unrounded Clifford coefficients in
+\texttt{supersymmetry\_gap.py} with
+\texttt{killing\_clifford.py}. The
+stationary checks for seventeen,
+nineteen, twenty-four and twenty-six
+evaluate the original two spin
+blocks as well. The stationarity
+refers to the coordinates of the
+calculation and does not assert
+parallel flux in the solution.
+
+\sub{Scope of the algebraic checks}
+
+The same programs test every basis
+triple for \eqn{33}, the
+symmetric compression eigenvalues
+and all polarised coefficients of
+\eqn{13}. Omitting $T_1/2$ gives the wrong mean on all
+42 triples carrying just one index
+of the plane. The program
+\texttt{screen\_algebra.py} uses
+exterior products to compare a direct
+restriction to \eqn{40} and \eqn{50}, verifies
+the quaternionic data of \eqn{47}, and
+uses a Lorentzian Clifford product
+on all coordinate four-blades to
+check the cyclic derivative \eqn{41}
+and the simple-blade commutator.
+The Lean file checks specific scalar
+identities and dimension inequalities,
+including the mean without $T_1/2$ and the expansion without the mixed term as
+negative controls. None of these
+programs verifies all smooth geometry,
+the full representation arguments or
+the classification theorem. In
+particular no sample of backgrounds
+is used for the claimed universal
+exclusion.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Plane wave & Initial kernel & After transport & $N$\\
+\midrule
+\eqn{20} & 1 & 1 & 17\\
+\eqn{55} & 4 & 2 & 18\\
+\eqn{54} & 3 & 3 & 19\\
+\eqn{56}, $tb\ne0$ & 8 & 8 & 24\\
+Michelson \eqn{42} & 10 & 10 & 26\\
+\bottomrule
+\end{tabular}\par
+\smallskip
+Both middle columns count extra spinors. The last includes the standard sixteen.
+\end{center}
+\needspace{24\baselineskip}
+\section{Conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $N>24$. If $N>26$, Theorem~\ref{thm:gap}, proved in \sect{SG12}, gives $N=32$. For the remaining values, take the Penrose limit in each null direction at each point of a sufficiently small neighbourhood. The space of Killing spinors of each limit has dimension at least $N$ by \sect{SG10}. By \sect{NE3} the limit cannot have exactly 25. It therefore has at least 26, even if the original count is 25.
+
+Consequently every screen three-form is zero, simple or of Michelson type. If every screen is zero or simple, \sect{SG11} and \sect{SG12} give local maximality. Otherwise \sect{MB7} and \sect{MB8} force pure radiation at a point with a Michelson screen. The local current flows preserve the metric and flux and have open orbits. Thus the reduction of \sect{NW2} and \sect{NW3} applies locally. On the resulting wave, \sect{NE3} excludes 25, and \sect{MB4} and \sect{MB5} leave precisely \eqn{42} at 26. Conversely the calculation in \sect{QC1} gives ten extra spinors for \eqn{42}. Figueroa-O'Farrill and Papadopoulos~\cite{Max} give the list at 32.
+\end{proof}
+
+Thus 26 is the largest nonmaximal local count. Michelson's wave is the only nonmaximal solution above 24 up to local isometry preserving the flux. At exactly 24 the family \eqn{56} already admits a symmetric metric with nonparallel flux. On a quotient, the spinors that descend depend on the global identification and the spin structure. The argument gives no corresponding classification of global counts.
+
+\section*{Computations and contributions}
+\phantomsection\addcontentsline{toc}{section}{Computations and contributions}
+\noindent The source archive contains the exact arithmetic programs described in \sect{QC2}. A second implementation, \texttt{nw8\_sign.py}, differentiates the rotating three-form in a real Clifford representation. For \eqn{20} it gives rank 15 with $\phi=W-T$ and rank 16 if the sign is reversed. For \eqn{55} reversing the sign preserves the sequence of nullities but changes the subspaces. The Lean file covers selected algebraic implications only.
+ 
+\smallskip
+To check the sign directly, use $S(R)=-\phi/2$. Differentiating $T$ in the parallel frame gives $[S(R),T]=-[\phi,T]/2$. With $\phi=W-T$ this fixes the minus sign in $d_i$ in \sect{NW8}. 
+
+\smallskip
+Bodi Shaibat directed the research programme. OpenAI Codex developed the mathematical arguments, wrote the verification programs and drafted the manuscript. A separate Codex session examined the arguments and identified a sign error in an earlier version of the 17-spinor calculation. ChatGPT assisted with the literature comparison, exposition and editing.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+
+\bibitem{BFP} M. Blau, J. Figueroa-O'Farrill and G. Papadopoulos,
+\emph{Penrose limits, supergravity and brane dynamics},
+\pub{10.1088/0264-9381/19/18/310}{Class. Quantum Grav. \textbf{19} (2002) 4753--4805}, \arxiv{hep-th/0202111}.
+
+\bibitem{BMO} M. Blau, P. Meessen and M. O'Loughlin,
+\emph{G\"odel, Penrose, anti-Mach: extra supersymmetries of time-dependent plane waves},
+\pub{10.1088/1126-6708/2003/09/072}{JHEP \textbf{09} (2003) 072}, \arxiv{hep-th/0306161}.
+
+\bibitem{DGS} E. Di Bella, W. A. de Graaf and A. Santi,
+\emph{Some rigidity results for supergravity backgrounds in 11 dimensions} (2026), \arxiv{2603.19923}.
+
+\bibitem{FH} J. Figueroa-O'Farrill and N. Hustler,
+\emph{The homogeneity theorem for supergravity backgrounds},
+\pub{10.1007/JHEP10(2012)014}{JHEP \textbf{10} (2012) 014}, \arxiv{1208.0553}.
+
+\bibitem{FMP} J. Figueroa-O'Farrill, P. Meessen and S. Philip,
+\emph{Supersymmetry and homogeneity of M-theory backgrounds},
+\pub{10.1088/0264-9381/22/1/014}{Class. Quantum Grav. \textbf{22} (2005) 207--226}, \arxiv{hep-th/0409170}.
+
+\bibitem{Max} J. Figueroa-O'Farrill and G. Papadopoulos,
+\emph{Maximally supersymmetric solutions of ten- and eleven-dimensional supergravities},
+\pub{10.1088/1126-6708/2003/03/048}{JHEP \textbf{03} (2003) 048}, \arxiv{hep-th/0211089}.
+
+\bibitem{FS} J. Figueroa-O'Farrill and A. Santi,
+\emph{On the algebraic structure of Killing superalgebras},
+\pub{10.4310/ATMP.2017.v21.n5.a1}{Adv. Theor. Math. Phys. \textbf{21} (2017) 1115--1160}, \arxiv{1608.05915}.
+
+\bibitem{GH} J. P. Gauntlett and C. M. Hull,
+\emph{pp-waves in 11-dimensions with extra supersymmetry},
+\pub{10.1088/1126-6708/2002/06/013}{JHEP \textbf{06} (2002) 013}, \arxiv{hep-th/0203255}.
+
+\bibitem{GP} J. P. Gauntlett and S. Pakis,
+\emph{The geometry of $D=11$ Killing spinors},
+\pub{10.1088/1126-6708/2003/04/039}{JHEP \textbf{04} (2003) 039}, \arxiv{hep-th/0212008}.
+
+\bibitem{GGP} U. Gran, J. Gutowski and G. Papadopoulos,
+\emph{M-theory backgrounds with 30 Killing spinors are maximally supersymmetric},
+\pub{10.1007/JHEP03(2010)112}{JHEP \textbf{03} (2010) 112}, \arxiv{1001.1103}.
+
+\bibitem{GGPR} U. Gran, J. Gutowski, G. Papadopoulos and D. Roest,
+\emph{$N=31$, $D=11$},
+\pub{10.1088/1126-6708/2007/02/043}{JHEP \textbf{02} (2007) 043}, \arxiv{hep-th/0610331}.
+
+\bibitem{Michelson} J. Michelson, \emph{A pp-wave with 26 supercharges},
+\pub{10.1088/0264-9381/19/23/304}{Class. Quantum Grav. \textbf{19} (2002) 5935--5949}, \arxiv{hep-th/0206204}.
+
+\bibitem{OS} N. Ohta and M. Sakaguchi, \emph{Uniqueness of M-theory pp-wave background with extra supersymmetries},
+\pub{10.1103/PhysRevD.69.066006}{Phys. Rev. D \textbf{69} (2004) 066006}, \arxiv{hep-th/0305215}.
+
+\bibitem{Philip} S. Philip, \href{https://ncatlab.org/nlab/files/PhilipPlaneWave05.pdf}{\emph{Plane-wave limits and homogeneous M-theory backgrounds}}, PhD thesis, University of Edinburgh (2005), \S6.2.
+
+\bibitem{Santi} A. Santi, \emph{Remarks on highly supersymmetric backgrounds of 11-dimensional supergravity},
+\pub{10.1007/978-3-030-81296-6_12}{in \emph{Geometry, Lie Theory and Applications}, Springer (2022), 253--277}, \arxiv{1912.10688}.
+\end{thebibliography}
+\endgroup
+\end{document}

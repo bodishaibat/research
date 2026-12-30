@@ -2,16 +2,17 @@
 
 # Preprint catalogue
 
-20 papers · 23 versions · [BibTeX](references.bib) · [Version data](versions.json)
+21 papers · 24 versions · [BibTeX](references.bib) · [Version data](versions.json)
 
 [Matrix models and gravity](#matrix-models-and-gravity) · [Conformal field theory](#conformal-field-theory) · [Algebra](#algebra) · [Analysis and number theory](#analysis-and-number-theory)
 
-Select a title for the result, its scope and a reading guide. Each identifier opens the corresponding Hexagon release, including the abstract, AI attribution and revision history. The file links open the archived copies.
+Select a title for the result, its scope and a reading guide. Each identifier opens the corresponding Zenodo or Hexagon record. The file links open the archived copies.
 
 ## Matrix models and gravity
 
 | Paper | Record | Files | Earlier |
 | --- | --- | --- | --- |
+| [Eleven-dimensional supergravity with more than 24 Killing spinors](preprints/supergravity.md) | [Zenodo 1.0](https://doi.org/10.5281/zenodo.25785906) | [PDF](papers/zenodo-25785906/v1/paper.pdf) · [TeX](papers/zenodo-25785906/v1/main.tex) · [Python and Lean](papers/zenodo-25785906/v1/checks) | — |
 | [Which bound states survive the massless limit? The Kac–Smilga count in supersymmetric matrix quantum mechanics](preprints/kac-smilga.md) | [2612.09109v1](https://hexagonmath.org/2612.09109v1) | [PDF](papers/2612.09109/v1/paper.pdf) · [TeX](papers/2612.09109/v1/main.tex) · [Python](papers/2612.09109/v1/anc) | — |
 | [What five gravitons see that four miss](preprints/five-gravitons.md) | [2612.09089v1](https://hexagonmath.org/2612.09089v1) | [PDF](papers/2612.09089/v1/paper.pdf) · [TeX](papers/2612.09089/v1/main.tex) · [Python](papers/2612.09089/v1/anc) | — |
 | [From matrices to membranes with integer multiplicity](preprints/matrices-to-membranes.md) | [2612.09060v1](https://hexagonmath.org/2612.09060v1) | [PDF](papers/2612.09060/v1/paper.pdf) · [TeX](papers/2612.09060/v1/main.tex) · [Python](papers/2612.09060/v1/anc) | — |
@@ -50,6 +51,6 @@ Select a title for the result, its scope and a reading guide. Each identifier op
 
 ## Citation and terms
 
-Cite the version you read. Folder names follow Hexagon version numbers, which can differ from the revision numbers printed in a manuscript. Each record states its own deposit terms. This repository adds no blanket licence.
+Cite the version you read. Hexagon folders follow the public version numbers, which can differ from the revision numbers printed in a manuscript. Each record states its own deposit terms. This repository adds no blanket licence.
 
 [Citation and reuse](CITATION.md) · [Corrections](CORRECTIONS.md) · [Computational checks](VERIFICATION.md) · [Checksums](SHA256SUMS) · [History](HISTORY.md)

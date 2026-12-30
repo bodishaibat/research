@@ -8,13 +8,18 @@
 
 <p align="center">
   <a href="https://bodishaibat.com/about/">About me</a> &nbsp;·&nbsp;
-  <a href="CATALOGUE.md"><strong>All 20 preprints</strong></a> &nbsp;·&nbsp;
+  <a href="CATALOGUE.md"><strong>All 21 preprints</strong></a> &nbsp;·&nbsp;
   <a href="VERIFICATION.md">Verification</a> &nbsp;·&nbsp;
   <a href="CORRECTIONS.md">Corrections</a> &nbsp;·&nbsp;
   <a href="CITATION.md">Citation and reuse</a>
 </p>
 
 ## Latest preprints
+
+30 December 2026
+
+**[Eleven-dimensional supergravity with more than 24 Killing spinors](preprints/supergravity.md)**  
+Can a spacetime preserve more than 26 supersymmetries without preserving all 32? The proposed classification leaves Michelson’s plane wave as the only nonmaximal solution above 24. [PDF](papers/zenodo-25785906/v1/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25785906) · [Python and Lean](papers/zenodo-25785906/v1/checks)
 
 28 December 2026
 
@@ -46,7 +51,7 @@ Can one relation collapse a group algebra to zero? The paper proposes a sharp se
 
 ## About this archive
 
-This collection contains **20 preprints in 23 public versions**, with PDFs, LaTeX source and selected computational checks.
+This collection contains **21 preprints in 24 public versions**, with PDFs, LaTeX source and selected computational checks.
 
 I directed the research and used AI extensively. Codex developed mathematical arguments and drafted manuscripts. The individual records describe the contributions, the extent of human review and the status of each proposed proof. A successful calculation verifies only the step it tests.
 

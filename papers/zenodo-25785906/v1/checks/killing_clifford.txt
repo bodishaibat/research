@@ -1,0 +1,12 @@
+Gram divided by 144 {'I': 8, '1234': 1, '1256': 1, '2358': 1, '2468': -1, '9': 4}
+moments 1 through 5 [Fraction(32, 1), Fraction(84, 1), Fraction(248, 1), Fraction(780, 1), Fraction(2552, 1)]
+twice rotating spin derivative {'15': 1, '26': -1, '37': 2, '48': -1, '578': 1, '69': -1, '379': -1}
+16 times extra projector {'I': 1, '1234': -1, '1256': -1, '3456': -1, '1357': -1, '2457': 1, '2367': 1, '1467': 1, '2358': -1, '1458': -1, '1368': -1, '2468': 1, '1278': 1, '3478': 1, '5678': 1, '9': -1}
+parallel spinor count 17
+volume 1 rotation 1 instantaneous 1 survive first derivative 1
+volume 1 rotation 0 instantaneous 0 survive first derivative 0
+volume 1 rotation -1 instantaneous 0 survive first derivative 0
+volume -1 rotation 1 instantaneous 0 survive first derivative 0
+volume -1 rotation 0 instantaneous 0 survive first derivative 0
+volume -1 rotation -1 instantaneous 1 survive first derivative 1
+traceless shift fails the extra spinor test

@@ -6,13 +6,30 @@ This page covers Lean proofs and selected finite calculations. The full analytic
 
 ## File integrity
 
-The [version catalogue](versions.json) records the original Hexagon PDF and source URLs. [SHA256SUMS](SHA256SUMS) covers all 56 files in the paper directories. From the root of a checkout with the original line endings, run
+The [version catalogue](versions.json) records the PDF and source URLs for each edition. [SHA256SUMS](SHA256SUMS) covers all 69 files in the paper directories. From the root of a checkout with the original line endings, run
 
 ```sh
 sha256sum -c SHA256SUMS
 ```
 
 A match confirms that the local files agree with the archived bytes.
+
+## Eleven-dimensional supergravity
+
+The [reading guide](preprints/supergravity.md) maps the arguments to the examples. The [archived source](papers/zenodo-25785906/v1) reproduces the [Zenodo deposit](https://doi.org/10.5281/zenodo.25785906) with the source ZIP unpacked and the PDF named `paper.pdf`. See the [README](papers/zenodo-25785906/v1/README.txt) for build instructions and expected results.
+
+Run the checks from the repository root with Python 3.12 and Lean 4.33.1 through elan. Keep Python assertions enabled.
+
+```sh
+cd papers/zenodo-25785906/v1/checks
+python3 killing_clifford.py
+python3 supersymmetry_gap.py
+python3 screen_algebra.py
+python3 nw8_sign.py
+lean +leanprover/lean4:v4.33.1 SupersymmetryGap.lean
+```
+
+Compare the output with the text files in the same directory. For equation (55) the successive kernel dimensions are 4, 2 and 2. The second sign test shows why matching dimensions alone can miss a change in the spinor space. Lean covers selected algebraic implications. The geometric classification requires the arguments in the manuscript.
 
 ## Finite-field Kakeya
 

@@ -1,5 +1,35 @@
 [
   {
+    "id": "zenodo.25785906",
+    "title": "Eleven-dimensional supergravity with more than 24 Killing spinors",
+    "author": "Bodi Shaibat",
+    "pages": 36,
+    "date": "2026-12-30",
+    "latest": true,
+    "record": "https://doi.org/10.5281/zenodo.25785906",
+    "version": "1.0",
+    "doi": "10.5281/zenodo.25785906",
+    "license": "All Rights Reserved — Non-Exclusive Distribution Licence (No AI Training)",
+    "source": "https://zenodo.org/records/25785906/files/Supergravity-source.zip?download=1",
+    "pdf": "https://zenodo.org/records/25785906/files/Eleven-dimensional-supergravity.pdf?download=1",
+    "folder": "papers/zenodo-25785906/v1/",
+    "files": [
+      "README.txt",
+      "checks/SupersymmetryGap.lean",
+      "checks/killing_clifford.py",
+      "checks/killing_clifford.txt",
+      "checks/lean.txt",
+      "checks/nw8_sign.py",
+      "checks/nw8_sign.txt",
+      "checks/screen_algebra.py",
+      "checks/screen_algebra.txt",
+      "checks/supersymmetry_gap.py",
+      "checks/supersymmetry_gap.txt",
+      "main.tex",
+      "paper.pdf"
+    ]
+  },
+  {
     "id": "2612.10216v1",
     "title": "A uniform Kakeya maximal inequality for planes over finite fields",
     "author": "Bodi Shaibat",

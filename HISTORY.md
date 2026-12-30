@@ -4,6 +4,10 @@
 
 Dates below record additions to this archive in Sydney time. The [version catalogue](versions.json) gives each preprint’s release date. Earlier editions remain available alongside later versions.
 
+## 30 December 2026
+
+- [Eleven-dimensional supergravity with more than 24 Killing spinors](preprints/supergravity.md) · [36 pages](papers/zenodo-25785906/v1/paper.pdf) · [Zenodo 1.0](https://doi.org/10.5281/zenodo.25785906) · [Python and Lean checks](papers/zenodo-25785906/v1/checks)
+
 ## 29 December 2026
 
 - [A uniform Kakeya maximal inequality for planes over finite fields](preprints/finite-field-kakeya.md) · [8 pages](papers/2612.10216/v1/paper.pdf) · [Original Lean sources](https://doi.org/10.5281/zenodo.25712158) · [Lean 4](https://github.com/bodishaibat/finite-field-kakeya)

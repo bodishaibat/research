@@ -1,0 +1,8 @@
+NW8 direct slots and W-T ranks 15 reversed T-W 16
+trace G P* 0 reversed 2016
+correct moments [32, 84, 248, 780, 2552] transport [1, 1] [R,M]15 -3
+direct derivative is the negative commutator of W-T with T divided by 2
+(54) direct [3, 3] reversed [0, 0]
+(55) direct [4, 2, 2] reversed [4, 2, 2] intersection nullity 0
+(56)-(57) both coefficient identities by 25-point interpolation
+(42) parallel, both identical [10, 10]

@@ -1,0 +1,21 @@
+flat quotient nullities [16, 16] local count 32
+single volume quotient nullities [16, 16] local count 32
+Michelson (42) quotient nullities [10, 10] local count 26
+same trace, flipped large coefficient (16, [0])
+rotating 17 quotient nullities [1, 1] local count 17
+time-dependent kernel control quotient nullities [4, 2, 2] local count 18
+rotating 19 quotient nullities [3, 3] local count 19
+rotating 24 quotient nullities [8, 8] local count 24
+opposite rotation with same initial F,M quotient nullities [0] local count 16
+rotating 24 Gram and marked transport, 5 by 5 exact interpolation
+corrected (33) all 84 triples, old mean fails on 42
+compression form (24) on the 256-blade basis
+all quadratic coefficients of the charge norm (13) 3570
+skew compression (23) on all triple derivatives and grade-four squares
+case (b) projective ratios Counter({Fraction(0, 1): 4, 'inf': 4, Fraction(2, 1): 2, Fraction(-2, 1): 2, Fraction(1, 2): 2, Fraction(-1, 2): 2}) pure nilpotent kernel 8
+case (c) Counter({-1: 6, 1: 6, -3: 2, 3: 2}) case (d) Counter({(-1, 0): 4, (1, 0): 4, (-1, -2): 2, (-1, 2): 2, (1, -2): 2, (1, 2): 2})
+Einstein spectrum enumeration [(3, 0, 0)] [(1, 0, 6), (3, 0, 0), (3, 2, 4), (5, 4, 2), (7, 6, 0)]
+weight subset test 1 planes, required 1 permitted 1
+weight subset test 2 planes, required 2 permitted 0
+weight subset test 3 planes, required 3 permitted 1
+weight subset test 4 planes, required 5 permitted 0
