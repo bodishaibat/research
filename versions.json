@@ -1,5 +1,42 @@
 [
   {
+    "id": "zenodo.25860130",
+    "title": "Highly supersymmetric backgrounds of eleven-dimensional supergravity",
+    "author": "Bodi Shaibat",
+    "pages": 91,
+    "date": "2027-01-01",
+    "latest": true,
+    "record": "https://doi.org/10.5281/zenodo.25860130",
+    "version": "1.0",
+    "doi": "10.5281/zenodo.25860130",
+    "license": "All Rights Reserved — Non-Exclusive Distribution Licence (No AI Training)",
+    "source": "https://zenodo.org/records/25860130/files/Supergravity-both-papers-source.zip?download=1",
+    "pdf": "https://zenodo.org/records/25860130/files/Highly-supersymmetric-backgrounds.pdf?download=1",
+    "folder": "papers/zenodo-25860130/v1/",
+    "files": [
+      "README.txt",
+      "full/anc/Half.lean",
+      "full/anc/HalfBase.lean",
+      "full/anc/HalfGraph.lean",
+      "full/anc/godel.py",
+      "full/anc/godel_boundary.py",
+      "full/anc/half_curvature.py",
+      "full/anc/killing_clifford.py",
+      "full/anc/real_godel.py",
+      "full/anc/transport.py",
+      "full/main.tex",
+      "paper.pdf",
+      "short.pdf",
+      "short/main.tex"
+    ],
+    "companion": {
+      "title": "Eleven-dimensional supergravity above half supersymmetry",
+      "pages": 21,
+      "pdf": "https://zenodo.org/records/25860130/files/Supergravity-above-half-supersymmetry.pdf?download=1",
+      "file": "short.pdf"
+    }
+  },
+  {
     "id": "zenodo.25785906",
     "title": "Eleven-dimensional supergravity with more than 24 Killing spinors",
     "author": "Bodi Shaibat",

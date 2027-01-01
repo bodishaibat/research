@@ -8,6 +8,10 @@ Undergraduate at UNSW Sydney. I’m interested in theoretical physics, particula
 
 Each title links to a reading guide with the source files and available checks. The dates refer to the latest versions in this archive.
 
+### 1 January 2027
+
+- [Highly supersymmetric backgrounds of eleven-dimensional supergravity](preprints/above-half.md) · [PDF](papers/zenodo-25860130/v1/paper.pdf) · [Short account](papers/zenodo-25860130/v1/short.pdf)
+
 ### 30 December 2026
 
 - [Eleven-dimensional supergravity with more than 24 Killing spinors](preprints/supergravity.md) · [PDF](papers/zenodo-25785906/v1/paper.pdf)

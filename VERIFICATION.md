@@ -6,13 +6,19 @@ This page covers Lean proofs and selected finite calculations. The full analytic
 
 ## File integrity
 
-The [version catalogue](versions.json) records the PDF and source URLs for each edition. [SHA256SUMS](SHA256SUMS) covers all 69 files in the paper directories. From the root of a checkout with the original line endings, run
+The [version catalogue](versions.json) records the PDF and source URLs for each edition. [SHA256SUMS](SHA256SUMS) covers all 83 files in the paper directories. From the root of a checkout with the original line endings, run
 
 ```sh
 sha256sum -c SHA256SUMS
 ```
 
 A match confirms that the local files agree with the archived bytes.
+
+## Supergravity above half supersymmetry
+
+The [reading guide](preprints/above-half.md) covers the [full manuscript](papers/zenodo-25860130/v1/paper.pdf) and the [short account](papers/zenodo-25860130/v1/short.pdf). The [reproduction instructions](papers/zenodo-25860130/v1/README.txt) list the commands for six Python programs and three Lean files. The [Zenodo record](https://doi.org/10.5281/zenodo.25860130) includes both PDFs and the source archive.
+
+In Section 4.2 of the short account the metric stays fixed as the flux changes. Run [transport.py](papers/zenodo-25860130/v1/full/anc/transport.py) alongside [killing_clifford.py](papers/zenodo-25860130/v1/full/anc/killing_clifford.py) to check which of the four extra spinors survive. The counts including the sixteen standard spinors are 20 at zero parameter and 16 otherwise. The calculations test particular examples and algebraic steps. They do not establish that the list covers every background.
 
 ## Eleven-dimensional supergravity
 

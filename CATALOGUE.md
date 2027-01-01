@@ -2,7 +2,7 @@
 
 # Preprint catalogue
 
-21 papers · 24 versions · [BibTeX](references.bib) · [Version data](versions.json)
+22 papers · 25 versions · [BibTeX](references.bib) · [Version data](versions.json)
 
 [Matrix models and gravity](#matrix-models-and-gravity) · [Conformal field theory](#conformal-field-theory) · [Algebra](#algebra) · [Analysis and number theory](#analysis-and-number-theory)
 
@@ -12,6 +12,7 @@ Select a title for the result, its scope and a reading guide. Each identifier op
 
 | Paper | Record | Files | Earlier |
 | --- | --- | --- | --- |
+| [Highly supersymmetric backgrounds of eleven-dimensional supergravity](preprints/above-half.md) | [Zenodo 1.0](https://doi.org/10.5281/zenodo.25860130) | [PDF](papers/zenodo-25860130/v1/paper.pdf) · [Short account](papers/zenodo-25860130/v1/short.pdf) · [TeX](papers/zenodo-25860130/v1/full/main.tex) · [Python and Lean](papers/zenodo-25860130/v1/full/anc) | — |
 | [Eleven-dimensional supergravity with more than 24 Killing spinors](preprints/supergravity.md) | [Zenodo 1.0](https://doi.org/10.5281/zenodo.25785906) | [PDF](papers/zenodo-25785906/v1/paper.pdf) · [TeX](papers/zenodo-25785906/v1/main.tex) · [Python and Lean](papers/zenodo-25785906/v1/checks) | — |
 | [Which bound states survive the massless limit? The Kac–Smilga count in supersymmetric matrix quantum mechanics](preprints/kac-smilga.md) | [2612.09109v1](https://hexagonmath.org/2612.09109v1) | [PDF](papers/2612.09109/v1/paper.pdf) · [TeX](papers/2612.09109/v1/main.tex) · [Python](papers/2612.09109/v1/anc) | — |
 | [What five gravitons see that four miss](preprints/five-gravitons.md) | [2612.09089v1](https://hexagonmath.org/2612.09089v1) | [PDF](papers/2612.09089/v1/paper.pdf) · [TeX](papers/2612.09089/v1/main.tex) · [Python](papers/2612.09089/v1/anc) | — |
